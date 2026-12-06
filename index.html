@@ -169,7 +169,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .petal-button span{margin-right:5px}
 .daily-motivation{padding:10px 14px!important;border-radius:16px;background:#fff8fc;color:#9e7189!important;line-height:1.8}
 #homeDoors{display:none;opacity:0;transform:translateY(14px)}
-#home.home-bloomed #homeDoors{display:grid;animation:doorsBloom .65s ease forwards}
+#home.show-doors #flowerPage{display:none}#home.show-doors #doorsPage{display:block;animation:doorsBloom .45s ease}
 #home.home-bloomed .flower-mark:before{transform:rotate(-45deg) scale(1.05)}
 #home.home-bloomed .flower-mark:after{transform:rotate(45deg) scale(1.05)}
 #home.home-bloomed .flower-mark span{transform:scale(1.08)}
@@ -180,6 +180,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
 <section id="home">
+<div id="flowerPage">
 <div class="welcome"><div class="flower">🤍</div><h2>أهلًا بكِ في مساحتك</h2><p>هنا مكان لكِ، ومكان صغير يجمع تفاصيل عيالك وبيتك.</p></div>
 <div class="flower-entry">
   <div class="flower-mark" aria-hidden="true"><span>✿</span></div>
@@ -188,10 +189,15 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <button type="button" id="openPetals" class="petal-button" aria-expanded="false">افتحي الزهرة <span>🌷</span></button>
   <p class="daily-motivation" id="dailyMotivation">أنتِ تستحقين بداية لطيفة، حتى لو كان يومك مزدحمًا.</p>
 </div>
+</div>
+<div id="doorsPage" style="display:none">
+<div class="welcome"><h2>اختاري بابكِ 🌷</h2><p>مساحتك صارت جاهزة… ادخلي المكان اللي تحتاجينه اليوم.</p></div>
+<button type="button" class="return-nav" id="backToFlower" style="margin:0 auto 15px;display:block">← رجوع إلى الزهرة</button>
 <div class="doors" id="homeDoors">
 <button class="door" data-open="self"><div class="symbol">🌷</div><b>باب لنفسي</b><span>صحتي، عبادتي، مشاعري، واهتمامي بنفسي</span><i class="enter">ادخلي مساحتك ←</i></button>
 <button class="door" data-open="family"><div class="symbol">🏡</div><b>باب لعيالي وبيتي</b><span>أطفالي، مهام البيت، المواعيد، وتنظيم يومنا</span><i class="enter">ادخلي مساحتكم ←</i></button>
 </div><div class="quote">«بعض الأيام تحتاج ترتيبًا… وبعضها يحتاج قلبًا يرفق بنفسه»</div>
+</div>
 </section>
 
 <section class="room" id="self">
@@ -245,7 +251,8 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 const $=id=>document.getElementById(id),storeKey='rahilati-two-doors-v2',today=new Date().toLocaleDateString('en-CA');
 $('date').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'short',day:'numeric',month:'short'});
 const encouragements=['أنتِ تستحقين بداية لطيفة، حتى لو كان يومك مزدحمًا.','لا يلزم أن يكون يومك كاملًا… خطوة صغيرة تكفي.','ازرعي لنفسك لحظة هدوء، وستكبر مع الأيام.','كوني حنونة على نفسك؛ أنتِ تبذلين ما تستطيعين.','كل عودة لنفسك بداية جميلة، مهما تأخرت.','أنتِ مو مطالبة تنجزين كل شيء اليوم؛ خذيها برفق.'];
-$('openPetals').addEventListener('click',()=>{const opened=$('home').classList.toggle('home-bloomed');$('openPetals').setAttribute('aria-expanded',String(opened));$('openPetals').innerHTML=opened?'أغلقي الزهرة <span>🌷</span>':'افتحي الزهرة <span>🌷</span>';if(opened){$('dailyMotivation').textContent=encouragements[Math.floor(Math.random()*encouragements.length)];}});
+$('openPetals').addEventListener('click',()=>{$('home').classList.add('show-doors');$('dailyMotivation').textContent=encouragements[Math.floor(Math.random()*encouragements.length)];window.scrollTo(0,0);});
+$('backToFlower').addEventListener('click',()=>{$('home').classList.remove('show-doors');window.scrollTo(0,0)});
 
 let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
 let self=all.dailySelf?.[today]||all.self||{},family=all.family||{};
@@ -254,7 +261,7 @@ const defaultFamily=()=>({home:[['ترتيب سريع للمجلس',false],['ت�
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
 function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;try{localStorage.setItem(storeKey,JSON.stringify(all))}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
-function goHome(){$('home').classList.remove('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
+function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
 
 $('openSelfCare').addEventListener('click',()=>{$('selfCareWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
