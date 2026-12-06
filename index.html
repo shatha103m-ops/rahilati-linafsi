@@ -668,8 +668,8 @@ prayerTimes();
   const pendingWelcome=localStorage.getItem('rahilati_pending_welcome_email');
   if(pendingWelcome&&pendingWelcome===String(user.email||'').toLowerCase()){
    localStorage.removeItem('rahilati_pending_welcome_email');
-   const displayName=user.user_metadata?.display_name||'يا جميلة';
-   document.getElementById('memberWelcomeTitle').textContent='نورتِ رحلتك يا '+displayName+' 🤍';
+   const displayName=(user.user_metadata?.display_name||'').trim();
+   document.getElementById('memberWelcomeTitle').textContent=displayName?('نورتِ رحلتك يا '+displayName+' 🤍'):'نورتِ رحلتك 🤍';
    document.getElementById('memberWelcome').classList.remove('hidden');
   }
  }
