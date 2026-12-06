@@ -78,6 +78,16 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 .worship-window .panel{text-align:right;margin-bottom:12px;background:#fff}
 .worship-footer{color:#a17d96;font-size:12px;margin:12px 0 0}
 @media(max-width:650px){.worship-door{padding:14px}.worship-arrow{font-size:11px}.worship-window{padding:22px 13px 17px}}
+
+/* Wellbeing mini-room */
+.wellbeing-door{margin-top:12px;width:100%;display:flex;align-items:center;gap:14px;text-align:right;padding:18px;border:1px solid #ead8e4;background:linear-gradient(120deg,#fffafd,#f5e7ef);cursor:pointer}
+.wellbeing-door .worship-icon{background:#f7e6ed}
+.wellbeing-overlay{position:fixed;inset:0;z-index:1001;background:#33263888;backdrop-filter:blur(7px);display:grid;place-items:center;padding:15px;overflow-y:auto}
+.wellbeing-overlay.hidden{display:none!important}
+.wellbeing-window{position:relative;width:min(100%,560px);max-height:90vh;overflow-y:auto;border:1px solid #f1dce8;border-radius:27px;padding:25px 18px 20px;background:linear-gradient(160deg,#fffafd,#f8edf3);box-shadow:0 25px 80px #33263840;text-align:center}
+.wellbeing-window>.panel{text-align:right;margin:12px 0;background:#fff}
+.wellbeing-window h2{margin:3px 0;color:#74546e;font-size:27px}
+@media(max-width:650px){.wellbeing-door{padding:14px}.wellbeing-window{padding:22px 13px 17px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
@@ -95,12 +105,12 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 <div class="stats"><div class="stat"><small>وزني</small><b id="ws">—</b><small>كجم</small></div><div class="stat"><small>خطواتي</small><b id="ss">0</b><small>خطوة</small></div><div class="stat"><small>إنجاز اليوم</small><b id="score">0%</b></div></div>
 <div class="grid"><div>
 <button type="button" class="panel worship-door" id="openWorship"><span class="worship-icon">🕌</span><span><b>اروِي روحك</b><small>بالصلاة يطمئن القلب، وبالقرآن تزهر الروح</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
-<section class="panel"><h3>🥗 أكلي وتغذيتي</h3><div class="field"><label>وجباتي وملاحظاتي</label><textarea id="food" placeholder="وش أكلتِ اليوم؟"></textarea></div><div class="field"><label>صورة وجبتي (اختياري)</label><input id="photo" type="file" accept="image/*"></div><img id="preview" alt="صورة الوجبة" style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:12px"></section>
+
 <section class="panel"><h3>🌷 اهتمامي بنفسي</h3><div class="check"><input id="selfcare" type="checkbox"><label for="selfcare">خصصت وقتًا لنفسي</label></div><div class="field"><label>شيء جميل فعلته لنفسي</label><input id="kindness" placeholder="حتى لو كان بسيطًا"></div><div class="field"><label>كيف أشعر اليوم؟</label><textarea id="mood" placeholder="اكتبي براحتك…"></textarea></div></section>
 </div><div>
 <section class="panel"><h3>💧 شرب الماء</h3><b id="wc">0 من 8 أكواب</b><div class="cups" id="cups"></div><div class="row"><button class="btn soft" id="minus">− كوب</button><button class="btn" id="plus">+ أضفت كوبًا</button></div></section>
-<section class="panel"><h3>🚶‍♀️ حركتي وتماريني</h3><div class="field"><label>عدد خطواتي</label><input id="steps" type="number" min="0" inputmode="numeric" placeholder="مثال: 5000"></div><div class="bar"><i id="sbar"></i></div><div class="check"><input id="exercise" type="checkbox"><label for="exercise">أنجزت تمريني</label></div><div class="check"><input id="stretch" type="checkbox"><label for="stretch">تمددت أو تحركت قليلًا</label></div></section>
-<section class="panel"><h3>⚖️ متابعة وزني</h3><div class="field"><label>الوزن بالكيلو</label><input id="weight" type="number" inputmode="decimal" step="0.1" min="1" max="500" autocomplete="off" placeholder="اكتبي وزنك مثل 88.5"><button class="btn" id="saveWeight" type="button" style="display:inline-block;margin-top:8px">حفظ الوزن</button></div><p class="hint">الميزان رقم للمتابعة، وليس مقياسًا لقيمتك.</p></section>
+
+
 <section class="panel"><div class="head"><h3>✨ ملخص يومي</h3><button class="btn soft" id="refresh">تحديث</button></div><div class="report" id="report">كل خطوة منك تستحق التقدير 🤍</div><button class="btn" id="saveSelf" style="width:100%;margin-top:10px">حفظ يومي</button></section>
 <section class="panel"><h3>🗓️ سجل رحلتي</h3><div id="history" class="empty">ستظهر أيامك المحفوظة هنا.</div></section>
 </div></div>
@@ -114,6 +124,7 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
     <section class="panel"><h3>📖 ورد القرآن</h3><p class="hint">كل آية تقرئينها نور لقلبك</p><div class="field"><label>كم صفحة قرأتِ اليوم؟</label><input id="pages" type="number" min="0" inputmode="numeric" placeholder="عدد الصفحات"></div><div class="bar"><i id="qbar"></i></div></section>
     <p class="worship-footer">قليلٌ دائم، خيرٌ من كثيرٍ منقطع 🌷</p>
   </div>
+<div class="wellbeing-overlay hidden" id="wellbeingWindow" role="dialog" aria-modal="true" aria-labelledby="wellbeingTitle"><div class="wellbeing-window"><button type="button" class="worship-close" id="closeWellbeing" aria-label="إغلاق">×</button><div class="worship-heading">🌷</div><h2 id="wellbeingTitle">دلّلي عافيتك</h2><p class="worship-subtitle">اهتمي بجسمك بحب… وكل خطوة صغيرة لها قيمة</p><section class="panel"><h3>🥗 أكلي وتغذيتي</h3><div class="field"><label>وجباتي وملاحظاتي</label><textarea id="food" placeholder="وش أكلتِ اليوم؟"></textarea></div><div class="field"><label>صورة وجبتي (اختياري)</label><input id="photo" type="file" accept="image/*"></div><img id="preview" alt="صورة الوجبة" style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:12px"></section><section class="panel"><h3>🚶‍♀️ حركتي وتماريني</h3><div class="field"><label>عدد خطواتي</label><input id="steps" type="number" min="0" inputmode="numeric" placeholder="مثال: 5000"></div><div class="bar"><i id="sbar"></i></div><div class="check"><input id="exercise" type="checkbox"><label for="exercise">أنجزت تمريني</label></div><div class="check"><input id="stretch" type="checkbox"><label for="stretch">تمددت أو تحركت قليلًا</label></div></section><section class="panel"><h3>⚖️ متابعة وزني</h3><div class="field"><label>الوزن بالكيلو</label><input id="weight" type="number" inputmode="decimal" step="0.1" min="1" max="500" autocomplete="off" placeholder="اكتبي وزنك مثل 88.5"><button class="btn" id="saveWeight" type="button" style="display:inline-block;margin-top:8px">حفظ الوزن</button></div><p class="hint">الميزان رقم للمتابعة، وليس مقياسًا لقيمتك.</p></section></div></div>
 </div>
 </section>
 
@@ -145,6 +156,13 @@ function saveAll(){all.self=self;all.family=family;try{localStorage.setItem(stor
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));
+
+$('openWellbeing').addEventListener('click',()=>{$('wellbeingWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
+function closeWellbeing(){$('wellbeingWindow').classList.add('hidden');document.body.style.overflow=''}
+$('closeWellbeing').addEventListener('click',closeWellbeing);
+$('wellbeingWindow').addEventListener('click',e=>{if(e.target===$('wellbeingWindow'))closeWellbeing()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wellbeingWindow').classList.contains('hidden'))closeWellbeing()});
+
 $('openWorship').addEventListener('click',()=>{$('worshipWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
 function closeWorship(){$('worshipWindow').classList.add('hidden');document.body.style.overflow=''}
 $('closeWorship').addEventListener('click',closeWorship);
