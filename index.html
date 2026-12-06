@@ -236,6 +236,38 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .family-library-page li{margin:5px 0}
 .family-library-back{margin:0 0 13px}
 @media(max-width:420px){.family-library-grid{gap:9px;padding:12px}.family-library-card{min-height:164px;padding:13px 8px}.family-library-card b{font-size:13px}.family-library-card small{font-size:10px}}
+
+/* Personal rose library */
+.self-library{padding:0!important;overflow:hidden}
+.self-library-cover{padding:25px 18px 22px;text-align:center;background:radial-gradient(circle at 50% 0,#f9ddea 0,transparent 58%),linear-gradient(145deg,#fff8fb,#f8eaf3);border-bottom:1px solid #f0d9e5}
+.self-library-flower{width:66px;height:66px;margin:0 auto 9px;display:grid;place-items:center;border-radius:23px;background:#fff8fc;box-shadow:0 7px 20px #d88eaa22;font-size:34px}
+.self-library-kicker{font-size:11px;color:#b17b99}
+.self-library-cover h3{margin:4px 0;color:#9d6382;font-size:27px}
+.self-library-cover>p{max-width:420px;margin:4px auto 12px;color:#947c8e;font-size:13px;line-height:1.9}
+.self-library-count{display:inline-block;padding:6px 13px;border-radius:20px;background:#fff8fc;color:#ae7895;font-size:11px;border:1px solid #f2dce7}
+.self-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.self-library-card{min-width:0;min-height:174px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;border:1px solid #f1d9e5;border-radius:21px;background:linear-gradient(155deg,#fffefe,#fff1f7);color:#79536b;box-shadow:0 7px 18px #c981a112;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.self-library-card:active{transform:scale(.98)}
+.self-library-icon{width:53px;height:53px;display:grid;place-items:center;border-radius:18px;background:#fce5ef;font-size:27px}
+.self-library-card b{font-size:14px;color:#965e7e}
+.self-library-card small{font-size:11px;line-height:1.7;color:#a1879a}
+.self-library-enter{margin-top:2px;font-size:11px;color:#c0789d;font-weight:700}
+.self-library-note{margin:0 16px 16px!important;text-align:center;line-height:1.9}
+.self-library-page{padding:16px}
+.self-library-page-title{display:flex;align-items:center;gap:12px;margin:5px 0 17px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff0f6,#fffafd)}
+.self-library-page-title>span{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#fff;font-size:25px}
+.self-library-page-title h3{margin:0;color:#985f80}
+.self-library-page-title p{margin:2px 0 0;color:#a1879a;font-size:11px}
+.self-library-page details{margin:9px 0;padding:13px 14px;border:1px solid #f1dce7;border-radius:16px;background:#fffafd}
+.self-library-page details[open]{background:#fff7fb;border-color:#eacbdc}
+.self-library-page summary{cursor:pointer;list-style:none;color:#8e607d;font-size:13px;font-weight:700;line-height:1.8}
+.self-library-page summary::-webkit-details-marker{display:none}
+.self-library-page summary:after{content:"＋";float:left;color:#c27c9e;font-size:16px}
+.self-library-page details[open] summary:after{content:"−"}
+.self-library-page ul{padding:0 19px 0 0;margin:10px 0 2px;color:#705d6c;font-size:13px;line-height:2}
+.self-library-page li{margin:5px 0}
+.self-library-back{margin:0 0 13px}
+@media(max-width:420px){.self-library-grid{gap:9px;padding:12px}.self-library-card{min-height:164px;padding:13px 8px}.self-library-card b{font-size:13px}.self-library-card small{font-size:10px}}
 </style></head>
 <body>
 <div id="authGate" class="auth-gate">
@@ -279,18 +311,44 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="self">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">مساحتك الخاصة</span></div>
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
-<section class="panel advice-library">
- <div class="head"><h3>📚 مكتبة رحلتي — نصائح تغيّر يومك</h3><span class="hint">افتحي ما تحتاجينه اليوم</span></div>
- <p class="hint" style="line-height:1.9">مو مطلوب منك تصيرين إنسانة جديدة في يوم واحد. خذي فكرة واحدة وطبقيها، وارجعي كلما احتجتِ بداية هادئة 🤍</p>
- <details open><summary>🌱 إذا كنتِ ضايعة وما تعرفين من وين تبدئين</summary><ul><li>اكتبي كل ما يشغل بالك في ورقة، ثم اختاري ثلاث أولويات فقط لهذا اليوم.</li><li>ابدئي بمهمة لا تتجاوز عشر دقائق: ترتيب السرير، الاستحمام، أو تجهيز وجبة.</li><li>قسّمي الهدف الكبير إلى خطوة صغيرة جدًا، واحتفلي بإتمامها.</li><li>لا تنتظري الحماس؛ ابدئي بخطوة بسيطة، وغالبًا يأتي النشاط بعدها.</li></ul></details>
- <details><summary>🗓️ كيف أرتب يومي وأسبوعي؟</summary><ul><li>في بداية اليوم اختاري: شيء لنفسك، شيء ضروري، وشيء يمكن تأجيله.</li><li>جهزي ملابس الغد واحتياجاته قبل النوم لتخفيف زحمة الصباح.</li><li>خصصي وقتًا قصيرًا للترتيب بدل تنظيف البيت كله دفعة واحدة.</li><li>اتركي مساحة للطوارئ والراحة؛ الجدول المرن أنجح من الجدول المزدحم.</li><li>في نهاية الأسبوع راجعي ما نفعك، وعدّلي ما كان مرهقًا.</li></ul></details>
- <details><summary>🪞 عنايتي بنفسي وثقتي</summary><ul><li>روتين بسيط يكفي: تنظيف لطيف، ترطيب، وواقي شمس صباحًا عند الخروج.</li><li>اهتمي بنظافة الفم والجسم والشعر بما يناسب وقتك وميزانيتك.</li><li>جهزي ملابس مريحة ومرتبة من اللي تملكينه؛ لا تنتظري مناسبة حتى تهتمي بمظهرك.</li><li>اختاري حركة تحبينها، واشربي الماء، وخذي قسطًا كافيًا من النوم قدر استطاعتك.</li><li>لا تقارني جسمك أو بيتك أو ظروفك بصور الناس؛ لكل إنسانة ظروفها.</li></ul></details>
- <details><summary>💗 مشاعري وحدودي وراحتي</summary><ul><li>سمّي شعورك بدل محاربته: أنا متعبة، قلقة، حزينة، أو محتاجة مساعدة.</li><li>قولي احتياجك بوضوح وهدوء: «أحتاج منك تساعدني في…».</li><li>مو لازم توافقين على كل طلب؛ اعتذري بلطف عن ما يتجاوز طاقتك.</li><li>إذا ضاق صدرك، خذي استراحة قصيرة وتواصلي مع شخص آمن تثقين به.</li><li>إذا استمر الحزن أو القلق وأثر على حياتك، طلب المساندة المختصة شجاعة وليس ضعفًا.</li></ul></details>
- <details><summary>📖 علاقتي بربي — بالتدرّج والثبات</summary><ul><li>اجعلي الصلاة أول ما ترتبين حوله يومك، واستعيني بالتذكير إذا احتجتِ.</li><li>ابدئي بورد قرآن تستطيعين المحافظة عليه، ولو صفحة واحدة.</li><li>اربطي الذكر بأوقات ثابتة مثل بعد الصلاة أو قبل النوم.</li><li>إذا فاتتك عادة، عودي لها في الفرصة التالية دون جلد للذات أو يأس.</li></ul></details>
- <details><summary>💰 تنظيم المصروف والميزانية</summary><ul><li>سجلي مصروفاتك لمدة أسبوع لتعرفي أين يذهب المال.</li><li>فرّقي بين الضروريات والرغبات، وحددي مبلغًا أسبوعيًا للمشتريات المتغيرة.</li><li>اكتبي قائمة قبل التسوق ولا تشتري لمجرد العروض.</li><li>ابدئي بادخار مبلغ صغير ثابت إذا سمحت الظروف؛ الاستمرارية أهم من المبلغ.</li></ul></details>
- <details><summary>🎓 للبنات: بناء الذات والدراسة والمستقبل</summary><ul><li>حددي هدفًا واحدًا لهذا الشهر: مادة تحتاج تقوية، مهارة، قراءة، أو بحث عن فرصة.</li><li>استخدمي جلسات تركيز قصيرة، ثم استراحة بعيدًا عن الهاتف.</li><li>تعلمي مهارة نافعة بالتدريج، واحتفظي بإنجازاتك في ملف خاص.</li><li>اختاري صديقات يحترمنك ويشجعنك، وتذكري أن قيمتك لا يحددها رأي الآخرين.</li><li>لا تتخذي قرارًا مصيريًا تحت ضغط أو خوف؛ خذي وقتك واستشيري شخصًا موثوقًا.</li></ul></details>
- <details><summary>🌷 رسائل لكل أم: أنتِ أيضًا إنسانة</summary><ul><li>الأمومة لا تعني أن تنسي نفسك؛ خصصي ولو عشر دقائق يوميًا لراحة حقيقية.</li><li>لا تقيسي نجاحك بنظافة البيت طوال الوقت؛ الأمان والاحتواء أهم من الكمال.</li><li>اطلبي مساعدة محددة من الأسرة بدل انتظار أن يلاحظ الآخرون تعبك.</li><li>خصصي لكل طفل لحظات قصيرة من الانتباه الكامل، حتى لو كانت عشر دقائق.</li><li>إذا ارتفع صوتك، اعتذري لطفلك وأعيدي التواصل؛ العلاقة تُبنى بالمحاولة والإصلاح.</li></ul></details>
- <details><summary>✨ عبارات تذكّرك بقيمتك</summary><ul><li>أنا أستحق بداية جديدة حتى لو تأخرت.</li><li>الراحة ليست كسلًا، وطلب المساعدة ليس فشلًا.</li><li>بيتي لا يحتاج أمًا مثالية؛ يحتاج أمًا حاضرة بقدر استطاعتها.</li><li>خطوة صغيرة أكررها أفضل من خطة كبيرة ترهقني.</li><li>أنا لست متأخرة عن أحد؛ لي وقتي ورحلتي.</li></ul></details>
+<section class="panel advice-library self-library" id="selfLibrary">
+ <div class="self-library-cover"><div class="self-library-flower">🌷</div><span class="self-library-kicker">مساحتك… لكِ أنتِ</span><h3>مكتبتي لنفسي</h3><p>كلمات وأفكار صغيرة تساعدك تهتمين بروحك، وتستعيدين توازنك، وتمشين في رحلتك على مهل 🤍</p><div class="self-library-count">٤ أبواب · 9 موضوعات لكِ</div></div>
+ <div class="self-library-grid">
+ <button type="button" class="self-library-card" data-self-library-open="start"><span class="self-library-icon">🌿</span><b>أرتّب حياتي وأهدافي</b><small>بدايات هادئة، تنظيم، وقرارات تقرّبك من أحلامك</small><span class="self-library-enter">افتحي الباب ←</span></button>
+<button type="button" class="self-library-card" data-self-library-open="care"><span class="self-library-icon">🪞</span><b>عنايتي بنفسي ومشاعري</b><small>ثقتك، راحتك، وحدودك… كلها تستحق اهتمامك</small><span class="self-library-enter">افتحي الباب ←</span></button>
+<button type="button" class="self-library-card" data-self-library-open="soul"><span class="self-library-icon">🕌</span><b>أروي روحي</b><small>عبادات صغيرة وثابتة تمنح يومك طمأنينة</small><span class="self-library-enter">افتحي الباب ←</span></button>
+<button type="button" class="self-library-card" data-self-library-open="heart"><span class="self-library-icon">💗</span><b>رسائل تذكّرني بقيمتي</b><small>كلمات حنونة للأم ولكل امرأة تحتاج دفعة حب</small><span class="self-library-enter">افتحي الباب ←</span></button>
+ </div>
+ <p class="note self-library-note">مو لازم تصلحين كل شيء اليوم… اختاري بابًا واحدًا، وخذي منه ما يناسب قلبك ووقتك. 🤍</p>
+ <div class="self-library-page hidden" data-self-library-page="start">
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+  <div class="self-library-page-title"><span>🌿</span><div><h3>أرتّب حياتي وأهدافي</h3><p>بدايات هادئة، تنظيم، وقرارات تقرّبك من أحلامك</p></div></div>
+  <details open><summary>🌱 إذا كنتِ ضايعة وما تعرفين من وين تبدئين</summary><ul><li>اكتبي كل ما يشغل بالك في ورقة، ثم اختاري ثلاث أولويات فقط لهذا اليوم.</li><li>ابدئي بمهمة لا تتجاوز عشر دقائق: ترتيب السرير، الاستحمام، أو تجهيز وجبة.</li><li>قسّمي الهدف الكبير إلى خطوة صغيرة جدًا، واحتفلي بإتمامها.</li><li>لا تنتظري الحماس؛ ابدئي بخطوة بسيطة، وغالبًا يأتي النشاط بعدها.</li></ul></details>
+<details><summary>🗓️ كيف أرتب يومي وأسبوعي؟</summary><ul><li>في بداية اليوم اختاري: شيء لنفسك، شيء ضروري، وشيء يمكن تأجيله.</li><li>جهزي ملابس الغد واحتياجاته قبل النوم لتخفيف زحمة الصباح.</li><li>خصصي وقتًا قصيرًا للترتيب بدل تنظيف البيت كله دفعة واحدة.</li><li>اتركي مساحة للطوارئ والراحة؛ الجدول المرن أنجح من الجدول المزدحم.</li><li>في نهاية الأسبوع راجعي ما نفعك، وعدّلي ما كان مرهقًا.</li></ul></details>
+<details><summary>💰 تنظيم المصروف والميزانية</summary><ul><li>سجلي مصروفاتك لمدة أسبوع لتعرفي أين يذهب المال.</li><li>فرّقي بين الضروريات والرغبات، وحددي مبلغًا أسبوعيًا للمشتريات المتغيرة.</li><li>اكتبي قائمة قبل التسوق ولا تشتري لمجرد العروض.</li><li>ابدئي بادخار مبلغ صغير ثابت إذا سمحت الظروف؛ الاستمرارية أهم من المبلغ.</li></ul></details>
+<details><summary>🎓 للبنات: بناء الذات والدراسة والمستقبل</summary><ul><li>حددي هدفًا واحدًا لهذا الشهر: مادة تحتاج تقوية، مهارة، قراءة، أو بحث عن فرصة.</li><li>استخدمي جلسات تركيز قصيرة، ثم استراحة بعيدًا عن الهاتف.</li><li>تعلمي مهارة نافعة بالتدريج، واحتفظي بإنجازاتك في ملف خاص.</li><li>اختاري صديقات يحترمنك ويشجعنك، وتذكري أن قيمتك لا يحددها رأي الآخرين.</li><li>لا تتخذي قرارًا مصيريًا تحت ضغط أو خوف؛ خذي وقتك واستشيري شخصًا موثوقًا.</li></ul></details>
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+ </div>
+<div class="self-library-page hidden" data-self-library-page="care">
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+  <div class="self-library-page-title"><span>🪞</span><div><h3>عنايتي بنفسي ومشاعري</h3><p>ثقتك، راحتك، وحدودك… كلها تستحق اهتمامك</p></div></div>
+  <details><summary>🪞 عنايتي بنفسي وثقتي</summary><ul><li>روتين بسيط يكفي: تنظيف لطيف، ترطيب، وواقي شمس صباحًا عند الخروج.</li><li>اهتمي بنظافة الفم والجسم والشعر بما يناسب وقتك وميزانيتك.</li><li>جهزي ملابس مريحة ومرتبة من اللي تملكينه؛ لا تنتظري مناسبة حتى تهتمي بمظهرك.</li><li>اختاري حركة تحبينها، واشربي الماء، وخذي قسطًا كافيًا من النوم قدر استطاعتك.</li><li>لا تقارني جسمك أو بيتك أو ظروفك بصور الناس؛ لكل إنسانة ظروفها.</li></ul></details>
+<details><summary>💗 مشاعري وحدودي وراحتي</summary><ul><li>سمّي شعورك بدل محاربته: أنا متعبة، قلقة، حزينة، أو محتاجة مساعدة.</li><li>قولي احتياجك بوضوح وهدوء: «أحتاج منك تساعدني في…».</li><li>مو لازم توافقين على كل طلب؛ اعتذري بلطف عن ما يتجاوز طاقتك.</li><li>إذا ضاق صدرك، خذي استراحة قصيرة وتواصلي مع شخص آمن تثقين به.</li><li>إذا استمر الحزن أو القلق وأثر على حياتك، طلب المساندة المختصة شجاعة وليس ضعفًا.</li></ul></details>
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+ </div>
+<div class="self-library-page hidden" data-self-library-page="soul">
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+  <div class="self-library-page-title"><span>🕌</span><div><h3>أروي روحي</h3><p>عبادات صغيرة وثابتة تمنح يومك طمأنينة</p></div></div>
+  <details><summary>📖 علاقتي بربي — بالتدرّج والثبات</summary><ul><li>اجعلي الصلاة أول ما ترتبين حوله يومك، واستعيني بالتذكير إذا احتجتِ.</li><li>ابدئي بورد قرآن تستطيعين المحافظة عليه، ولو صفحة واحدة.</li><li>اربطي الذكر بأوقات ثابتة مثل بعد الصلاة أو قبل النوم.</li><li>إذا فاتتك عادة، عودي لها في الفرصة التالية دون جلد للذات أو يأس.</li></ul></details>
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+ </div>
+<div class="self-library-page hidden" data-self-library-page="heart">
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+  <div class="self-library-page-title"><span>💗</span><div><h3>رسائل تذكّرني بقيمتي</h3><p>كلمات حنونة للأم ولكل امرأة تحتاج دفعة حب</p></div></div>
+  <details><summary>🌷 رسائل لكل أم: أنتِ أيضًا إنسانة</summary><ul><li>الأمومة لا تعني أن تنسي نفسك؛ خصصي ولو عشر دقائق يوميًا لراحة حقيقية.</li><li>لا تقيسي نجاحك بنظافة البيت طوال الوقت؛ الأمان والاحتواء أهم من الكمال.</li><li>اطلبي مساعدة محددة من الأسرة بدل انتظار أن يلاحظ الآخرون تعبك.</li><li>خصصي لكل طفل لحظات قصيرة من الانتباه الكامل، حتى لو كانت عشر دقائق.</li><li>إذا ارتفع صوتك، اعتذري لطفلك وأعيدي التواصل؛ العلاقة تُبنى بالمحاولة والإصلاح.</li></ul></details>
+<details><summary>✨ عبارات تذكّرك بقيمتك</summary><ul><li>أنا أستحق بداية جديدة حتى لو تأخرت.</li><li>الراحة ليست كسلًا، وطلب المساعدة ليس فشلًا.</li><li>بيتي لا يحتاج أمًا مثالية؛ يحتاج أمًا حاضرة بقدر استطاعتها.</li><li>خطوة صغيرة أكررها أفضل من خطة كبيرة ترهقني.</li><li>أنا لست متأخرة عن أحد؛ لي وقتي ورحلتي.</li></ul></details>
+  <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+ </div>
 </section>
 <section class="panel" id="selfChallenge" style="background:linear-gradient(135deg,#fff0f6,#fffafd);border-color:#f1d8e5;text-align:center"><p id="challengeNudge" style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #f0d5e3;color:#925c79;font-size:13px;line-height:1.9;font-weight:700">لا تخلّين يومك يمر بدون ما تعطين نفسك حقها 🤍</p><div style="font-size:24px">🌷✨</div><h3 style="color:#9d6382;margin:4px 0">تحدّي ٦٠ يوم لنفسي</h3><div id="challengeDay" style="font-size:26px;font-weight:800;color:#a65f85">اليوم ١ من ٦٠</div><div class="bar" style="height:10px;background:#f3dfe9"><i id="challengeBar" style="background:#d783a8;width:0"></i></div><div style="display:flex;justify-content:space-around;gap:8px;font-size:12px;color:#896b80"><span>أنجزتِ <b id="challengeDone">٠</b> يوم</span><span>باقي <b id="challengeLeft">٦٠</b> يوم</span></div><p id="challengeMessage" style="font-size:12px;color:#896b80;margin:10px 0 0">كل يوم تلتزمين فيه بعاداتك يقربك من هدفك 🤍</p></section>
 <div class="stats"><div class="stat"><small>إنجازي اليوم</small><b id="score">0%</b><small>من رحلتك اليوم 🌷</small></div><span id="ws" hidden></span><span id="ss" hidden></span></div>
@@ -452,6 +510,7 @@ $('family').addEventListener('change',e=>{let g=e.target.dataset.group,i=+e.targ
 $('family').addEventListener('click',e=>{let g=e.target.dataset.del,i=+e.target.dataset.index;if(g&&family[g]){family[g].splice(i,1);saveAll();renderFamily()}});
 $('saveFamily').onclick=()=>{saveAll();alert('انحفظت تفاصيل البيت والعيال 🤍')};
 $('toggleFamilySections').addEventListener('click',()=>{const box=$('familyMoreSections'),btn=$('toggleFamilySections'),open=box.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',String(open));$('familyMoreArrow').textContent=open?'إغلاق الأبواب ↑':'افتحي الأبواب ←';if(open)box.scrollIntoView({behavior:'smooth',block:'start'})});
+$('selfLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-self-library-open]'),back=e.target.closest('[data-self-library-back]');if(open){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.add('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.add('hidden');$('selfLibrary').querySelector('.self-library-note').classList.add('hidden');$('selfLibrary').querySelector('[data-self-library-page="'+open.dataset.selfLibraryOpen+'"]').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-note').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-library-open]'),back=e.target.closest('[data-library-back]');if(open){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.add('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.add('hidden');$('familyLibrary').querySelector('.family-library-note').classList.add('hidden');$('familyLibrary').querySelector('[data-library-page="'+open.dataset.libraryOpen+'"]').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-note').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
 
