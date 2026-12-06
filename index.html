@@ -99,6 +99,61 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 #wellbeingWindow .worship-heading,#wellbeingWindow h2,#wellbeingWindow .worship-subtitle{text-align:center}
 #wellbeingWindow .daily-date{text-align:center;color:#967d91;font-size:12px;margin:-8px 0 17px}
 @media(max-width:650px){#wellbeingWindow .wellbeing-window{padding-right:13px;padding-left:13px}}
+
+
+/* Pink cute theme */
+:root{
+ --bg:#fff1f6;--paper:#fffafd;--ink:#624657;--muted:#a8879a;
+ --sage:#d47fa5;--pale:#fbe1ed;--rose:#e78eae;--line:#f4d5e3;--gold:#e9b8c9;
+}
+body{
+ background:
+ radial-gradient(ellipse at 8% 8%,#ffdce9 0,transparent 34%),
+ radial-gradient(ellipse at 94% 42%,#ffe9ee 0,transparent 32%),
+ linear-gradient(145deg,#fff5f8,#fff0f5 55%,#fff8f7);
+ color:var(--ink);
+}
+.mark{background:linear-gradient(145deg,#f2a9c5,#d47fa5);box-shadow:0 8px 20px #d47fa533}
+.date{background:#fffafd;border-color:#f4d5e3;color:#ad7895}
+.welcome{border:1px solid #f8dce8;box-shadow:0 15px 34px #d88eaa22}
+.door{background:linear-gradient(155deg,#fffafd,#ffedf4);border-color:#f6dce7;box-shadow:0 12px 28px #d58ba91c}
+.door b{color:#79536b}
+.door .enter{background:#fbe0eb;color:#b45f89}
+.door:nth-child(2) .enter{background:#ffe8ed;color:#bb7186}
+.roomhead{background:linear-gradient(105deg,#f8dce9ed,#ffedf0ed),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=70') center/cover;border-color:#f3d5e2}
+.roomhead h2{color:#80556f}.roomhead p{color:#a06f89}
+.panel{background:linear-gradient(155deg,#fffefe,#fff9fc);border-color:#f4dce7;box-shadow:0 8px 23px #c981a116}
+.panel h3{color:#a65f85}
+.stat{background:linear-gradient(145deg,#fff,#fff0f6);border-color:#f4d9e6}
+.stat b{color:#c16d96}
+.btn{background:linear-gradient(135deg,#ed9fbd,#d47fa5);box-shadow:0 5px 13px #d47fa52b}
+.btn.soft{background:#fbe4ee;color:#ad6689}
+.btn.rose{background:#ffe7ed;color:#b96e86}
+.back,.return-nav{background:linear-gradient(120deg,#ffe5ef,#fffafd);border-color:#f2cddd;color:#ad6689}
+input,textarea{background:#fffefe;border-color:#f0dce6;color:#624657}
+input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
+.check input,.listitem input{accent-color:#d47fa5}
+.prayer.done{background:#fce7f0;border-color:#efc9dc}
+.cup{border-color:#f0d2e1;background:#fff5fa;color:#c17a9b}
+.cup.on{background:#f4cfe0;border-color:#e9afca}
+.bar{background:#f8e5ed}.bar i{background:linear-gradient(90deg,#f4b6ce,#d47fa5)}
+.report{background:#fff0f6;color:#865c74}
+.note{background:#fff2f6}
+.worship-door{background:linear-gradient(120deg,#fffafd,#ffedf4);border-color:#f2d6e4}
+.worship-door .worship-icon{background:#fbe0ec}
+.worship-door b{color:#9d6382}
+.worship-arrow{color:#c17a9b}
+.wellbeing-window{background:linear-gradient(160deg,#fffafd,#fff0f6);border-color:#f3d6e4}
+.wellbeing-window h2,.worship-window h2{color:#a65f85}
+.wellbeing-window>.panel{background:#fffefe}
+.worship-window{background:linear-gradient(160deg,#fffafd,#fff0f6)}
+.worship-window .panel{background:#fffefe}
+.return-nav{box-shadow:0 6px 17px #d47fa51a}
+.quote{background:#fff9fc;color:#a17b91}
+@media(max-width:650px){
+ .door{background:linear-gradient(155deg,#fffafd,#ffedf4)}
+ .panel{border-radius:20px}
+}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
