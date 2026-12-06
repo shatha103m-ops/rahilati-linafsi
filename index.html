@@ -295,16 +295,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="family">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">ركن الأم والبيت</span></div>
 <div class="roomhead"><h2>🤍 دفء بيتي وصغاري</h2><p>ركنكِ للأمومة الهادئة، وتربية بحب، وبيت يمشي على مهل… مو على الكمال.</p></div>
-<div class="stats"><div class="stat"><small>مهام البيت</small><b id="homeDone">0 / 0</b></div><div class="stat"><small>مهام العيال</small><b id="kidsDone">0 / 0</b></div></div>
-<div class="grid"><div>
-<section class="panel"><h3>🧹 مهام بيتي</h3><div id="homeTasks"></div><div class="field"><label>أضيفي مهمة للبيت</label><div class="row"><input id="newHome" placeholder="مثال: ترتيب المطبخ"><button class="btn" id="addHome">إضافة</button></div></div></section>
-<section class="panel"><h3>🎒 عيالي ويومهم</h3><div id="kidsTasks"></div><div class="field"><label>أضيفي مهمة أو نشاطًا للعيال</label><div class="row"><input id="newKid" placeholder="مثال: قراءة قصة"><button class="btn" id="addKid">إضافة</button></div></div></section>
-<section class="panel"><h3>🍽️ وجبات العائلة</h3><div class="field"><label>الفطور</label><input id="bf" placeholder="وش نفطر؟"></div><div class="field"><label>الغداء</label><input id="lunch" placeholder="وش نتغدى؟"></div><div class="field"><label>العشاء</label><input id="dinner" placeholder="وش نتعشى؟"></div><div class="field"><label>ملاحظات أو تجهيز مسبق</label><textarea id="mealNotes" placeholder="أشياء أحتاج أجهزها…"></textarea></div></section>
-</div><div>
-
-
-<section class="panel"><h3>💌 ملاحظاتي للعائلة والبيت</h3><div class="field"><textarea id="familyNotes" placeholder="أفكار، أمور لا أنساها، شيء أحتاج أتكلم فيه…"></textarea></div><div class="note">مو لازم يكتمل كل شيء اليوم. اختاري الأهم، والباقي ينتظر.</div><button class="btn" id="saveFamily" style="width:100%;margin-top:10px">حفظ التغييرات</button></section>
-</div></div><section class="panel advice-library">
+<section class="panel advice-library">
  <h3>🏡 دليل الأم والبيت الهادئ</h3>
  <details><summary>🧺 خطة ترتيب البيت في ٢٠ دقيقة</summary><ul><li>٥ دقائق: جمع الأغراض المتناثرة وإعادتها لمكانها.</li><li>٥ دقائق: ترتيب الأسطح والمجلس بسرعة.</li><li>٥ دقائق: غسل الصحون أو تشغيل غسالة الملابس.</li><li>٥ دقائق: تجهيز شيء واحد للغد. توقفي بعدها؛ لا تحولي الخطة إلى تنظيف شامل.</li></ul></details>
  <details><summary>👧👦 روتين بسيط للأطفال</summary><ul><li>ثبتي أوقاتًا تقريبية للنوم والاستيقاظ والوجبات.</li><li>جهزي الملابس والحقائب من الليل بمشاركة الأطفال حسب أعمارهم.</li><li>اجعلي لكل طفل مهمة صغيرة مناسبة لعمره، وامدحي المحاولة.</li><li>خصصي وقت لعب أو حديث بلا هاتف، ولو عشر دقائق.</li></ul></details>
@@ -324,6 +315,19 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
  <details><summary>🌷 رسالة للأم التي تشعر بالتقصير</summary><ul><li>أنتِ أم، لكنك أيضًا إنسانة لها طاقة وحدود واحتياجات.</li><li>ليس مطلوبًا أن يكون الطعام متنوعًا كل يوم، أو البيت مرتبًا دائمًا، أو الأطفال هادئين طوال الوقت.</li><li>اعتذري لطفلك إذا أخطأتِ؛ هذا يعلمه أن الاعتراف بالخطأ قوة وليس ضعفًا.</li><li>اختاري اليوم شيئًا واحدًا يصلح علاقتك بنفسك أو بأطفالك، ودعي الباقي لوقته.</li></ul></details>
  <p class="note">تذكري: بيت مأهول بالمحبة أهم من بيت مرتب طوال الوقت. 🤍</p>
 </section>
+<button type="button" class="panel worship-door family-more-toggle" id="toggleFamilySections" aria-expanded="false" style="width:100%;margin:14px 0"><span class="worship-icon">🏡</span><span><b>أبواب بيتي وعيالي</b><small>افتحيها للمهام والوجبات والملاحظات وتنظيم يومكم</small></span><span class="worship-arrow" id="familyMoreArrow">افتحي الأبواب ←</span></button>
+<div id="familyMoreSections" class="hidden">
+<div class="stats"><div class="stat"><small>مهام البيت</small><b id="homeDone">0 / 0</b></div><div class="stat"><small>مهام العيال</small><b id="kidsDone">0 / 0</b></div></div>
+<div class="grid"><div>
+<section class="panel"><h3>🧹 مهام بيتي</h3><div id="homeTasks"></div><div class="field"><label>أضيفي مهمة للبيت</label><div class="row"><input id="newHome" placeholder="مثال: ترتيب المطبخ"><button class="btn" id="addHome">إضافة</button></div></div></section>
+<section class="panel"><h3>🎒 عيالي ويومهم</h3><div id="kidsTasks"></div><div class="field"><label>أضيفي مهمة أو نشاطًا للعيال</label><div class="row"><input id="newKid" placeholder="مثال: قراءة قصة"><button class="btn" id="addKid">إضافة</button></div></div></section>
+<section class="panel"><h3>🍽️ وجبات العائلة</h3><div class="field"><label>الفطور</label><input id="bf" placeholder="وش نفطر؟"></div><div class="field"><label>الغداء</label><input id="lunch" placeholder="وش نتغدى؟"></div><div class="field"><label>العشاء</label><input id="dinner" placeholder="وش نتعشى؟"></div><div class="field"><label>ملاحظات أو تجهيز مسبق</label><textarea id="mealNotes" placeholder="أشياء أحتاج أجهزها…"></textarea></div></section>
+</div><div>
+
+
+<section class="panel"><h3>💌 ملاحظاتي للعائلة والبيت</h3><div class="field"><textarea id="familyNotes" placeholder="أفكار، أمور لا أنساها، شيء أحتاج أتكلم فيه…"></textarea></div><div class="note">مو لازم يكتمل كل شيء اليوم. اختاري الأهم، والباقي ينتظر.</div><button class="btn" id="saveFamily" style="width:100%;margin-top:10px">حفظ التغييرات</button></section>
+</div></div>
+</div>
 <button type="button" class="return-nav" data-home>← العودة إلى الباب الرئيسي</button>
 </section>
 <div class="foot">رحلتك مو سباق… بيتك وعيالك ونفسك يستحقون الرفق 🤍</div>
@@ -396,6 +400,7 @@ $('addHome').onclick=()=>addItem('newHome','home');$('addKid').onclick=()=>addIt
 $('family').addEventListener('change',e=>{let g=e.target.dataset.group,i=+e.target.dataset.index;if(g&&family[g][i]){family[g][i][1]=e.target.checked;saveAll();renderFamily()}});
 $('family').addEventListener('click',e=>{let g=e.target.dataset.del,i=+e.target.dataset.index;if(g&&family[g]){family[g].splice(i,1);saveAll();renderFamily()}});
 $('saveFamily').onclick=()=>{saveAll();alert('انحفظت تفاصيل البيت والعيال 🤍')};
+$('toggleFamilySections').addEventListener('click',()=>{const box=$('familyMoreSections'),btn=$('toggleFamilySections'),open=box.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',String(open));$('familyMoreArrow').textContent=open?'إغلاق الأبواب ↑':'افتحي الأبواب ←';if(open)box.scrollIntoView({behavior:'smooth',block:'start'})});
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
 
 // استقبال عدد الخطوات من اختصار الآيفون، حتى لو أرسل الرقم بفواصل أو نص إضافي
