@@ -268,6 +268,18 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .self-library-page li{margin:5px 0}
 .self-library-back{margin:0 0 13px}
 @media(max-width:420px){.self-library-grid{gap:9px;padding:12px}.self-library-card{min-height:164px;padding:13px 8px}.self-library-card b{font-size:13px}.self-library-card small{font-size:10px}}
+
+/* Self library opens as a separate room; the other self sections remain visible */
+.self-library-door{margin:12px 0;width:100%;display:flex;align-items:center;gap:14px;text-align:right;padding:18px;border:1px solid #ead8e4;background:linear-gradient(120deg,#fffafd,#f5e7ef);cursor:pointer}
+.self-library-door .worship-icon{background:#fbe0ec}
+#selfLibraryWindow{z-index:1003;padding:0;inset:0;display:grid;place-items:stretch;overflow:hidden;background:#382b398c;backdrop-filter:blur(8px)}
+#selfLibraryWindow.hidden{display:none!important}
+#selfLibraryWindow .self-library-window{width:100%;height:100%;max-height:none;max-width:none;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:0;padding:calc(24px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));box-shadow:none;text-align:right;background:linear-gradient(160deg,#fffafd,#f8edf3)}
+#selfLibraryWindow .worship-close{position:fixed;top:calc(12px + env(safe-area-inset-top));left:13px;z-index:5;box-shadow:0 3px 12px #5a405022}
+#selfLibraryWindow .self-library{max-width:760px;margin:0 auto 16px}
+#selfLibraryWindow .self-library-cover{text-align:center}
+#selfLibraryWindow .self-library-page{max-width:720px;margin:0 auto}
+@media(max-width:650px){.self-library-door{padding:14px}#selfLibraryWindow .self-library-window{padding-right:13px;padding-left:13px}}
 </style></head>
 <body>
 <div id="authGate" class="auth-gate">
@@ -311,7 +323,11 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="self">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">مساحتك الخاصة</span></div>
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
-<section class="panel advice-library self-library" id="selfLibrary">
+<button type="button" class="panel worship-door self-library-door" id="openSelfLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي لنفسي</b><small>نصائح وأفكار لروحي، عنايتي، وأهدافي</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
+<div class="wellbeing-overlay hidden" id="selfLibraryWindow" role="dialog" aria-modal="true" aria-label="مكتبتي لنفسي">
+ <div class="wellbeing-window self-library-window">
+  <button type="button" class="worship-close" id="closeSelfLibrary" aria-label="إغلاق">×</button>
+  <div id="selfLibrary" class="advice-library self-library">
  <div class="self-library-cover"><div class="self-library-flower">🌷</div><span class="self-library-kicker">مساحتك… لكِ أنتِ</span><h3>مكتبتي لنفسي</h3><p>كلمات وأفكار صغيرة تساعدك تهتمين بروحك، وتستعيدين توازنك، وتمشين في رحلتك على مهل 🤍</p><div class="self-library-count">٤ أبواب · 9 موضوعات لكِ</div></div>
  <div class="self-library-grid">
  <button type="button" class="self-library-card" data-self-library-open="start"><span class="self-library-icon">🌿</span><b>أرتّب حياتي وأهدافي</b><small>بدايات هادئة، تنظيم، وقرارات تقرّبك من أحلامك</small><span class="self-library-enter">افتحي الباب ←</span></button>
@@ -349,7 +365,10 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <details><summary>✨ عبارات تذكّرك بقيمتك</summary><ul><li>أنا أستحق بداية جديدة حتى لو تأخرت.</li><li>الراحة ليست كسلًا، وطلب المساعدة ليس فشلًا.</li><li>بيتي لا يحتاج أمًا مثالية؛ يحتاج أمًا حاضرة بقدر استطاعتها.</li><li>خطوة صغيرة أكررها أفضل من خطة كبيرة ترهقني.</li><li>أنا لست متأخرة عن أحد؛ لي وقتي ورحلتي.</li></ul></details>
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
  </div>
-</section>
+</div>
+  <button type="button" class="return-nav overlay-return" data-close-overlay="selfLibraryWindow">← رجوع إلى باب لنفسي</button>
+ </div>
+</div>
 <section class="panel" id="selfChallenge" style="background:linear-gradient(135deg,#fff0f6,#fffafd);border-color:#f1d8e5;text-align:center"><p id="challengeNudge" style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #f0d5e3;color:#925c79;font-size:13px;line-height:1.9;font-weight:700">لا تخلّين يومك يمر بدون ما تعطين نفسك حقها 🤍</p><div style="font-size:24px">🌷✨</div><h3 style="color:#9d6382;margin:4px 0">تحدّي ٦٠ يوم لنفسي</h3><div id="challengeDay" style="font-size:26px;font-weight:800;color:#a65f85">اليوم ١ من ٦٠</div><div class="bar" style="height:10px;background:#f3dfe9"><i id="challengeBar" style="background:#d783a8;width:0"></i></div><div style="display:flex;justify-content:space-around;gap:8px;font-size:12px;color:#896b80"><span>أنجزتِ <b id="challengeDone">٠</b> يوم</span><span>باقي <b id="challengeLeft">٦٠</b> يوم</span></div><p id="challengeMessage" style="font-size:12px;color:#896b80;margin:10px 0 0">كل يوم تلتزمين فيه بعاداتك يقربك من هدفك 🤍</p></section>
 <div class="stats"><div class="stat"><small>إنجازي اليوم</small><b id="score">0%</b><small>من رحلتك اليوم 🌷</small></div><span id="ws" hidden></span><span id="ss" hidden></span></div>
 <div class="grid"><div>
@@ -510,7 +529,7 @@ $('family').addEventListener('change',e=>{let g=e.target.dataset.group,i=+e.targ
 $('family').addEventListener('click',e=>{let g=e.target.dataset.del,i=+e.target.dataset.index;if(g&&family[g]){family[g].splice(i,1);saveAll();renderFamily()}});
 $('saveFamily').onclick=()=>{saveAll();alert('انحفظت تفاصيل البيت والعيال 🤍')};
 $('toggleFamilySections').addEventListener('click',()=>{const box=$('familyMoreSections'),btn=$('toggleFamilySections'),open=box.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',String(open));$('familyMoreArrow').textContent=open?'إغلاق الأبواب ↑':'افتحي الأبواب ←';if(open)box.scrollIntoView({behavior:'smooth',block:'start'})});
-$('selfLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-self-library-open]'),back=e.target.closest('[data-self-library-back]');if(open){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.add('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.add('hidden');$('selfLibrary').querySelector('.self-library-note').classList.add('hidden');$('selfLibrary').querySelector('[data-self-library-page="'+open.dataset.selfLibraryOpen+'"]').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-note').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('openSelfLibrary').addEventListener('click',()=>{$('selfLibraryWindow').classList.remove('hidden');document.body.style.overflow='hidden'});function closeSelfLibrary(){$('selfLibraryWindow').classList.add('hidden');document.body.style.overflow=''}$('closeSelfLibrary').addEventListener('click',closeSelfLibrary);$('selfLibraryWindow').addEventListener('click',e=>{if(e.target===$('selfLibraryWindow'))closeSelfLibrary()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('selfLibraryWindow').classList.contains('hidden'))closeSelfLibrary()});$('selfLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-self-library-open]'),back=e.target.closest('[data-self-library-back]');if(open){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.add('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.add('hidden');$('selfLibrary').querySelector('.self-library-note').classList.add('hidden');$('selfLibrary').querySelector('[data-self-library-page="'+open.dataset.selfLibraryOpen+'"]').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-note').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-library-open]'),back=e.target.closest('[data-library-back]');if(open){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.add('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.add('hidden');$('familyLibrary').querySelector('.family-library-note').classList.add('hidden');$('familyLibrary').querySelector('[data-library-page="'+open.dataset.libraryOpen+'"]').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-note').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
 
