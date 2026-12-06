@@ -267,7 +267,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 
 
 <section class="panel"><div class="head"><h3>✨ ملخص يومي</h3><button class="btn soft" id="refresh">تحديث</button></div><div class="report" id="report">كل خطوة منك تستحق التقدير 🤍</div><button class="btn" id="saveSelf" style="width:100%;margin-top:10px">حفظ يومي</button></section>
-<section class="panel"><h3>🗓️ سجل رحلتي</h3><div id="history" class="empty">ستظهر أيامك المحفوظة هنا.</div></section>
+
 </div></div><button type="button" class="return-nav" data-home>← العودة إلى الباب الرئيسي</button>
 <div class="worship-overlay hidden" id="worshipWindow" role="dialog" aria-modal="true" aria-labelledby="worshipTitle">
   <div class="worship-window">
@@ -363,10 +363,9 @@ $('saveWeight').onclick=()=>{let v=$('weight').value.trim().replace(',','.');if(
 $('wc').textContent=self.water+' من 8 أكواب';$('cups').innerHTML=Array.from({length:8},(_,i)=>'<button class="cup '+(i<self.water?'on':'')+'" data-cup="'+(i+1)+'">♧</button>').join('');
 $('cups').onclick=e=>{if(e.target.dataset.cup){self.water=+e.target.dataset.cup;saveAll();renderSelf()}};$('plus').onclick=()=>{self.water=Math.min(8,self.water+1);saveAll();renderSelf()};$('minus').onclick=()=>{self.water=Math.max(0,self.water-1);saveAll();renderSelf()};
 $('preview').src=self.photo||'';$('preview').style.display=self.photo?'block':'none';$('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>450000){alert('اختاري صورة أصغر من 450 كيلوبايت.');return}let r=new FileReader();r.onload=()=>{self.photo=r.result;saveAll();$('preview').src=self.photo;$('preview').style.display='block'};r.readAsDataURL(f)};
-$('score').textContent=selfScore()+'%';$('ss').textContent=Number(self.steps).toLocaleString('en-US');renderChallenge();report();$('refresh').onclick=report;$('saveSelf').onclick=()=>{saveAll();alert('حفظنا يومك وإنجازاتك 🤍')};renderHistory();
+$('score').textContent=selfScore()+'%';$('ss').textContent=Number(self.steps).toLocaleString('en-US');renderChallenge();report();$('refresh').onclick=report;$('saveSelf').onclick=()=>{saveAll();alert('حفظنا يومك وإنجازاتك 🤍')};;
 }
-function renderHistory(){let h=all.history||[],daily=all.dailySelf||{},dates=Object.keys(daily).sort().reverse();let entries=dates.map(d=>{let x=daily[d],m=x.meals||{};return {date:d,summary:'الوجبات: '+[m.breakfast,m.lunch,m.dinner,m.snack].filter(Boolean).join(' / ')+' · '+(x.steps||0)+' خطوة · '+(x.water||0)+' أكواب ماء · الوزن '+(x.weight||'—')+' كجم'}});let merged=entries.concat(h.filter(x=>!dates.includes(x.date)));$('history').innerHTML=merged.length?merged.map(x=>'<div class="history">'+esc(x.date)+'<small>'+esc(x.summary)+'</small></div>').join(''):'ستظهر أيامك المحفوظة هنا.'}
-$('saveSelf').onclick=()=>{all.history=all.history||[];all.history=all.history.filter(x=>x.date!==today);all.history.push({date:today,summary:'إنجاز اليوم '+selfScore()+'% · '+self.pages+' صفحة · '+self.steps+' خطوة · '+self.water+' أكواب ماء'});saveAll();renderHistory();alert('انحفظ ملخص يومك 🤍')};
+
 function drawChecks(id,arr,group){$(id).innerHTML=arr.map((v,i)=>'<label class="listitem"><input type="checkbox" data-group="'+group+'" data-index="'+i+'" '+(v[1]?'checked':'')+'><span>'+esc(v[0])+'</span><button type="button" class="back" data-del="'+group+'" data-index="'+i+'" aria-label="حذف">×</button></label>').join('')||'<div class="empty">ما فيه مهام مضافة حتى الآن.</div>'}
 function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('kidsTasks',family.kids,'kids');$('homeDone').textContent=family.home.filter(x=>x[1]).length+' / '+family.home.length;$('kidsDone').textContent=family.kids.filter(x=>x[1]).length+' / '+family.kids.length;
 ['bf','lunch','dinner','mealNotes','familyNotes'].forEach(k=>{$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}});
