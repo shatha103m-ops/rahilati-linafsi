@@ -176,6 +176,14 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @keyframes doorsBloom{to{opacity:1;transform:translateY(0)}}
 @keyframes bloomGlow{50%{transform:scale(1.12)}}
 @media(max-width:650px){.flower-entry{margin:5px 2px 18px;padding:23px 13px 18px}.flower-entry h2{font-size:21px}}
+
+/* Reliable flower-to-doors page navigation */
+#home #flowerPage{display:block}
+#home #doorsPage{display:none}
+#home #homeDoors{display:none}
+#home.show-doors #flowerPage{display:none!important}
+#home.show-doors #doorsPage{display:block!important;animation:doorsBloom .45s ease}
+#home.show-doors #homeDoors{display:grid!important;opacity:1!important;transform:none!important}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
@@ -251,8 +259,8 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 const $=id=>document.getElementById(id),storeKey='rahilati-two-doors-v2',today=new Date().toLocaleDateString('en-CA');
 $('date').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'short',day:'numeric',month:'short'});
 const encouragements=['أنتِ تستحقين بداية لطيفة، حتى لو كان يومك مزدحمًا.','لا يلزم أن يكون يومك كاملًا… خطوة صغيرة تكفي.','ازرعي لنفسك لحظة هدوء، وستكبر مع الأيام.','كوني حنونة على نفسك؛ أنتِ تبذلين ما تستطيعين.','كل عودة لنفسك بداية جميلة، مهما تأخرت.','أنتِ مو مطالبة تنجزين كل شيء اليوم؛ خذيها برفق.'];
-$('openPetals').addEventListener('click',()=>{$('home').classList.add('show-doors');$('dailyMotivation').textContent=encouragements[Math.floor(Math.random()*encouragements.length)];window.scrollTo(0,0);});
-$('backToFlower').addEventListener('click',()=>{$('home').classList.remove('show-doors');window.scrollTo(0,0)});
+$('openPetals').addEventListener('click',()=>{$('home').classList.add('show-doors','home-bloomed');$('flowerPage').style.display='none';$('doorsPage').style.display='block';$('homeDoors').style.display='grid';$('homeDoors').style.opacity='1';$('homeDoors').style.transform='none';$('dailyMotivation').textContent=encouragements[Math.floor(Math.random()*encouragements.length)];window.scrollTo(0,0);});
+$('backToFlower').addEventListener('click',()=>{$('home').classList.remove('show-doors');$('flowerPage').style.display='block';$('doorsPage').style.display='none';$('homeDoors').style.display='none';window.scrollTo(0,0)});
 
 let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
 let self=all.dailySelf?.[today]||all.self||{},family=all.family||{};
