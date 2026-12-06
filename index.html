@@ -204,6 +204,38 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .section-return{position:sticky;top:8px;z-index:30;display:block;width:max-content;max-width:100%;margin:8px 0 14px auto;padding:11px 18px;border:1px solid #e8cddd;border-radius:24px;background:#fff8fc;color:#8e6681;font:inherit;font-size:13px;font-weight:700;box-shadow:0 4px 14px #8e66811c;cursor:pointer}
 .room>.head .back{display:inline-flex;align-items:center;gap:6px;padding:11px 17px;font-size:13px;font-weight:700;box-shadow:0 3px 12px #8e668111}
 @media(max-width:650px){.section-return{position:sticky;top:5px;margin:5px 0 12px auto}}
+
+/* Rose library: editorial cover, category doors, and focused reading pages */
+.family-library{padding:0!important;overflow:hidden}
+.family-library-cover{padding:25px 18px 22px;text-align:center;background:radial-gradient(circle at 50% 0,#ffe0ed 0,transparent 58%),linear-gradient(145deg,#fff8fb,#fbeaf2);border-bottom:1px solid #f3d9e5}
+.family-library-flower{width:66px;height:66px;margin:0 auto 9px;display:grid;place-items:center;border-radius:23px;background:#fff8fc;box-shadow:0 7px 20px #d88eaa22;font-size:34px}
+.family-library-kicker{font-size:11px;color:#b17b99;letter-spacing:.2px}
+.family-library-cover h3{margin:4px 0;color:#9d6382;font-size:27px}
+.family-library-cover>p{max-width:420px;margin:4px auto 12px;color:#947c8e;font-size:13px;line-height:1.9}
+.family-library-count{display:inline-block;padding:6px 13px;border-radius:20px;background:#fff8fc;color:#ae7895;font-size:11px;border:1px solid #f2dce7}
+.family-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.family-library-card{min-width:0;min-height:174px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;border:1px solid #f1d9e5;border-radius:21px;background:linear-gradient(155deg,#fffefe,#fff1f7);color:#79536b;box-shadow:0 7px 18px #c981a112;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.family-library-card:active{transform:scale(.98)}
+.family-library-icon{width:53px;height:53px;display:grid;place-items:center;border-radius:18px;background:#fce5ef;font-size:27px}
+.family-library-card b{font-size:14px;color:#965e7e}
+.family-library-card small{font-size:11px;line-height:1.7;color:#a1879a}
+.family-library-enter{margin-top:2px;font-size:11px;color:#c0789d;font-weight:700}
+.family-library-note{margin:0 16px 16px!important;text-align:center;line-height:1.9}
+.family-library-page{padding:16px}
+.family-library-page-title{display:flex;align-items:center;gap:12px;margin:5px 0 17px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff0f6,#fffafd)}
+.family-library-page-title>span{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#fff;font-size:25px}
+.family-library-page-title h3{margin:0;color:#985f80}
+.family-library-page-title p{margin:2px 0 0;color:#a1879a;font-size:11px}
+.family-library-page details{margin:9px 0;padding:13px 14px;border:1px solid #f1dce7;border-radius:16px;background:#fffafd}
+.family-library-page details[open]{background:#fff7fb;border-color:#eacbdc}
+.family-library-page summary{cursor:pointer;list-style:none;color:#8e607d;font-size:13px;font-weight:700;line-height:1.8}
+.family-library-page summary::-webkit-details-marker{display:none}
+.family-library-page summary:after{content:"＋";float:left;color:#c27c9e;font-size:16px}
+.family-library-page details[open] summary:after{content:"−"}
+.family-library-page ul{padding:0 19px 0 0;margin:10px 0 2px;color:#705d6c;font-size:13px;line-height:2}
+.family-library-page li{margin:5px 0}
+.family-library-back{margin:0 0 13px}
+@media(max-width:420px){.family-library-grid{gap:9px;padding:12px}.family-library-card{min-height:164px;padding:13px 8px}.family-library-card b{font-size:13px}.family-library-card small{font-size:10px}}
 </style></head>
 <body>
 <div id="authGate" class="auth-gate">
@@ -295,25 +327,44 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="family">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">ركن الأم والبيت</span></div>
 <div class="roomhead"><h2>🤍 دفء بيتي وصغاري</h2><p>ركنكِ للأمومة الهادئة، وتربية بحب، وبيت يمشي على مهل… مو على الكمال.</p></div>
-<section class="panel advice-library">
- <h3>🏡 دليل الأم والبيت الهادئ</h3>
- <details><summary>🧺 خطة ترتيب البيت في ٢٠ دقيقة</summary><ul><li>٥ دقائق: جمع الأغراض المتناثرة وإعادتها لمكانها.</li><li>٥ دقائق: ترتيب الأسطح والمجلس بسرعة.</li><li>٥ دقائق: غسل الصحون أو تشغيل غسالة الملابس.</li><li>٥ دقائق: تجهيز شيء واحد للغد. توقفي بعدها؛ لا تحولي الخطة إلى تنظيف شامل.</li></ul></details>
- <details><summary>👧👦 روتين بسيط للأطفال</summary><ul><li>ثبتي أوقاتًا تقريبية للنوم والاستيقاظ والوجبات.</li><li>جهزي الملابس والحقائب من الليل بمشاركة الأطفال حسب أعمارهم.</li><li>اجعلي لكل طفل مهمة صغيرة مناسبة لعمره، وامدحي المحاولة.</li><li>خصصي وقت لعب أو حديث بلا هاتف، ولو عشر دقائق.</li></ul></details>
- <details><summary>🤍 وقت الضغط والانفعال</summary><ul><li>توقفي لحظة، خذي نفسًا بطيئًا، وابتعدي عن النقاش حتى تهدئي إذا كان ذلك آمنًا.</li><li>اخفضي سقف المطلوب في الأيام الصعبة: الطعام والراحة والأمان أولًا.</li><li>استخدمي جملة واضحة بدل الصراخ: «أنا متوترة، أحتاج خمس دقائق ثم أرجع لكم».</li><li>إذا شعرتِ أنكِ على وشك فقدان السيطرة، ضعي الأطفال في مكان آمن واطلبي دعم شخص تثقين به.</li></ul></details>
- <details><summary>🍲 تخطيط وجبات بدون حيرة</summary><ul><li>اختاري ٣ وجبات أساسية للأسبوع وكرريها إذا كانت مناسبة للعائلة.</li><li>احتفظي بخيارات سريعة مثل البيض، الزبادي، الخضار المغسولة، والبقول.</li><li>جهزي مكونات مسبقًا بدل طبخ كل شيء من الصفر يوميًا.</li><li>لا بأس بوجبة بسيطة؛ ليس مطلوبًا أن تكون السفرة مثالية.</li></ul></details>
-
- <details><summary>🌸 كيف أبدأ صباحي بدون فوضى؟</summary><ul><li>ابدئي بثلاث خطوات ثابتة فقط: ترتيب السرير، فتح النوافذ، وتجهيز فطور بسيط.</li><li>حضّري من الليل ما يخفف الصباح: الملابس، الحقائب، وقارورة الماء.</li><li>لا تحاولي إنجاز كل أعمال البيت قبل الظهر؛ اختاري أهم مهمة واحدة.</li><li>اتركي هامشًا للتأخير، فالأطفال يحتاجون وقتًا أكثر مما نتوقع أحيانًا.</li></ul></details>
- <details><summary>🫶 كيف أقوّي علاقتي بأطفالي؟</summary><ul><li>امنحي كل طفل دقائق خاصة بكِ يوميًا، حتى لو كانت خمس أو عشر دقائق.</li><li>انزلي لمستوى نظره، اسمعيه دون مقاطعة، وسمّي شعوره: «أفهم أنك زعلان».</li><li>امدحي السلوك المحدد: «عجبني أنك رتبت ألعابك» بدل الاكتفاء بعبارة «أنت شاطر».</li><li>العناق والكلمة الحنونة واللعب المشترك تصنع ذكريات أكبر من الهدايا.</li></ul></details>
- <details><summary>🌧️ إذا بكى طفلي أو عاند</summary><ul><li>تذكري أن الطفل قد لا يعرف كيف يشرح شعوره؛ البكاء أحيانًا طريقة للتعبير وليس تحديًا لكِ.</li><li>حافظي على هدوئك قدر الإمكان، واستخدمي كلمات قصيرة وصوتًا منخفضًا.</li><li>اعترفي بشعوره مع وضع حد واضح: «أعرف أنك غاضب، لكن ما نضرب».</li><li>بعد أن يهدأ، تحدثا عن بديل مناسب وامدحيه عندما يجربه.</li><li>إذا شعرتِ أنك ستفقدين أعصابك، ابتعدي لحظات بعد التأكد من سلامة الأطفال واطلبي مساعدة شخص تثقين به.</li></ul></details>
- <details><summary>🤝 إذا تشاجر الأطفال مع بعض</summary><ul><li>أوقفي الأذى أولًا وافصلي بينهم بهدوء إذا احتاج الأمر.</li><li>اسمعي لكل طفل على حدة، ولا تستعجلي إعلان من المخطئ قبل فهم ما حدث.</li><li>ساعديهم على وصف المشكلة وطلب ما يريدونه بالكلام بدل الضرب أو الصراخ.</li><li>علّميهم الإصلاح: الاعتذار الصادق، إعادة الشيء، أو المساعدة في ترتيب ما أفسدوه.</li><li>خصصي لكل طفل وقتًا يشعره أنه محبوب ومهم دون مقارنة بإخوته.</li></ul></details>
- <details><summary>📚 متابعة الدراسة والواجب بلا معارك</summary><ul><li>اختاري وقتًا ثابتًا يناسب نشاط الطفل، واجعلي المذاكرة على فترات قصيرة تتخللها استراحة.</li><li>ابدئي بالمهمة الأصغر، وابتعدي عن التهديد والمقارنة بالأطفال الآخرين.</li><li>اجلسي بالقرب منه للمساندة، لكن اتركي له فرصة المحاولة بنفسه.</li><li>احتفلي بالاجتهاد والتحسن، وليس بالدرجات فقط.</li></ul></details>
- <details><summary>🌙 نوم أهدأ للأطفال</summary><ul><li>ثبتي روتينًا بسيطًا ومتكررًا: ترتيب الألعاب، غسل الأسنان، قصة قصيرة، ثم إطفاء الأنوار.</li><li>خففي الشاشات واللعب الحماسي قبل النوم بوقت مناسب.</li><li>اجعلي وقت النوم هادئًا ومتوقعًا، وتجنبي تحويله إلى ساحة نقاش طويلة.</li><li>إذا تغير نوم الطفل فجأة أو استمرت المشكلة وأثرت عليه، ناقشي الأمر مع طبيبه.</li></ul></details>
- <details><summary>🧸 كيف أعلّم أطفالي الاعتماد على أنفسهم؟</summary><ul><li>اختاري مهامًا صغيرة تناسب العمر والقدرة: جمع الألعاب، وضع الملابس في السلة، أو ترتيب الحقيبة بمساعدتك.</li><li>اشرحي المهمة مرة، ثم دعيه يجرب حتى لو لم تكن النتيجة مثالية.</li><li>استخدمي سلالًا وصناديق واضحة لتسهيل إعادة الأشياء إلى مكانها.</li><li>لا تعيدي العمل أمامه بطريقة تشعره أن محاولته فاشلة؛ اشكريه وساعديه على التحسين.</li></ul></details>
- <details><summary>💗 الأم أيضًا تحتاج رعاية</summary><ul><li>لا تنتظري أن ينتهي كل شيء حتى ترتاحي؛ الراحة حاجة وليست مكافأة.</li><li>خذي استراحة قصيرة، واشربي الماء، وتناولي وجبة مناسبة بدل تأجيل نفسك طوال اليوم.</li><li>اطلبي مساعدة محددة وواضحة: «هل تستطيعين متابعة الأطفال نصف ساعة؟».</li><li>خففي المقارنة بصور البيوت والأمهات في وسائل التواصل؛ ما ترينه ليس اليوم كاملًا.</li><li>إذا استمر الحزن أو القلق أو الإرهاق وأثر في حياتك، فطلب الدعم المختص خطوة شجاعة.</li></ul></details>
- <details><summary>🧽 بيت مرتب بجهد أخف</summary><ul><li>اعملي بنظام «إرجاع سريع»: كل شخص يعيد غرضًا واحدًا لمكانه قبل الانتقال لنشاط آخر.</li><li>خصصي سلة للأغراض المتناثرة، ثم أفرغيها مرة أو مرتين في اليوم.</li><li>قسّمي الأعمال على أيام الأسبوع بدل تخصيص يوم مرهق لكل شيء.</li><li>حددي وقتًا للتوقف؛ البيت مكان للعيش وليس مشروعًا لا ينتهي.</li></ul></details>
- <details><summary>🛒 مشتريات وميزانية البيت بهدوء</summary><ul><li>اكتبي الوجبات قبل التسوق، ثم جهزي قائمة بالمكونات الناقصة فقط.</li><li>راجعي ما هو موجود في الثلاجة والخزائن قبل شراء المزيد.</li><li>خصصي مبلغًا تقريبيًا للمشتريات الأسبوعية وسجلي المصروفات الأساسية.</li><li>اتركي مساحة للطوارئ، ولا تلومي نفسك إذا احتاجت الخطة إلى تعديل.</li></ul></details>
- <details><summary>🌷 رسالة للأم التي تشعر بالتقصير</summary><ul><li>أنتِ أم، لكنك أيضًا إنسانة لها طاقة وحدود واحتياجات.</li><li>ليس مطلوبًا أن يكون الطعام متنوعًا كل يوم، أو البيت مرتبًا دائمًا، أو الأطفال هادئين طوال الوقت.</li><li>اعتذري لطفلك إذا أخطأتِ؛ هذا يعلمه أن الاعتراف بالخطأ قوة وليس ضعفًا.</li><li>اختاري اليوم شيئًا واحدًا يصلح علاقتك بنفسك أو بأطفالك، ودعي الباقي لوقته.</li></ul></details>
- <p class="note">تذكري: بيت مأهول بالمحبة أهم من بيت مرتب طوال الوقت. 🤍</p>
+<section class="panel advice-library family-library" id="familyLibrary">
+ <div class="family-library-cover"><div class="family-library-flower">🌸</div><span class="family-library-kicker">مساحتك الهادئة للمعرفة والاحتواء</span><h3>مكتبتي الوردية</h3><p>كل ما تحتاجينه لبيتك وأطفالك ولنفسك… فكرة صغيرة قد تصنع فرقًا كبيرًا 🤍</p><div class="family-library-count">٣ أبواب · 15 موضوعًا نافعًا</div></div>
+ <div class="family-library-grid">
+ <button type="button" class="family-library-card" data-library-open="home"><span class="family-library-icon">🏡</span><b>بيتي وتنظيم يومي</b><small>ترتيب أخف، صباح أهدأ، ووجبات بلا حيرة</small><span class="family-library-enter">تصفّحي الباب ←</span></button>
+<button type="button" class="family-library-card" data-library-open="kids"><span class="family-library-icon">🧸</span><b>أطفالي وتربيتهم</b><small>نفهمهم، نحتويهم، ونكبر معهم بحب</small><span class="family-library-enter">تصفّحي الباب ←</span></button>
+<button type="button" class="family-library-card" data-library-open="mom"><span class="family-library-icon">💗</span><b>أنا أيضًا أستحق الرعاية</b><small>مساحة لقلب الأم وطاقتها ومشاعرها</small><span class="family-library-enter">تصفّحي الباب ←</span></button>
+ </div>
+ <p class="note family-library-note">اختاري الباب الأقرب لاحتياجك اليوم، واقرئي على مهل… مو لازم تطبقين كل شيء مرة وحدة. 🤍</p>
+ <div class="family-library-page hidden" data-library-page="home">
+  <button type="button" class="back family-library-back" data-library-back>← رجوع إلى المكتبة</button>
+  <div class="family-library-page-title"><span>🏡</span><div><h3>بيتي وتنظيم يومي</h3><p>ترتيب أخف، صباح أهدأ، ووجبات بلا حيرة</p></div></div>
+  <details><summary>🧺 خطة ترتيب البيت في ٢٠ دقيقة</summary><ul><li>٥ دقائق: جمع الأغراض المتناثرة وإعادتها لمكانها.</li><li>٥ دقائق: ترتيب الأسطح والمجلس بسرعة.</li><li>٥ دقائق: غسل الصحون أو تشغيل غسالة الملابس.</li><li>٥ دقائق: تجهيز شيء واحد للغد. توقفي بعدها؛ لا تحولي الخطة إلى تنظيف شامل.</li></ul></details>
+<details><summary>🍲 تخطيط وجبات بدون حيرة</summary><ul><li>اختاري ٣ وجبات أساسية للأسبوع وكرريها إذا كانت مناسبة للعائلة.</li><li>احتفظي بخيارات سريعة مثل البيض، الزبادي، الخضار المغسولة، والبقول.</li><li>جهزي مكونات مسبقًا بدل طبخ كل شيء من الصفر يوميًا.</li><li>لا بأس بوجبة بسيطة؛ ليس مطلوبًا أن تكون السفرة مثالية.</li></ul></details>
+<details><summary>🌸 كيف أبدأ صباحي بدون فوضى؟</summary><ul><li>ابدئي بثلاث خطوات ثابتة فقط: ترتيب السرير، فتح النوافذ، وتجهيز فطور بسيط.</li><li>حضّري من الليل ما يخفف الصباح: الملابس، الحقائب، وقارورة الماء.</li><li>لا تحاولي إنجاز كل أعمال البيت قبل الظهر؛ اختاري أهم مهمة واحدة.</li><li>اتركي هامشًا للتأخير، فالأطفال يحتاجون وقتًا أكثر مما نتوقع أحيانًا.</li></ul></details>
+<details><summary>🧽 بيت مرتب بجهد أخف</summary><ul><li>اعملي بنظام «إرجاع سريع»: كل شخص يعيد غرضًا واحدًا لمكانه قبل الانتقال لنشاط آخر.</li><li>خصصي سلة للأغراض المتناثرة، ثم أفرغيها مرة أو مرتين في اليوم.</li><li>قسّمي الأعمال على أيام الأسبوع بدل تخصيص يوم مرهق لكل شيء.</li><li>حددي وقتًا للتوقف؛ البيت مكان للعيش وليس مشروعًا لا ينتهي.</li></ul></details>
+<details><summary>🛒 مشتريات وميزانية البيت بهدوء</summary><ul><li>اكتبي الوجبات قبل التسوق، ثم جهزي قائمة بالمكونات الناقصة فقط.</li><li>راجعي ما هو موجود في الثلاجة والخزائن قبل شراء المزيد.</li><li>خصصي مبلغًا تقريبيًا للمشتريات الأسبوعية وسجلي المصروفات الأساسية.</li><li>اتركي مساحة للطوارئ، ولا تلومي نفسك إذا احتاجت الخطة إلى تعديل.</li></ul></details>
+  <button type="button" class="back family-library-back" data-library-back>← رجوع إلى المكتبة</button>
+ </div>
+<div class="family-library-page hidden" data-library-page="kids">
+  <button type="button" class="back family-library-back" data-library-back>← رجوع إلى المكتبة</button>
+  <div class="family-library-page-title"><span>🧸</span><div><h3>أطفالي وتربيتهم</h3><p>نفهمهم، نحتويهم، ونكبر معهم بحب</p></div></div>
+  <details><summary>👧👦 روتين بسيط للأطفال</summary><ul><li>ثبتي أوقاتًا تقريبية للنوم والاستيقاظ والوجبات.</li><li>جهزي الملابس والحقائب من الليل بمشاركة الأطفال حسب أعمارهم.</li><li>اجعلي لكل طفل مهمة صغيرة مناسبة لعمره، وامدحي المحاولة.</li><li>خصصي وقت لعب أو حديث بلا هاتف، ولو عشر دقائق.</li></ul></details>
+<details><summary>🫶 كيف أقوّي علاقتي بأطفالي؟</summary><ul><li>امنحي كل طفل دقائق خاصة بكِ يوميًا، حتى لو كانت خمس أو عشر دقائق.</li><li>انزلي لمستوى نظره، اسمعيه دون مقاطعة، وسمّي شعوره: «أفهم أنك زعلان».</li><li>امدحي السلوك المحدد: «عجبني أنك رتبت ألعابك» بدل الاكتفاء بعبارة «أنت شاطر».</li><li>العناق والكلمة الحنونة واللعب المشترك تصنع ذكريات أكبر من الهدايا.</li></ul></details>
+<details><summary>🌧️ إذا بكى طفلي أو عاند</summary><ul><li>تذكري أن الطفل قد لا يعرف كيف يشرح شعوره؛ البكاء أحيانًا طريقة للتعبير وليس تحديًا لكِ.</li><li>حافظي على هدوئك قدر الإمكان، واستخدمي كلمات قصيرة وصوتًا منخفضًا.</li><li>اعترفي بشعوره مع وضع حد واضح: «أعرف أنك غاضب، لكن ما نضرب».</li><li>بعد أن يهدأ، تحدثا عن بديل مناسب وامدحيه عندما يجربه.</li><li>إذا شعرتِ أنك ستفقدين أعصابك، ابتعدي لحظات بعد التأكد من سلامة الأطفال واطلبي مساعدة شخص تثقين به.</li></ul></details>
+<details><summary>🤝 إذا تشاجر الأطفال مع بعض</summary><ul><li>أوقفي الأذى أولًا وافصلي بينهم بهدوء إذا احتاج الأمر.</li><li>اسمعي لكل طفل على حدة، ولا تستعجلي إعلان من المخطئ قبل فهم ما حدث.</li><li>ساعديهم على وصف المشكلة وطلب ما يريدونه بالكلام بدل الضرب أو الصراخ.</li><li>علّميهم الإصلاح: الاعتذار الصادق، إعادة الشيء، أو المساعدة في ترتيب ما أفسدوه.</li><li>خصصي لكل طفل وقتًا يشعره أنه محبوب ومهم دون مقارنة بإخوته.</li></ul></details>
+<details><summary>📚 متابعة الدراسة والواجب بلا معارك</summary><ul><li>اختاري وقتًا ثابتًا يناسب نشاط الطفل، واجعلي المذاكرة على فترات قصيرة تتخللها استراحة.</li><li>ابدئي بالمهمة الأصغر، وابتعدي عن التهديد والمقارنة بالأطفال الآخرين.</li><li>اجلسي بالقرب منه للمساندة، لكن اتركي له فرصة المحاولة بنفسه.</li><li>احتفلي بالاجتهاد والتحسن، وليس بالدرجات فقط.</li></ul></details>
+<details><summary>🌙 نوم أهدأ للأطفال</summary><ul><li>ثبتي روتينًا بسيطًا ومتكررًا: ترتيب الألعاب، غسل الأسنان، قصة قصيرة، ثم إطفاء الأنوار.</li><li>خففي الشاشات واللعب الحماسي قبل النوم بوقت مناسب.</li><li>اجعلي وقت النوم هادئًا ومتوقعًا، وتجنبي تحويله إلى ساحة نقاش طويلة.</li><li>إذا تغير نوم الطفل فجأة أو استمرت المشكلة وأثرت عليه، ناقشي الأمر مع طبيبه.</li></ul></details>
+<details><summary>🧸 كيف أعلّم أطفالي الاعتماد على أنفسهم؟</summary><ul><li>اختاري مهامًا صغيرة تناسب العمر والقدرة: جمع الألعاب، وضع الملابس في السلة، أو ترتيب الحقيبة بمساعدتك.</li><li>اشرحي المهمة مرة، ثم دعيه يجرب حتى لو لم تكن النتيجة مثالية.</li><li>استخدمي سلالًا وصناديق واضحة لتسهيل إعادة الأشياء إلى مكانها.</li><li>لا تعيدي العمل أمامه بطريقة تشعره أن محاولته فاشلة؛ اشكريه وساعديه على التحسين.</li></ul></details>
+  <button type="button" class="back family-library-back" data-library-back>← رجوع إلى المكتبة</button>
+ </div>
+<div class="family-library-page hidden" data-library-page="mom">
+  <button type="button" class="back family-library-back" data-library-back>← رجوع إلى المكتبة</button>
+  <div class="family-library-page-title"><span>💗</span><div><h3>أنا أيضًا أستحق الرعاية</h3><p>مساحة لقلب الأم وطاقتها ومشاعرها</p></div></div>
+  <details><summary>🤍 وقت الضغط والانفعال</summary><ul><li>توقفي لحظة، خذي نفسًا بطيئًا، وابتعدي عن النقاش حتى تهدئي إذا كان ذلك آمنًا.</li><li>اخفضي سقف المطلوب في الأيام الصعبة: الطعام والراحة والأمان أولًا.</li><li>استخدمي جملة واضحة بدل الصراخ: «أنا متوترة، أحتاج خمس دقائق ثم أرجع لكم».</li><li>إذا شعرتِ أنكِ على وشك فقدان السيطرة، ضعي الأطفال في مكان آمن واطلبي دعم شخص تثقين به.</li></ul></details>
+<details><summary>💗 الأم أيضًا تحتاج رعاية</summary><ul><li>لا تنتظري أن ينتهي كل شيء حتى ترتاحي؛ الراحة حاجة وليست مكافأة.</li><li>خذي استراحة قصيرة، واشربي الماء، وتناولي وجبة مناسبة بدل تأجيل نفسك طوال اليوم.</li><li>اطلبي مساعدة محددة وواضحة: «هل تستطيعين متابعة الأطفال نصف ساعة؟».</li><li>خففي المقارنة بصور البيوت والأمهات في وسائل التواصل؛ ما ترينه ليس اليوم كاملًا.</li><li>إذا استمر الحزن أو القلق أو الإرهاق وأثر في حياتك، فطلب الدعم المختص خطوة شجاعة.</li></ul></details>
+<details><summary>🌷 رسالة للأم التي تشعر بالتقصير</summary><ul><li>أنتِ أم، لكنك أيضًا إنسانة لها طاقة وحدود واحتياجات.</li><li>ليس مطلوبًا أن يكون الطعام متنوعًا كل يوم، أو البيت مرتبًا دائمًا، أو الأطفال هادئين طوال الوقت.</li><li>اعتذري لطفلك إذا أخطأتِ؛ هذا يعلمه أن الاعتراف بالخطأ قوة وليس ضعفًا.</li><li>اختاري اليوم شيئًا واحدًا يصلح علاقتك بنفسك أو بأطفالك، ودعي الباقي لوقته.</li></ul></details>
+  <button type="button" class="back family-library-back" data-library-back>← رجوع إلى المكتبة</button>
+ </div>
 </section>
 <button type="button" class="panel worship-door family-more-toggle" id="toggleFamilySections" aria-expanded="false" style="width:100%;margin:14px 0"><span class="worship-icon">🏡</span><span><b>أبواب بيتي وعيالي</b><small>افتحيها للمهام والوجبات والملاحظات وتنظيم يومكم</small></span><span class="worship-arrow" id="familyMoreArrow">افتحي الأبواب ←</span></button>
 <div id="familyMoreSections" class="hidden">
@@ -401,6 +452,7 @@ $('family').addEventListener('change',e=>{let g=e.target.dataset.group,i=+e.targ
 $('family').addEventListener('click',e=>{let g=e.target.dataset.del,i=+e.target.dataset.index;if(g&&family[g]){family[g].splice(i,1);saveAll();renderFamily()}});
 $('saveFamily').onclick=()=>{saveAll();alert('انحفظت تفاصيل البيت والعيال 🤍')};
 $('toggleFamilySections').addEventListener('click',()=>{const box=$('familyMoreSections'),btn=$('toggleFamilySections'),open=box.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',String(open));$('familyMoreArrow').textContent=open?'إغلاق الأبواب ↑':'افتحي الأبواب ←';if(open)box.scrollIntoView({behavior:'smooth',block:'start'})});
+$('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-library-open]'),back=e.target.closest('[data-library-back]');if(open){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.add('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.add('hidden');$('familyLibrary').querySelector('.family-library-note').classList.add('hidden');$('familyLibrary').querySelector('[data-library-page="'+open.dataset.libraryOpen+'"]').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-note').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
 
 // استقبال عدد الخطوات من اختصار الآيفون، حتى لو أرسل الرقم بفواصل أو نص إضافي
