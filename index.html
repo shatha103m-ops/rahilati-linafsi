@@ -457,7 +457,7 @@ prayerTimes();
   const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='لحظة…';setMsg('');
   try{
    if(authMode==='signup'){
-    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0]},emailRedirectTo:location.origin+location.pathname}});
+    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0]},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
     if(error)throw error;
     if(data.session&&data.user){await activateUser(data.user)}
     else{setMsg('أنشأنا طلب حسابك. افتحي رسالة التأكيد في بريدك الإلكتروني، ثم ارجعي وسجّلي الدخول.')}
@@ -472,7 +472,7 @@ prayerTimes();
  document.getElementById('authForgot').addEventListener('click',async()=>{
   const email=document.getElementById('authEmail').value.trim().toLowerCase();
   if(!email){setMsg('اكتبي بريدك الإلكتروني أولًا.');return}
-  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'});
   setMsg(error?error.message:'إذا كان البريد مسجلًا، بتوصلك رسالة لاستعادة كلمة المرور.');
  });
  document.getElementById('logoutBtn').addEventListener('click',async()=>{
