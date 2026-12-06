@@ -101,14 +101,17 @@ $('addEvent').onclick=()=>{let name=$('eventName').value.trim();if(!name){alert(
 $('saveFamily').onclick=()=>{saveAll();alert('انحفظت تفاصيل البيت والعيال 🤍')};
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
 
-// استقبال عدد الخطوات من اختصار الآيفون عبر رابط آمن على نفس الجهاز
+// استقبال عدد الخطوات من اختصار الآيفون، حتى لو أرسل الرقم بفواصل أو نص إضافي
 (function importStepsFromShortcut(){
   const params = new URLSearchParams(location.search);
   const incoming = params.get('steps');
-  if (incoming !== null && /^\d{1,7}$/.test(incoming)) {
-    self.steps = Number(incoming);
-    saveAll();
-    try { history.replaceState({}, '', location.pathname + location.hash); } catch(e) {}
+  if (incoming !== null) {
+    const digits = incoming.replace(/[^0-9]/g, '');
+    if (digits.length > 0 && digits.length <= 7) {
+      self.steps = Number(digits);
+      saveAll();
+      try { history.replaceState({}, '', location.pathname + location.hash); } catch(e) {}
+    }
   }
 })();
 prayerTimes();
