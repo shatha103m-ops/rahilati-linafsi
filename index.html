@@ -105,7 +105,7 @@ async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/t
 (function importStepsFromShortcut(){
   const params = new URLSearchParams(location.search);
   const incoming = params.get('steps');
-  if (incoming !== null && /^\\d{1,7}$/.test(incoming)) {
+  if (incoming !== null && /^\d{1,7}$/.test(incoming)) {
     self.steps = Number(incoming);
     saveAll();
     try { history.replaceState({}, '', location.pathname + location.hash); } catch(e) {}
