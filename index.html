@@ -191,7 +191,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .auth-card .auth-flower{font-size:35px}
 .auth-card h2{margin:4px 0;color:#765b72;font-size:23px}
 .auth-card p{margin:3px 0 16px;color:#988796;font-size:12px}
-.auth-card .field{text-align:right;margin:11px 0}
+.auth-card .field{text-align:right;margin:11px 0}.auth-card select{width:100%;padding:11px 12px;border:1px solid #eadde5;border-radius:13px;background:#fff;color:#765b72;font:inherit}
 .auth-card .btn{width:100%;margin-top:8px;padding:12px}
 .auth-switch{border:0;background:transparent;color:#9a6d8c;text-decoration:underline;margin-top:12px;font-size:13px}
 .auth-msg{min-height:24px;margin-top:10px;color:#94637f;font-size:12px;line-height:1.7}
@@ -206,6 +206,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <h2>أهلًا بكِ في رحلتك</h2>
   <p>مساحتك الخاصة… وكل وحدة لها حسابها وخصوصيتها</p>
   <div id="authNameWrap" class="field hidden"><label for="authName">اسمك</label><input id="authName" type="text" autocomplete="name" placeholder="اكتبي اسمك"></div>
+  <div id="authMotherWrap" class="field hidden"><label for="authMother">هل أنتِ أم؟</label><select id="authMother"><option value="">اختاري الإجابة</option><option value="yes">نعم، أنا أم</option><option value="no">لا، لست أمًا</option></select></div>
   <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
   <div class="field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل"></div>
   <button id="authSubmit" class="btn" type="button">دخول إلى مساحتي</button>
@@ -299,7 +300,7 @@ const defaultFamily=()=>({home:[['ترتيب سريع للمجلس',false],['ت�
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
 function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
-function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
+function enter(id){if(id==='family'&&window.isMotherMember===false){alert('هذه المساحة مخصصة للأمهات 🤍');return}$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
 
@@ -379,13 +380,16 @@ prayerTimes();
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  window.supabaseClient=client;
  window.authUser=null;
+ window.isMotherMember=true;
  let authMode='login',loadedUserId=null,cloudTimer=null;
  const gate=document.getElementById('authGate'),msg=document.getElementById('authMsg');
  const setMsg=(t)=>{msg.textContent=t||''};
  function showGate(){gate.classList.remove('hidden');document.getElementById('accountBar').classList.add('hidden')}
  function showApp(user){gate.classList.add('hidden');document.getElementById('accountBar').classList.remove('hidden');document.getElementById('accountEmail').textContent=user.email||'حسابك الخاص'}
+ function applyMembership(user){window.isMotherMember=user?.user_metadata?.is_mother!==false;document.querySelector('[data-open="family"]').style.display=window.isMotherMember?'':'none';}
  async function activateUser(user){
   if(!user)return;
+  applyMembership(user);
   if(loadedUserId===user.id){showApp(user);return}
   window.authUser=user;
   setMsg('نجهّز مساحتك ونسترجع بياناتك…');
@@ -443,6 +447,7 @@ prayerTimes();
  document.getElementById('authToggle').addEventListener('click',()=>{
   authMode=authMode==='login'?'signup':'login';
   document.getElementById('authNameWrap').classList.toggle('hidden',authMode!=='signup');
+  document.getElementById('authMotherWrap').classList.toggle('hidden',authMode!=='signup');
   document.getElementById('authSubmit').textContent=authMode==='signup'?'إنشاء حساب جديد':'دخول إلى مساحتي';
   document.getElementById('authToggle').textContent=authMode==='signup'?'عندك حساب؟ سجّلي الدخول':'ما عندك حساب؟ أنشئي حسابًا جديدًا';
   document.getElementById('authPassword').autocomplete=authMode==='signup'?'new-password':'current-password';
@@ -452,12 +457,14 @@ prayerTimes();
   const email=document.getElementById('authEmail').value.trim().toLowerCase();
   const password=document.getElementById('authPassword').value;
   const name=document.getElementById('authName').value.trim();
+  const motherChoice=document.getElementById('authMother').value;
   if(!email||!password){setMsg('اكتبي البريد الإلكتروني وكلمة المرور أولًا.');return}
   if(authMode==='signup'&&password.length<8){setMsg('كلمة المرور لازم تكون ٨ أحرف على الأقل.');return}
+  if(authMode==='signup'&&!motherChoice){setMsg('اختاري هل أنتِ أم أم لا قبل إنشاء الحساب.');return}
   const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='لحظة…';setMsg('');
   try{
    if(authMode==='signup'){
-    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0]},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
+    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0],is_mother:motherChoice==='yes'},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
     if(error)throw error;
     if(data.session&&data.user){await activateUser(data.user)}
     else{setMsg('أنشأنا طلب حسابك. افتحي رسالة التأكيد في بريدك الإلكتروني، ثم ارجعي وسجّلي الدخول.')}
@@ -477,7 +484,7 @@ prayerTimes();
  });
  document.getElementById('logoutBtn').addEventListener('click',async()=>{
   await client.auth.signOut();
-  loadedUserId=null;window.authUser=null;
+  loadedUserId=null;window.authUser=null;window.isMotherMember=true;document.querySelector('[data-open="family"]').style.display='';
   localStorage.removeItem(storeKey);
   all={challengeStart:today,dailySelf:{}};
   self=defaultSelf();family=defaultFamily();challengeStart=today;
