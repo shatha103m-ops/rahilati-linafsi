@@ -184,9 +184,38 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 #home.show-doors #flowerPage{display:none!important}
 #home.show-doors #doorsPage{display:block!important;animation:doorsBloom .45s ease}
 #home.show-doors #homeDoors{display:grid!important;opacity:1!important;transform:none!important}
+
+/* Private family accounts */
+.auth-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#f8eaf1f5,#fffaf7f7);backdrop-filter:blur(9px)}
+.auth-card{width:min(100%,420px);padding:25px 21px;border:1px solid #efdce7;border-radius:27px;background:#fffdfd;box-shadow:0 20px 65px #8d6c8025;text-align:center}
+.auth-card .auth-flower{font-size:35px}
+.auth-card h2{margin:4px 0;color:#765b72;font-size:23px}
+.auth-card p{margin:3px 0 16px;color:#988796;font-size:12px}
+.auth-card .field{text-align:right;margin:11px 0}
+.auth-card .btn{width:100%;margin-top:8px;padding:12px}
+.auth-switch{border:0;background:transparent;color:#9a6d8c;text-decoration:underline;margin-top:12px;font-size:13px}
+.auth-msg{min-height:24px;margin-top:10px;color:#94637f;font-size:12px;line-height:1.7}
+.account-bar{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:10px 0 0;color:#8c7187;font-size:11px}
+.account-bar button{border:1px solid #ead9e4;background:#fff;color:#8d6b83;border-radius:18px;padding:5px 10px;font-size:11px}
+@media(max-width:480px){.auth-card{padding:22px 17px}}
 </style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
+<body>
+<div id="authGate" class="auth-gate">
+ <div class="auth-card">
+  <div class="auth-flower">🌷🤍</div>
+  <h2>أهلًا بكِ في رحلتك</h2>
+  <p>مساحتك الخاصة… وكل وحدة لها حسابها وخصوصيتها</p>
+  <div id="authNameWrap" class="field hidden"><label for="authName">اسمك</label><input id="authName" type="text" autocomplete="name" placeholder="اكتبي اسمك"></div>
+  <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
+  <div class="field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل"></div>
+  <button id="authSubmit" class="btn" type="button">دخول إلى مساحتي</button>
+  <button id="authToggle" class="auth-switch" type="button">ما عندك حساب؟ أنشئي حسابًا جديدًا</button>
+  <button id="authForgot" class="auth-switch" type="button">نسيت كلمة المرور؟</button>
+  <div id="authMsg" class="auth-msg" role="status" aria-live="polite"></div>
+ </div>
+</div>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header><div id="accountBar" class="account-bar hidden"><span id="accountEmail"></span><button id="logoutBtn" type="button">تسجيل الخروج</button></div>
 <section id="home">
 <div id="flowerPage">
 <div class="welcome"><div class="flower">🤍</div><h2>أهلًا بكِ في مساحتك</h2><p>هنا مكان لكِ، ومكان صغير يجمع تفاصيل عيالك وبيتك.</p></div>
@@ -267,9 +296,9 @@ let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
 let self=all.dailySelf?.[today]||all.self||{},family=all.family||{};
 const defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
 const defaultFamily=()=>({home:[['ترتيب سريع للمجلس',false],['ترتيب المطبخ',false],['غسيل أو طي الملابس',false],['تجهيز احتياجات الغد',false]],kids:[['متابعة الواجب أو القراءة',false],['وقت لعب مع العيال',false],['تجهيز الشنط والملابس',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:''});
-const challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
+let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
-function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all))}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
+function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
@@ -341,4 +370,133 @@ async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/t
   }
 })();
 prayerTimes();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const SUPABASE_URL='https://yxwzxjvoreitcwnlccns.supabase.co';
+ const SUPABASE_KEY='sb_publishable_qacti2NhdDyoWWTelW2Cnw_8fBtdgwH';
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ window.supabaseClient=client;
+ window.authUser=null;
+ let authMode='login',loadedUserId=null,cloudTimer=null;
+ const gate=document.getElementById('authGate'),msg=document.getElementById('authMsg');
+ const setMsg=(t)=>{msg.textContent=t||''};
+ function showGate(){gate.classList.remove('hidden');document.getElementById('accountBar').classList.add('hidden')}
+ function showApp(user){gate.classList.add('hidden');document.getElementById('accountBar').classList.remove('hidden');document.getElementById('accountEmail').textContent=user.email||'حسابك الخاص'}
+ async function activateUser(user){
+  if(!user)return;
+  if(loadedUserId===user.id){showApp(user);return}
+  window.authUser=user;
+  setMsg('نجهّز مساحتك ونسترجع بياناتك…');
+  const {data:profile,error}=await client.from('profiles').select('app_state,display_name').eq('user_id',user.id).maybeSingle();
+  if(error){window.authUser=null;setMsg('ما قدرنا نوصل لبيانات الحساب. '+error.message);showGate();return}
+  const legacyKey='rahilati_legacy_data_claimed_v1';
+  const hasCloud=profile&&profile.app_state&&typeof profile.app_state==='object'&&Object.keys(profile.app_state).length>0;
+  if(hasCloud){
+   all=profile.app_state;
+   self=Object.assign(defaultSelf(),all.dailySelf?.[today]||all.self||{});
+   family=Object.assign(defaultFamily(),all.family||{});
+   challengeStart=all.challengeStart||today;
+  }else if(!localStorage.getItem(legacyKey)){
+   all=all||{};
+   self=Object.assign(defaultSelf(),all.dailySelf?.[today]||all.self||{});
+   family=Object.assign(defaultFamily(),all.family||{});
+   challengeStart=all.challengeStart||today;
+   all.challengeStart=challengeStart;
+  }else{
+   all={challengeStart:today,dailySelf:{}};
+   self=defaultSelf();
+   family=defaultFamily();
+   challengeStart=today;
+  }
+  all.dailySelf=all.dailySelf||{};
+  all.self=self;
+  all.family=family;
+  all.challengeStart=challengeStart;
+  const {error:writeError}=await client.from('profiles').upsert({
+   user_id:user.id,
+   display_name:user.user_metadata?.display_name||user.email?.split('@')[0]||'عضوة',
+   app_state:all
+  },{onConflict:'user_id'});
+  if(writeError){window.authUser=null;setMsg('تعذّر حفظ مساحتك على الحساب: '+writeError.message);showGate();return}
+  localStorage.setItem(legacyKey,'1');
+  localStorage.setItem(storeKey,JSON.stringify(all));
+  loadedUserId=user.id;
+  showApp(user);
+ }
+ window.queueCloudSave=function(){
+  if(!window.authUser)return;
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(async()=>{
+   const user=window.authUser;
+   if(!user)return;
+   const {error}=await client.from('profiles').upsert({
+    user_id:user.id,
+    display_name:user.user_metadata?.display_name||user.email?.split('@')[0]||'عضوة',
+    app_state:all
+   },{onConflict:'user_id'});
+   if(error)console.warn('Cloud save failed',error.message);
+  },650);
+ };
+ document.getElementById('authToggle').addEventListener('click',()=>{
+  authMode=authMode==='login'?'signup':'login';
+  document.getElementById('authNameWrap').classList.toggle('hidden',authMode!=='signup');
+  document.getElementById('authSubmit').textContent=authMode==='signup'?'إنشاء حساب جديد':'دخول إلى مساحتي';
+  document.getElementById('authToggle').textContent=authMode==='signup'?'عندك حساب؟ سجّلي الدخول':'ما عندك حساب؟ أنشئي حسابًا جديدًا';
+  document.getElementById('authPassword').autocomplete=authMode==='signup'?'new-password':'current-password';
+  setMsg('');
+ });
+ document.getElementById('authSubmit').addEventListener('click',async()=>{
+  const email=document.getElementById('authEmail').value.trim().toLowerCase();
+  const password=document.getElementById('authPassword').value;
+  const name=document.getElementById('authName').value.trim();
+  if(!email||!password){setMsg('اكتبي البريد الإلكتروني وكلمة المرور أولًا.');return}
+  if(authMode==='signup'&&password.length<8){setMsg('كلمة المرور لازم تكون ٨ أحرف على الأقل.');return}
+  const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='لحظة…';setMsg('');
+  try{
+   if(authMode==='signup'){
+    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0]},emailRedirectTo:location.origin+location.pathname}});
+    if(error)throw error;
+    if(data.session&&data.user){await activateUser(data.user)}
+    else{setMsg('أنشأنا طلب حسابك. افتحي رسالة التأكيد في بريدك الإلكتروني، ثم ارجعي وسجّلي الدخول.')}
+   }else{
+    const {data,error}=await client.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await activateUser(data.user);
+   }
+  }catch(e){setMsg(e.message==='Invalid login credentials'?'البريد أو كلمة المرور غير صحيحة.':e.message)}
+  finally{btn.disabled=false;btn.textContent=authMode==='signup'?'إنشاء حساب جديد':'دخول إلى مساحتي'}
+ });
+ document.getElementById('authForgot').addEventListener('click',async()=>{
+  const email=document.getElementById('authEmail').value.trim().toLowerCase();
+  if(!email){setMsg('اكتبي بريدك الإلكتروني أولًا.');return}
+  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  setMsg(error?error.message:'إذا كان البريد مسجلًا، بتوصلك رسالة لاستعادة كلمة المرور.');
+ });
+ document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  await client.auth.signOut();
+  loadedUserId=null;window.authUser=null;
+  localStorage.removeItem(storeKey);
+  all={challengeStart:today,dailySelf:{}};
+  self=defaultSelf();family=defaultFamily();challengeStart=today;
+  document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));
+  document.getElementById('home').classList.remove('hidden','show-doors');
+  document.getElementById('flowerPage').style.display='block';
+  document.getElementById('doorsPage').style.display='none';
+  document.getElementById('homeDoors').style.display='none';
+  document.getElementById('authEmail').value='';
+  document.getElementById('authPassword').value='';
+  setMsg('تم تسجيل الخروج من حسابك.');
+  showGate();
+ });
+ client.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){loadedUserId=null;window.authUser=null;showGate()}
+ });
+ client.auth.getSession().then(({data,error})=>{
+  if(error){setMsg('تعذّر التحقق من تسجيل الدخول. '+error.message);return}
+  if(data.session?.user)activateUser(data.session.user);
+  else showGate();
+ });
+})();
 </script></body></html>
