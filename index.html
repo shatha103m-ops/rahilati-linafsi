@@ -203,7 +203,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <button type="button" class="return-nav" id="backToFlower" style="margin:0 auto 15px;display:block">← رجوع إلى الزهرة</button>
 <div class="doors" id="homeDoors">
 <button class="door" data-open="self"><div class="symbol">🌷</div><b>باب لنفسي</b><span>صحتي، عبادتي، مشاعري، واهتمامي بنفسي</span><i class="enter">ادخلي مساحتك ←</i></button>
-<button class="door" data-open="family"><div class="symbol">🏡</div><b>باب لعيالي وبيتي</b><span>أطفالي، مهام البيت، المواعيد، وتنظيم يومنا</span><i class="enter">ادخلي مساحتكم ←</i></button>
+<button class="door" data-open="family"><div class="symbol">🏡</div><b>باب لعيالي وبيتي</b><span>أطفالي، مهام البيت، وتنظيم يومنا</span><i class="enter">ادخلي مساحتكم ←</i></button>
 </div><div class="quote">«بعض الأيام تحتاج ترتيبًا… وبعضها يحتاج قلبًا يرفق بنفسه»</div>
 </div>
 </section>
@@ -242,14 +242,14 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="family">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">مساحتكم العائلية</span></div>
 <div class="roomhead"><h2>🏡 باب لعيالي وبيتي</h2><p>ترتيب بسيط ليوم العائلة، ومكان تجمعين فيه كل التفاصيل.</p></div>
-<div class="stats"><div class="stat"><small>مهام البيت</small><b id="homeDone">0 / 0</b></div><div class="stat"><small>مهام العيال</small><b id="kidsDone">0 / 0</b></div><div class="stat"><small>قائمة المشتريات</small><b id="buyCount">0</b></div></div>
+<div class="stats"><div class="stat"><small>مهام البيت</small><b id="homeDone">0 / 0</b></div><div class="stat"><small>مهام العيال</small><b id="kidsDone">0 / 0</b></div></div>
 <div class="grid"><div>
 <section class="panel"><h3>🧹 مهام بيتي</h3><div id="homeTasks"></div><div class="field"><label>أضيفي مهمة للبيت</label><div class="row"><input id="newHome" placeholder="مثال: ترتيب المطبخ"><button class="btn" id="addHome">إضافة</button></div></div></section>
 <section class="panel"><h3>🎒 عيالي ويومهم</h3><div id="kidsTasks"></div><div class="field"><label>أضيفي مهمة أو نشاطًا للعيال</label><div class="row"><input id="newKid" placeholder="مثال: قراءة قصة"><button class="btn" id="addKid">إضافة</button></div></div></section>
 <section class="panel"><h3>🍽️ وجبات العائلة</h3><div class="field"><label>الفطور</label><input id="bf" placeholder="وش نفطر؟"></div><div class="field"><label>الغداء</label><input id="lunch" placeholder="وش نتغدى؟"></div><div class="field"><label>العشاء</label><input id="dinner" placeholder="وش نتعشى؟"></div><div class="field"><label>ملاحظات أو تجهيز مسبق</label><textarea id="mealNotes" placeholder="أشياء أحتاج أجهزها…"></textarea></div></section>
 </div><div>
-<section class="panel"><h3>🛒 قائمة المشتريات</h3><div id="shopping"></div><div class="field"><label>أضيفي غرضًا للقائمة</label><div class="row"><input id="newBuy" placeholder="مثال: حليب"><button class="btn" id="addBuy">إضافة</button></div></div><button class="btn soft" id="clearBought" style="width:100%">حذف الأغراض المكتملة</button></section>
-<section class="panel"><h3>📅 مواعيد ومشاوير</h3><div class="field"><label>الموعد أو المشوار</label><input id="eventName" placeholder="مثال: موعد المدرسة"></div><div class="field"><label>التاريخ</label><input id="eventDate" type="date"></div><div class="field"><label>الوقت أو التفاصيل</label><input id="eventTime" placeholder="الساعة أو ملاحظات"></div><button class="btn" id="addEvent" style="width:100%">إضافة الموعد</button><div id="events" style="margin-top:10px"></div></section>
+
+
 <section class="panel"><h3>💌 ملاحظاتي للعائلة والبيت</h3><div class="field"><textarea id="familyNotes" placeholder="أفكار، أمور لا أنساها، شيء أحتاج أتكلم فيه…"></textarea></div><div class="note">مو لازم يكتمل كل شيء اليوم. اختاري الأهم، والباقي ينتظر.</div><button class="btn" id="saveFamily" style="width:100%;margin-top:10px">حفظ التغييرات</button></section>
 </div></div><button type="button" class="return-nav" data-home>← العودة إلى الباب الرئيسي</button>
 </section>
@@ -312,17 +312,14 @@ $('score').textContent=selfScore()+'%';$('ss').textContent=Number(self.steps).to
 function renderHistory(){let h=all.history||[],daily=all.dailySelf||{},dates=Object.keys(daily).sort().reverse();let entries=dates.map(d=>{let x=daily[d],m=x.meals||{};return {date:d,summary:'الوجبات: '+[m.breakfast,m.lunch,m.dinner,m.snack].filter(Boolean).join(' / ')+' · '+(x.steps||0)+' خطوة · '+(x.water||0)+' أكواب ماء · الوزن '+(x.weight||'—')+' كجم'}});let merged=entries.concat(h.filter(x=>!dates.includes(x.date)));$('history').innerHTML=merged.length?merged.map(x=>'<div class="history">'+esc(x.date)+'<small>'+esc(x.summary)+'</small></div>').join(''):'ستظهر أيامك المحفوظة هنا.'}
 $('saveSelf').onclick=()=>{all.history=all.history||[];all.history=all.history.filter(x=>x.date!==today);all.history.push({date:today,summary:'إنجاز اليوم '+selfScore()+'% · '+self.pages+' صفحة · '+self.steps+' خطوة · '+self.water+' أكواب ماء'});saveAll();renderHistory();alert('انحفظ ملخص يومك 🤍')};
 function drawChecks(id,arr,group){$(id).innerHTML=arr.map((v,i)=>'<label class="listitem"><input type="checkbox" data-group="'+group+'" data-index="'+i+'" '+(v[1]?'checked':'')+'><span>'+esc(v[0])+'</span><button type="button" class="back" data-del="'+group+'" data-index="'+i+'" aria-label="حذف">×</button></label>').join('')||'<div class="empty">ما فيه مهام مضافة حتى الآن.</div>'}
-function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('kidsTasks',family.kids,'kids');drawChecks('shopping',family.shopping,'shopping');$('homeDone').textContent=family.home.filter(x=>x[1]).length+' / '+family.home.length;$('kidsDone').textContent=family.kids.filter(x=>x[1]).length+' / '+family.kids.length;$('buyCount').textContent=family.shopping.filter(x=>!x[1]).length;
+function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('kidsTasks',family.kids,'kids');$('homeDone').textContent=family.home.filter(x=>x[1]).length+' / '+family.home.length;$('kidsDone').textContent=family.kids.filter(x=>x[1]).length+' / '+family.kids.length;
 ['bf','lunch','dinner','mealNotes','familyNotes'].forEach(k=>{$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}});
-$('events').innerHTML=family.events.map((v,i)=>'<div class="history"><b>'+esc(v.name)+'</b><small>'+esc(v.date)+' · '+esc(v.time)+'</small><button class="back" data-eventdel="'+i+'">حذف</button></div>').join('')||'<div class="empty">لا توجد مواعيد مضافة.</div>';
 }
 function addItem(input,group){let v=$(input).value.trim();if(!v)return;family[group].push([v,false]);$(input).value='';saveAll();renderFamily()}
-$('addHome').onclick=()=>addItem('newHome','home');$('addKid').onclick=()=>addItem('newKid','kids');$('addBuy').onclick=()=>addItem('newBuy','shopping');
-['newHome','newKid','newBuy'].forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();['addHome','addKid','addBuy'].map(x=>$(x))[i].click()}}));
+$('addHome').onclick=()=>addItem('newHome','home');$('addKid').onclick=()=>addItem('newKid','kids');
+['newHome','newKid'].forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();['addHome','addKid'].map(x=>$(x))[i].click()}}));
 $('family').addEventListener('change',e=>{let g=e.target.dataset.group,i=+e.target.dataset.index;if(g&&family[g][i]){family[g][i][1]=e.target.checked;saveAll();renderFamily()}});
-$('family').addEventListener('click',e=>{let g=e.target.dataset.del,i=+e.target.dataset.index;if(g&&family[g]){family[g].splice(i,1);saveAll();renderFamily()}let ev=e.target.dataset.eventdel;if(ev!==undefined){family.events.splice(+ev,1);saveAll();renderFamily()}});
-$('clearBought').onclick=()=>{family.shopping=family.shopping.filter(x=>!x[1]);saveAll();renderFamily()};
-$('addEvent').onclick=()=>{let name=$('eventName').value.trim();if(!name){alert('اكتبي اسم الموعد أولًا.');return}family.events.push({name,date:$('eventDate').value||'بدون تاريخ',time:$('eventTime').value.trim()||'بدون تفاصيل'});$('eventName').value='';$('eventDate').value='';$('eventTime').value='';saveAll();renderFamily()};
+$('family').addEventListener('click',e=>{let g=e.target.dataset.del,i=+e.target.dataset.index;if(g&&family[g]){family[g].splice(i,1);saveAll();renderFamily()}});
 $('saveFamily').onclick=()=>{saveAll();alert('انحفظت تفاصيل البيت والعيال 🤍')};
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
 
