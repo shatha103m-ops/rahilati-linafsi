@@ -289,8 +289,18 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .owner-member{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 3px;border-bottom:1px solid #f3e1e9;font-size:13px}.owner-member:last-child{border:0}.owner-member small{display:block;color:#a8879a;font-size:11px}
 @media(max-width:650px){.owner-admin-bar{padding:0 4px}.owner-admin-panel{margin:12px 2px;padding:14px}}
  .password-wrap{position:relative}.password-wrap input{padding-left:52px}.password-eye{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:11px;background:#fff0f6;color:#a65f85;font-size:19px;display:grid;place-items:center}.password-eye:focus-visible{outline:2px solid #d47fa5;outline-offset:2px}
+#memberWelcome:not(.hidden){display:grid!important}
 </style></head>
 <body>
+<div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;display:none;place-items:center;padding:22px">
+ <div class="panel" style="width:min(100%,440px);padding:30px 22px;text-align:center;background:linear-gradient(145deg,#fffafd,#f8e8f1);border:1px solid #efd5e2;border-radius:28px;box-shadow:0 18px 55px #3b243522">
+  <div style="font-size:46px;margin-bottom:8px">🌷</div>
+  <span style="color:#a66b89;font-size:13px">أهلًا بكِ في مساحتك الجديدة</span>
+  <h2 id="memberWelcomeTitle" style="margin:8px 0 12px;color:#704c62">نورتِ رحلتك لنفسك 🤍</h2>
+  <p id="memberWelcomeText" style="line-height:1.9;color:#756574;margin:0 0 20px">هنا ما فيه سباق ولا مثالية… فيه خطوات صغيرة تشبهك، واهتمام فيكِ وببيتكِ، ومساحة تكبر معكِ يومًا بعد يوم.</p>
+  <button type="button" class="btn" id="closeMemberWelcome">ابدئي رحلتك ✨</button>
+ </div>
+</div>
 <div id="authGate" class="auth-gate">
  <div class="auth-card">
   <div class="auth-flower">🌷🤍</div>
@@ -655,7 +665,15 @@ prayerTimes();
   localStorage.setItem(storeKey,JSON.stringify(all));
   loadedUserId=user.id;
   showApp(user);
+  const pendingWelcome=localStorage.getItem('rahilati_pending_welcome_email');
+  if(pendingWelcome&&pendingWelcome===String(user.email||'').toLowerCase()){
+   localStorage.removeItem('rahilati_pending_welcome_email');
+   const displayName=user.user_metadata?.display_name||'يا جميلة';
+   document.getElementById('memberWelcomeTitle').textContent='نورتِ رحلتك يا '+displayName+' 🤍';
+   document.getElementById('memberWelcome').classList.remove('hidden');
+  }
  }
+ document.getElementById('closeMemberWelcome').addEventListener('click',()=>document.getElementById('memberWelcome').classList.add('hidden'));
  window.queueCloudSave=function(){
   if(!window.authUser)return;
   clearTimeout(cloudTimer);
@@ -691,6 +709,7 @@ prayerTimes();
   const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='لحظة…';setMsg('');
   try{
    if(authMode==='signup'){
+    localStorage.setItem('rahilati_pending_welcome_email',email);
     const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0],is_mother:motherChoice==='yes'},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
     if(error)throw error;
     if(data.session&&data.user){await activateUser(data.user)}
