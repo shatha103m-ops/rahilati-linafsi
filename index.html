@@ -280,6 +280,14 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 #selfLibraryWindow .self-library-cover{text-align:center}
 #selfLibraryWindow .self-library-page{max-width:720px;margin:0 auto}
 @media(max-width:650px){.self-library-door{padding:14px}#selfLibraryWindow .self-library-window{padding-right:13px;padding-left:13px}}
+
+.owner-admin-bar{max-width:920px;margin:10px auto;text-align:left}
+.owner-admin-panel{max-width:920px;margin:12px auto 20px;padding:18px;border:1px solid #edcddd;border-radius:22px;background:linear-gradient(145deg,#fffafd,#fff0f6);box-shadow:0 12px 30px #d47fa51c}
+.owner-admin-panel h2{margin:0;color:#9d6382;font-size:21px}.owner-admin-panel h3{margin:0;color:#9d6382;font-size:15px}
+.owner-stat{margin:12px 0 18px;padding:17px;border-radius:17px;background:#fff;text-align:center;border:1px solid #f1dce7}
+.owner-stat small{display:block;color:#a8879a;font-size:12px}.owner-stat b{display:block;font-size:32px;color:#c16d96}
+.owner-member{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 3px;border-bottom:1px solid #f3e1e9;font-size:13px}.owner-member:last-child{border:0}.owner-member small{display:block;color:#a8879a;font-size:11px}
+@media(max-width:650px){.owner-admin-bar{padding:0 4px}.owner-admin-panel{margin:12px 2px;padding:14px}}
 </style></head>
 <body>
 <div id="authGate" class="auth-gate">
@@ -299,6 +307,16 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </div>
 <main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header><div id="accountBar" class="account-bar hidden"><span id="accountEmail"></span><button id="logoutBtn" type="button">تسجيل الخروج</button></div>
+<div id="ownerAdminBar" class="owner-admin-bar hidden"><button type="button" id="openOwnerAdmin" class="btn soft">👑 لوحة المالكة · العضوات</button></div>
+<section id="ownerAdminPanel" class="owner-admin-panel hidden" aria-live="polite">
+ <div class="head"><h2>👑 لوحة المالكة</h2><button type="button" id="closeOwnerAdmin" class="back">إغلاق ×</button></div>
+ <p class="muted">إدارة ومتابعة العضويات في رحلتي لنفسي</p>
+ <div class="owner-stat"><small>إجمالي العضوات النشطات في الموقع</small><b id="ownerMemberCount">—</b></div>
+ <div class="head"><h3>آخر العضوات انضمامًا</h3><button type="button" id="refreshOwnerAdmin" class="btn soft">تحديث ↻</button></div>
+ <div id="ownerMemberList"><p class="empty">اضغطي تحديث لعرض العضوات.</p></div>
+ <p class="hint">يعرض هذا القسم الحسابات التي سجلت الدخول وفعّلت مساحتها داخل الموقع، وليس طلبات التسجيل غير المؤكدة.</p>
+ <div id="ownerAdminMsg" class="hint" role="status"></div>
+</section>
 <section id="home">
 <div id="flowerPage">
 <div class="welcome"><div class="flower">🤍</div><h2>أهلًا بكِ في مساحتك</h2><p>هنا مكان لكِ، ومكان صغير يجمع تفاصيل عيالك وبيتك.</p></div>
@@ -568,7 +586,29 @@ prayerTimes();
  const gate=document.getElementById('authGate'),msg=document.getElementById('authMsg');
  const setMsg=(t)=>{msg.textContent=t||''};
  function showGate(){gate.classList.remove('hidden');document.getElementById('accountBar').classList.add('hidden')}
- function showApp(user){gate.classList.add('hidden');document.getElementById('accountBar').classList.remove('hidden');document.getElementById('accountEmail').textContent=user.email||'حسابك الخاص'}
+ function showApp(user){
+  gate.classList.add('hidden');
+  document.getElementById('accountBar').classList.remove('hidden');
+  document.getElementById('accountEmail').textContent=user.email||'حسابك الخاص';
+  const owner=user.id==='c96c89ab-4ac0-406a-8f0c-390c77af9253';
+  document.getElementById('ownerAdminBar').classList.toggle('hidden',!owner);
+  if(!owner)document.getElementById('ownerAdminPanel').classList.add('hidden');
+ }
+ async function loadOwnerMembers(){
+  const msg=document.getElementById('ownerAdminMsg'),list=document.getElementById('ownerMemberList'),count=document.getElementById('ownerMemberCount');
+  msg.textContent='جارٍ تحديث البيانات…';list.innerHTML='<p class="empty">لحظة من فضلك…</p>';
+  const [total,recent]=await Promise.all([
+   client.from('profiles').select('user_id',{count:'exact',head:true}),
+   client.from('profiles').select('user_id,display_name,created_at').order('created_at',{ascending:false}).limit(50)
+  ]);
+  if(total.error||recent.error){msg.textContent='تعذّر تحميل لوحة العضوات. تأكدي من تسجيل الدخول بحساب المالكة.';list.innerHTML='<p class="empty">لم نتمكن من تحميل البيانات.</p>';return}
+  count.textContent=String(total.count??0);
+  list.innerHTML=recent.data?.length?recent.data.map((m,i)=>'<div class="owner-member"><span><b>'+String(m.display_name||'عضوة').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</b><small>عضوة رقم '+(i+1)+'</small></span><span>'+new Date(m.created_at).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'})+'</span></div>').join(''):'<p class="empty">ما فيه عضوات مسجلات حتى الآن.</p>';
+  msg.textContent='تم تحديث القائمة 🤍';
+ }
+ document.getElementById('openOwnerAdmin').addEventListener('click',()=>{document.getElementById('ownerAdminPanel').classList.remove('hidden');loadOwnerMembers();document.getElementById('ownerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'})});
+ document.getElementById('refreshOwnerAdmin').addEventListener('click',loadOwnerMembers);
+ document.getElementById('closeOwnerAdmin').addEventListener('click',()=>document.getElementById('ownerAdminPanel').classList.add('hidden'));
  function applyMembership(user){window.isMotherMember=user?.user_metadata?.is_mother!==false;document.querySelector('[data-open="family"]').style.display=window.isMotherMember?'':'none';}
  async function activateUser(user){
   if(!user)return;
@@ -667,7 +707,7 @@ prayerTimes();
  });
  document.getElementById('logoutBtn').addEventListener('click',async()=>{
   await client.auth.signOut();
-  loadedUserId=null;window.authUser=null;window.isMotherMember=true;document.querySelector('[data-open="family"]').style.display='';
+  loadedUserId=null;window.authUser=null;window.isMotherMember=true;document.querySelector('[data-open="family"]').style.display='';document.getElementById('ownerAdminBar').classList.add('hidden');document.getElementById('ownerAdminPanel').classList.add('hidden');
   localStorage.removeItem(storeKey);
   all={challengeStart:today,dailySelf:{}};
   self=defaultSelf();family=defaultFamily();challengeStart=today;
