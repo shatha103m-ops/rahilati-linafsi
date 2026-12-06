@@ -154,12 +154,41 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
  .door{background:linear-gradient(155deg,#fffafd,#ffedf4)}
  .panel{border-radius:20px}
 }
+
+/* Blooming flower home entrance */
+.flower-entry{position:relative;max-width:610px;margin:8px auto 22px;padding:27px 18px 22px;text-align:center;border:1px solid #f3d5e2;border-radius:30px;background:linear-gradient(155deg,#fffafd,#ffedf4);box-shadow:0 15px 35px #d88eaa20;overflow:hidden}
+.flower-entry h2{margin:9px 0 4px;color:#a65f85;font-size:23px}
+.flower-entry>p{color:#a8879a;font-size:13px;margin:0 auto}
+.flower-mark{position:relative;width:112px;height:112px;margin:0 auto 7px;display:grid;place-items:center}
+.flower-mark span{position:relative;z-index:2;display:grid;place-items:center;width:47px;height:47px;border-radius:50%;background:linear-gradient(145deg,#f5c7d9,#e89cba);color:#fff;font-size:34px;box-shadow:0 5px 16px #d47fa544}
+.flower-mark:before,.flower-mark:after{content:"";position:absolute;width:35px;height:52px;left:39px;top:3px;border-radius:50% 50% 42% 42%;background:linear-gradient(160deg,#f7c7d9,#eaa0bd);transform-origin:50% 53px;box-shadow:0 3px 9px #d47fa522}
+.flower-mark:before{transform:rotate(0deg);box-shadow:0 3px 9px #d47fa522,0 0 0 0 #fff}
+.flower-mark:after{transform:rotate(45deg);box-shadow:0 3px 9px #d47fa522}
+.flower-entry:has(.petal-button[aria-expanded="true"]) .flower-mark{animation:bloomGlow .7s ease}
+.petal-button{margin:14px auto 12px;padding:12px 24px;border:0;border-radius:30px;background:linear-gradient(135deg,#ed9fbd,#d47fa5);color:white;font-weight:700;font-size:14px;box-shadow:0 7px 18px #d47fa544}
+.petal-button span{margin-right:5px}
+.daily-motivation{padding:10px 14px!important;border-radius:16px;background:#fff8fc;color:#9e7189!important;line-height:1.8}
+#homeDoors{display:none;opacity:0;transform:translateY(14px)}
+#home.home-bloomed #homeDoors{display:grid;animation:doorsBloom .65s ease forwards}
+#home.home-bloomed .flower-mark:before{transform:rotate(-45deg) scale(1.05)}
+#home.home-bloomed .flower-mark:after{transform:rotate(45deg) scale(1.05)}
+#home.home-bloomed .flower-mark span{transform:scale(1.08)}
+@keyframes doorsBloom{to{opacity:1;transform:translateY(0)}}
+@keyframes bloomGlow{50%{transform:scale(1.12)}}
+@media(max-width:650px){.flower-entry{margin:5px 2px 18px;padding:23px 13px 18px}.flower-entry h2{font-size:21px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
 <section id="home">
 <div class="welcome"><div class="flower">🤍</div><h2>أهلًا بكِ في مساحتك</h2><p>هنا مكان لكِ، ومكان صغير يجمع تفاصيل عيالك وبيتك.</p></div>
-<div class="doors">
+<div class="flower-entry">
+  <div class="flower-mark" aria-hidden="true"><span>✿</span></div>
+  <h2>كل يوم… زهرة جديدة 🌸</h2>
+  <p>افتحي بتلات يومك، واختاري المساحة اللي تحتاجينها</p>
+  <button type="button" id="openPetals" class="petal-button" aria-expanded="false">افتحي الزهرة <span>🌷</span></button>
+  <p class="daily-motivation" id="dailyMotivation">أنتِ تستحقين بداية لطيفة، حتى لو كان يومك مزدحمًا.</p>
+</div>
+<div class="doors" id="homeDoors">
 <button class="door" data-open="self"><div class="symbol">🌷</div><b>باب لنفسي</b><span>صحتي، عبادتي، مشاعري، واهتمامي بنفسي</span><i class="enter">ادخلي مساحتك ←</i></button>
 <button class="door" data-open="family"><div class="symbol">🏡</div><b>باب لعيالي وبيتي</b><span>أطفالي، مهام البيت، المواعيد، وتنظيم يومنا</span><i class="enter">ادخلي مساحتكم ←</i></button>
 </div><div class="quote">«بعض الأيام تحتاج ترتيبًا… وبعضها يحتاج قلبًا يرفق بنفسه»</div>
@@ -215,6 +244,9 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <script>
 const $=id=>document.getElementById(id),storeKey='rahilati-two-doors-v2',today=new Date().toLocaleDateString('en-CA');
 $('date').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'short',day:'numeric',month:'short'});
+const encouragements=['أنتِ تستحقين بداية لطيفة، حتى لو كان يومك مزدحمًا.','لا يلزم أن يكون يومك كاملًا… خطوة صغيرة تكفي.','ازرعي لنفسك لحظة هدوء، وستكبر مع الأيام.','كوني حنونة على نفسك؛ أنتِ تبذلين ما تستطيعين.','كل عودة لنفسك بداية جميلة، مهما تأخرت.','أنتِ مو مطالبة تنجزين كل شيء اليوم؛ خذيها برفق.'];
+$('openPetals').addEventListener('click',()=>{const opened=$('home').classList.toggle('home-bloomed');$('openPetals').setAttribute('aria-expanded',String(opened));$('openPetals').innerHTML=opened?'أغلقي الزهرة <span>🌷</span>':'افتحي الزهرة <span>🌷</span>';if(opened){$('dailyMotivation').textContent=encouragements[Math.floor(Math.random()*encouragements.length)];}});
+
 let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
 let self=all.dailySelf?.[today]||all.self||{},family=all.family||{};
 const defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
