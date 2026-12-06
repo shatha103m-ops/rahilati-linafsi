@@ -60,6 +60,24 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 }
 .doors > button .symbol{height:145px !important;width:100% !important;border-radius:19px !important;margin-bottom:15px !important}
 @media(max-width:650px){.doors > button .symbol{height:120px !important}}
+
+/* Worship door and its gentle pop-up room */
+.worship-door{width:100%;display:flex;align-items:center;gap:14px;text-align:right;padding:18px;border:1px solid #ead8e4;background:linear-gradient(120deg,#fffafd,#f5e7ef);cursor:pointer}
+.worship-door .worship-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:19px;background:#f0dfeb;font-size:27px}
+.worship-door span:nth-child(2){flex:1}
+.worship-door b{display:block;font-size:17px;color:#73556e}
+.worship-door small{display:block;color:#9b8295;font-size:12px;margin-top:3px}
+.worship-arrow{font-size:12px;color:#a47796;white-space:nowrap}
+.worship-overlay{position:fixed;inset:0;z-index:1000;background:#33263888;backdrop-filter:blur(7px);display:grid;place-items:center;padding:15px;overflow-y:auto}
+.worship-overlay.hidden{display:none!important}
+.worship-window{position:relative;width:min(100%,520px);max-height:90vh;overflow-y:auto;border:1px solid #f1dce8;border-radius:27px;padding:25px 18px 20px;background:linear-gradient(160deg,#fffafd,#f8edf3);box-shadow:0 25px 80px #33263840;text-align:center}
+.worship-close{position:absolute;top:12px;left:13px;width:37px;height:37px;border:0;border-radius:50%;background:#f0e1eb;color:#89647f;font-size:25px}
+.worship-heading{font-size:30px;margin-top:5px}
+.worship-window h2{margin:3px 0;color:#74546e;font-size:27px}
+.worship-subtitle{margin:0 0 18px;color:#9a8193;font-size:13px}
+.worship-window .panel{text-align:right;margin-bottom:12px;background:#fff}
+.worship-footer{color:#a17d96;font-size:12px;margin:12px 0 0}
+@media(max-width:650px){.worship-door{padding:14px}.worship-arrow{font-size:11px}.worship-window{padding:22px 13px 17px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
@@ -76,8 +94,7 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
 <div class="stats"><div class="stat"><small>وزني</small><b id="ws">—</b><small>كجم</small></div><div class="stat"><small>خطواتي</small><b id="ss">0</b><small>خطوة</small></div><div class="stat"><small>إنجاز اليوم</small><b id="score">0%</b></div></div>
 <div class="grid"><div>
-<section class="panel"><h3>🕌 صلواتي</h3><div class="prayers" id="prayers"></div><p class="hint" id="ptime">مواقيت الصلاة لمدينة جازان</p></section>
-<section class="panel"><h3>📖 ورد القرآن</h3><div class="field"><label>كم صفحة قرأتِ اليوم؟</label><input id="pages" type="number" min="0" inputmode="numeric" placeholder="عدد الصفحات"></div><div class="bar"><i id="qbar"></i></div></section>
+<button type="button" class="panel worship-door" id="openWorship"><span class="worship-icon">🕌</span><span><b>صلواتي ووردي</b><small> اروي روحك بالقرب من الله</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
 <section class="panel"><h3>🥗 أكلي وتغذيتي</h3><div class="field"><label>وجباتي وملاحظاتي</label><textarea id="food" placeholder="وش أكلتِ اليوم؟"></textarea></div><div class="field"><label>صورة وجبتي (اختياري)</label><input id="photo" type="file" accept="image/*"></div><img id="preview" alt="صورة الوجبة" style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:12px"></section>
 <section class="panel"><h3>🌷 اهتمامي بنفسي</h3><div class="check"><input id="selfcare" type="checkbox"><label for="selfcare">خصصت وقتًا لنفسي</label></div><div class="field"><label>شيء جميل فعلته لنفسي</label><input id="kindness" placeholder="حتى لو كان بسيطًا"></div><div class="field"><label>كيف أشعر اليوم؟</label><textarea id="mood" placeholder="اكتبي براحتك…"></textarea></div></section>
 </div><div>
@@ -87,6 +104,17 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 <section class="panel"><div class="head"><h3>✨ ملخص يومي</h3><button class="btn soft" id="refresh">تحديث</button></div><div class="report" id="report">كل خطوة منك تستحق التقدير 🤍</div><button class="btn" id="saveSelf" style="width:100%;margin-top:10px">حفظ يومي</button></section>
 <section class="panel"><h3>🗓️ سجل رحلتي</h3><div id="history" class="empty">ستظهر أيامك المحفوظة هنا.</div></section>
 </div></div>
+<div class="worship-overlay hidden" id="worshipWindow" role="dialog" aria-modal="true" aria-labelledby="worshipTitle">
+  <div class="worship-window">
+    <button type="button" class="worship-close" id="closeWorship" aria-label="إغلاق">×</button>
+    <div class="worship-heading">🤍</div>
+    <h2 id="worshipTitle">اروِي روحك</h2>
+    <p class="worship-subtitle">بالصلاة يطمئن القلب، وبالقرآن تزهر الروح</p>
+    <section class="panel"><h3>🕌 فروضي</h3><div class="prayers" id="prayers"></div><p class="hint" id="ptime">مواقيت الصلاة</p></section>
+    <section class="panel"><h3>📖 ورد القرآن</h3><p class="hint">كل آية تقرئينها نور لقلبك</p><div class="field"><label>كم صفحة قرأتِ اليوم؟</label><input id="pages" type="number" min="0" inputmode="numeric" placeholder="عدد الصفحات"></div><div class="bar"><i id="qbar"></i></div></section>
+    <p class="worship-footer">قليلٌ دائم، خيرٌ من كثيرٍ منقطع 🌷</p>
+  </div>
+</div>
 </section>
 
 <section class="room" id="family">
@@ -117,6 +145,11 @@ function saveAll(){all.self=self;all.family=family;try{localStorage.setItem(stor
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));
+$('openWorship').addEventListener('click',()=>{$('worshipWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
+function closeWorship(){$('worshipWindow').classList.add('hidden');document.body.style.overflow=''}
+$('closeWorship').addEventListener('click',closeWorship);
+$('worshipWindow').addEventListener('click',e=>{if(e.target===$('worshipWindow'))closeWorship()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('worshipWindow').classList.contains('hidden'))closeWorship()});
 const prayerNames=['الفجر','الظهر','العصر','المغرب','العشاء'];
 function selfScore(){return Math.round(([Object.values(self.prayers).filter(Boolean).length/5,self.pages>=2?1:0,Math.min(1,self.steps/8000),self.water/8,self.exercise?1:0,self.selfcare?1:0].reduce((a,b)=>a+b,0)/6)*100)}
 function report(){let count=Object.values(self.prayers).filter(Boolean).length;$('report').innerHTML='<b>'+(selfScore()>=70?'ما شاء الله، يومك مليان محاولات جميلة 🤍':'أحسنتِ، حتى الخطوات الصغيرة إنجاز.')+'</b><p>الصلوات: '+count+' من 5 · القرآن: '+self.pages+' صفحة</p><p>الخطوات: '+Number(self.steps||0).toLocaleString('en-US')+' · الماء: '+self.water+' أكواب</p><p>'+(self.exercise?'أنجزتِ تمرينك. ':'يمكنك الحركة ولو دقائق. ')+(self.selfcare?'واهتممتِ بنفسك.':'وتستحقين وقتًا لنفسك.')+'</p>'+(self.mood?'<p>شعورك: '+esc(self.mood)+'</p>':'')}
