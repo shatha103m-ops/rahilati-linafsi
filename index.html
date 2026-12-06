@@ -402,7 +402,8 @@ prayerTimes();
    all=all||{};
    self=Object.assign(defaultSelf(),all.dailySelf?.[today]||all.self||{});
    family=Object.assign(defaultFamily(),all.family||{});
-   challengeStart=all.challengeStart||today;
+   // Start this member's 60-day challenge on their first successful login.
+   challengeStart=today;
    all.challengeStart=challengeStart;
   }else{
    all={challengeStart:today,dailySelf:{}};
