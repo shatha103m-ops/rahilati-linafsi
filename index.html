@@ -49,18 +49,17 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 @media(max-width:650px){.welcome{margin:18px auto;padding:31px 14px}.door{min-height:240px}.door .symbol{height:112px}.doors{gap:11px}}
 
 
-/* Door photos: calm reading moment and family living room */
-.door:first-child .symbol{
-  background-image:linear-gradient(0deg,#5e465a35,#5e465a08),url('https://images.pexels.com/photos/7300956/pexels-photo-7300956.jpeg?auto=compress&cs=tinysrgb&w=1000') !important;
-  background-position:center 38% !important;background-size:cover !important;
+/* Distinct photos for the two home doors */
+.doors > button[data-open="self"] > .symbol{
+  background:linear-gradient(0deg,rgba(65,45,61,.16),rgba(65,45,61,.03)),url("https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=85&v=8") center 38%/cover no-repeat !important;
+  color:transparent !important;font-size:0 !important;border:0 !important;
 }
-.door:nth-child(2) .symbol{
-  background-image:linear-gradient(0deg,#5e465a35,#5e465a08),url('https://images.pexels.com/photos/7352904/pexels-photo-7352904.jpeg?auto=compress&cs=tinysrgb&w=1000') !important;
-  background-position:center 42% !important;background-size:cover !important;
+.doors > button[data-open="family"] > .symbol{
+  background:linear-gradient(0deg,rgba(65,45,61,.18),rgba(65,45,61,.02)),url("https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85&v=8") center 45%/cover no-repeat !important;
+  color:transparent !important;font-size:0 !important;border:0 !important;
 }
-.door .symbol{height:145px;border-radius:19px !important}
-@media(max-width:650px){.door .symbol{height:120px}}
-
+.doors > button .symbol{height:145px !important;width:100% !important;border-radius:19px !important;margin-bottom:15px !important}
+@media(max-width:650px){.doors > button .symbol{height:120px !important}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">✿</div><div><h1>رحلتي لنفسي</h1><small>مساحة تشبهك… وتجمع تفاصيل يومك</small></div></div><div class="date" id="date"></div></header>
