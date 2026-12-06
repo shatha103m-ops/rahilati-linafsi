@@ -288,6 +288,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .owner-stat small{display:block;color:#a8879a;font-size:12px}.owner-stat b{display:block;font-size:32px;color:#c16d96}
 .owner-member{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 3px;border-bottom:1px solid #f3e1e9;font-size:13px}.owner-member:last-child{border:0}.owner-member small{display:block;color:#a8879a;font-size:11px}
 @media(max-width:650px){.owner-admin-bar{padding:0 4px}.owner-admin-panel{margin:12px 2px;padding:14px}}
+ .password-wrap{position:relative}.password-wrap input{padding-left:52px}.password-eye{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:11px;background:#fff0f6;color:#a65f85;font-size:19px;display:grid;place-items:center}.password-eye:focus-visible{outline:2px solid #d47fa5;outline-offset:2px}
 </style></head>
 <body>
 <div id="authGate" class="auth-gate">
@@ -298,7 +299,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <div id="authNameWrap" class="field hidden"><label for="authName">اسمك</label><input id="authName" type="text" autocomplete="name" placeholder="اكتبي اسمك"></div>
   <div id="authMotherWrap" class="field hidden"><label for="authMother">هل أنتِ أم؟</label><select id="authMother"><option value="">اختاري الإجابة</option><option value="yes">نعم، أنا أم</option><option value="no">لا، لست أمًا</option></select></div>
   <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
-  <div class="field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل"></div>
+  <div class="field"><label for="authPassword">كلمة المرور</label><div class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل"><button id="togglePassword" class="password-eye" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">👁</button></div></div>
   <button id="authSubmit" class="btn" type="button">دخول إلى مساحتي</button>
   <button id="authToggle" class="auth-switch" type="button">ما عندك حساب؟ أنشئي حسابًا جديدًا</button>
   <button id="authForgot" class="auth-switch" type="button">نسيت كلمة المرور؟</button>
@@ -667,6 +668,7 @@ prayerTimes();
    if(error)console.warn('Cloud save failed',error.message);
   },650);
  };
+ document.getElementById('togglePassword').addEventListener('click',()=>{const input=document.getElementById('authPassword'),button=document.getElementById('togglePassword'),show=input.type==='password';input.type=show?'text':'password';button.textContent=show?'🙈':'👁';button.setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور');button.setAttribute('aria-pressed',String(show));});
  document.getElementById('authToggle').addEventListener('click',()=>{
   authMode=authMode==='login'?'signup':'login';
   document.getElementById('authNameWrap').classList.toggle('hidden',authMode!=='signup');
