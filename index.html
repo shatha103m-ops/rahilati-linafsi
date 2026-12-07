@@ -299,6 +299,13 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .menstrual-advice{padding:14px;border-radius:15px;background:#fff5f8;border:1px solid #f3dce7;color:#805c72;font-size:13px;line-height:2}
 .menstrual-window ul{padding-right:21px;margin:8px 0}.menstrual-window li{margin:7px 0}
 .menstrual-window select{width:100%;padding:11px;border:1px solid #f0dce6;border-radius:12px;background:#fff;color:#624657;font:inherit;font-size:15px}
+
+/* A motivating, saved self-care journey */
+.care-hero{position:relative;overflow:hidden;text-align:center;padding:25px 17px 21px;margin:12px 0 15px;border:1px solid #f0ccdc;border-radius:25px;background:radial-gradient(circle at 50% 0,#ffe2ee 0,transparent 58%),linear-gradient(145deg,#fff8fb,#fceaf2);box-shadow:0 12px 28px #c981a116}
+.care-hero-flower{font-size:38px;filter:drop-shadow(0 4px 7px #d47fa533)}.care-eyebrow{font-size:11px;color:#bb7898;font-weight:700;letter-spacing:.5px}.care-hero h2{font-size:23px;line-height:1.5;color:#89516f;margin:8px 0}.care-hero p{max-width:530px;margin:0 auto;color:#8e7586;font-size:13px;line-height:1.9}.care-pill-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:15px}.care-pill-row span{padding:6px 10px;border-radius:20px;background:#fff9fc;color:#a36e8b;font-size:10px;border:1px solid #f3dce7}
+.care-progress-card{padding:17px;border-radius:20px;background:linear-gradient(120deg,#f7e3ee,#fff5f8);border:1px solid #f0d6e3;margin:12px 0 16px}.care-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.care-progress-head b{display:block;color:#86536f;font-size:15px}.care-progress-head small{display:block;color:#a18296;font-size:11px}.care-progress-head strong{font-size:25px;color:#c16d96}.care-progress-track{height:10px;border-radius:20px;background:#fff;overflow:hidden;margin:12px 0 7px}.care-progress-track i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#f2b2cd,#c77fa3);transition:width .3s}.care-progress-card>p{margin:0;color:#946b83;font-size:12px}
+.care-section{padding:16px;margin:13px 0;border:1px solid #f1dce7;border-radius:21px;background:#fffdfd;box-shadow:0 7px 20px #c981a10b}.care-section-heading{display:flex;align-items:center;gap:11px;margin-bottom:13px}.care-section-heading>span{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:#fff0f6;font-size:22px}.care-section-heading h3{margin:0;color:#995f80;font-size:16px}.care-section-heading p{margin:2px 0 0;color:#a58b9b;font-size:11px}.care-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.care-check-grid label{display:flex;align-items:flex-start;gap:9px;padding:11px 10px;border:1px solid #f2e2ea;border-radius:15px;background:#fffafd;cursor:pointer;min-width:0}.care-check-grid input,.care-week-check input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:#d47fa5}.care-check-grid b{display:block;color:#805b73;font-size:12px}.care-check-grid small{display:block;color:#a38c9d;font-size:10px;line-height:1.65;margin-top:3px}.care-check-grid label:has(input:checked){background:#fff0f6;border-color:#e9c5d8}.care-check-grid label:has(input:checked) b{color:#b36e91}.care-week-challenge{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(120deg,#fff0f6,#fff9fb);border:1px solid #f3dce7}.care-week-label{display:block;color:#b47b98;font-size:10px}.care-week-challenge b{display:block;color:#85536f;font-size:15px;margin:3px 0}.care-week-challenge p{margin:0;color:#9a8192;font-size:11px;line-height:1.7}.care-week-emoji{font-size:35px}.care-week-check{display:flex;align-items:center;gap:9px;margin-top:12px;color:#8c6d81;font-size:12px}.care-prompts label{display:block;margin:12px 0;color:#8e6981;font-size:12px}.care-prompts textarea,.care-prompts select{display:block;width:100%;margin-top:6px;border:1px solid #f0dce6;border-radius:12px;background:#fffafd;padding:10px;color:#624657;font:inherit;font-size:14px}.care-prompts textarea{min-height:66px}.care-save{width:100%;margin-top:5px}.care-save-message{text-align:center;color:#a18496;font-size:11px;margin:9px 0 0}.care-reminder{text-align:center;background:linear-gradient(145deg,#fff2f7,#fffafd);padding:20px}.care-reminder-icon{font-size:28px}.care-reminder h3{color:#a65f85;margin:5px}.care-reminder p{font-size:13px;color:#8e7586;line-height:2;margin:0}
+@media(max-width:500px){.care-check-grid{grid-template-columns:1fr}.care-hero h2{font-size:21px}.care-section{padding:13px}}
 </style></head>
 <body>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
@@ -413,15 +420,51 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
  </div>
 <div class="self-library-page hidden" data-self-library-page="care">
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
-  <div class="self-library-page-title"><span>🪞</span><div><h3>عنايتي بنفسي ومشاعري</h3><p>روتينات بسيطة لوجهك وشعرك وجسمك… ووقت صغير لكِ كل يوم 🤍</p></div></div>
-  <details open><summary>🌞 روتين العناية الصباحي بالوجه</summary><ul><li>اغسلي وجهك بغسول لطيف يناسب بشرتك، أو بالماء إذا كان الغسول يسبب الجفاف.</li><li>ضعي مرطبًا مناسبًا لبشرتك.</li><li>استخدمي واقي شمس واسع الطيف SPF 30 أو أعلى على الوجه والرقبة عند التعرض للنهار، وجدديه عند البقاء خارجًا.</li><li>لا تكثري المنتجات؛ البساطة والاستمرار أهم من كثرتها.</li></ul></details>
-  <details><summary>🌙 روتين المساء للوجه</summary><ul><li>أزيلي المكياج وواقي الشمس بلطف، ثم اغسلي وجهك.</li><li>ضعي المرطب على بشرة نظيفة.</li><li>لا تدخلي أكثر من منتج نشط جديد في نفس الوقت، وجربي أي منتج جديد على مساحة صغيرة أولًا.</li><li>إذا ظهر تهيج أو حرقان مستمر، أوقفي المنتج.</li></ul></details>
-  <details><summary>🚿 عناية الجسم والنظافة الشخصية</summary><ul><li>استحمي حسب حاجتك، ونظفي ثنيات الجسم بلطف وجففيها جيدًا دون فرك قوي.</li><li>استخدمي مرطبًا للجسم بعد الاستحمام، خصوصًا للمناطق الجافة.</li><li>ضعي مزيل عرق مناسبًا لبشرتك، وغيّري الملابس الداخلية يوميًا.</li><li>اهتمي بترطيب اليدين والقدمين، وقصي الأظافر ونظفيها بانتظام.</li><li>تجنبي الخلطات القاسية والليمون والبيكربونات على الجلد، ولا تستخدمي المقشرات بعنف.</li></ul></details>
-  <details><summary>🧖🏻‍♀️ عناية شعري</summary><ul><li>اختاري الشامبو حسب فروة رأسك، وركزي به على الفروة لا أطراف الشعر.</li><li>استخدمي البلسم على الأطراف، وفكي التشابك بهدوء من الأطراف للأعلى.</li><li>قللي الحرارة والشد والتسريحات المشدودة، واستخدمي واقيًا حراريًا عند التصفيف.</li><li>اختاري يومًا أسبوعيًا لغسل الفرشاة وترتيب أدوات شعرك، وماسك أو حمام ترطيب إذا كان يناسب شعرك.</li></ul></details>
-  <details><summary>🦷 أسناني وابتسامتي</summary><ul><li>فرشي أسنانك مرتين يوميًا بمعجون يحتوي على الفلورايد لمدة دقيقتين.</li><li>نظفي بين الأسنان بالخيط أو الفرش بين السنية مرة يوميًا.</li><li>بدلي فرشاة الأسنان كل ٣ إلى ٤ أشهر أو عندما تتلف شعيراتها.</li><li>راجعي طبيب الأسنان عند الألم أو النزيف المستمر، ولا تؤجلي الفحص الدوري.</li></ul></details>
-  <details><summary>🌷 عناية أسبوعية خفيفة</summary><ul><li>اختاري يومًا لترتيب أظافرك وترطيب اليدين والقدمين.</li><li>نظفي فرش المكياج وأمشاط الشعر وغيّري غطاء الوسادة بانتظام.</li><li>رتبي منتجاتك وتخلصي من المنتهي أو ما سبب لك تهيجًا.</li><li>خذي وقتًا لحمام هادئ أو عناية تحبينها، بدون ما تحوليها لقائمة واجبات.</li></ul></details>
-  <details><summary>💗 عنايتي بمشاعري وثقتي</summary><ul><li>اسألي نفسك: وش أحتاج اليوم؟ راحة، مساعدة، حركة، أو فضفضة؟</li><li>قولي احتياجك بوضوح وهدوء، واسمحي لنفسك تقولين لا لما يتجاوز طاقتك.</li><li>اختاري شيئًا صغيرًا يفرحك، والبسي ما يريحك ويشبهك.</li><li>لا تربطي قيمتك بوزنك أو مظهرك أو إنجازات البيت؛ أنتِ تستحقين الاهتمام في كل حالاتك.</li></ul></details>
-  <p class="note">ابدئي بخطوتين فقط: غسول ومرطب، أو أي عناية تحتاجينها اليوم. مو مطلوب تسوين كل شيء مرة وحدة. 🤍</p>
+  <div class="self-library-page-title"><span>🌷</span><div><h3>رحلة عنايتي… أزهر لنفسي</h3><p>موعدك مع نفسك: جمال، صحة، راحة، وثقة تكبر كل يوم.</p></div></div>
+  <section class="care-hero">
+   <div class="care-hero-flower">🌸</div><span class="care-eyebrow">نسخة أجمل… تبدأ من اليوم</span>
+   <h2>أبي أدخل رمضان وأنا مهتمة بنفسي 🤍</h2>
+   <p>مو عشان أصير مثالية؛ عشان أكون أحنّ على جسمي، أرتب صحتي، وأعطي نفسي نصيبها من الاهتمام.</p>
+   <div class="care-pill-row"><span>✨ بشرتي وشعري</span><span>🥗 صحتي وغذائي</span><span>🩷 راحتي وثقتي</span></div>
+  </section>
+  <section class="care-progress-card">
+   <div class="care-progress-head"><div><b>إنجازاتك اليوم</b><small id="careProgressText">كل خطوة محسوبة لكِ</small></div><strong id="careProgressNumber">٠٪</strong></div>
+   <div class="care-progress-track"><i id="careProgressBar"></i></div>
+   <p id="careEncouragement">ابدئي بأبسط خطوة… والباقي يجي بالتدريج 🌷</p>
+  </section>
+  <section class="care-section">
+   <div class="care-section-heading"><span>☀️</span><div><h3>روتين اليوم</h3><p>اختاري اللي تقدرين عليه، مو لازم تكمّلين كل شيء.</p></div></div>
+   <div class="care-check-grid" id="careDailyTasks">
+    <label><input type="checkbox" data-care-task="face"><span><b>🫧 بشرتي</b><small>تنظيف لطيف + ترطيب + واقي شمس نهارًا</small></span></label>
+    <label><input type="checkbox" data-care-task="teeth"><span><b>😁 ابتسامتي</b><small>تفريش مرتين وخيط بين الأسنان</small></span></label>
+    <label><input type="checkbox" data-care-task="body"><span><b>🧴 جسمي</b><small>ترطيب أو عناية بسيطة بعد الاستحمام</small></span></label>
+    <label><input type="checkbox" data-care-task="hair"><span><b>🎀 شعري</b><small>تسريحة مريحة أو عناية تناسب احتياجه</small></span></label>
+    <label><input type="checkbox" data-care-task="water"><span><b>💧 مائي</b><small>أشرب الماء بانتظام خلال اليوم</small></span></label>
+    <label><input type="checkbox" data-care-task="food"><span><b>🥗 غذائي</b><small>وجبة متوازنة فيها بروتين وخضار أو فاكهة</small></span></label>
+    <label><input type="checkbox" data-care-task="move"><span><b>🚶‍♀️ حركتي</b><small>مشي أو حركة لطيفة تناسب جسمي</small></span></label>
+    <label><input type="checkbox" data-care-task="sleep"><span><b>🌙 راحتي</b><small>أجهز لنوم أهدأ وأخفف السهر قدر الإمكان</small></span></label>
+    <label><input type="checkbox" data-care-task="soul"><span><b>🤍 روحي</b><small>ذكر أو دعاء أو دقائق هدوء مع نفسي</small></span></label>
+   </div>
+  </section>
+  <section class="care-section care-weekly">
+   <div class="care-section-heading"><span>🎯</span><div><h3>تحدّي الأسبوع</h3><p>كل أسبوع نركز على عادة واحدة ونبنيها بهدوء.</p></div></div>
+   <div class="care-week-challenge"><div><span class="care-week-label">مهمتك لهذا الأسبوع</span><b id="careWeekTitle">أختار عادة صحية وأثبت عليها</b><p id="careWeekDesc">التغيير الحقيقي يصير من التكرار، مو من الحماس ليوم واحد.</p></div><span class="care-week-emoji" id="careWeekEmoji">🌱</span></div>
+   <label class="care-week-check"><input type="checkbox" id="careWeekDone"> <span>أنجزت تحدّي الأسبوع أو بذلت فيه جهدًا حقيقيًا</span></label>
+  </section>
+  <section class="care-section">
+   <div class="care-section-heading"><span>🪞</span><div><h3>موعدي مع نفسي</h3><p>مو كل العناية منتجات… أحيانًا هي لحظة ترجع لك روحك.</p></div></div>
+   <div class="care-prompts">
+    <label>وش سويت اليوم وخلاني أحس إني مهتمة بنفسي؟<textarea id="careWhatDid" rows="2" placeholder="حتى لو شيء صغير… اكتبيه 🤍"></textarea></label>
+    <label>وش أكثر شيء محتاجته مني نفسي اليوم؟<textarea id="careNeed" rows="2" placeholder="راحة؟ ترتيب؟ حركة؟ كلمة حلوة؟"></textarea></label>
+    <label>كيف كان شعوري بعد ما اهتميت بنفسي؟<select id="careMood"><option value="">اختاري شعورك</option><option>خفيفة ومرتاحة 🌷</option><option>فخورة بنفسي ✨</option><option>هادئة ومتصالحة 🤍</option><option>متعبة وأحتاج أرفق بنفسي 🫶</option><option>أحتاج أبدأ من جديد بكرة 🌱</option></select></label>
+   </div>
+   <button type="button" class="btn care-save" id="saveCareDay">احفظي إنجازي اليوم 🤍</button>
+   <p class="care-save-message" id="careSaveMessage" role="status">إنجازاتك محفوظة في حسابك، وترجع لك كل ما فتحتي مساحتك.</p>
+  </section>
+  <section class="care-section care-reminder">
+   <div class="care-reminder-icon">💗</div><h3>تذكّري هذا</h3>
+   <p>لا تنتظرين رمضان عشان تبدئين تحبين نفسك. ابدئي الآن، ولو بخطوة صغيرة. جسمك مو مشروع عقاب، وصحتك مو سباق، وجمالك مو رقم على الميزان. أنتِ تستحقين العناية في الأيام العادية قبل الأيام المميزة.</p>
+  </section>
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
  </div>
 <div class="self-library-page hidden" data-self-library-page="soul">
@@ -695,6 +738,35 @@ $('toggleFamilySections').addEventListener('click',()=>{const box=$('familyMoreS
 $('openSelfLibrary').addEventListener('click',()=>{$('selfLibraryWindow').classList.remove('hidden');document.body.style.overflow='hidden'});function closeSelfLibrary(){$('selfLibraryWindow').classList.add('hidden');document.body.style.overflow=''}$('closeSelfLibrary').addEventListener('click',closeSelfLibrary);$('selfLibraryWindow').addEventListener('click',e=>{if(e.target===$('selfLibraryWindow'))closeSelfLibrary()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('selfLibraryWindow').classList.contains('hidden'))closeSelfLibrary()});$('selfLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-self-library-open]'),back=e.target.closest('[data-self-library-back]');if(open){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.add('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.add('hidden');$('selfLibrary').querySelector('.self-library-note').classList.add('hidden');$('selfLibrary').querySelector('[data-self-library-page="'+open.dataset.selfLibraryOpen+'"]').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.remove('hidden');$('selfLibrary').querySelector('.self-library-note').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('openFamilyLibrary').addEventListener('click',()=>{$('familyLibraryWindow').classList.remove('hidden');document.body.style.overflow='hidden'});function closeFamilyLibrary(){$('familyLibraryWindow').classList.add('hidden');document.body.style.overflow=''}$('closeFamilyLibrary').addEventListener('click',closeFamilyLibrary);$('familyLibraryWindow').addEventListener('click',e=>{if(e.target===$('familyLibraryWindow'))closeFamilyLibrary()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('familyLibraryWindow').classList.contains('hidden'))closeFamilyLibrary()});
 $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-library-open]'),back=e.target.closest('[data-library-back]');if(open){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.add('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.add('hidden');$('familyLibrary').querySelector('.family-library-note').classList.add('hidden');$('familyLibrary').querySelector('[data-library-page="'+open.dataset.libraryOpen+'"]').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-note').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
+
+// Daily self-care journey: saved with the member's cloud-synced app state.
+(function initSelfCareJourney(){
+ const root=document.querySelector('[data-self-library-page="care"]');if(!root)return;
+ const tasks=['face','teeth','body','hair','water','food','move','sleep','soul'];
+ const weekPlans=[
+  ['أهتم ببشرتي بلطف','ثبتي روتينًا بسيطًا يناسب بشرتك، بدون شراء منتجات كثيرة.','🫧'],
+  ['أرتّب أكلي ومائي','ركزي على وجبات مشبعة ومتوازنة وماء موزع على اليوم.','🥗'],
+  ['أعطي جسمي حركة','اختاري حركة تحبينها وتناسب قدرتك، حتى لو دقائق قليلة.','🌿'],
+  ['أهتم بشعري وجسمي','خصصي وقتًا لعناية أسبوعية بسيطة واهتمي بالنظافة والترطيب.','🎀'],
+  ['أحمي نومي وراحتي','جربي تهدئة ما قبل النوم وتقليل ما يسرق راحتك.','🌙'],
+  ['أقوّي علاقتي بنفسي','لاحظي كلامك مع نفسك، وبدليه بكلام أحنّ وأصدق.','💗'],
+  ['أثبت على عادات صحية','كرري العادات الصغيرة بدل انتظار يوم مثالي.','✨'],
+  ['أجهّز نفسي لرمضان','خففي الفوضى، رتبي نومك وروتينك، وحددي ما يسند صحتك وروحك.','🌙']
+ ];
+ const localKey=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+ const weekKey=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
+ const state=()=>{all.selfCareJourney=all.selfCareJourney||{days:{},weeks:{}};all.selfCareJourney.days=all.selfCareJourney.days||{};all.selfCareJourney.weeks=all.selfCareJourney.weeks||{};return all.selfCareJourney};
+ const todayKey=localKey(),wk=weekKey(),day=()=>{const s=state().days[todayKey]||{};return s};
+ const plan=weekPlans[Math.floor(Date.parse(wk+'T00:00:00Z')/604800000)%weekPlans.length];
+ $('careWeekTitle').textContent=plan[0];$('careWeekDesc').textContent=plan[1];$('careWeekEmoji').textContent=plan[2];
+ const savedWeek=state().weeks[wk]||{};$('careWeekDone').checked=!!savedWeek.done;
+ function refresh(){const s=day(),done=s.tasks||[];root.querySelectorAll('[data-care-task]').forEach(x=>x.checked=done.includes(x.dataset.careTask));const n=done.length,p=Math.round(n/tasks.length*100);$('careProgressNumber').textContent=p.toLocaleString('ar-SA')+'٪';$('careProgressText').textContent=n.toLocaleString('ar-SA')+' من '+tasks.length.toLocaleString('ar-SA')+' عادات';$('careProgressBar').style.width=p+'%';$('careEncouragement').textContent=p===100?'يا سلام! يوم مليان اهتمام بنفسك… تستاهلين الفخر 🎉':p>=67?'قربتي تكمّلين! شوفي كم خطوة سويتي لنفسك 🤍':p>=34?'برافو، اهتمامك بنفسك بدأ يبان في اختياراتك 🌷':n?'كل علامة صح وعد صغير وفيتي فيه لنفسك ✨':'ابدئي بأبسط خطوة… ما نحتاج يومًا مثاليًا 🌱';$('careWhatDid').value=s.what||'';$('careNeed').value=s.need||'';$('careMood').value=s.mood||'';}
+ function save(){const s=day();s.tasks=[...root.querySelectorAll('[data-care-task]:checked')].map(x=>x.dataset.careTask);s.what=$('careWhatDid').value;s.need=$('careNeed').value;s.mood=$('careMood').value;state().days[todayKey]=s;saveAll();refresh();}
+ root.addEventListener('change',e=>{if(e.target.matches('[data-care-task]'))save();if(e.target.id==='careWeekDone'){state().weeks[wk]={done:e.target.checked};saveAll();$('careSaveMessage').textContent=e.target.checked?'حفظنا إنجاز الأسبوع! فخورة فيكِ 🌸':'عدّلنا تحدّي الأسبوع.';}});
+ $('saveCareDay').addEventListener('click',()=>{save();$('careSaveMessage').textContent='انحفظ يومك وإنجازاتك 🤍 ارجعي بكرة وكمّلي من حيث وصلتي.';});
+ refresh();
+})();
+
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
 
 // استقبال عدد الخطوات من اختصار الآيفون، حتى لو أرسل الرقم بفواصل أو نص إضافي
