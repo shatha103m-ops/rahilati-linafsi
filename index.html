@@ -507,7 +507,7 @@ $('openPetals').addEventListener('click',()=>{$('home').classList.add('show-door
 $('backToFlower').addEventListener('click',()=>{$('home').classList.remove('show-doors');$('flowerPage').style.display='block';$('doorsPage').style.display='none';$('homeDoors').style.display='none';window.scrollTo(0,0)});
 
 let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
-let self=all.dailySelf?.[today]||all.self||{},family=all.family||{};
+let self=all.dailySelf?.[today]||(Object.keys(all.dailySelf||{}).length===0?all.self:{})||{},family=all.family||{};
 const defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
 const defaultFamily=()=>({home:[['ترتيب سريع للمجلس',false],['ترتيب المطبخ',false],['غسيل أو طي الملابس',false],['تجهيز احتياجات الغد',false]],kids:[['متابعة الواجب أو القراءة',false],['وقت لعب مع العيال',false],['تجهيز الشنط والملابس',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:''});
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
@@ -679,12 +679,12 @@ prayerTimes();
   const hasCloud=profile&&profile.app_state&&typeof profile.app_state==='object'&&Object.keys(profile.app_state).length>0;
   if(hasCloud){
    all=profile.app_state;
-   self=Object.assign(defaultSelf(),all.dailySelf?.[today]||all.self||{});
+   self=Object.assign(defaultSelf(),all.dailySelf?.[today]||(Object.keys(all.dailySelf||{}).length===0?all.self:{})||{});
    family=Object.assign(defaultFamily(),all.family||{});
    challengeStart=all.challengeStart||today;
   }else if(!localStorage.getItem(legacyKey)){
    all=all||{};
-   self=Object.assign(defaultSelf(),all.dailySelf?.[today]||all.self||{});
+   self=Object.assign(defaultSelf(),all.dailySelf?.[today]||(Object.keys(all.dailySelf||{}).length===0?all.self:{})||{});
    family=Object.assign(defaultFamily(),all.family||{});
    // Start this member's 60-day challenge on their first successful login.
    challengeStart=today;
