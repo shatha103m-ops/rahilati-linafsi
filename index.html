@@ -316,7 +316,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <h2>أهلًا بكِ في رحلتك</h2>
   <p>مساحتك الخاصة… وكل وحدة لها حسابها وخصوصيتها</p>
   <div id="authNameWrap" class="field hidden"><label for="authName">اسمك</label><input id="authName" type="text" autocomplete="name" placeholder="اكتبي اسمك"></div>
-  <div id="authMotherWrap" class="field hidden"><label for="authMother">هل أنتِ أم؟</label><select id="authMother"><option value="">اختاري الإجابة</option><option value="yes">نعم، أنا أم</option><option value="no">لا، لست أمًا</option></select></div>
+  <div id="authMotherWrap" class="field hidden"><label for="authMother">أي وصف أقرب لحياتك حاليًا؟</label><select id="authMother"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option></select><small class="hint">بنرتّب لكِ المساحة والمحتوى بما يناسب حياتك 🤍</small></div>
   <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
   <div class="field"><label for="authPassword">كلمة المرور</label><div class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل"><button id="togglePassword" class="password-eye" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">👁</button></div></div>
   <button id="authSubmit" class="btn" type="button">دخول إلى مساحتي</button>
@@ -353,7 +353,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <button type="button" class="return-nav" id="backToFlower" style="margin:0 auto 15px;display:block">← رجوع إلى الزهرة</button>
 <div class="doors" id="homeDoors">
 <button class="door" data-open="self"><div class="symbol">🌷</div><b>باب لنفسي</b><span>صحتي، عبادتي، مشاعري، واهتمامي بنفسي</span><i class="enter">ادخلي مساحتك ←</i></button>
-<button class="door" data-open="family"><div class="symbol">🏡</div><b>دفء بيتي وصغاري</b><span>أطفالي، لحظاتنا الحلوة، وترتيب بيتنا</span><i class="enter">ادخلي ركننا الدافئ ←</i></button>
+<button class="door" data-open="family"><div class="symbol">🏡</div><b id="familyDoorTitle">بيتي وحياتي</b><span id="familyDoorSubtitle">بيتي، روتيني، وعلاقاتي الجميلة</span><i class="enter">ادخلي مساحتك ←</i></button>
 </div><div class="quote">«بعض الأيام تحتاج ترتيبًا… وبعضها يحتاج قلبًا يرفق بنفسه»</div>
 </div>
 </section>
@@ -489,8 +489,9 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </section>
 
 <section class="room" id="family">
-<div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">ركن الأم والبيت</span></div>
-<div class="roomhead"><h2>🤍 دفء بيتي وصغاري</h2><p>ركنكِ للأمومة الهادئة، وتربية بحب، وبيت يمشي على مهل… مو على الكمال.</p></div>
+<div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint" id="familyRoomKicker">مساحتك وحياتك</span></div>
+<div class="roomhead"><h2 id="familyRoomTitle">🤍 بيتي وحياتي</h2><p id="familyRoomIntro">مساحة ترتّبين فيها بيتك وتفاصيل يومك بالطريقة اللي تناسبك.</p></div>
+<section class="panel hidden" id="couplePanel"><h3>💗 أنا وزوجي</h3><p class="muted" id="coupleIntro">مساحة صغيرة للاهتمام بعلاقتكما وتفاصيلكما الجميلة.</p><div class="field"><label>شيء جميل أود أن نفعله معًا</label><textarea id="coupleNotes" placeholder="موعد بسيط، حديث هادئ، مشوار، أو وقت خاص لنا…"></textarea></div></section>
 <button type="button" class="panel worship-door family-library-door" id="openFamilyLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي الوردية</b><small>نصائح لبيتي وأطفالي ولي أنا أيضًا</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
 <div class="wellbeing-overlay hidden" id="familyLibraryWindow" role="dialog" aria-modal="true" aria-label="مكتبتي الوردية">
  <div class="wellbeing-window family-library-window">
@@ -539,10 +540,10 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </div>
 <button type="button" class="panel worship-door family-more-toggle" id="toggleFamilySections" aria-expanded="false" style="width:100%;margin:14px 0"><span class="worship-icon">🏡</span><span><b>أبواب بيتي وعيالي</b><small>افتحيها للمهام والوجبات والملاحظات وتنظيم يومكم</small></span><span class="worship-arrow" id="familyMoreArrow">افتحي الأبواب ←</span></button>
 <div id="familyMoreSections" class="hidden">
-<div class="stats"><div class="stat"><small>مهام البيت</small><b id="homeDone">0 / 0</b></div><div class="stat"><small>مهام العيال</small><b id="kidsDone">0 / 0</b></div></div>
+<div class="stats"><div class="stat"><small>مهام البيت</small><b id="homeDone">0 / 0</b></div><div class="stat" id="kidsStat"><small>مهام العيال</small><b id="kidsDone">0 / 0</b></div></div>
 <div class="grid"><div>
 <section class="panel"><h3>🧹 مهام بيتي</h3><div id="homeTasks"></div><div class="field"><label>أضيفي مهمة للبيت</label><div class="row"><input id="newHome" placeholder="مثال: ترتيب المطبخ"><button class="btn" id="addHome">إضافة</button></div></div></section>
-<section class="panel"><h3>🎒 عيالي ويومهم</h3><div id="kidsTasks"></div><div class="field"><label>أضيفي مهمة أو نشاطًا للعيال</label><div class="row"><input id="newKid" placeholder="مثال: قراءة قصة"><button class="btn" id="addKid">إضافة</button></div></div></section>
+<section class="panel" id="kidsPanel"><h3>🎒 عيالي ويومهم</h3><div id="kidsTasks"></div><div class="field"><label>أضيفي مهمة أو نشاطًا للعيال</label><div class="row"><input id="newKid" placeholder="مثال: قراءة قصة"><button class="btn" id="addKid">إضافة</button></div></div></section>
 <section class="panel"><h3>🍽️ وجبات العائلة</h3><div class="field"><label>الفطور</label><input id="bf" placeholder="وش نفطر؟"></div><div class="field"><label>الغداء</label><input id="lunch" placeholder="وش نتغدى؟"></div><div class="field"><label>العشاء</label><input id="dinner" placeholder="وش نتعشى؟"></div><div class="field"><label>ملاحظات أو تجهيز مسبق</label><textarea id="mealNotes" placeholder="أشياء أحتاج أجهزها…"></textarea></div></section>
 </div><div>
 
@@ -565,7 +566,7 @@ let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
 let self=all.dailySelf?.[today]||(Object.keys(all.dailySelf||{}).length===0?all.self:{})||{},family=all.family||{};
 const defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
 const defaultHomeTasks=[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false],['إخراج النفايات',false]];
-const defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:[['متابعة الواجب أو القراءة',false],['وقت لعب مع العيال',false],['تجهيز الشنط والملابس',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:''});
+const defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:[['متابعة الواجب أو القراءة',false],['وقت لعب مع العيال',false],['تجهيز الشنط والملابس',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
 const oldHomeDefaults=['ترتيب سريع للمجلس','ترتيب المطبخ','غسيل أو طي الملابس','تجهيز احتياجات الغد'];
@@ -574,7 +575,7 @@ if(Array.isArray(family.home)&&oldHomeDefaults.every((name,i)=>family.home[i]?.[
  family.home=defaultHomeTasks.map(([name])=>[name,false]).concat(previous);
 }
 function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
-function enter(id){if(id==='family'&&window.isMotherMember===false){alert('هذه المساحة مخصصة للأمهات 🤍');return}$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
+function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
 
@@ -681,7 +682,7 @@ $('score').textContent=selfScore()+'%';$('ss').textContent=Number(self.steps).to
 
 function drawChecks(id,arr,group){$(id).innerHTML=arr.map((v,i)=>'<label class="listitem"><input type="checkbox" data-group="'+group+'" data-index="'+i+'" '+(v[1]?'checked':'')+'><span>'+esc(v[0])+'</span><button type="button" class="back" data-del="'+group+'" data-index="'+i+'" aria-label="حذف">×</button></label>').join('')||'<div class="empty">ما فيه مهام مضافة حتى الآن.</div>'}
 function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('kidsTasks',family.kids,'kids');$('homeDone').textContent=family.home.filter(x=>x[1]).length+' / '+family.home.length;$('kidsDone').textContent=family.kids.filter(x=>x[1]).length+' / '+family.kids.length;
-['bf','lunch','dinner','mealNotes','familyNotes'].forEach(k=>{$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}});
+['bf','lunch','dinner','mealNotes','familyNotes','coupleNotes'].forEach(k=>{if($(k)){$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}}});
 }
 function addItem(input,group){let v=$(input).value.trim();if(!v)return;family[group].push([v,false]);$(input).value='';saveAll();renderFamily()}
 $('addHome').onclick=()=>addItem('newHome','home');$('addKid').onclick=()=>addItem('newKid','kids');
@@ -746,7 +747,27 @@ prayerTimes();
  document.getElementById('openOwnerAdmin').addEventListener('click',()=>{document.getElementById('ownerAdminPanel').classList.remove('hidden');loadOwnerMembers();document.getElementById('ownerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'})});
  document.getElementById('refreshOwnerAdmin').addEventListener('click',loadOwnerMembers);
  document.getElementById('closeOwnerAdmin').addEventListener('click',()=>document.getElementById('ownerAdminPanel').classList.add('hidden'));
- function applyMembership(user){window.isMotherMember=user?.user_metadata?.is_mother!==false;document.querySelector('[data-open="family"]').style.display=window.isMotherMember?'':'none';}
+ function applyMembership(user){
+  const meta=user?.user_metadata||{};
+  const path=meta.life_path||(meta.is_mother===false?'single':'married_mother');
+  const isMother=path==='married_mother';
+  const isMarried=path==='married_mother'||path==='married_no_kids';
+  window.memberLifePath=path;
+  window.isMotherMember=isMother;
+  document.querySelector('[data-open="family"]').style.display='';
+  $('familyDoorTitle').textContent=isMother?'حياتي مع أطفالي':'حياتي الخاصة';
+  $('familyDoorSubtitle').textContent=isMother?'بيتي، زوجي، أطفالي، ووقتي لنفسي':(path==='married_no_kids'?'زوجي، بيتي، روتيني، ووقتي لنفسي':'مساحتي، بيتي، روتيني، واهتمامي بنفسي');
+  $('familyRoomKicker').textContent=isMother?'حياتك مع أطفالك':'حياتك الخاصة';
+  $('familyRoomTitle').textContent=isMother?'🤍 حياتي مع أطفالي':'🤍 حياتي الخاصة';
+  $('familyRoomIntro').textContent=isMother?'بيتك وزوجك وأطفالك ووقتك لنفسك… تفاصيل تستحق ترتيبًا ورفقًا.':(path==='married_no_kids'?'بيتك وزوجك وروتينك واهتمامك بنفسك… حياة متوازنة تشبهك.':'مساحتك وبيتك وروتينك ومسؤولياتك… رتّبي يومك بالطريقة التي تناسبك.');
+  $('couplePanel').classList.toggle('hidden',!isMarried);
+  $('kidsPanel').classList.toggle('hidden',!isMother);
+  $('kidsStat').classList.toggle('hidden',!isMother);
+  const kidsLibrary=document.querySelector('[data-library-open="kids"]');
+  if(kidsLibrary)kidsLibrary.classList.toggle('hidden',!isMother);
+  const kidsPage=document.querySelector('[data-library-page="kids"]');
+  if(kidsPage)kidsPage.classList.toggle('hidden',!isMother);
+}
  async function activateUser(user){
   if(!user)return;
   applyMembership(user);
@@ -826,15 +847,15 @@ prayerTimes();
   const email=document.getElementById('authEmail').value.trim().toLowerCase();
   const password=document.getElementById('authPassword').value;
   const name=document.getElementById('authName').value.trim();
-  const motherChoice=document.getElementById('authMother').value;
+  const lifePath=document.getElementById('authMother').value;
   if(!email||!password){setMsg('اكتبي البريد الإلكتروني وكلمة المرور أولًا.');return}
   if(authMode==='signup'&&password.length<8){setMsg('كلمة المرور لازم تكون ٨ أحرف على الأقل.');return}
-  if(authMode==='signup'&&!motherChoice){setMsg('اختاري هل أنتِ أم أم لا قبل إنشاء الحساب.');return}
+  if(authMode==='signup'&&!lifePath){setMsg('اختاري المسار الأقرب لحياتك قبل إنشاء الحساب.');return}
   const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='لحظة…';setMsg('');
   try{
    if(authMode==='signup'){
     localStorage.setItem('rahilati_pending_welcome_email',email);
-    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0],is_mother:motherChoice==='yes'},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
+    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0],life_path:lifePath,is_mother:lifePath==='married_mother'},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
     if(error)throw error;
     if(data.session&&data.user){await activateUser(data.user)}
     else{setMsg('أنشأنا طلب حسابك. افتحي رسالة التأكيد في بريدك الإلكتروني، ثم ارجعي وسجّلي الدخول.')}
@@ -854,7 +875,7 @@ prayerTimes();
  });
  document.getElementById('logoutBtn').addEventListener('click',async()=>{
   await client.auth.signOut();
-  loadedUserId=null;window.authUser=null;window.isMotherMember=true;document.querySelector('[data-open="family"]').style.display='';document.getElementById('ownerAdminBar').classList.add('hidden');document.getElementById('ownerAdminPanel').classList.add('hidden');
+  loadedUserId=null;window.authUser=null;window.isMotherMember=true;window.memberLifePath='married_mother';document.querySelector('[data-open="family"]').style.display='';document.getElementById('ownerAdminBar').classList.add('hidden');document.getElementById('ownerAdminPanel').classList.add('hidden');
   localStorage.removeItem(storeKey);
   all={challengeStart:today,dailySelf:{}};
   self=defaultSelf();family=defaultFamily();challengeStart=today;
