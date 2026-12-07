@@ -290,6 +290,15 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @media(max-width:650px){.owner-admin-bar{padding:0 4px}.owner-admin-panel{margin:12px 2px;padding:14px}}
  .password-wrap{position:relative}.password-wrap input{padding-left:52px}.password-eye{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:11px;background:#fff0f6;color:#a65f85;font-size:19px;display:grid;place-items:center}.password-eye:focus-visible{outline:2px solid #d47fa5;outline-offset:2px}
 #memberWelcome:not(.hidden){display:grid!important}
+
+/* Gentle menstrual cycle tracker */
+.menstrual-window{text-align:right}
+.menstrual-window h2,.menstrual-window>.worship-heading,.menstrual-window>.worship-subtitle{text-align:center}
+.menstrual-window .panel{background:#fff;margin:13px 0}
+.menstrual-result{margin-top:12px;padding:14px;border-radius:15px;background:linear-gradient(135deg,#fff0f6,#fff9fb);border:1px solid #f2d8e5;color:#8d6079;font-size:13px;line-height:1.9}
+.menstrual-advice{padding:14px;border-radius:15px;background:#fff5f8;border:1px solid #f3dce7;color:#805c72;font-size:13px;line-height:2}
+.menstrual-window ul{padding-right:21px;margin:8px 0}.menstrual-window li{margin:7px 0}
+.menstrual-window select{width:100%;padding:11px;border:1px solid #f0dce6;border-radius:12px;background:#fff;color:#624657;font:inherit;font-size:15px}
 </style></head>
 <body>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
@@ -352,7 +361,32 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="self">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">مساحتك الخاصة</span></div>
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
+<button type="button" class="panel worship-door self-library-door" id="openMenstrual"><span class="worship-icon">🌸</span><span><b>أيامي بلطف</b><small>متابعة دورتي ورفق بجسمي وطاقتي وعبادتي</small></span><span class="worship-arrow">افتحي مساحتي ←</span></button>
 <button type="button" class="panel worship-door self-library-door" id="openSelfLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي لنفسي</b><small>نصائح وأفكار لروحي، عنايتي، وأهدافي</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
+<div class="wellbeing-overlay hidden" id="menstrualWindow" role="dialog" aria-modal="true" aria-labelledby="menstrualTitle">
+ <div class="wellbeing-window menstrual-window">
+  <button type="button" class="worship-close" id="closeMenstrual" aria-label="إغلاق">×</button>
+  <div class="worship-heading">🌸</div><h2 id="menstrualTitle">أيامي بلطف</h2>
+  <p class="worship-subtitle">جسمك يمرّ بتغيّرات… خذي أيامك برفق، ولا تطالبي نفسك فوق طاقتها 🤍</p>
+  <section class="panel"><h3>🗓️ متابعة دورتك</h3>
+   <div class="field"><label for="periodStart">أول يوم من آخر دورة</label><input id="periodStart" type="date"></div>
+   <div class="row"><div class="field"><label for="cycleLength">طول دورتك المعتاد (يوم)</label><input id="cycleLength" type="number" min="21" max="45" inputmode="numeric" value="28"></div><div class="field"><label for="periodLength">مدة الحيض المعتادة (يوم)</label><input id="periodLength" type="number" min="1" max="10" inputmode="numeric" value="5"></div></div>
+   <button type="button" class="btn" id="saveCycle" style="width:100%">حفظ بيانات دورتي 🤍</button>
+   <div class="menstrual-result" id="cycleResult" aria-live="polite">أدخلي تاريخ بداية آخر دورة لنحسب لك الموعد المتوقع بلطف.</div>
+   <p class="hint">الحساب تقديري للمساعدة في المتابعة، وقد يتغير موعد الدورة من شهر لآخر، ولا يُستخدم كوسيلة لمنع الحمل أو لتشخيص مشكلة صحية.</p>
+  </section>
+  <section class="panel"><h3>🩷 كيف طاقتك اليوم؟</h3>
+   <div class="field"><label for="periodEnergy">اختاري الأقرب لشعورك</label><select id="periodEnergy"><option value="zero">طاقتي صفر… أبي أرتاح</option><option value="low">طاقتي منخفضة</option><option value="okay">أقدر أسوي أشياء بسيطة</option></select></div>
+   <div class="menstrual-advice" id="periodAdvice" aria-live="polite"></div>
+  </section>
+  <section class="panel"><h3>🕌 عبادتي في أيام الحيض</h3>
+   <p>في أيام الحيض تتوقف الصلاة والصيام، وهذا حكم شرعي وليس تقصيرًا منك. لا تقضين الصلوات بعد الطهر، وتقضين صيام رمضان الواجب.</p>
+   <ul><li>تقدرين تكثرين من الذكر والاستغفار والدعاء والصلاة على النبي ﷺ.</li><li>تقدرين تستمعين للقرآن. أما قراءة القرآن أثناء الحيض ففيها خلاف فقهي؛ اتبعي فتوى الجهة أو العالِم الموثوق الذي تأخذين عنه.</li><li>إذا انقطع الحيض وتحققتِ من الطهر، اغتسلي وارجعي لعباداتك المعتادة.</li></ul>
+  </section>
+  <p class="worship-footer">مو لازم تثبتين قوتك بالتعب… الراحة والعناية بنفسك جزء من الرفق بها 🌷</p>
+  <button type="button" class="return-nav overlay-return" data-close-overlay="menstrualWindow">← رجوع إلى باب لنفسي</button>
+ </div>
+</div>
 <div class="wellbeing-overlay hidden" id="selfLibraryWindow" role="dialog" aria-modal="true" aria-label="مكتبتي لنفسي">
  <div class="wellbeing-window self-library-window">
   <button type="button" class="worship-close" id="closeSelfLibrary" aria-label="إغلاق">×</button>
@@ -523,6 +557,20 @@ function enter(id){if(id==='family'&&window.isMotherMember===false){alert('هذ�
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
 
+
+// Menstrual cycle tracker: stored with the member's cloud-synced app state
+const menstrualDefaults={lastStart:'',cycleLength:28,periodLength:5,energy:'zero'};
+function menstrualDateAdd(date,days){const p=date.split('-').map(Number);const d=new Date(Date.UTC(p[0],p[1]-1,p[2]+days));return d.toISOString().slice(0,10)}
+function menstrualDateLabel(value){if(!value)return '';const p=value.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2])).toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
+function renderMenstrual(){const c=Object.assign({},menstrualDefaults,all.menstrualCycle||{});$('periodStart').value=c.lastStart;$('cycleLength').value=c.cycleLength;$('periodLength').value=c.periodLength;$('periodEnergy').value=c.energy||'zero';updateMenstrualResult();updatePeriodAdvice()}
+function updateMenstrualResult(){const c=Object.assign({},menstrualDefaults,all.menstrualCycle||{});const start=$('periodStart').value||c.lastStart;const cycle=Math.min(45,Math.max(21,Number($('cycleLength').value)||28));const length=Math.min(10,Math.max(1,Number($('periodLength').value)||5));if(!start){$('cycleResult').textContent='أدخلي تاريخ بداية آخر دورة لنحسب لك الموعد المتوقع بلطف.';return}const todayDate=new Date();const todayKey=new Date(todayDate.getTime()-todayDate.getTimezoneOffset()*60000).toISOString().slice(0,10);const delta=Math.floor((Date.parse(todayKey+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000);if(delta<0){$('cycleResult').textContent='التاريخ المدخل في المستقبل. تأكدي من أول يوم لآخر دورة.';return}const next=menstrualDateAdd(start,(Math.floor(delta/cycle)+1)*cycle);const days=Math.ceil((Date.parse(next+'T00:00:00Z')-Date.parse(todayKey+'T00:00:00Z'))/86400000);const day=(delta%cycle)+1;let when=days===0?'الموعد المتوقع اليوم':days===1?'الموعد المتوقع بكرة':'المتبقي تقريبًا '+days+' يوم';$('cycleResult').innerHTML='<b>اليوم من دورتك:</b> '+day+'<br><b>موعد الدورة القادمة المتوقع:</b> '+menstrualDateLabel(next)+'<br><b>'+when+'</b><br><span>هذا تقدير مبني على متوسط طول دورتك، وليس موعدًا مؤكدًا.</span>'}
+function updatePeriodAdvice(){const v=$('periodEnergy').value;const advice={zero:'اليوم نخفف التوقعات عنك 🤍 اختاري الراحة قدر الإمكان، اشربي الماء، تناولي وجبة مشبعة، وجربي كمادة دافئة على البطن. اتركي التمارين والمهام غير الضرورية، واطلبي المساعدة إذا احتجتِ. الذكر والدعاء والاستماع للقرآن أبواب عبادة متاحة لك.',low:'خذيها بالتدريج 🌷 رتبي الضروري فقط، تناولي وجبات منتظمة، اشربي السوائل، وخذي استراحة قصيرة. إذا ناسبتك مشية هادئة أو تمدد خفيف فلا بأس، وتوقفي إذا زاد الألم أو التعب.',okay:'طاقتك تسمح بخطوات بسيطة 🌸 اختاري مهمة أو مهمتين فقط، وحافظي على الأكل والماء والراحة. مو لازم تعوضين الأيام اللي فاتت أو تضغطين على نفسك.'};$('periodAdvice').textContent=advice[v]||advice.zero}
+$('openMenstrual').addEventListener('click',()=>{renderMenstrual();$('menstrualWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
+function closeMenstrual(){$('menstrualWindow').classList.add('hidden');document.body.style.overflow=''}
+$('closeMenstrual').addEventListener('click',closeMenstrual);$('menstrualWindow').addEventListener('click',e=>{if(e.target===$('menstrualWindow'))closeMenstrual()});
+$('periodEnergy').addEventListener('change',()=>{all.menstrualCycle=Object.assign({},menstrualDefaults,all.menstrualCycle||{},{energy:$('periodEnergy').value});saveAll();updatePeriodAdvice()});
+['periodStart','cycleLength','periodLength'].forEach(id=>$(id).addEventListener('change',updateMenstrualResult));
+$('saveCycle').addEventListener('click',()=>{const start=$('periodStart').value,cycle=Number($('cycleLength').value),length=Number($('periodLength').value);if(!start){$('cycleResult').textContent='اختاري أول يوم من آخر دورة أولًا.';return}if(cycle<21||cycle>45||length<1||length>10){$('cycleResult').textContent='راجعي الأرقام: طول الدورة المعتاد من 21 إلى 45 يومًا، ومدة الحيض من يوم إلى 10 أيام.';return}all.menstrualCycle={lastStart:start,cycleLength:cycle,periodLength:length,energy:$('periodEnergy').value};saveAll();updateMenstrualResult();$('cycleResult').innerHTML+=' <br><b>انحفظت بياناتك 🤍</b>'});
 $('openSelfCare').addEventListener('click',()=>{$('selfCareWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
 function closeSelfCare(){$('selfCareWindow').classList.add('hidden');document.body.style.overflow=''}
 $('closeSelfCare').addEventListener('click',closeSelfCare);
