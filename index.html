@@ -625,11 +625,14 @@ const defaultHomeTasks=[['ترتيب البيت',false],['تنظيف الحما�
 const defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:[['متابعة الواجب أو القراءة',false],['وقت لعب مع العيال',false],['تجهيز الشنط والملابس',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
-const oldHomeDefaults=['ترتيب سريع للمجلس','ترتيب المطبخ','غسيل أو طي الملابس','تجهيز احتياجات الغد'];
-if(Array.isArray(family.home)&&oldHomeDefaults.every((name,i)=>family.home[i]?.[0]===name)){
- const previous=family.home.slice(oldHomeDefaults.length);
- family.home=defaultHomeTasks.map(([name])=>[name,false]).concat(previous);
-}
+// حدّثي قائمة مهام البيت للحسابات الموجودة دون حذف مهام العضوة أو حالاتها.
+const savedHome=Array.isArray(family.home)?family.home:[];
+const standardNames=defaultHomeTasks.map(x=>x[0]);
+const savedByName=new Map(savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[x[0].trim(),x]));
+const oldBuiltInNames=['ترتيب سريع للمجلس','ترتيب المطبخ','غسيل أو طي الملابس','تجهيز احتياجات الغد'];
+const standardHome=defaultHomeTasks.map(([name])=>[name,!!savedByName.get(name)?.[1]]);
+const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!standardNames.includes(x[0].trim())&&!oldBuiltInNames.includes(x[0].trim()));
+family.home=standardHome.concat(customHome);
 function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
