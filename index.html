@@ -493,6 +493,51 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 #singleGamePanel button:hover{filter:brightness(1.02)}
 @media(max-width:540px){.room.single-game-member #singleGamePanel{padding:8px 7px 25px}#singleGamePanel .adventure-world{padding:11px;border-radius:20px}#singleGamePanel .adventure-world-map{gap:7px}#singleGamePanel .adventure-location{padding:10px 5px}#singleGamePanel .adventure-location b{font-size:12px}#singleGamePanel .adventure-location small{font-size:9px}#singleGamePanel .single-avatar-stage{transform:translateX(-50%) scale(1.17)}}
 
+
+/* Premium boutique polish: richer layered scene, framing and tactile game surfaces */
+#singleGamePanel{font-family:inherit;color:#70485e}
+#singleGamePanel .adventure-world{background:radial-gradient(ellipse at 50% 12%,#fff 0,#fff8fb 34%,transparent 65%),linear-gradient(145deg,#fff8fb 0%,#f8e4ee 48%,#f4dce8 100%);border:1px solid #e7bfd0;box-shadow:0 20px 55px #8c49651c,inset 0 0 0 5px #fff9,inset 0 0 0 7px #f0d3df}
+#singleGamePanel .adventure-topline{padding:5px 3px 12px;border-bottom:1px solid #f0d9e3}
+#singleGamePanel .adventure-wallet{padding:9px 17px;background:linear-gradient(180deg,#fffdf5,#f8e5b8);border:1px solid #d8b66c;box-shadow:0 3px 0 #d8b66c,0 7px 14px #b48b4a20;font-size:15px}
+#singleGamePanel .adventure-title{padding:17px 0 18px}
+#singleGamePanel .adventure-title>span{display:inline-block;padding:5px 15px;border:1px solid #ebcfda;border-radius:30px;background:#fff9;color:#a66e88;letter-spacing:2px}
+#singleGamePanel .adventure-title h2{font-size:clamp(32px,7vw,49px);letter-spacing:.2px;color:#8d4567;text-shadow:0 2px #fff,0 5px 15px #d7a5bb55}
+#singleGamePanel .adventure-title p{font-size:14px;color:#987186}
+#singleGamePanel .adventure-scene{height:clamp(350px,58vw,520px);border:7px solid #fff;border-radius:27px;background:linear-gradient(180deg,#f9dce9 0%,#fff0e7 57%,#d3dfc2 58%,#91b987 100%);box-shadow:0 12px 30px #84536b26,inset 0 0 0 1px #e6c3d2}
+#singleGamePanel .adventure-scene:before{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(110deg,#fff7 0%,transparent 28%,transparent 72%,#fff5 100%),linear-gradient(0deg,#704a5420,transparent 30%);box-shadow:inset 0 0 45px #fff8}
+#singleGamePanel .adventure-scene:after{content:'✦  ✧             ✧  ✦';position:absolute;z-index:2;top:17%;left:7%;right:7%;text-align:space-between;color:#fff9d9;font-size:22px;letter-spacing:24px;text-shadow:0 2px 8px #fff}
+#singleGamePanel .garden-art{filter:saturate(1.12) contrast(1.03)}
+#singleGamePanel .single-avatar-stage{z-index:3;transform:translateX(-50%) scale(1.55);filter:drop-shadow(0 12px 9px #5c354c55)}
+#singleGamePanel .avatar-art{overflow:visible;filter:drop-shadow(0 2px 1px #fff5)}
+#singleGamePanel .adventure-speech{z-index:4;top:17px;border:1px solid #e6bfd0;background:linear-gradient(180deg,#fff,#fff5f9);box-shadow:0 8px 20px #8d4d682b;color:#8e4c6a;font-size:14px;padding:11px 19px}
+#singleGamePanel .adventure-level-card{position:relative;overflow:hidden;margin:18px 0;padding:17px 18px;background:linear-gradient(115deg,#fff 0%,#fff5f8 58%,#fff9e9 100%);border:1px solid #e8c9d7;box-shadow:0 8px 22px #995a7417,inset 0 0 0 3px #fff}
+#singleGamePanel .adventure-level-card:after{content:'✧';position:absolute;right:12px;bottom:-18px;font-size:76px;color:#e9c9d8;opacity:.28;pointer-events:none}
+#singleGamePanel .adventure-level-line{font-size:15px;position:relative;z-index:1}
+#singleGamePanel .single-game-progress{height:15px;background:linear-gradient(180deg,#f4e6ec,#ead3df);border:1px solid #e7cfda;box-shadow:inset 0 2px 4px #9b63731c}
+#singleGamePanel .single-game-progress i{background:linear-gradient(90deg,#f4c1d5,#d98caf,#bd7397);box-shadow:0 0 12px #d58eae88}
+#singleGamePanel .adventure-world-map{gap:12px;margin:19px 0}
+#singleGamePanel .adventure-location{position:relative;overflow:hidden;min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff 0%,#fff4f8 62%,#f8e4ec 100%);border:1px solid #e7c2d2;box-shadow:0 6px 0 #dfbdcd,0 12px 20px #a25c7518,inset 0 0 0 3px #fff; border-radius:20px}
+#singleGamePanel .adventure-location:before{content:'';position:absolute;inset:7px;border:1px solid #f0dce5;border-radius:14px;pointer-events:none}
+#singleGamePanel .adventure-location>span{font-size:34px;filter:drop-shadow(0 3px 3px #8e566b22);margin-bottom:7px}
+#singleGamePanel .adventure-location b{font-size:15px;color:#824762}
+#singleGamePanel .adventure-location small{font-size:11px;color:#9b788a}
+#singleGamePanel .adventure-location i{margin-top:5px;color:#b06f8c}
+#singleGamePanel .single-missions-view,#singleGamePanel .single-awards-view{background:linear-gradient(145deg,#fff,#fff6fa);border:1px solid #e8cbd8;box-shadow:0 14px 35px #9b5b7618,inset 0 0 0 4px #fff}
+#singleGamePanel .single-game-section{box-shadow:0 5px 16px #a15c7410}
+#singleGamePanel .single-store-overlay{backdrop-filter:blur(8px);background:#54334488}
+#singleGamePanel .single-store-window{border:1px solid #e4bfd0;background:linear-gradient(145deg,#fff,#fff4f8);box-shadow:0 25px 80px #3b203055,inset 0 0 0 5px #fff}
+#singleGamePanel .single-store-item{overflow:hidden;box-shadow:0 7px 18px #a25c7518!important}
+#singleGamePanel .single-store-item-icon{min-height:110px;background:radial-gradient(circle at 50% 30%,#fff 0,#fff1f6 55%,#f3d9e5 100%)!important}
+#singleGamePanel .adventure-footer{padding:13px 10px;border-top:1px solid #edd7e1;color:#986f83}
+@media(max-width:540px){
+ #singleGamePanel .adventure-scene{height:390px}
+ #singleGamePanel .single-avatar-stage{transform:translateX(-50%) scale(1.34)}
+ #singleGamePanel .adventure-world-map{grid-template-columns:1fr;gap:9px}
+ #singleGamePanel .adventure-location{min-height:105px;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:8px;text-align:right;padding:12px 15px}
+ #singleGamePanel .adventure-location>span{grid-row:1/3;font-size:34px;margin:0}
+ #singleGamePanel .adventure-location b,#singleGamePanel .adventure-location small,#singleGamePanel .adventure-location i{justify-self:start}
+}
+
 /* Gentle neglected state: the princess looks a little tired until she is cared for */
 #singleGamePanel .single-avatar-stage.avatar-neglected .avatar-art{filter:saturate(.48) brightness(.94)}
 #singleGamePanel .single-avatar-stage.avatar-neglected:after{content:'تحتاج عنايتك';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8;border:1px solid #d7b6c4;border-radius:20px;padding:3px 10px;color:#8e6d7d;font-size:9px;font-weight:700}
@@ -587,7 +632,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <div class="single-game hidden" id="singleGamePanel">
  <div class="adventure-world">
   <div class="adventure-topline"><span>✦ عالمك الصغير</span><span class="adventure-wallet">🪙 <b id="singleStoreCoins">٠</b></span></div>
-  <div class="adventure-title"><span>رحلتك تبدأ من هنا</span><h2>حديقة أحلامي</h2><p>كل خطوة حلوة تسوينها تفتح لك شيئًا جديدًا 🌷</p></div>
+  <div class="adventure-title"><span>رحلتك تبدأ من هنا</span><h2>بوتيك أحلامي</h2><p>كل خطوة حلوة تسوينها تفتح لك شيئًا جديدًا 🌷</p></div>
   <div class="adventure-scene">
    <svg class="garden-art" viewBox="0 0 700 300" aria-hidden="true"><defs><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#cceaf2"/><stop offset="1" stop-color="#f8e7ee"/></linearGradient></defs><rect width="700" height="300" fill="url(#gs)"/><circle cx="570" cy="55" r="27" fill="#fff0c8"/><path d="M0 190Q120 130 250 190T500 170T700 190V300H0Z" fill="#b8d9b7"/><path d="M0 230Q170 180 330 225T700 220V300H0Z" fill="#85b98e"/><g transform="translate(480 68)"><path d="M0 75 82 5l90 70v130H0Z" fill="#fff8f0" stroke="#d6a2b7" stroke-width="4"/><path d="M-10 78 82-4l100 82" fill="none" stroke="#bb819e" stroke-width="13"/><path d="M67 205v-65q0-25 24-25t24 25v65" fill="#b77e98"/><rect x="17" y="99" width="34" height="39" rx="4" fill="#b9dbe4" stroke="#fff" stroke-width="4"/><rect x="133" y="99" width="27" height="39" rx="4" fill="#b9dbe4" stroke="#fff" stroke-width="4"/></g><path d="M260 300q70-85 95-100 25 15 95 100" fill="#f1d9d4"/><g fill="#e9a6c3"><circle cx="45" cy="215" r="8"/><circle cx="60" cy="199" r="8"/><circle cx="75" cy="215" r="8"/><circle cx="60" cy="231" r="8"/></g><circle cx="60" cy="215" r="5" fill="#f4d46f"/><g fill="#fff" opacity=".8"><path d="m200 50 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="m390 95 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g></svg>
    <div class="single-avatar-stage" id="singleAvatarStage" aria-label="شخصيتك المرسومة">
