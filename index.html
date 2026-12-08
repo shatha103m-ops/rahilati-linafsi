@@ -994,6 +994,19 @@ prayerTimes();
   if($('homeLifePath'))$('homeLifePath').value=path;
   if($('homeLifePathPanel'))$('homeLifePathPanel').classList.toggle('hidden',!user);
  }
+ function migrateFamilyTasks(){
+  const homeDefaults=['ترتيب البيت','تنظيف الحمام','تنظيف المطبخ','غسل الملابس','نشر وطي الملابس','طبخ وتجهيز الوجبات','ترتيب غرف النوم','كنس ومسح الأرضيات','ترتيب الصالة والمجلس'];
+  const oldHome=['ترتيب سريع للمجلس','ترتيب المطبخ','غسيل أو طي الملابس','تجهيز احتياجات الغد','إخراج النفايات'];
+  const savedHome=Array.isArray(family.home)?family.home:[];
+  const homeByName=new Map(savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[x[0].trim(),x]));
+  const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!homeDefaults.includes(x[0].trim())&&!oldHome.includes(x[0].trim()));
+  family.home=homeDefaults.map(name=>[name,!!homeByName.get(name)?.[1]]).concat(customHome);
+  const kidsDefaults=['تحفيظهم آية من القرآن','تعليمهم معلومة مفيدة','تعليم الصغير حرفًا أو رقمًا جديدًا','مذاكرة الدروس ومتابعة الواجبات','تحميمهم وتلبيسهم','تجهيز وجباتهم','الاهتمام بنظافتهم وأسنانهم','وقت لعب وحديث معهم','تعليمهم سلوكًا جميلًا','تجهيز ملابس واحتياجات الغد'];
+  const oldKids=['متابعة الواجب أو القراءة','وقت لعب مع العيال','تجهيز الشنط والملابس'];
+  const savedKids=Array.isArray(family.kids)?family.kids:[];
+  const customKids=savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!kidsDefaults.includes(x[0].trim())&&!oldKids.includes(x[0].trim()));
+  family.kids=kidsDefaults.map(name=>[name,false]).concat(customKids);
+ }
  async function activateUser(user){
   if(!user)return;
   applyMembership(user);
@@ -1022,7 +1035,7 @@ prayerTimes();
    family=defaultFamily();
    challengeStart=today;
   }
-  all.dailySelf=all.dailySelf||{};
+  // ترحيل القوائم القديمة بعد استرجاع بيانات العضوة من السحابة.\n  migrateFamilyTasks();\n  all.dailySelf=all.dailySelf||{};
   all.self=self;
   all.family=family;
   all.challengeStart=challengeStart;
