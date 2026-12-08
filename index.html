@@ -696,6 +696,13 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @media(prefers-reduced-motion:reduce){.castle-door,.castle-enter{transition:none!important}}
 
 
+/* Slow cinematic transition from the palace gate to the four princess guides */
+.castle-gate-screen{transition:opacity .65s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.castle-gate-screen.castle-leaving{opacity:0;transform:scale(1.07)}
+.princess-select-screen.castle-arriving{animation:princessGuidesArrive 1.15s cubic-bezier(.2,.75,.25,1) both}
+@keyframes princessGuidesArrive{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.castle-gate-screen,.princess-select-screen.castle-arriving{transition:none;animation:none}}
+
 /* Sealed princess doors: tap once to reveal, tap again to choose */
 .princess-choice{position:relative;overflow:hidden;cursor:pointer}
 .princess-choice-photo{position:relative;overflow:hidden;background-color:#d9b5ca;isolation:isolate}
@@ -2110,8 +2117,20 @@ prayerTimes();
   $('castleDailyQuote').textContent=chosen.advice;
   lobby.scrollIntoView({behavior:'smooth',block:'start'});
  }
- if(state.princess&&princesses[state.princess])enterPalace();
- else{selectScreen.hidden=false;gate.hidden=true;lobby.hidden=true;}
+ function revealPrincessGuides(){
+  gate.classList.add('castle-leaving');
+  setTimeout(()=>{
+   gate.hidden=true;gate.classList.remove('castle-leaving');
+   selectScreen.hidden=false;
+   selectScreen.classList.remove('castle-arriving');
+   void selectScreen.offsetWidth;
+   selectScreen.classList.add('castle-arriving');
+   selectScreen.scrollIntoView({behavior:'smooth',block:'start'});
+  },650);
+ }
+ $('castleEnter').addEventListener('click',revealPrincessGuides);
+ // Every visit starts at the palace; the four guides appear only after entering it.
+ selectScreen.hidden=true;gate.hidden=false;lobby.hidden=true;
  root.querySelectorAll('[data-princess]').forEach(btn=>btn.addEventListener('click',()=>{
   if(!btn.classList.contains('revealed')){
    root.querySelectorAll('[data-princess]').forEach(x=>{x.classList.remove('revealed','selected');});
@@ -2123,7 +2142,7 @@ prayerTimes();
   root.querySelectorAll('[data-princess]').forEach(x=>x.classList.toggle('selected',x===btn));
   enterPalace();
  }));
- $('castleChangeFromLobby').addEventListener('click',()=>{lobby.hidden=true;selectScreen.hidden=false;selectScreen.scrollIntoView({behavior:'smooth',block:'start'});});
+ $('castleChangeFromLobby').addEventListener('click',()=>{lobby.hidden=true;gate.hidden=false;gate.scrollIntoView({behavior:'smooth',block:'start'});});
  $('castleDailyQuote').textContent=(princesses[state.princess]||princesses.rose).advice;
  save();
 })();
