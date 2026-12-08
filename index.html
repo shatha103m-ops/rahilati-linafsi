@@ -449,6 +449,49 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .single-coming-soon small{color:#a17f91;font-size:12px}
 
 #singlePinGate input{direction:ltr}#singlePinGate .btn{border-radius:15px}
+
+/* Princess boutique game: full visual redesign for the unmarried path */
+.room.single-game-member>.head,.room.single-game-member>.roomhead,.room.single-game-member> :not(#singleComingSoon):not(#singleGamePanel){display:none!important}
+.room.single-game-member{padding:0!important;background:#fff4f8!important;max-width:100%!important}
+.room.single-game-member #singleGamePanel{display:block!important;max-width:1180px;margin:0 auto;padding:14px 12px 36px}
+#singleGamePanel .adventure-world{position:relative;overflow:hidden;border:1px solid #efc7d8;border-radius:28px;padding:18px;background:linear-gradient(180deg,#fff7fa 0%,#fce8f0 48%,#f9e0ec 100%);box-shadow:0 14px 45px #9d54751c}
+#singleGamePanel .adventure-topline{display:flex;justify-content:space-between;align-items:center;color:#96516f;font-weight:800;font-size:14px}
+#singleGamePanel .adventure-wallet{background:linear-gradient(180deg,#fff,#fff0c9);border:1px solid #e8c16d;border-radius:30px;padding:8px 15px;color:#8c5d2d;box-shadow:0 3px 0 #e6c77d}
+#singleGamePanel .adventure-title{text-align:center;padding:8px 0 12px}
+#singleGamePanel .adventure-title>span{font-size:12px;color:#b17b94;font-weight:800;letter-spacing:1px}
+#singleGamePanel .adventure-title h2{font-family:Georgia,serif;font-size:clamp(29px,6vw,45px);color:#994f70;margin:3px 0;text-shadow:0 2px #fff}
+#singleGamePanel .adventure-title p{color:#9c7185;font-size:13px;margin:0}
+#singleGamePanel .adventure-scene{height:clamp(300px,48vw,470px);position:relative;overflow:hidden;border-radius:24px;border:3px solid #fff;box-shadow:0 7px 22px #a9688426;background:linear-gradient(#f9dfe9,#fff3e6 58%,#b5d6ad 59%,#8bbd8d)}
+#singleGamePanel .garden-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#singleGamePanel .single-avatar-stage{position:absolute;left:50%;bottom:4%;transform:translateX(-50%) scale(1.32);transform-origin:bottom center;width:180px;height:240px;filter:drop-shadow(0 8px 7px #71475b35)}
+#singleGamePanel .adventure-speech{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fffdfb;border:1px solid #edc4d5;border-radius:20px;padding:9px 16px;color:#96516f;font-weight:700;font-size:13px;white-space:normal;width:max-content;max-width:85%;box-shadow:0 4px 14px #91516d22}
+#singleGamePanel .adventure-level-card{margin:14px 0;padding:14px 16px;background:linear-gradient(110deg,#fff,#fff5f8);border:1px solid #edcfdd;border-radius:19px;box-shadow:0 5px 15px #995a7410}
+#singleGamePanel .adventure-level-line{display:flex;justify-content:space-between;color:#92516d;font-weight:800}
+#singleGamePanel .single-game-progress{height:12px;background:#f2dce7;border-radius:20px;overflow:hidden;margin:10px 0 7px}
+#singleGamePanel .single-game-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#f3b6cf,#d68cac)}
+#singleGamePanel .single-game-meta{display:flex;justify-content:space-between;color:#a47b8f;font-size:11px}
+#singleGamePanel .adventure-world-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+#singleGamePanel .adventure-location{min-width:0;text-align:center;border:1px solid #eac6d6;border-radius:19px;padding:13px 8px;background:linear-gradient(180deg,#fff,#fff1f6);box-shadow:0 5px 0 #e8c8d7;cursor:pointer;color:#90516e;transition:transform .18s,box-shadow .18s}
+#singleGamePanel .adventure-location:active{transform:translateY(3px);box-shadow:0 2px 0 #e8c8d7}
+#singleGamePanel .adventure-location>span{display:block;font-size:27px;margin-bottom:5px}
+#singleGamePanel .adventure-location b{display:block;font-size:14px}
+#singleGamePanel .adventure-location small{display:block;color:#a67f91;font-size:10px;line-height:1.5;margin:4px 0}
+#singleGamePanel .adventure-location i{font-size:11px;font-style:normal;font-weight:800}
+#singleGamePanel .adventure-footer{text-align:center;color:#a77d91;font-size:12px;margin:15px 0 0}
+#singleGamePanel .single-missions-view,#singleGamePanel .single-awards-view{background:#fff9fc;border:1px solid #efd5e1;border-radius:24px;padding:16px;box-shadow:0 10px 28px #a45b7712}
+#singleGamePanel .adventure-subhead{display:flex;align-items:center;gap:14px;color:#94516f;margin-bottom:16px}
+#singleGamePanel .adventure-subhead h3{margin:3px 0;font-size:22px}
+#singleGamePanel .adventure-subhead button{border:1px solid #e8c6d6;background:#fff;border-radius:15px;padding:9px 13px;color:#94516f}
+#singleGamePanel .single-game-section{background:#fff;border:1px solid #f0dce5;border-radius:17px;padding:14px;margin:11px 0}
+#singleGamePanel .single-game-section h3{color:#955673;margin:0 0 4px}
+#singleGamePanel .single-game-section p{color:#a17f90;font-size:12px}
+#singleGamePanel .single-game-task{background:#fff8fb!important;border:1px solid #efdce5!important;border-radius:13px!important;padding:10px!important;margin:7px 0!important;color:#77556a}
+#singleGamePanel .single-game-reward{background:linear-gradient(120deg,#fff0f6,#fff9e9);border:1px solid #ebccda;border-radius:17px;padding:16px;text-align:center;color:#96516f}
+#singleGamePanel .single-store-item{background:#fff!important;border:1px solid #edd0dd!important;border-radius:16px!important;box-shadow:0 4px 12px #a25c7510!important}
+#singleGamePanel .single-store-item-icon{background:linear-gradient(145deg,#fff1f6,#f9e3ec)!important;border-radius:13px}
+#singleGamePanel button{transition:filter .15s,transform .15s}
+#singleGamePanel button:hover{filter:brightness(1.02)}
+@media(max-width:540px){.room.single-game-member #singleGamePanel{padding:8px 7px 25px}#singleGamePanel .adventure-world{padding:11px;border-radius:20px}#singleGamePanel .adventure-world-map{gap:7px}#singleGamePanel .adventure-location{padding:10px 5px}#singleGamePanel .adventure-location b{font-size:12px}#singleGamePanel .adventure-location small{font-size:9px}#singleGamePanel .single-avatar-stage{transform:translateX(-50%) scale(1.17)}}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -1262,9 +1305,10 @@ prayerTimes();
   const isMother=path==='married_mother';
   const isMarried=path==='married_mother'||path==='married_no_kids';
   const isSingle=path==='single';
-  $('singleGamePanel').classList.add('hidden');
-  $('singleComingSoon').classList.toggle('hidden',!isSingle);
-  $('self').classList.toggle('single-locked',isSingle);
+  $('singleGamePanel').classList.toggle('hidden',!isSingle);
+  $('singleComingSoon').classList.add('hidden');
+  $('self').classList.toggle('single-game-member',isSingle);
+  $('self').classList.remove('single-locked');
   window.memberLifePath=path;
   window.isMotherMember=isMother;
 
