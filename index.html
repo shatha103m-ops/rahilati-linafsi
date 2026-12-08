@@ -893,6 +893,7 @@ prayerTimes();
   msg.textContent='تم تحديث مسارك ومحتوى مساحتك 🤍';
  }
  document.getElementById('saveHomeLifePath').addEventListener('click',()=>saveSelectedLifePath('homeLifePath','homeLifePathMsg'));
+ document.getElementById('homeLifePath').addEventListener('change',()=>saveSelectedLifePath('homeLifePath','homeLifePathMsg'));
  document.getElementById('openOwnerAdmin').addEventListener('click',()=>{document.getElementById('ownerAdminPanel').classList.remove('hidden');loadOwnerMembers();document.getElementById('ownerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'})});
  document.getElementById('refreshOwnerAdmin').addEventListener('click',loadOwnerMembers);
  document.getElementById('closeOwnerAdmin').addEventListener('click',()=>document.getElementById('ownerAdminPanel').classList.add('hidden'));
@@ -937,6 +938,8 @@ prayerTimes();
   const momPage=document.querySelector('[data-library-page="mom"]');
   if(momPage)momPage.classList.toggle('hidden',true);
 
+  $('toggleFamilySections').querySelector('b').textContent=isMother?'أبواب بيتي وعيالي':'أبواب بيتي وتنظيم يومي';
+  $('toggleFamilySections').querySelector('small').textContent=isMother?'مهام البيت والوجبات والعيال وتنظيم يومكم':'مهام البيت والوجبات والملاحظات وتنظيم يومك';
   $('familyLibraryIntro').textContent=isMother
    ?'تنظيم البيت والطبخ، وأفكار تساعدك مع أطفالك وتفاصيل يومكم 🤍'
    :'كل ما يساعدك ترتبين بيتك، تنظفين براحة، وتجدّدين أفكار الطبخ بدون حيرة 🤍';
