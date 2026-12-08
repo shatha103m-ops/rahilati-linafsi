@@ -492,6 +492,10 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 #singleGamePanel button{transition:filter .15s,transform .15s}
 #singleGamePanel button:hover{filter:brightness(1.02)}
 @media(max-width:540px){.room.single-game-member #singleGamePanel{padding:8px 7px 25px}#singleGamePanel .adventure-world{padding:11px;border-radius:20px}#singleGamePanel .adventure-world-map{gap:7px}#singleGamePanel .adventure-location{padding:10px 5px}#singleGamePanel .adventure-location b{font-size:12px}#singleGamePanel .adventure-location small{font-size:9px}#singleGamePanel .single-avatar-stage{transform:translateX(-50%) scale(1.17)}}
+
+/* Gentle neglected state: the princess looks a little tired until she is cared for */
+#singleGamePanel .single-avatar-stage.avatar-neglected .avatar-art{filter:saturate(.48) brightness(.94)}
+#singleGamePanel .single-avatar-stage.avatar-neglected:after{content:'تحتاج عنايتك';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8;border:1px solid #d7b6c4;border-radius:20px;padding:3px 10px;color:#8e6d7d;font-size:9px;font-weight:700}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -966,6 +970,7 @@ function renderSingleGame(){
  $('singleGameBar').style.width=progress+'%';
  $('singleGameProgressText').textContent='باقي '+Math.max(0,next.at-total).toLocaleString('ar-SA')+' نقطة للمستوى التالي';
  $('singleGameTodayPoints').textContent='إنجاز اليوم: '+todayPoints.toLocaleString('ar-SA');
+ const avatarStage=$('singleAvatarStage');if(avatarStage)avatarStage.classList.toggle('avatar-neglected',todayPoints===0);
  const badges=[{at:1,label:'🌸 أول نقطة'},{at:50,label:'✨ خمسون نقطة'},{at:100,label:'🌷 أول مستوى'},{at:300,label:'⭐ ثلاثمئة نقطة'},{at:600,label:'🦋 ستمئة نقطة'},{at:1000,label:'👑 ألف نقطة'}];
  $('singleGameBadges').innerHTML=badges.map(b=>'<span class="single-game-badge '+(total>=b.at?'':'locked')+'">'+b.label+(total>=b.at?' ✓':' 🔒')+'</span>').join('');
  let title='بدايتك تستحق التصفيق ✨',message='ابدئي بمهمة واحدة فقط… وكل نقطة تجمعينها تقول لك: أنا أقدر!';
