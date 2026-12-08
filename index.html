@@ -316,6 +316,37 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .flower-choice{border:1px solid #efd5e2;border-radius:16px;background:#fff;padding:12px 10px;min-width:82px;color:inherit;font-size:27px;cursor:pointer}
 .flower-choice span{display:block;font-size:12px;margin-top:5px}
 .flower-fact{margin-top:14px;padding:14px;border-radius:14px;background:#fff;text-align:right;line-height:1.8}
+
+/* Single-member playful points journey */
+.single-game{margin:18px 0 24px;padding:18px;border:1px solid #f0d8e6;border-radius:25px;background:radial-gradient(circle at 92% 5%,#fff0f7 0,transparent 34%),linear-gradient(145deg,#fffafd,#fff4f8 58%,#f8f0ff);box-shadow:0 12px 30px #9d6f8912;color:#73556e}
+.single-game-hero{text-align:center;padding:12px 8px 16px}
+.single-game-kicker{font-size:11px;letter-spacing:.08em;color:#b17b9a;font-weight:800}
+.single-game h2{font-size:24px;margin:7px 0;color:#805b78}
+.single-game-sub{font-size:13px;line-height:1.9;color:#967d91;margin:0 auto;max-width:330px}
+.single-game-score{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 8px;padding:12px 18px;width:max-content;max-width:100%;border-radius:18px;background:#fff;box-shadow:0 5px 18px #b7839b16}
+.single-game-score strong{font-size:29px;color:#b16f98}
+.single-game-level{display:inline-flex;padding:6px 12px;border-radius:30px;background:#f5e5ef;color:#956d89;font-size:12px;font-weight:800}
+.single-game-progress{height:9px;background:#f0e1eb;border-radius:20px;overflow:hidden;margin:12px 0 5px}
+.single-game-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a8c6,#b68bd0);border-radius:20px;transition:width .3s}
+.single-game-meta{display:flex;justify-content:space-between;gap:8px;color:#9a8194;font-size:11px}
+.single-game-section{margin-top:14px;padding:14px;background:#ffffffd9;border:1px solid #f3e4ed;border-radius:19px}
+.single-game-section h3{margin:0 0 5px;font-size:15px;color:#805b78}
+.single-game-section>p{font-size:11px;line-height:1.7;color:#a18a9b;margin:0 0 10px}
+.single-game-tasks{display:grid;gap:8px}
+.single-game-task{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;background:#fff8fb;border:1px solid #f3e5ed;cursor:pointer;transition:.2s}
+.single-game-task:has(input:checked){background:#f8edf5;border-color:#dfbfd2}
+.single-game-task input{width:19px;height:19px;accent-color:#c17fa4;flex:0 0 auto}
+.single-game-task span{flex:1;font-size:13px;color:#755c70;line-height:1.5}
+.single-game-task small{font-size:11px;color:#b17c9e;font-weight:800;white-space:nowrap}
+.single-game-reward{margin-top:14px;padding:15px;border-radius:18px;text-align:center;background:linear-gradient(120deg,#fff1f7,#f6efff);color:#87677f}
+.single-game-reward b{display:block;font-size:15px;color:#a56f91;margin-bottom:5px}
+.single-game-reward p{font-size:12px;line-height:1.8;margin:0}
+.single-game-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.single-game-badge{padding:7px 10px;border-radius:30px;background:#f7edf4;color:#936d87;font-size:11px}
+.single-game-badge.locked{background:#f7f5f7;color:#b7aab4;opacity:.75}
+.single-game-foot{text-align:center;font-size:11px;color:#a28b9d;line-height:1.8;margin:13px 5px 0}
+@media(max-width:600px){.single-game{padding:13px}.single-game h2{font-size:21px}.single-game-section{padding:11px}}
+
 </style></head>
 <body>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
@@ -383,6 +414,39 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="self">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">مساحتك الخاصة</span></div>
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
+
+<div class="single-game hidden" id="singleGamePanel">
+ <div class="single-game-hero">
+  <div class="single-game-kicker">YOUR LITTLE ADVENTURE · 🌷</div>
+  <h2>مغامرتي لنفسي</h2>
+  <p class="single-game-sub">كل صلاة، صفحة، جلسة دراسة، ولحظة عناية… تتحول إلى نقاط تقرّبك من إنجاز جديد. العبرة بالاستمرار، مو بالكمال 💗</p>
+  <div class="single-game-score"><span>⭐</span><strong id="singleGamePoints">٠</strong><span>نقطة</span></div>
+  <div><span class="single-game-level" id="singleGameLevel">🌱 المستوى الأول · بداية مزهرة</span></div>
+  <div class="single-game-progress"><i id="singleGameBar"></i></div>
+  <div class="single-game-meta"><span id="singleGameProgressText">باقي ١٠٠ نقطة للمستوى التالي</span><span id="singleGameTodayPoints">إنجاز اليوم: ٠</span></div>
+ </div>
+ <section class="single-game-section">
+  <h3>🕌 محطات صلاتي</h3>
+  <p>كل صلاة تؤدينها في وقتها تمنحك ١٠ نقاط. وفي أيام العذر الشرعي، اتركي هذه الخانات دون أي شعور بالتقصير 🤍</p>
+  <div class="single-game-tasks" id="singleGamePrayerTasks"></div>
+ </section>
+ <section class="single-game-section">
+  <h3>📚 بطلة دراستي وتعلّمي</h3>
+  <p>سواء كنتِ تدرسين أو تتعلمين مهارة جديدة، كل خطوة تستحق الاحتفال.</p>
+  <div class="single-game-tasks" id="singleGameStudyTasks"></div>
+ </section>
+ <section class="single-game-section">
+  <h3>🌸 أشياء صغيرة تصنع يومي</h3>
+  <p>اختاري ما يناسب يومك؛ مو مطلوب تجمعين كل النقاط كل يوم.</p>
+  <div class="single-game-tasks" id="singleGameLifeTasks"></div>
+ </section>
+ <section class="single-game-section">
+  <h3>🏅 أوسمتي وإنجازاتي</h3>
+  <div class="single-game-badges" id="singleGameBadges"></div>
+ </section>
+ <div class="single-game-reward" aria-live="polite"><b id="singleGameCheerTitle">بدايتك تستحق التصفيق ✨</b><p id="singleGameCheer">ابدئي بمهمة واحدة فقط… وكل نقطة تجمعينها تقول لك: أنا أقدر!</p></div>
+ <p class="single-game-foot">رصيد نقاطك يتراكم مع الأيام ويبقى محفوظًا في حسابك. إذا فاتك يوم، ما خسرتِ شيئًا؛ ارجعي وقت ما تحبين 🌷</p>
+</div>
 <button type="button" class="panel worship-door self-library-door" id="openMenstrual"><span class="worship-icon">🌸</span><span><b>أيامي بلطف</b><small>متابعة دورتي ورفق بجسمي وطاقتي وعبادتي</small></span><span class="worship-arrow">افتحي مساحتي ←</span></button>
 <button type="button" class="panel worship-door self-library-door" id="openSelfLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي لنفسي</b><small>نصائح وأفكار لروحي، عنايتي، وأهدافي</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
 <div class="wellbeing-overlay hidden" id="menstrualWindow" role="dialog" aria-modal="true" aria-labelledby="menstrualTitle">
@@ -654,8 +718,49 @@ const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!
 family.home=standardHome.concat(customHome);
 // تم حذف كتلة تحديث مهام الأطفال المكررة؛ التحديث الآمن موجود أعلاه.
 
-function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
-function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
+function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}}
+
+const singleGameCatalog={
+ prayers:[['fajr','الفجر',10],['dhuhr','الظهر',10],['asr','العصر',10],['maghrib','المغرب',10],['isha','العشاء',10]],
+ study:[['study25','جلسة تركيز أو مذاكرة ٢٥ دقيقة',15],['review','حل واجب أو مراجعة درس',10],['learn','تعلم معلومة أو مهارة جديدة',10],['read','قراءة أو تلخيص صفحات مفيدة',10]],
+ life:[['quran','ورد قرآن أو حفظ آية',10],['dhikr','ذكر أو دعاء أو استماع للقرآن',10],['care','عناية بنفسي أو ترتيب مظهري',10],['move','مشي أو حركة تناسبني',10],['joy','سويت شيئًا أسعدني اليوم',5],['room','رتبت مساحتي لعشر دقائق',5]]
+};
+function singleGameState(){all.singleGame=all.singleGame||{days:{}};all.singleGame.days=all.singleGame.days||{};return all.singleGame}
+function renderSingleGame(){
+ const root=$('singleGamePanel');if(!root)return;
+ const data=singleGameState(),day=data.days[today]||{done:[]};day.done=Array.isArray(day.done)?day.done:[];
+ const groups=[['prayers','singleGamePrayerTasks'],['study','singleGameStudyTasks'],['life','singleGameLifeTasks']];
+ groups.forEach(([group,id])=>{$(id).innerHTML=singleGameCatalog[group].map(([key,label,points])=>'<label class="single-game-task"><input type="checkbox" data-single-game-task="'+key+'" '+(day.done.includes(key)?'checked':'')+'><span>'+label+'</span><small>+'+points+' ⭐</small></label>').join('')});
+ const allTasks=Object.values(singleGameCatalog).flat();
+ const todayPoints=allTasks.filter(t=>day.done.includes(t[0])).reduce((n,t)=>n+t[2],0);
+ const total=Object.values(data.days).reduce((sum,d)=>sum+(Array.isArray(d.done)?allTasks.filter(t=>d.done.includes(t[0])).reduce((n,t)=>n+t[2],0):0),0);
+ const levels=[{at:0,name:'بداية مزهرة',emoji:'🌱',next:100},{at:100,name:'خطوات واثقة',emoji:'🌷',next:300},{at:300,name:'نجمة مجتهدة',emoji:'⭐',next:600},{at:600,name:'ملهمة',emoji:'🦋',next:1000},{at:1000,name:'استثنائية',emoji:'👑',next:1500},{at:1500,name:'أسطورة الإنجاز',emoji:'💎',next:2000}];
+ let level=levels[0];for(const x of levels){if(total>=x.at)level=x}
+ const next=levels.find(x=>x.at>total)||{at:total+500,name:'المستوى التالي'};
+ const span=next.at-level.at,progress=span?Math.min(100,Math.round((total-level.at)/span*100)):100;
+ $('singleGamePoints').textContent=total.toLocaleString('ar-SA');
+ $('singleGameLevel').textContent=level.emoji+' المستوى · '+level.name;
+ $('singleGameBar').style.width=progress+'%';
+ $('singleGameProgressText').textContent='باقي '+Math.max(0,next.at-total).toLocaleString('ar-SA')+' نقطة للمستوى التالي';
+ $('singleGameTodayPoints').textContent='إنجاز اليوم: '+todayPoints.toLocaleString('ar-SA');
+ const badges=[{at:1,label:'🌸 أول نقطة'},{at:50,label:'✨ خمسون نقطة'},{at:100,label:'🌷 أول مستوى'},{at:300,label:'⭐ ثلاثمئة نقطة'},{at:600,label:'🦋 ستمئة نقطة'},{at:1000,label:'👑 ألف نقطة'}];
+ $('singleGameBadges').innerHTML=badges.map(b=>'<span class="single-game-badge '+(total>=b.at?'':'locked')+'">'+b.label+(total>=b.at?' ✓':' 🔒')+'</span>').join('');
+ let title='بدايتك تستحق التصفيق ✨',message='ابدئي بمهمة واحدة فقط… وكل نقطة تجمعينها تقول لك: أنا أقدر!';
+ if(todayPoints>=60){title='يااا سلام! يومك مليان إنجازات 🎉';message='شوفي كم خطوة جمعتي اليوم! تستاهلين تحتفلين بنفسك، حتى لو باقي مهام.'}
+ else if(todayPoints>=30){title='أنتِ قاعدة تزهرين فعلًا 🌷';message='أنجزتِ أكثر من خطوة، وهذا تقدم جميل. كمّلي إذا عندك طاقة، أو اكتفي بفخرك بنفسك.'}
+ else if(todayPoints>0){title='خطوة صغيرة… وأثر كبير 💗';message='كل إنجاز حسبناه لك. لا تستصغرين البداية، أنتِ تتحركين للأمام.'}
+ else if(total>=100){title='رجعتي لمغامرتك، وهذا بحد ذاته فوز 🤍';message='رصيدك محفوظ وما راح يضيع. اختاري مهمة خفيفة وابدئي من جديد.'}
+ $('singleGameCheerTitle').textContent=title;$('singleGameCheer').textContent=message;
+}
+$('singleGamePanel')?.addEventListener('change',e=>{
+ if(!e.target.matches('[data-single-game-task]'))return;
+ const data=singleGameState(),day=data.days[today]||{done:[]};day.done=Array.isArray(day.done)?day.done:[];
+ const key=e.target.dataset.singleGameTask;
+ day.done=e.target.checked?[...new Set([...day.done,key])]:day.done.filter(x=>x!==key);
+ data.days[today]=day;saveAll();renderSingleGame();
+});
+ 
+function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){renderSelf();if(window.memberLifePath==='single')renderSingleGame()}else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
 
@@ -941,6 +1046,8 @@ prayerTimes();
   const isMother=path==='married_mother';
   const isMarried=path==='married_mother'||path==='married_no_kids';
   const isSingle=path==='single';
+  $('singleGamePanel').classList.toggle('hidden',!isSingle);
+  if(isSingle)renderSingleGame();
   window.memberLifePath=path;
   window.isMotherMember=isMother;
 
