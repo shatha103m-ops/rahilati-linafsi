@@ -2116,7 +2116,7 @@ prayerTimes();
   if(!btn.classList.contains('revealed')){
    root.querySelectorAll('[data-princess]').forEach(x=>{x.classList.remove('revealed','selected');});
    btn.classList.add('revealed');
-   btn.querySelector('small').textContent='ظهرت أميرتك! اضغطي مرة ثانية لاختيارها';
+   btn.querySelector('.princess-open-hint').textContent='ظهرت أميرتك! اضغطي مرة ثانية لاختيارها';
    return;
   }
   state.princess=btn.dataset.princess;save();
