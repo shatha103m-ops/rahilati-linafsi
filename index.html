@@ -742,6 +742,75 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .castle-companion b{display:block}.castle-companion small{display:block;color:#a28296;font-size:11px}
 .castle-change-princess{margin-right:auto;border:1px solid #efd7e4;border-radius:18px;background:#fff;color:#a46d8b;padding:7px 10px;font-size:11px}
 @media(max-width:560px){.princess-choice-grid{gap:7px}.princess-choice{padding:6px 6px 10px;border-radius:17px}.princess-choice-photo{height:145px;border-radius:12px}.princess-choice b{font-size:13px}.princess-choice small{font-size:10px}}
+
+/* Palace-inspired princess selection: soft royal courtyard and arched doors */
+.princess-select-screen{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(28px,5vw,54px) 16px 36px;
+ border:1px solid #ead1ac;border-radius:30px;
+ background:
+  radial-gradient(ellipse at 50% 0%,#fff9e9 0%,#fff3f7 35%,transparent 72%),
+  radial-gradient(ellipse at 12% 85%,#efd6e7 0%,transparent 38%),
+  radial-gradient(ellipse at 90% 80%,#f5dfc3 0%,transparent 36%),
+  linear-gradient(145deg,#fff8f1,#f4e4ef 52%,#f9edda);
+ box-shadow:inset 0 0 0 7px #fff9, inset 0 0 0 9px #e8cfaa,0 18px 42px #8c58751c
+}
+.princess-select-screen:before{
+ content:"";position:absolute;z-index:-1;inset:14px;border:1px solid #d8b987;border-radius:22px;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 50% 5%,#fff9 0 13%,transparent 42%),
+  linear-gradient(90deg,transparent 0 12%,#fff5 12.2% 12.5%,transparent 12.7% 87.3%,#fff5 87.5% 87.8%,transparent 88%);
+}
+.princess-select-screen:after{
+ content:"♕";position:absolute;top:22px;left:50%;transform:translateX(-50%);
+ color:#c69b62;font-size:22px;text-shadow:0 2px 0 #fff;opacity:.9
+}
+.princess-select-screen .castle-kicker{display:inline-block;margin-top:13px;color:#a77c50;letter-spacing:2px}
+.princess-select-screen h2{color:#80516b;text-shadow:0 2px 0 #fff9}
+.princess-select-screen>p{color:#8e7184}
+.princess-choice-grid{position:relative;z-index:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,22px);max-width:760px;margin:24px auto 0}
+.princess-choice{
+ position:relative;overflow:visible;min-width:0;padding:10px 10px 14px;
+ border:1px solid #d8bc91;border-radius:24px;
+ background:linear-gradient(145deg,#fffdf8,#fff4f8 55%,#f6e9d8);
+ box-shadow:0 9px 22px #79556a18,inset 0 0 0 3px #fff;
+ color:#80516b;transition:transform .3s,box-shadow .3s
+}
+.princess-choice:active{transform:scale(.98)}
+.princess-choice-photo{
+ height:clamp(165px,27vw,245px);border-radius:48% 48% 13px 13px;
+ border:3px solid #e7cfaa;background-position:center 24%;background-size:cover;
+ box-shadow:inset 0 0 0 3px #fff9,0 5px 15px #74506922
+}
+.princess-choice-photo:after{
+ content:"";position:absolute;inset:0;z-index:2;transform-origin:left center;
+ border:4px solid #e8c98e;border-radius:48% 48% 9px 9px;
+ background:
+  linear-gradient(90deg,transparent 48.5%,#9d6d81 49.5%,#f5dfb2 50%,#9d6d81 50.7%,transparent 51.5%),
+  radial-gradient(ellipse at 50% 18%,#f7e6c9 0 2%,transparent 2.7%),
+  linear-gradient(135deg,#d7a9bd,#b982a0 48%,#e4c6d1);
+ box-shadow:inset 0 0 0 5px #fff6,inset 0 0 0 8px #bd9565,0 5px 12px #68445d30;
+ transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .45s
+}
+.princess-choice-photo:before{
+ content:"♕";position:absolute;z-index:3;left:50%;top:50%;
+ transform:translate(-50%,-50%);color:#fff0cb;font-size:34px;
+ text-shadow:0 2px 10px #76506a;transition:opacity .3s
+}
+.princess-choice.revealed .princess-choice-photo:after{transform:perspective(900px) rotateY(-112deg);opacity:.12}
+.princess-choice.revealed .princess-choice-photo:before{opacity:0}
+.princess-choice b{margin-top:10px;color:#80516b;font-size:15px}
+.princess-choice small{color:#a18498}
+.princess-open-hint{color:#a77c50!important;font-weight:700}
+.princess-choice.selected{border-color:#bd9565;box-shadow:0 0 0 3px #f3dfbd,0 12px 28px #89536f22}
+.princess-select-note{color:#9a7890!important}
+@media(max-width:560px){
+ .princess-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .princess-choice{padding:7px 7px 11px;border-radius:19px}
+ .princess-choice-photo{height:158px;border-radius:48% 48% 11px 11px}
+ .princess-choice b{font-size:13px}
+}
+
 /* Keep the four selected princess portraits behind their opening doors */
 .princess-rose{background-image:url('https://pixu.ai/pixu/images/stock/__ft/ftpmw1tp.jpg')!important}
 .princess-luna{background-image:url('https://ik.imagekit.io/storybird/images/5864ef7e-0a46-4175-a927-96834d6e8095/0_303156434.png?tr=q-80')!important}
