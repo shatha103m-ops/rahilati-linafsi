@@ -554,6 +554,17 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 #singleGamePanel .adventure-location>span{filter:drop-shadow(0 3px 2px #9d647326)}
 #singleGamePanel .single-avatar-stage.avatar-neglected{filter:grayscale(.35) saturate(.62) drop-shadow(0 10px 8px #75455b28)}
 @media(max-width:560px){#singleGamePanel .single-avatar-stage{width:52%;height:82%;bottom:4%}#singleGamePanel .adventure-scene{height:410px}}
+
+/* Boutique polish: layered lighting, furniture and a couture display */
+#singleGamePanel .adventure-scene{background:linear-gradient(180deg,#fff9f6 0%,#f6e2eb 66%,#d9a9c0 100%);box-shadow:inset 0 0 0 1px #fff,0 15px 34px #80536c24}
+#singleGamePanel .boutique-backdrop{filter:drop-shadow(0 4px 8px #86536b12)}
+#singleGamePanel .single-avatar-stage{z-index:3;filter:drop-shadow(0 12px 10px #70465c45)}
+#singleGamePanel .adventure-scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#fff7 0%,transparent 24%,transparent 76%,#fff5 100%),linear-gradient(0deg,#8c58731a,transparent 34%)}
+#singleGamePanel .adventure-location{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#fff2f7 72%,#f7e2ec 100%);border-color:#e8bfd1;box-shadow:0 6px 0 #dfb7ca,0 12px 20px #9b60751a}
+#singleGamePanel .adventure-location:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#f5dca5,#d7ad68,#f8e9c6)}
+#singleGamePanel .adventure-location>span{filter:drop-shadow(0 3px 3px #a76b8428)}
+#singleGamePanel .adventure-title h2{letter-spacing:.4px;text-shadow:0 2px #fff,0 5px 16px #c58ca633}
+@media(max-width:540px){#singleGamePanel .adventure-scene{height:350px}}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -690,7 +701,36 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <ellipse cx="350" cy="365" rx="190" ry="26" fill="#885b77" opacity=".17" filter="url(#softShadow)"/>
 <g transform="translate(560 250)"><path d="M0 70Q-5 30 16 8Q35 28 29 70Z" fill="#8eae83"/><path d="M18 70Q25 26 49 18Q53 50 29 73Z" fill="#a6bd91"/><path d="M-8 72H53L44 112H2Z" fill="#e9bfd0" stroke="#fff" stroke-width="4"/><path d="M-5 76Q23 63 50 76" fill="none" stroke="#fff" stroke-width="5"/><circle cx="22" cy="12" r="8" fill="#eeb7cb"/></g>
 <g fill="#fff" opacity=".9"><path d="m218 54 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m432 40 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
-</svg>
+
+<g transform="translate(270 4)" opacity=".98">
+ <path d="M80 0V32M80 32L42 58M80 32L118 58" stroke="#c89a52" stroke-width="3" fill="none"/>
+ <path d="M25 58Q42 39 59 58L54 70H30Z M101 58Q118 39 135 58L130 70H106Z" fill="#fff0c8" stroke="#c89a52" stroke-width="2"/>
+ <circle cx="80" cy="36" r="8" fill="#fff1c5" stroke="#d1a45e" stroke-width="2"/>
+ <path d="M67 30Q80 18 93 30" fill="none" stroke="#d1a45e" stroke-width="3"/>
+</g>
+<g transform="translate(18 260)">
+ <ellipse cx="78" cy="116" rx="82" ry="13" fill="#8b5d78" opacity=".14"/>
+ <path d="M8 18H148L138 106H18Z" fill="#fff8f6" stroke="#d5a5bb" stroke-width="5"/>
+ <path d="M0 17H156" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M25 34H132M34 34V94M122 34V94" stroke="#e4bfd0" stroke-width="3"/>
+ <path d="M48 32Q36 54 48 81Q63 91 75 78Q83 53 68 32Z" fill="#f3c1d5" stroke="#c98ca8" stroke-width="2"/>
+ <path d="M95 32Q83 52 95 81Q110 91 122 78Q130 53 115 32Z" fill="#f8e4c9" stroke="#c7a46b" stroke-width="2"/>
+ <circle cx="61" cy="27" r="5" fill="#d7ad62"/><circle cx="108" cy="27" r="5" fill="#d7ad62"/>
+</g>
+<g transform="translate(535 292)">
+ <ellipse cx="55" cy="76" rx="55" ry="10" fill="#8b5d78" opacity=".13"/>
+ <path d="M12 8H98L88 70H22Z" fill="#fff8f7" stroke="#d4a4b9" stroke-width="4"/>
+ <path d="M5 8H105" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+ <path d="M28 20Q55 7 82 20" fill="none" stroke="#d7a8bd" stroke-width="3"/>
+ <path d="M40 70V83M70 70V83" stroke="#c995ad" stroke-width="5"/>
+ <path d="M35 2Q55 -9 75 2" fill="none" stroke="#d4a4b9" stroke-width="3"/>
+ <circle cx="55" cy="-7" r="8" fill="#fff0c8" stroke="#c69a55" stroke-width="2"/>
+</g>
+<g fill="#fff" opacity=".78">
+ <path d="m330 102 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/>
+ <path d="m405 155 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+ <circle cx="235" cy="205" r="3"/><circle cx="455" cy="225" r="3"/>
+</g></svg>
    <div class="single-avatar-stage" id="singleAvatarStage" aria-label="شخصيتك المرسومة">
     <svg class="avatar-art" id="singleAvatarArt" viewBox="0 0 240 330" role="img" aria-label="شخصية أميرة مرسومة بتفاصيل">
 <defs>
