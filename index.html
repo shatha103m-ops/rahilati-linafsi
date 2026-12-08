@@ -817,7 +817,7 @@ function drawChecks(id,arr,group){$(id).innerHTML=arr.map((v,i)=>'<label class="
 const dailyFlowerCards=[{title:'سؤال اليوم: لماذا نرى قوس قزح؟',answer:'لأن ضوء الشمس يتفرق داخل قطرات المطر، فيظهر لنا بألوان جميلة 🌈'},{title:'معلومة لطيفة: للأخطبوط ثلاثة قلوب!',answer:'قلبان يساعدان على ضخ الدم إلى الخياشيم، والثالث يضخ الدم إلى بقية الجسم 🐙'},{title:'سؤال اليوم: ماذا يحتاج النبات لينمو؟',answer:'يحتاج إلى الماء والضوء والهواء، ومعها تربة مناسبة 🌱'}];
 document.querySelectorAll('[data-flower]').forEach(btn=>btn.addEventListener('click',()=>{const item=dailyFlowerCards[Number(btn.dataset.flower)],box=$('flowerKnowledge');box.innerHTML='<b>'+item.title+'</b><span class="answer">'+item.answer+'</span>';box.classList.remove('hidden');document.querySelectorAll('[data-flower]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));}));
 function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('kidsTasks',family.kids,'kids');$('homeDone').textContent=family.home.filter(x=>x[1]).length+' / '+family.home.length;$('kidsDone').textContent=family.kids.filter(x=>x[1]).length+' / '+family.kids.length;
-['bf','lunch','dinner','mealNotes','familyNotes','coupleNotes'].forEach(k=>{if($(k)){$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}}});
+['bf','lunch','dinner','mealNotes','familyNotes'].forEach(k=>{if($(k)){$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}}});
 }
 function addItem(input,group){let v=$(input).value.trim();if(!v)return;family[group].push([v,false]);$(input).value='';saveAll();renderFamily()}
 $('addHome').onclick=()=>addItem('newHome','home');$('addKid').onclick=()=>addItem('newKid','kids');
