@@ -636,9 +636,11 @@ self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),fami
 const oldKidsDefaults=['متابعة الواجب أو القراءة','وقت لعب مع العيال','تجهيز الشنط والملابس'];
 const savedKids=Array.isArray(family.kids)?family.kids:[];
 const newKidsNames=defaultKidsTasks.map(x=>x[0]);
+const savedKidsByName=new Map(savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[x[0].trim(),x]));
 const customKids=savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!oldKidsDefaults.includes(x[0].trim())&&!newKidsNames.includes(x[0].trim()));
-family.kids=defaultKidsTasks.map(([name])=>[name,false]).concat(customKids.map(x=>[x[0],false]));
-if(family.kidsLastDate!==today){family.kids=family.kids.map(x=>[x[0],false]);family.kidsLastDate=today;}
+const sameKidsDay=family.kidsLastDate===today;
+family.kids=defaultKidsTasks.map(([name])=>[name,sameKidsDay&&!!savedKidsByName.get(name)?.[1]]).concat(customKids.map(x=>[x[0],sameKidsDay&&!!x[1]]));
+family.kidsLastDate=today;
 // حدّثي قائمة مهام البيت للحسابات الموجودة دون حذف مهام العضوة أو حالاتها.
 const savedHome=Array.isArray(family.home)?family.home:[];
 const standardNames=defaultHomeTasks.map(x=>x[0]);
