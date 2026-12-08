@@ -447,8 +447,21 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .coming-progress{width:min(85%,300px);height:9px;background:#f0dce6;border-radius:20px;overflow:hidden;margin:0 auto 12px}
 .coming-progress span{display:block;width:68%;height:100%;border-radius:20px;background:linear-gradient(90deg,#e6a7c2,#c68aaa)}
 .single-coming-soon small{color:#a17f91;font-size:12px}
+
+#singlePinGate input{direction:ltr}#singlePinGate .btn{border-radius:15px}
 </style></head>
 <body>
+<div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
+ <div class="panel" style="width:min(100%,390px);padding:28px 22px;text-align:center;background:linear-gradient(145deg,#fffafd,#f8e8f1);border:1px solid #efd5e2;border-radius:26px;box-shadow:0 18px 55px #3b243522">
+  <div style="font-size:38px;margin-bottom:6px">🔐</div>
+  <h2 id="singlePinTitle" style="margin:5px 0;color:#80506a">مساحة خاصة</h2>
+  <p style="color:#806f7d;margin:0 0 16px">أدخلي الرقم السري للدخول إلى هذا المسار.</p>
+  <input id="singlePinInput" type="password" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="•••" aria-label="الرقم السري" style="width:100%;text-align:center;letter-spacing:12px;font-size:25px;padding:12px;border:1px solid #e7c8d8;border-radius:14px;background:#fff">
+  <p id="singlePinError" role="alert" style="min-height:24px;color:#b34e70;font-size:13px;margin:8px 0"></p>
+  <button type="button" id="singlePinSubmit" class="btn" style="width:100%">دخول</button>
+  <button type="button" id="singlePinCancel" class="auth-switch" style="margin-top:12px">رجوع</button>
+ </div>
+</div>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
  <div class="panel" style="width:min(100%,440px);padding:30px 22px;text-align:center;background:linear-gradient(145deg,#fffafd,#f8e8f1);border:1px solid #efd5e2;border-radius:28px;box-shadow:0 18px 55px #3b243522">
   <div style="font-size:46px;margin-bottom:8px">🌷</div>
@@ -950,7 +963,20 @@ $('singleStoreModal')?.addEventListener('click',e=>{if(e.target.id==='singleStor
  saveAll();renderSingleGame();renderSingleStore();
 });
  
-function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){renderSelf();if(window.memberLifePath==='single')renderSingleGame()}else renderFamily()}
+function enter(id){
+ if(id==='self'&&window.memberLifePath==='single'&&sessionStorage.getItem('singlePathUnlocked')!=='1'){
+  $('singlePinGate').classList.remove('hidden');$('singlePinInput').value='';$('singlePinError').textContent='';setTimeout(()=>$('singlePinInput').focus(),80);return;
+ }
+ $('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){renderSelf();if(window.memberLifePath==='single')renderSingleGame()}else renderFamily()
+}
+function unlockSinglePath(){
+ const value=$('singlePinInput').value.trim();
+ if(value==='009'){sessionStorage.setItem('singlePathUnlocked','1');$('singlePinGate').classList.add('hidden');enter('self')}
+ else{$('singlePinError').textContent='الرقم غير صحيح، حاولي مرة أخرى.';$('singlePinInput').value='';$('singlePinInput').focus()}
+}
+$('singlePinSubmit').addEventListener('click',unlockSinglePath);
+$('singlePinInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlockSinglePath()});
+$('singlePinCancel').addEventListener('click',()=>$('singlePinGate').classList.add('hidden'));
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>enter(b.dataset.open)));document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
 
