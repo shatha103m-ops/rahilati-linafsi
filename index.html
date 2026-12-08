@@ -463,6 +463,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
    <span class="single-avatar-face">👩🏻</span>
    <span class="single-avatar-outfit" id="singleAvatarOutfit">👗</span>
    <span class="single-avatar-accessory" id="singleAvatarAccessory">✨</span>
+   <span class="single-avatar-pet" id="singleAvatarPet" style="position:absolute;bottom:5px;right:5px;z-index:4;font-size:22px"></span>
   </div>
   <div class="single-avatar-info">
    <h3>شخصيتي الصغيرة 🌸</h3>
@@ -813,7 +814,7 @@ function renderSingleStore(){
  $('singleAvatarHair').textContent=byId(equipped.hair)?.icon||'🌷';
  $('singleAvatarAccessory').textContent=byId(equipped.accessory)?.icon||'✨';
  const room=byId(equipped.room);const stage=$('singleAvatarStage');if(stage){stage.style.background=equipped.room==='room-moon'?'radial-gradient(circle at 50% 30%,#fff,#e9e3fa 75%)':equipped.room==='room-pink'?'radial-gradient(circle at 50% 30%,#fff,#f8dce9 75%)':'radial-gradient(circle at 50% 30%,#fff,#f9e1ed 72%)';stage.title=room?.name||'غرفتي';}
- const pet=byId(equipped.pet);$('singleStoreMessage').textContent=pet?'رفيقتك الجديدة '+pet.icon+' صارت معك! تقدرين تغيّرين اختياراتك بأي وقت.':'اختاري لها إطلالة تحبينها. كل مهمة من الدراسة والعناية تمنحك عملات إضافية؛ الصلاة تبقى إنجازًا بحد ذاتها 🤍';
+ const pet=byId(equipped.pet);$('singleAvatarPet').textContent=pet?pet.icon:'';
  $('singleStoreTabs').querySelectorAll('[data-store-filter]').forEach(b=>b.classList.toggle('active',b.dataset.storeFilter===singleStoreFilter));
  $('singleStoreItems').innerHTML=singleStoreCatalog.filter(x=>x.type===singleStoreFilter).map(item=>{
   const owned=st.owned.includes(item.id),isEquipped=equipped[item.type]===item.id;
