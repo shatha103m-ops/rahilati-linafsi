@@ -997,8 +997,9 @@ prayerTimes();
   const kidsDefaults=['تحفيظهم آية من القرآن','تعليمهم معلومة مفيدة','تعليم الصغير حرفًا أو رقمًا جديدًا','مذاكرة الدروس ومتابعة الواجبات','تحميمهم وتلبيسهم','تجهيز وجباتهم','الاهتمام بنظافتهم وأسنانهم','وقت لعب وحديث معهم','تعليمهم سلوكًا جميلًا','تجهيز ملابس واحتياجات الغد'];
   const oldKids=['متابعة الواجب أو القراءة','وقت لعب مع العيال','تجهيز الشنط والملابس'];
   const savedKids=Array.isArray(family.kids)?family.kids:[];
+  const kidsByName=new Map(savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[x[0].trim(),x]));
   const customKids=savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!kidsDefaults.includes(x[0].trim())&&!oldKids.includes(x[0].trim()));
-  family.kids=kidsDefaults.map(name=>[name,false]).concat(customKids);
+  family.kids=kidsDefaults.map(name=>[name,!!kidsByName.get(name)?.[1]]).concat(customKids);
  }
  async function activateUser(user){
   if(!user)return;
@@ -1030,6 +1031,9 @@ prayerTimes();
   }
   // ترحيل القوائم القديمة بعد استرجاع بيانات العضوة من السحابة.
   migrateFamilyTasks();
+  // تتجدد علامات إنجاز البيت والأطفال مرة واحدة عند بداية يوم جديد فقط.
+  if(family.homeDate!==today){family.home=family.home.map(x=>[x[0],false]);family.homeDate=today;}
+  if(family.kidsDate!==today){family.kids=family.kids.map(x=>[x[0],false]);family.kidsDate=today;}
   all.dailySelf=all.dailySelf||{};
   all.self=self;
   all.family=family;
