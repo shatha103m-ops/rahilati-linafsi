@@ -379,6 +379,48 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .single-store-note{margin:12px 0 0;padding:10px;border-radius:13px;background:#fff8fb;color:#a17f94;font-size:11px;line-height:1.8}
 @media(max-width:420px){.single-avatar-card{grid-template-columns:94px 1fr;padding:10px;gap:10px}.single-avatar-stage{height:120px}.single-avatar-face{font-size:58px}.single-store-window{padding:17px 11px}.single-store-item{padding:10px 7px}}
 
+
+/* Full game-world redesign for the single-member path */
+.single-game{padding:0!important;border:0!important;border-radius:28px!important;background:transparent!important;box-shadow:none!important;color:#76566d!important;overflow:visible}
+.adventure-world{position:relative;overflow:hidden;padding:17px 14px 15px;border:1px solid #f0d9e6;border-radius:29px;background:linear-gradient(180deg,#fff9fc 0%,#fff0f6 47%,#f4eafa 100%);box-shadow:0 16px 38px #9d6f8915}
+.adventure-topline{display:flex;justify-content:space-between;align-items:center;color:#ad7c9b;font-size:12px;font-weight:800}
+.adventure-wallet{padding:7px 12px;background:#fff;border:1px solid #f2dfeb;border-radius:20px;color:#a96d91}
+.adventure-title{text-align:center;padding:16px 4px 8px}
+.adventure-title>span{font-size:11px;letter-spacing:.12em;color:#bd8ba8;font-weight:800}
+.adventure-title h2{font-size:27px;color:#805776;margin:5px 0}
+.adventure-title p{font-size:12px;color:#a1849a;margin:0}
+.adventure-scene{height:260px;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,#dff3ef 0%,#eaf6ec 55%,#f8e9ed 100%);border:1px solid #e6e9dc}
+.adventure-scene:before{content:"";position:absolute;width:330px;height:170px;border-radius:50%;background:#c8e5d2;bottom:14px;left:-85px;box-shadow:230px 12px 0 #c3dfcc,125px 25px 0 #d5e9d6}
+.adventure-scene:after{content:"";position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(180deg,#d9e8c7,#c6ddb8);border-radius:50% 50% 0 0/28% 28% 0 0}
+.scene-cloud{position:absolute;z-index:1;font-size:34px;opacity:.75}.cloud-one{top:18px;left:22px}.cloud-two{top:40px;right:24px;font-size:25px}
+.scene-flower,.scene-sparkle{position:absolute;z-index:3}.flower-one{left:22px;bottom:56px;font-size:28px}.flower-two{right:22px;bottom:61px;font-size:25px}.sparkle-one{top:70px;left:27%;color:#fff;font-size:25px}.sparkle-two{top:95px;right:25%;color:#fff;font-size:20px}
+.adventure-scene .single-avatar-stage{position:absolute;z-index:3;left:50%;top:28px;transform:translateX(-50%);width:142px;height:174px;border:4px solid #fff;border-radius:75px 75px 27px 27px;background:linear-gradient(145deg,#fff8fc,#f4ddea);box-shadow:0 12px 25px #86617d25}
+.adventure-scene .single-avatar-face{font-size:75px}.adventure-scene .single-avatar-hair{top:10px;font-size:29px}.adventure-scene .single-avatar-outfit{bottom:9px;font-size:38px}.adventure-scene .single-avatar-accessory{top:42px;right:10px;font-size:24px}
+.adventure-ground{position:absolute;z-index:4;bottom:15px;left:0;right:0;display:flex;justify-content:space-around;font-size:20px}
+.adventure-speech{position:absolute;z-index:5;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:85%;overflow:hidden;text-overflow:ellipsis;padding:7px 12px;border-radius:18px;background:#fff;color:#98728e;font-size:11px;box-shadow:0 4px 12px #80617d16}
+.adventure-level-card{margin:13px 0;padding:13px 14px;border:1px solid #f0dfeb;border-radius:19px;background:#fff}
+.adventure-level-line{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#956a89;font-size:12px;font-weight:800}
+.adventure-level-line b{color:#b17b9c}
+.adventure-level-card .single-game-progress{margin:10px 0 6px}
+.adventure-level-card .single-game-meta{font-size:10px}
+.adventure-world-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adventure-location{position:relative;min-height:126px;padding:13px 11px 11px;border:1px solid #eedce7;border-radius:20px;text-align:right;background:#fff;box-shadow:0 6px 16px #9d6f8910;color:#805c77;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.adventure-location>span{font-size:28px;margin-bottom:2px}.adventure-location b{font-size:13px}.adventure-location small{font-size:10px;color:#a48a9d;line-height:1.5}.adventure-location i{font-style:normal;margin-top:auto;font-size:10px;font-weight:800;color:#b07a9a}
+.trophy-location{grid-column:1/-1;min-height:70px;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px}
+.trophy-location>span{grid-row:1/3}.trophy-location small{grid-column:2}.trophy-location i{grid-column:3;grid-row:1/3}
+.mission-location{background:linear-gradient(145deg,#fff,#fff3f7)}.shop-location{background:linear-gradient(145deg,#fff,#f4f0ff)}
+.adventure-footer{text-align:center;color:#a68b9f;font-size:10px;line-height:1.8;margin:14px 4px 0}
+.single-missions-view,.single-awards-view{padding:5px 0}
+.adventure-subhead{display:flex;align-items:center;gap:12px;margin:4px 0 13px}
+.adventure-subhead button{border:0;border-radius:13px;background:#f6e5ef;color:#926783;padding:9px 11px;font-size:12px}
+.adventure-subhead span{font-size:10px;color:#b28ba5}.adventure-subhead h3{margin:2px 0;color:#805776;font-size:18px}
+.single-missions-view .single-game-section{border-radius:20px;box-shadow:0 5px 18px #a77d9410}
+.single-missions-view .single-game-task{background:#fff}
+.single-missions-view .single-game-reward{border-radius:19px}
+.single-awards-view .single-game-badges{padding:10px;background:#fff;border:1px solid #f0dfeb;border-radius:20px;min-height:90px}
+.single-store-window{background:linear-gradient(155deg,#fffafd,#fff0f6)}
+@media(max-width:420px){.adventure-scene{height:245px}.adventure-title h2{font-size:24px}.adventure-location{min-height:120px}.adventure-world{padding:14px 11px}}
+
 </style></head>
 <body>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
@@ -448,66 +490,55 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
 
 <div class="single-game hidden" id="singleGamePanel">
- <div class="single-game-hero">
-  <div class="single-game-kicker">YOUR LITTLE ADVENTURE · 🌷</div>
-  <h2>مغامرتي لنفسي</h2>
-  <p class="single-game-sub">كل صلاة، صفحة، جلسة دراسة، ولحظة عناية… تتحول إلى نقاط تقرّبك من إنجاز جديد. العبرة بالاستمرار، مو بالكمال 💗</p>
-  <div class="single-game-score"><span>⭐</span><strong id="singleGamePoints">٠</strong><span>نقطة</span></div>
-  <div><span class="single-game-level" id="singleGameLevel">🌱 المستوى الأول · بداية مزهرة</span></div>
-  <div class="single-game-progress"><i id="singleGameBar"></i></div>
-  <div class="single-game-meta"><span id="singleGameProgressText">باقي ١٠٠ نقطة للمستوى التالي</span><span id="singleGameTodayPoints">إنجاز اليوم: ٠</span></div>
+ <div class="adventure-world">
+  <div class="adventure-topline"><span>✦ عالمك الصغير</span><span class="adventure-wallet">🪙 <b id="singleStoreCoins">٠</b></span></div>
+  <div class="adventure-title"><span>رحلتك تبدأ من هنا</span><h2>حديقة أحلامي</h2><p>كل خطوة حلوة تسوينها تفتح لك شيئًا جديدًا 🌷</p></div>
+  <div class="adventure-scene">
+   <span class="scene-cloud cloud-one">☁️</span><span class="scene-cloud cloud-two">☁️</span>
+   <span class="scene-flower flower-one">🌼</span><span class="scene-flower flower-two">🌷</span>
+   <span class="scene-sparkle sparkle-one">✦</span><span class="scene-sparkle sparkle-two">✧</span>
+   <div class="single-avatar-stage" id="singleAvatarStage" aria-label="شخصيتك في عالمها">
+    <span class="single-avatar-hair" id="singleAvatarHair">🌷</span><span class="single-avatar-face">👩🏻</span>
+    <span class="single-avatar-outfit" id="singleAvatarOutfit">👗</span><span class="single-avatar-accessory" id="singleAvatarAccessory">✨</span>
+    <span class="single-avatar-pet" id="singleAvatarPet" style="position:absolute;bottom:5px;right:5px;z-index:4;font-size:22px"></span>
+   </div>
+   <div class="adventure-ground"><span>🌱</span><span>🌸</span><span>🌿</span><span>🌷</span><span>🍄</span></div>
+   <div class="adventure-speech" id="singleGameCheer">أهلًا! مستعدة نبدأ مغامرتنا؟</div>
+  </div>
+  <div class="adventure-level-card">
+   <div class="adventure-level-line"><span id="singleGameLevel">🌱 بداية مزهرة</span><b><span id="singleGamePoints">٠</span> ⭐</b></div>
+   <div class="single-game-progress"><i id="singleGameBar"></i></div>
+   <div class="single-game-meta"><span id="singleGameProgressText">باقي ١٠٠ نقطة للمستوى التالي</span><span id="singleGameTodayPoints">اليوم: ٠</span></div>
+  </div>
+  <div class="adventure-world-map">
+   <button type="button" class="adventure-location mission-location" id="openSingleMissions"><span>📜</span><b>لوحة مهامي</b><small>أنجزي مهامك وافتحي المكافآت</small><i>ادخلي ←</i></button>
+   <button type="button" class="adventure-location shop-location" id="openSingleStore"><span>🏡</span><b>متجر وبيتي</b><small>ملابس، تسريحات، وديكور</small><i>استكشفي ←</i></button>
+   <button type="button" class="adventure-location trophy-location" id="openSingleAwards"><span>🏆</span><b>إنجازاتي</b><small>أوسمة جمعتها في رحلتي</small><i>شاهدي ←</i></button>
+  </div>
+  <p class="adventure-footer">هنا ما فيه خسارة ولا سباق مع أحد… عالمك يكبر على قد خطواتك 🤍</p>
  </div>
- <div class="single-avatar-card">
-  <div class="single-avatar-stage" aria-label="شخصيتك الافتراضية">
-   <span class="single-avatar-hair" id="singleAvatarHair">🌷</span>
-   <span class="single-avatar-face">👩🏻</span>
-   <span class="single-avatar-outfit" id="singleAvatarOutfit">👗</span>
-   <span class="single-avatar-accessory" id="singleAvatarAccessory">✨</span>
-   <span class="single-avatar-pet" id="singleAvatarPet" style="position:absolute;bottom:5px;right:5px;z-index:4;font-size:22px"></span>
-  </div>
-  <div class="single-avatar-info">
-   <h3>شخصيتي الصغيرة 🌸</h3>
-   <p>اجمعي عملات من إنجازاتك، واختاري لها إطلالة تحبينها. نقاط إنجازك تبقى محفوظة ولا تنقص عند الشراء.</p>
-   <div class="single-avatar-wallet">🪙 <span id="singleStoreCoins">٠</span> عملة</div>
-   <button type="button" class="single-avatar-open" id="openSingleStore">👗 افتحي متجر شخصيتي</button>
-  </div>
+ <div class="single-missions-view hidden" id="singleMissionsView">
+  <div class="adventure-subhead"><button type="button" id="backToAdventure">← عالمي</button><div><span>مهمات اليوم</span><h3>وش بننجز اليوم؟ ✨</h3></div></div>
+  <div class="single-game-section"><h3>🕌 محطات صلاتي</h3><p>علّمي على ما أديتِه. وفي أيام العذر الشرعي اتركي الخانات دون أي شعور بالتقصير 🤍</p><div class="single-game-tasks" id="singleGamePrayerTasks"></div></div>
+  <div class="single-game-section"><h3>📚 أتعلم وأتطور</h3><p>جلسة تركيز أو معلومة جديدة… كل خطوة لها قيمة.</p><div class="single-game-tasks" id="singleGameStudyTasks"></div></div>
+  <div class="single-game-section"><h3>🌸 أعتني بنفسي</h3><p>اختاري ما يناسبك اليوم، مو مطلوب تسوين كل شيء.</p><div class="single-game-tasks" id="singleGameLifeTasks"></div></div>
+  <div class="single-game-reward" aria-live="polite"><b id="singleGameCheerTitle">بدايتك تستحق التصفيق ✨</b><p id="singleGameCheerMessage">كل خطوة صغيرة تقرّبك من عالم أحلى.</p></div>
+ </div>
+ <div class="single-awards-view hidden" id="singleAwardsView">
+  <div class="adventure-subhead"><button type="button" id="backFromAwards">← عالمي</button><div><span>مجموعتك الخاصة</span><h3>أوسمتي وإنجازاتي 🏆</h3></div></div>
+  <div class="single-game-badges" id="singleGameBadges"></div>
  </div>
  <div class="single-store-overlay hidden" id="singleStoreModal" role="dialog" aria-modal="true" aria-labelledby="singleStoreTitle">
   <div class="single-store-window">
-   <div class="single-store-top"><h3 id="singleStoreTitle">متجر شخصيتي 🎀</h3><span class="single-store-wallet">🪙 <b id="singleStoreModalCoins">٠</b></span><button type="button" class="single-store-close" id="closeSingleStore" aria-label="إغلاق">×</button></div>
-   <p class="single-game-sub" style="text-align:right;max-width:none;margin:0 0 10px">اختاري لها ملابس وتسريحات وإضافات لطيفة، وكل المشتريات بعملات اللعبة فقط 💗</p>
+   <div class="single-store-top"><h3 id="singleStoreTitle">متجر عالمي 🎀</h3><span class="single-store-wallet">🪙 <b id="singleStoreModalCoins">٠</b></span><button type="button" class="single-store-close" id="closeSingleStore" aria-label="إغلاق">×</button></div>
+   <p class="single-game-sub" style="text-align:right;max-width:none;margin:0 0 10px">اختاري لشخصيتك ملابس وتسريحات وإضافات لطيفة. كل شيء بعملات اللعبة فقط 💗</p>
    <div class="single-store-tabs" id="singleStoreTabs">
-    <button type="button" class="single-store-tab active" data-store-filter="outfit">فساتين وملابس</button>
-    <button type="button" class="single-store-tab" data-store-filter="hair">تسريحات</button>
-    <button type="button" class="single-store-tab" data-store-filter="accessory">إكسسوارات</button>
-    <button type="button" class="single-store-tab" data-store-filter="room">غرفتي</button>
-    <button type="button" class="single-store-tab" data-store-filter="pet">حيوانات أليفة</button>
+    <button type="button" class="single-store-tab active" data-store-filter="outfit">ملابس</button><button type="button" class="single-store-tab" data-store-filter="hair">تسريحات</button><button type="button" class="single-store-tab" data-store-filter="accessory">إكسسوارات</button><button type="button" class="single-store-tab" data-store-filter="room">غرفتي</button><button type="button" class="single-store-tab" data-store-filter="pet">رفيقاتي</button>
    </div>
    <div class="single-store-grid" id="singleStoreItems"></div>
-   <p class="single-store-note" id="singleStoreMessage" aria-live="polite">كل مهمة من الدراسة والعناية تمنحك عملات إضافية. الصلاة تبقى إنجازًا بحد ذاتها ولا تتحول إلى عملات متجر 🤍</p>
+   <p class="single-store-note" id="singleStoreMessage" aria-live="polite">عملات المتجر منفصلة عن نقاط إنجازك. الصلاة تبقى إنجازًا بحد ذاتها 🤍</p>
   </div>
  </div>
- <section class="single-game-section">
-  <h3>🕌 محطات صلاتي</h3>
-  <p>كل صلاة تؤدينها في وقتها تمنحك ١٠ نقاط. وفي أيام العذر الشرعي، اتركي هذه الخانات دون أي شعور بالتقصير 🤍</p>
-  <div class="single-game-tasks" id="singleGamePrayerTasks"></div>
- </section>
- <section class="single-game-section">
-  <h3>📚 بطلة دراستي وتعلّمي</h3>
-  <p>سواء كنتِ تدرسين أو تتعلمين مهارة جديدة، كل خطوة تستحق الاحتفال.</p>
-  <div class="single-game-tasks" id="singleGameStudyTasks"></div>
- </section>
- <section class="single-game-section">
-  <h3>🌸 أشياء صغيرة تصنع يومي</h3>
-  <p>اختاري ما يناسب يومك؛ مو مطلوب تجمعين كل النقاط كل يوم.</p>
-  <div class="single-game-tasks" id="singleGameLifeTasks"></div>
- </section>
- <section class="single-game-section">
-  <h3>🏅 أوسمتي وإنجازاتي</h3>
-  <div class="single-game-badges" id="singleGameBadges"></div>
- </section>
- <div class="single-game-reward" aria-live="polite"><b id="singleGameCheerTitle">بدايتك تستحق التصفيق ✨</b><p id="singleGameCheer">ابدئي بمهمة واحدة فقط… وكل نقطة تجمعينها تقول لك: أنا أقدر!</p></div>
- <p class="single-game-foot">رصيد نقاطك يتراكم مع الأيام ويبقى محفوظًا في حسابك. إذا فاتك يوم، ما خسرتِ شيئًا؛ ارجعي وقت ما تحبين 🌷</p>
 </div>
 <button type="button" class="panel worship-door self-library-door" id="openMenstrual"><span class="worship-icon">🌸</span><span><b>أيامي بلطف</b><small>متابعة دورتي ورفق بجسمي وطاقتي وعبادتي</small></span><span class="worship-arrow">افتحي مساحتي ←</span></button>
 <button type="button" class="panel worship-door self-library-door" id="openSelfLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي لنفسي</b><small>نصائح وأفكار لروحي، عنايتي، وأهدافي</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
@@ -846,7 +877,7 @@ function renderSingleGame(){
  else if(todayPoints>=30){title='أنتِ قاعدة تزهرين فعلًا 🌷';message='أنجزتِ أكثر من خطوة، وهذا تقدم جميل. كمّلي إذا عندك طاقة، أو اكتفي بفخرك بنفسك.'}
  else if(todayPoints>0){title='خطوة صغيرة… وأثر كبير 💗';message='كل إنجاز حسبناه لك. لا تستصغرين البداية، أنتِ تتحركين للأمام.'}
  else if(total>=100){title='رجعتي لمغامرتك، وهذا بحد ذاته فوز 🤍';message='رصيدك محفوظ وما راح يضيع. اختاري مهمة خفيفة وابدئي من جديد.'}
- $('singleGameCheerTitle').textContent=title;$('singleGameCheer').textContent=message;
+ $('singleGameCheerTitle').textContent=title;$('singleGameCheerMessage')&&($('singleGameCheerMessage').textContent=message);$('adventureSpeech')&&($('adventureSpeech').textContent=message);
  renderSingleStore();
 }
 $('singleGamePanel')?.addEventListener('change',e=>{
@@ -860,6 +891,12 @@ $('singleGamePanel')?.addEventListener('change',e=>{
  }
  data.days[today]=day;saveAll();renderSingleGame();
 });
+
+$('openSingleMissions')?.addEventListener('click',()=>{$('singleMissionsView').classList.remove('hidden');$('singleAwardsView').classList.add('hidden');$('adventureWorld')?.classList.add('hidden');$('singleGamePanel').querySelector('.adventure-world').classList.add('hidden');});
+$('backToAdventure')?.addEventListener('click',()=>{$('singleMissionsView').classList.add('hidden');$('singleGamePanel').querySelector('.adventure-world').classList.remove('hidden');});
+$('openSingleAwards')?.addEventListener('click',()=>{$('singleAwardsView').classList.remove('hidden');$('singleMissionsView').classList.add('hidden');$('singleGamePanel').querySelector('.adventure-world').classList.add('hidden');});
+$('backFromAwards')?.addEventListener('click',()=>{$('singleAwardsView').classList.add('hidden');$('singleGamePanel').querySelector('.adventure-world').classList.remove('hidden');});
+
 $('openSingleStore')?.addEventListener('click',()=>{$('singleStoreModal').classList.remove('hidden');document.body.style.overflow='hidden';renderSingleStore()});
 $('closeSingleStore')?.addEventListener('click',()=>{$('singleStoreModal').classList.add('hidden');document.body.style.overflow=''});
 $('singleStoreModal')?.addEventListener('click',e=>{if(e.target.id==='singleStoreModal'){$('singleStoreModal').classList.add('hidden');document.body.style.overflow='';return}
