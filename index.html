@@ -565,6 +565,22 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 #singleGamePanel .adventure-location>span{filter:drop-shadow(0 3px 3px #a76b8428)}
 #singleGamePanel .adventure-title h2{letter-spacing:.4px;text-shadow:0 2px #fff,0 5px 16px #c58ca633}
 @media(max-width:540px){#singleGamePanel .adventure-scene{height:350px}}
+
+/* Princess game: visible orbit missions around the central character */
+#singleGamePanel .adventure-scene{position:relative;isolation:isolate;min-height:470px;}
+#singleGamePanel .single-avatar-stage{z-index:2;left:50%;transform:translateX(-50%);}
+#singleGamePanel .adventure-speech{z-index:4;}
+#singleGamePanel .princess-orbit-tasks{position:absolute;inset:14px 12px auto;z-index:5;display:grid;grid-template-columns:minmax(108px,1fr) minmax(108px,1fr);gap:9px;pointer-events:none;}
+#singleGamePanel .orbit-task{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:54px;padding:8px 10px;border:1px solid #e8c2d4;border-radius:16px;background:linear-gradient(145deg,#fffefd,#fff0f6);box-shadow:0 7px 18px #80506a1c;color:#76546b;cursor:pointer;backdrop-filter:blur(5px);}
+#singleGamePanel .orbit-task input{position:absolute;opacity:0;width:1px;height:1px;}
+#singleGamePanel .orbit-task-mark{flex:0 0 17px;width:17px;height:17px;border:1.5px solid #c78aa8;border-radius:50%;background:#fff;}
+#singleGamePanel .orbit-task-copy{display:grid;line-height:1.35;}
+#singleGamePanel .orbit-task-copy b{font-size:11px;font-weight:700;}
+#singleGamePanel .orbit-task-copy small{font-size:10px;color:#ad7895;}
+#singleGamePanel .orbit-task.is-done{background:#f6e7ef;border-color:#c99bb4;}
+#singleGamePanel .orbit-task.is-done .orbit-task-mark{background:#b982a1;border:4px solid #f4dce9;box-shadow:inset 0 0 0 2px #fff;}
+@media(min-width:650px){#singleGamePanel .adventure-scene{min-height:520px;}#singleGamePanel .princess-orbit-tasks{inset:20px 20px auto;grid-template-columns:190px 190px;justify-content:space-between;gap:14px;}#singleGamePanel .orbit-task{min-height:64px;padding:10px 13px;}#singleGamePanel .orbit-task-copy b{font-size:13px;}#singleGamePanel .orbit-task-copy small{font-size:11px;}}
+@media(max-width:430px){#singleGamePanel .adventure-scene{min-height:455px;}#singleGamePanel .princess-orbit-tasks{inset:10px 8px auto;gap:6px;}#singleGamePanel .orbit-task{min-height:49px;padding:6px 7px;border-radius:13px;}#singleGamePanel .orbit-task-copy b{font-size:10px;}#singleGamePanel .orbit-task-copy small{font-size:9px;}}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -789,6 +805,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </svg><div class="single-avatar-pet" id="singleAvatarPet" aria-label="حيوانك الأليف"></div>
    </div>
    <div class="adventure-speech" id="singleGameCheer">أهلًا! مستعدة نبدأ مغامرتنا؟</div>
+   <div class="princess-orbit-tasks" id="princessOrbitTasks" aria-label="مهام سريعة حول الأميرة"></div>
   </div>
   <div class="adventure-level-card">
    <div class="adventure-level-line"><span id="singleGameLevel">🌱 بداية مزهرة</span><b><span id="singleGamePoints">٠</span> ⭐</b></div>
@@ -1142,6 +1159,8 @@ function renderSingleGame(){
  const data=singleGameState(),day=data.days[today]||{done:[]};day.done=Array.isArray(day.done)?day.done:[];
  const groups=[['prayers','singleGamePrayerTasks'],['study','singleGameStudyTasks'],['life','singleGameLifeTasks']];
  groups.forEach(([group,id])=>{$(id).innerHTML=singleGameCatalog[group].map(([key,label,points])=>'<label class="single-game-task"><input type="checkbox" data-single-game-task="'+key+'" '+(day.done.includes(key)?'checked':'')+'><span>'+label+'</span><small>+'+points+' ⭐</small></label>').join('')});
+ const orbitTasks=[['quran','ورد القرآن'],['care','عنايتي بنفسي'],['move','حركة لطيفة'],['study25','وقت التعلّم']];
+ const orbit=$('princessOrbitTasks');if(orbit)orbit.innerHTML=orbitTasks.map(([key,label])=>{const task=allTasks.find(t=>t[0]===key);return '<label class="orbit-task '+(day.done.includes(key)?'is-done':'')+'"><input type="checkbox" data-single-game-task="'+key+'" '+(day.done.includes(key)?'checked':'')+'><span class="orbit-task-mark"></span><span class="orbit-task-copy"><b>'+label+'</b><small>+'+(task?task[2]:'0')+' نقطة</small></span></label>'}).join('');
  const allTasks=Object.values(singleGameCatalog).flat();
  const todayPoints=allTasks.filter(t=>day.done.includes(t[0])).reduce((n,t)=>n+t[2],0);
  const total=Object.values(data.days).reduce((sum,d)=>sum+(Array.isArray(d.done)?allTasks.filter(t=>d.done.includes(t[0])).reduce((n,t)=>n+t[2],0):0),0);
