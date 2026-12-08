@@ -893,8 +893,9 @@ prayerTimes();
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-  const defaultSelf=window.defaultSelf;
-  const defaultFamily=window.defaultFamily;
+  // احتياط داخل هذا السكربت: لا نعتمد على نجاح السكربت الأول في تعريف الدوال.
+  const defaultSelf=typeof window.defaultSelf==='function'?window.defaultSelf:()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
+  const defaultFamily=typeof window.defaultFamily==='function'?window.defaultFamily:()=>({home:[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false]],kids:[['تحفيظهم آية من القرآن',false],['تعليمهم معلومة مفيدة',false],['تعليم الصغير حرفًا أو رقمًا جديدًا',false],['مذاكرة الدروس ومتابعة الواجبات',false],['تحميمهم وتلبيسهم',false],['تجهيز وجباتهم',false],['الاهتمام بنظافتهم وأسنانهم',false],['وقت لعب وحديث معهم',false],['تعليمهم سلوكًا جميلًا',false],['تجهيز ملابس واحتياجات الغد',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
  const $=id=>document.getElementById(id);
  const SUPABASE_URL='https://yxwzxjvoreitcwnlccns.supabase.co';
  const SUPABASE_KEY='sb_publishable_qacti2NhdDyoWWTelW2Cnw_8fBtdgwH';
