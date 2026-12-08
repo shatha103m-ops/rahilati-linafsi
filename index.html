@@ -677,37 +677,50 @@ function renderSelf(){
 $('prayers').innerHTML=prayerNames.map(n=>'<div class="prayer '+(self.prayers[n]?'done':'')+'"><b>'+n+'</b><button data-prayer="'+n+'">'+(self.prayers[n]?'✓':'○')+'</button></div>').join('');
 $('prayers').onclick=e=>{let n=e.target.dataset.prayer;if(n){self.prayers[n]=!self.prayers[n];saveAll();renderSelf()}};
 $('pages').oninput=e=>{self.pages=+e.target.value||0;saveAll();$('qbar').style.width=Math.min(100,self.pages/2*100)+'%';$('score').textContent=selfScore()+'%'};
-self.meals=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.meals||{});$('breakfastFood').value=self.meals.breakfast;$('lunchFood').value=self.meals.lunch;$('dinnerFood').value=self.meals.dinner;$('snackFood').value=self.meals.snack;function mealFeedback(value){
- const t=String(value||'').toLowerCase().trim();
- if(!t)return{icon:'📝',title:'بانتظار وجبتك',note:'اكتبي اسم الوجبة أو مكوناتها براحتك، وبنقيّم توازنها بدون حساب سعرات أو كميات.',coach:'ما يحتاج وزن أو مقادير دقيقة؛ وصف بسيط يكفي 🤍',color:'#8b7890',bg:'#f8f3f7'};
+self.meals=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.meals||{});$('breakfastFood').value=self.meals.breakfast;$('lunchFood').value=self.meals.lunch;$('dinnerFood').value=self.meals.dinner;$('snackFood').value=self.meals.snack;function mealFeedback(value,key){
+ const raw=String(value||'').trim(),t=raw.toLowerCase();
  const has=words=>words.some(w=>t.includes(w));
- const protein=has(['بيض','دجاج','chicken','تونة','سمك','سلمون','روبيان','لحم','ديك رومي','زبادي','لبن','لبنة','جبن','قريش','فول','عدس','حمص','فاصوليا','بروتين','تركي']);
+ const make=(icon,title,note,coach,color='#8b7890',bg='#f8f3f7')=>({icon,title,note:'<b>قراءة وجبتك:</b> '+note,coach:'<b>كوتشك يقترح:</b> '+coach,color,bg});
+ if(!t)return{icon:'📝',title:'بانتظار وجبتك',note:'اكتبي اسم الوجبة أو مكوناتها براحتك.',coach:'ما يحتاج وزن أو مقادير دقيقة؛ وصف بسيط يكفي 🤍',color:'#8b7890',bg:'#f8f3f7'};
+ // تقييمات خاصة للأطعمة المركبة والمواقف التي تحتاج قراءة أدق
+ if(key==='breakfast'&&has(['توست','خبز','صامولي','عيش'])&&!has(['بيض','دجاج','تونة','جبن','لبنة','فول','لبن','زبادي'])){
+  return make('🍞','فطورك أعطاك طاقة، وين البروتين؟','التوست الأسمر يوفر نشويات وأليافًا، والشاي مشروب مرافق لكنه ما يضيف بروتينًا يُذكر.','في فطورك القادم أضيفي بيضًا أو جبنًا أو لبنة، ومعها خيار أو طماطم لو متوفر. كذا يصير الفطور أشبع وأكثر تنوعًا.','#9a7185','#fff3f7');
+ }
+ if(has(['باشميل','بشاميل','بشامل','مكرونة بالبشاميل','معكرونة بالبشاميل'])){
+  const filling=has(['لحم','دجاج','دجاج مفروم','لحم مفروم']);
+  return make('🍲',filling?'البشاميل فيه نشويات وبروتين من الحشوة':'طبق البشاميل وجبة مشبعة لكنها تحتاج مرافقة',filling?'المكرونة تعطي طاقة، والحشوة المذكورة تضيف بروتينًا.':'المكرونة والبشاميل يوفران طاقة، لكن وصفك ما يوضح إذا كانت الحشوة تحتوي لحمًا أو دجاجًا؛ لذلك ما راح أفترض وجود البروتين.',filling?'أضيفي سلطة أو خضارًا بجانب الطبق حتى يكتمل التنوع.':'خلي بجانبه سلطة أو خضار، وإذا كانت الحشوة بلا لحم أو دجاج فاحرصي على مصدر بروتين في وجبة أخرى.','#98718a','#fff4f8');
+ }
+ if(has(['اندومي','إندومي','نودلز','نودل'])){
+  const dairy=has(['لبن','زبادي','حليب','لبنة']);
+  return make('🍜',dairy?'أضفتِ للاندومي مصدرًا من الألبان':'الاندومي وحده ما يعطي تنوعًا كافيًا',dairy?'الاندومي يوفر النشويات، واللبن يضيف بروتينًا وبعض الكالسيوم.':'الاندومي غالبًا غني بالنشويات والملح، ووصفك ما يذكر مصدر بروتين أو خضار.',dairy?'خطوة حلوة: أضيفي خضارًا، أو بيضة إذا تحبين، وجرّبي استخدام جزء من كيس النكهة لتخفيف الملح.':'لو تكرر، أضيفي بيضة أو دجاجًا وخضارًا، واستخدمي جزءًا من كيس النكهة لتخفيف الملح.','#98718a','#fff4f8');
+ }
+ if(key==='snack'&&(has(['ترافل','سينابون','مانجو','كراميل','قهوة باردة','قهوه بارده'])||has(['كيك','حلى','حلويات','شوكولاتة','شوكولاته','دونات','بسكويت','كوكيز']))){
+  const coffee=has(['قهوة','قهوه','اسبريسو','إسبريسو','لاتيه','كابتشينو']);
+  const milk=has(['حليب','لبن']);
+  return make('🍰','سناك حلو وممتع… لكنه غني بالحلويات','اختياراتك اليوم تميل للحلى، ومع القهوة الباردة والكراميل صار عندك أكثر من مصدر للسكر. الحليب يضيف بعض القيمة الغذائية، لكنه ما يحوّل المشروب إلى وجبة متوازنة.','استمتعي بدون تأنيب ولا تعويض بحرمان. خلي وجبتك التالية عادية ومشبعة: مصدر بروتين مع خضار أو فاكهة، واشربي ماء حسب عطشك.' ,'#a66f86','#fff1f6');
+ }
+ const protein=has(['بيض','دجاج','chicken','تونة','سمك','سلمون','روبيان','لحم','ديك رومي','زبادي','لبن','لبنة','جبن','قريش','فول','عدس','حمص','فاصوليا','حليب','تركي']);
  const plants=has(['سلطة','خضار','خيار','طماطم','جزر','جرجير','بروكلي','كوسا','سبانخ','خس','فلفل','فاكه','تفاح','موز','توت','برتقال','خضروات']);
- const carbs=has(['رز','أرز','خبز','توست','بطاطس','بطاطا','شوفان','مكرونة','معكرونة','برغل','كينوا','ذرة','تمر','بشاميل','باشميل']);
- const sweet=has(['كيك','حلى','حلويات','شوكولاتة','شوكولاته','دونات','بسكويت','كوكيز','آيس كريم','ايس كريم','سكر']);
+ const carbs=has(['رز','أرز','خبز','توست','بطاطس','بطاطا','شوفان','مكرونة','معكرونة','برغل','كينوا','ذرة','تمر']);
+ const sweet=has(['كيك','حلى','حلويات','شوكولاتة','شوكولاته','دونات','بسكويت','كوكيز','آيس كريم','ايس كريم','سكر','كراميل']);
  const fried=has(['مقلي','مقلية','بطاطس مقلية','ناجت','زنجر','بروست']);
- let strengths=[],gaps=[];
- if(protein)strengths.push('فيها مصدر بروتين');
- if(plants)strengths.push('فيها خضار أو فاكهة');
- if(carbs)strengths.push('فيها مصدر طاقة من النشويات');
- if(!protein)gaps.push('ممكن تكمّلينها بمصدر بروتين مثل البيض أو الدجاج أو الزبادي');
- if(!plants)gaps.push('إضافة خضار أو فاكهة تعطيها تنوعًا وأليافًا');
- if(sweet)gaps.push('الحلى ممكن يكون جزءًا من يومك؛ خليه بكمية تستمتعين فيها وبدون حرمان');
- if(fried)gaps.push('إذا ودك، نوّعي أحيانًا بطريقة الشوي أو الفرن');
- let title='اختيارك يستحق التقييم بهدوء',icon='🌷',color='#8b7890',bg='#f8f3f7';
- if(protein&&plants&&carbs){title='وجبة متنوعة ومتوازنة';icon='💗';color='#477d62';bg='#edf7f0'}
- else if(protein){title='بداية طيبة، نضيف لها تنوع';icon='🥚';color='#8b6b43';bg='#fbf5e9'}
- else if(plants){title='ألوان وألياف حلوة في طبقك';icon='🌿';color='#8b6b43';bg='#fbf5e9'}
- else if(sweet||fried){title='مو لازم كل وجبة تكون مثالية';icon='🤍'}
- const next=!protein?'الخطوة البسيطة: خلي وجبتك القادمة فيها بروتين.':!plants?'الخطوة البسيطة: أضيفي خضارًا أو فاكهة في وجبتك القادمة.':!carbs?'إذا كنتِ جائعة أو تحتاجين طاقة، أضيفي نشويات مناسبة.':'استمري على هذا التنوع، وركزي على الشبع والراحة.';
- return{icon,title,note:'<b>اللي حلو في وجبتك:</b> '+(strengths.join(' · ')||'مجرد إنك سجلتي وجبتك خطوة للاهتمام بنفسك')+'.',coach:'<b>اقتراح لطيف:</b> '+(gaps.join(' · ')||'ما يظهر شيء أساسي يحتاج تعديلًا من وصفك')+'.<br><b>خطوتك القادمة:</b> '+next,color,bg};
+ let strengths=[];if(protein)strengths.push('فيها مصدر بروتين');if(plants)strengths.push('فيها خضار أو فاكهة');if(carbs)strengths.push('فيها مصدر طاقة من النشويات');
+ let title='نقدر نضيف لها تنوعًا',icon='🌷',color='#8b7890',bg='#f8f3f7',note='',coach='';
+ if(protein&&plants&&carbs){title='وجبة متنوعة ومتوازنة';icon='💗';color='#477d62';bg='#edf7f0';note='جمعتِ بين البروتين والنشويات والخضار أو الفاكهة؛ هذا تنوع جميل.';coach='استمري على هذا التنوع، وراقبي إحساسك بالشبع والراحة.'}
+ else if(protein){title='البروتين موجود، نكمّل الطبق';icon='🥚';color='#8b6b43';bg='#fbf5e9';note='حلو إن وجبتك فيها مصدر بروتين'+(carbs?' ونشويات تعطيك طاقة.':'.');coach=plants?'اختيارك متنوع؛ أضيفي ما يناسب شهيتك واحتياجك.':'أضيفي خضارًا أو فاكهة لزيادة الألياف والتنوع.'}
+ else if(plants){title='ألوان وألياف في وجبتك';icon='🌿';color='#8b6b43';bg='#fbf5e9';note='الخضار أو الفاكهة إضافة ممتازة للألياف والتنوع.';coach='تأكدي من وجود مصدر بروتين، ومعه نشويات إذا احتجتِ طاقة وشبعًا.'}
+ else if(sweet||fried){title='وجبة أو سناك للاستمتاع';icon='🤍';note='ما يحتاج نحكم على يومك من اختيار واحد. نقدر نلاحظ فقط أن هذا الاختيار يميل للحلى أو المقليات.';coach='استمتعي به بدون لوم، وارجعي لاختياراتك المعتادة في الوجبة التالية مع بروتين وخضار أو فاكهة.'}
+ else if(carbs){title='مصدر الطاقة موجود';icon='🍞';note='فيها نشويات تمدك بالطاقة، لكن وصفك ما يوضح وجود بروتين أو خضار.';coach='أضيفي مصدر بروتين مثل البيض أو الدجاج أو البقول، ومعه خضار أو فاكهة.'}
+ else{note='من الوصف الحالي ما نقدر نحدد كل مكونات الوجبة، وما راح أفترض أشياء ما كتبتيها.';coach='إذا تقدرين، اكتبي المكونات الأساسية أو الإضافات؛ عشان يكون تقييمي أدق ومناسب لوجبتك.'}
+ if(fried&&!sweet)coach+=' وإذا كانت مقلية، تقدرين أحيانًا تختارين الشوي أو الفرن للتنويع.';
+ return make(icon,title,note,coach,color,bg);
 }
 function resetFoodFeedback(value){
  const t=String(value||'').toLowerCase();const box=$('mealResetFeedback');if(!box)return;
  if(!t.trim()){box.innerHTML='إذا كان يومك مو مثل ما خططتي، اكتبي اللي صار… هنا ما فيه لوم 🤍';return}
  const slipped=['خبص','خربط','لخبط','أكلت كثير','زيادة','أفرطت','ما التزمت','ما قدرت ألتزم'].some(w=>t.includes(w));
  box.innerHTML=slipped?'<b>🤍 هدي على نفسك… يوم واحد ما يلغي كل اللي سويتيه.</b><p style="margin:6px 0 0">مو محتاجة تعاقبين نفسك أو تجوّعينها أو تنتظرين بكرة. اشربي ماء إذا ودك، وارجعي لوجبتك المعتادة القادمة. التوازن يُبنى من اختيارات كثيرة، مو من يوم واحد.</p><p style="margin:6px 0 0">أنتِ ما فشلتي؛ أنتِ إنسانة، ولسه تقدرين تكمّلين. خطوة هادئة الآن تكفي 🌷</p>':'<b>شكرًا لأنك كتبتي لنفسك 🤍</b><p style="margin:6px 0 0">خذي من يومك اللي نفعك، واتركي جلد الذات. اختاري خطوة صغيرة تقدرين عليها الآن، وكمّلي بلطف.</p>';
-}function renderSavedMeals(){const meals=[['الفطور','breakfast','🍳'],['الغداء','lunch','🍲'],['العشاء','dinner','🌙'],['سناك','snack','🍓']];$('savedMeals').innerHTML=meals.map(([label,key,emoji])=>{const value=self.meals[key]||'';const fb=mealFeedback(value);return '<div style="background:#fbf3f7;border:1px solid #f0e2e9;border-radius:13px;padding:11px 13px;margin:8px 0;text-align:right"><b style="color:#8e6d86">'+emoji+' '+label+'</b><p style="white-space:pre-wrap;margin:5px 0 8px;font-size:13px;color:#665466">'+(value?esc(value):'<span style="color:#aa9aaa">لم تُسجّل الوجبة بعد</span>')+'</p>'+(value?'<div style="background:'+fb.bg+';border-radius:10px;padding:9px 11px;color:'+fb.color+'"><b style="font-size:13px">'+fb.icon+' '+fb.title+'</b><p style="font-size:12px;margin:4px 0 0;line-height:1.7">'+fb.note+'</p><p style="font-size:12px;margin:6px 0 0;line-height:1.7;font-weight:600">'+fb.coach+'</p></div>':'')+'</div>'}).join('')};renderSavedMeals();$('mealResetNote').value=self.mealResetNote||'';resetFoodFeedback(self.mealResetNote||'');$('mealResetNote').oninput=e=>resetFoodFeedback(e.target.value);$('saveMealReset').onclick=()=>{self.mealResetNote=$('mealResetNote').value.trim();saveAll();resetFoodFeedback(self.mealResetNote);$('foodSaved').textContent='مساحتك محفوظة، وارجعي لها متى ما احتجتي 🤍';};$('saveFood').onclick=()=>{self.meals={breakfast:$('breakfastFood').value.trim(),lunch:$('lunchFood').value.trim(),dinner:$('dinnerFood').value.trim(),snack:$('snackFood').value.trim()};saveAll();renderSavedMeals();$('foodSaved').textContent='انحفظت وجباتك 🤍';};['breakfastFood','lunchFood','dinnerFood','snackFood'].forEach(id=>$(id).addEventListener('input',()=>{self.meals={breakfast:$('breakfastFood').value,lunch:$('lunchFood').value,dinner:$('dinnerFood').value,snack:$('snackFood').value};saveAll();renderSavedMeals();$('foodSaved').textContent='يُحفظ تلقائيًا 🤍';}));
+}function renderSavedMeals(){const meals=[['الفطور','breakfast','🍳'],['الغداء','lunch','🍲'],['العشاء','dinner','🌙'],['سناك','snack','🍓']];$('savedMeals').innerHTML=meals.map(([label,key,emoji])=>{const value=self.meals[key]||'';const fb=mealFeedback(value,key);return '<div style="background:#fbf3f7;border:1px solid #f0e2e9;border-radius:13px;padding:11px 13px;margin:8px 0;text-align:right"><b style="color:#8e6d86">'+emoji+' '+label+'</b><p style="white-space:pre-wrap;margin:5px 0 8px;font-size:13px;color:#665466">'+(value?esc(value):'<span style="color:#aa9aaa">لم تُسجّل الوجبة بعد</span>')+'</p>'+(value?'<div style="background:'+fb.bg+';border-radius:10px;padding:9px 11px;color:'+fb.color+'"><b style="font-size:13px">'+fb.icon+' '+fb.title+'</b><p style="font-size:12px;margin:4px 0 0;line-height:1.7">'+fb.note+'</p><p style="font-size:12px;margin:6px 0 0;line-height:1.7;font-weight:600">'+fb.coach+'</p></div>':'')+'</div>'}).join('')};renderSavedMeals();$('mealResetNote').value=self.mealResetNote||'';resetFoodFeedback(self.mealResetNote||'');$('mealResetNote').oninput=e=>resetFoodFeedback(e.target.value);$('saveMealReset').onclick=()=>{self.mealResetNote=$('mealResetNote').value.trim();saveAll();resetFoodFeedback(self.mealResetNote);$('foodSaved').textContent='مساحتك محفوظة، وارجعي لها متى ما احتجتي 🤍';};$('saveFood').onclick=()=>{self.meals={breakfast:$('breakfastFood').value.trim(),lunch:$('lunchFood').value.trim(),dinner:$('dinnerFood').value.trim(),snack:$('snackFood').value.trim()};saveAll();renderSavedMeals();$('foodSaved').textContent='انحفظت وجباتك 🤍';};['breakfastFood','lunchFood','dinnerFood','snackFood'].forEach(id=>$(id).addEventListener('input',()=>{self.meals={breakfast:$('breakfastFood').value,lunch:$('lunchFood').value,dinner:$('dinnerFood').value,snack:$('snackFood').value};saveAll();renderSavedMeals();$('foodSaved').textContent='يُحفظ تلقائيًا 🤍';}));
 $('steps').value=self.steps||'';$('steps').oninput=e=>{self.steps=+e.target.value||0;saveAll();$('ss').textContent=Number(self.steps).toLocaleString('en-US');$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';$('score').textContent=selfScore()+'%'};
 $('qbar').style.width=Math.min(100,self.pages/2*100)+'%';$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';
 ['exercise','stretch'].forEach(k=>{$(k).checked=!!self[k];$(k).onchange=e=>{self[k]=e.target.checked;saveAll();$('score').textContent=selfScore()+'%'}});
