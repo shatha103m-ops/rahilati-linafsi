@@ -347,6 +347,38 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .single-game-foot{text-align:center;font-size:11px;color:#a28b9d;line-height:1.8;margin:13px 5px 0}
 @media(max-width:600px){.single-game{padding:13px}.single-game h2{font-size:21px}.single-game-section{padding:11px}}
 
+
+/* Single-member avatar wardrobe and coin shop */
+.single-avatar-card{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;margin:14px 0;padding:14px;border:1px solid #f0d5e4;border-radius:22px;background:linear-gradient(125deg,#fffafd,#fcebf3);box-shadow:0 8px 22px #c981a116}
+.single-avatar-stage{height:132px;position:relative;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 50% 30%,#fff 0,#f9e1ed 72%);overflow:hidden}
+.single-avatar-face{font-size:66px;line-height:1;filter:drop-shadow(0 5px 4px #9a6e8322)}
+.single-avatar-hair{position:absolute;top:7px;z-index:2;font-size:27px}
+.single-avatar-outfit{position:absolute;bottom:7px;z-index:2;font-size:30px;filter:drop-shadow(0 2px 3px #77556b22)}
+.single-avatar-accessory{position:absolute;top:29px;right:12px;z-index:3;font-size:23px}
+.single-avatar-info h3{margin:0 0 4px;color:#955e80;font-size:16px}
+.single-avatar-info p{margin:0 0 9px;color:#a17f94;font-size:11px;line-height:1.7}
+.single-avatar-wallet{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:20px;background:#fff;color:#a56b8b;font-size:12px;font-weight:800}
+.single-avatar-open{display:block;width:100%;margin-top:9px;padding:9px 12px;border:0;border-radius:13px;background:linear-gradient(135deg,#ed9fbd,#d47fa5);color:#fff;font-weight:700;font-size:12px}
+.single-store-overlay{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:12px;background:#49344799;backdrop-filter:blur(7px)}
+.single-store-overlay.hidden{display:none!important}
+.single-store-window{position:relative;width:min(100%,620px);max-height:94vh;overflow:auto;padding:20px 15px 18px;border:1px solid #f0d4e2;border-radius:25px;background:linear-gradient(155deg,#fffafd,#fff0f6);box-shadow:0 25px 80px #33263845}
+.single-store-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 12px}
+.single-store-top h3{margin:0;color:#885b78;font-size:21px}
+.single-store-close{width:36px;height:36px;border:0;border-radius:50%;background:#f7dfeb;color:#986580;font-size:23px}
+.single-store-wallet{padding:7px 12px;border-radius:20px;background:#fff;color:#a76b8d;font-size:12px;font-weight:800}
+.single-store-tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px}
+.single-store-tab{flex:0 0 auto;border:1px solid #efd8e5;border-radius:22px;padding:7px 12px;background:#fff;color:#9a7890;font-size:12px}
+.single-store-tab.active{background:#e9bfd3;border-color:#e9bfd3;color:#70465f;font-weight:800}
+.single-store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.single-store-item{padding:12px 9px;border:1px solid #f0dce7;border-radius:17px;background:#fff;text-align:center}
+.single-store-item-icon{height:55px;display:grid;place-items:center;font-size:35px;background:#fff4f8;border-radius:13px;margin-bottom:8px}
+.single-store-item b{display:block;color:#80566f;font-size:13px}
+.single-store-item small{display:block;color:#ad829c;font-size:11px;margin:3px 0 8px}
+.single-store-item button{width:100%;border:0;border-radius:10px;padding:8px 5px;background:#f5e2ec;color:#965f80;font-size:11px;font-weight:800}
+.single-store-item button:disabled{background:#f3f0f2;color:#a99ba5}
+.single-store-note{margin:12px 0 0;padding:10px;border-radius:13px;background:#fff8fb;color:#a17f94;font-size:11px;line-height:1.8}
+@media(max-width:420px){.single-avatar-card{grid-template-columns:94px 1fr;padding:10px;gap:10px}.single-avatar-stage{height:120px}.single-avatar-face{font-size:58px}.single-store-window{padding:17px 11px}.single-store-item{padding:10px 7px}}
+
 </style></head>
 <body>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
@@ -424,6 +456,35 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <div><span class="single-game-level" id="singleGameLevel">🌱 المستوى الأول · بداية مزهرة</span></div>
   <div class="single-game-progress"><i id="singleGameBar"></i></div>
   <div class="single-game-meta"><span id="singleGameProgressText">باقي ١٠٠ نقطة للمستوى التالي</span><span id="singleGameTodayPoints">إنجاز اليوم: ٠</span></div>
+ </div>
+ <div class="single-avatar-card">
+  <div class="single-avatar-stage" aria-label="شخصيتك الافتراضية">
+   <span class="single-avatar-hair" id="singleAvatarHair">🌷</span>
+   <span class="single-avatar-face">👩🏻</span>
+   <span class="single-avatar-outfit" id="singleAvatarOutfit">👗</span>
+   <span class="single-avatar-accessory" id="singleAvatarAccessory">✨</span>
+  </div>
+  <div class="single-avatar-info">
+   <h3>شخصيتي الصغيرة 🌸</h3>
+   <p>اجمعي عملات من إنجازاتك، واختاري لها إطلالة تحبينها. نقاط إنجازك تبقى محفوظة ولا تنقص عند الشراء.</p>
+   <div class="single-avatar-wallet">🪙 <span id="singleStoreCoins">٠</span> عملة</div>
+   <button type="button" class="single-avatar-open" id="openSingleStore">👗 افتحي متجر شخصيتي</button>
+  </div>
+ </div>
+ <div class="single-store-overlay hidden" id="singleStoreModal" role="dialog" aria-modal="true" aria-labelledby="singleStoreTitle">
+  <div class="single-store-window">
+   <div class="single-store-top"><h3 id="singleStoreTitle">متجر شخصيتي 🎀</h3><span class="single-store-wallet">🪙 <b id="singleStoreModalCoins">٠</b></span><button type="button" class="single-store-close" id="closeSingleStore" aria-label="إغلاق">×</button></div>
+   <p class="single-game-sub" style="text-align:right;max-width:none;margin:0 0 10px">اختاري لها ملابس وتسريحات وإضافات لطيفة، وكل المشتريات بعملات اللعبة فقط 💗</p>
+   <div class="single-store-tabs" id="singleStoreTabs">
+    <button type="button" class="single-store-tab active" data-store-filter="outfit">فساتين وملابس</button>
+    <button type="button" class="single-store-tab" data-store-filter="hair">تسريحات</button>
+    <button type="button" class="single-store-tab" data-store-filter="accessory">إكسسوارات</button>
+    <button type="button" class="single-store-tab" data-store-filter="room">غرفتي</button>
+    <button type="button" class="single-store-tab" data-store-filter="pet">حيوانات أليفة</button>
+   </div>
+   <div class="single-store-grid" id="singleStoreItems"></div>
+   <p class="single-store-note" id="singleStoreMessage" aria-live="polite">كل مهمة من الدراسة والعناية تمنحك عملات إضافية. الصلاة تبقى إنجازًا بحد ذاتها ولا تتحول إلى عملات متجر 🤍</p>
+  </div>
  </div>
  <section class="single-game-section">
   <h3>🕌 محطات صلاتي</h3>
@@ -725,7 +786,41 @@ const singleGameCatalog={
  study:[['study25','جلسة تركيز أو مذاكرة ٢٥ دقيقة',15],['review','حل واجب أو مراجعة درس',10],['learn','تعلم معلومة أو مهارة جديدة',10],['read','قراءة أو تلخيص صفحات مفيدة',10]],
  life:[['quran','ورد قرآن أو حفظ آية',10],['dhikr','ذكر أو دعاء أو استماع للقرآن',10],['care','عناية بنفسي أو ترتيب مظهري',10],['move','مشي أو حركة تناسبني',10],['joy','سويت شيئًا أسعدني اليوم',5],['room','رتبت مساحتي لعشر دقائق',5]]
 };
-function singleGameState(){all.singleGame=all.singleGame||{days:{}};all.singleGame.days=all.singleGame.days||{};return all.singleGame}
+function singleGameState(){all.singleGame=all.singleGame||{days:{}};all.singleGame.days=all.singleGame.days||{};all.singleGame.store=all.singleGame.store||{coins:0,owned:['starter-outfit','hair-waves','room-flower'],equipped:{outfit:'starter-outfit',hair:'hair-waves',accessory:'none',room:'room-flower',pet:'none'}};const st=all.singleGame.store;st.coins=Number(st.coins)||0;st.owned=Array.isArray(st.owned)?st.owned:['starter-outfit','hair-waves','room-flower'];st.equipped=Object.assign({outfit:'starter-outfit',hair:'hair-waves',accessory:'none',room:'room-flower',pet:'none'},st.equipped||{});return all.singleGame}
+const singleStoreCatalog=[
+ {id:'starter-outfit',type:'outfit',name:'إطلالة البداية',icon:'👗',price:0},
+ {id:'pink-dress',type:'outfit',name:'فستان وردي',icon:'👚',price:20},
+ {id:'lilac-dress',type:'outfit',name:'فستان بنفسجي',icon:'💜',price:30},
+ {id:'royal-dress',type:'outfit',name:'فستان أميرة',icon:'👑',price:55},
+ {id:'hair-waves',type:'hair',name:'شعر ناعم',icon:'🌷',price:0},
+ {id:'hair-bun',type:'hair',name:'كعكة مرتبة',icon:'🎀',price:15},
+ {id:'hair-long',type:'hair',name:'شعر طويل',icon:'💇🏻‍♀️',price:25},
+ {id:'bow',type:'accessory',name:'فيونكة لطيفة',icon:'🎀',price:12},
+ {id:'crown',type:'accessory',name:'تاج صغير',icon:'👑',price:40},
+ {id:'handbag',type:'accessory',name:'حقيبة وردية',icon:'👜',price:22},
+ {id:'room-flower',type:'room',name:'غرفة الزهور',icon:'🌷',price:0},
+ {id:'room-pink',type:'room',name:'غرفة الأحلام',icon:'🩷',price:35},
+ {id:'room-moon',type:'room',name:'غرفة القمر',icon:'🌙',price:50},
+ {id:'pet-cat',type:'pet',name:'قطة صغيرة',icon:'🐱',price:60},
+ {id:'pet-bunny',type:'pet',name:'أرنب لطيف',icon:'🐰',price:70}
+];
+let singleStoreFilter='outfit';
+function renderSingleStore(){
+ const data=singleGameState(),st=data.store,byId=id=>singleStoreCatalog.find(x=>x.id===id);
+ $('singleStoreCoins').textContent=st.coins.toLocaleString('ar-SA');$('singleStoreModalCoins').textContent=st.coins.toLocaleString('ar-SA');
+ const equipped=st.equipped;
+ $('singleAvatarOutfit').textContent=byId(equipped.outfit)?.icon||'👗';
+ $('singleAvatarHair').textContent=byId(equipped.hair)?.icon||'🌷';
+ $('singleAvatarAccessory').textContent=byId(equipped.accessory)?.icon||'✨';
+ const room=byId(equipped.room);const stage=$('singleAvatarStage');if(stage){stage.style.background=equipped.room==='room-moon'?'radial-gradient(circle at 50% 30%,#fff,#e9e3fa 75%)':equipped.room==='room-pink'?'radial-gradient(circle at 50% 30%,#fff,#f8dce9 75%)':'radial-gradient(circle at 50% 30%,#fff,#f9e1ed 72%)';stage.title=room?.name||'غرفتي';}
+ const pet=byId(equipped.pet);$('singleStoreMessage').textContent=pet?'رفيقتك الجديدة '+pet.icon+' صارت معك! تقدرين تغيّرين اختياراتك بأي وقت.':'اختاري لها إطلالة تحبينها. كل مهمة من الدراسة والعناية تمنحك عملات إضافية؛ الصلاة تبقى إنجازًا بحد ذاتها 🤍';
+ $('singleStoreTabs').querySelectorAll('[data-store-filter]').forEach(b=>b.classList.toggle('active',b.dataset.storeFilter===singleStoreFilter));
+ $('singleStoreItems').innerHTML=singleStoreCatalog.filter(x=>x.type===singleStoreFilter).map(item=>{
+  const owned=st.owned.includes(item.id),isEquipped=equipped[item.type]===item.id;
+  const label=isEquipped?'مجهزة ✓':owned?'تجهيز':st.coins>=item.price?'شراء':'تحتاجين '+item.price+' 🪙';
+  return '<div class="single-store-item"><div class="single-store-item-icon">'+item.icon+'</div><b>'+item.name+'</b><small>'+(item.price===0?'هدية لكِ':item.price+' عملة')+'</small><button type="button" data-store-item="'+item.id+'" '+(isEquipped||(!owned&&st.coins<item.price)?'disabled':'')+'>'+label+'</button></div>';
+ }).join('');
+}
 function renderSingleGame(){
  const root=$('singleGamePanel');if(!root)return;
  const data=singleGameState(),day=data.days[today]||{done:[]};day.done=Array.isArray(day.done)?day.done:[];
@@ -751,13 +846,30 @@ function renderSingleGame(){
  else if(todayPoints>0){title='خطوة صغيرة… وأثر كبير 💗';message='كل إنجاز حسبناه لك. لا تستصغرين البداية، أنتِ تتحركين للأمام.'}
  else if(total>=100){title='رجعتي لمغامرتك، وهذا بحد ذاته فوز 🤍';message='رصيدك محفوظ وما راح يضيع. اختاري مهمة خفيفة وابدئي من جديد.'}
  $('singleGameCheerTitle').textContent=title;$('singleGameCheer').textContent=message;
+ renderSingleStore();
 }
 $('singleGamePanel')?.addEventListener('change',e=>{
  if(!e.target.matches('[data-single-game-task]'))return;
- const data=singleGameState(),day=data.days[today]||{done:[]};day.done=Array.isArray(day.done)?day.done:[];
+ const data=singleGameState(),day=data.days[today]||{done:[],coinClaimed:[]};day.done=Array.isArray(day.done)?day.done:[];day.coinClaimed=Array.isArray(day.coinClaimed)?day.coinClaimed:[];
  const key=e.target.dataset.singleGameTask;
  day.done=e.target.checked?[...new Set([...day.done,key])]:day.done.filter(x=>x!==key);
+ if(e.target.checked&&!singleGameCatalog.prayers.some(t=>t[0]===key)&&!day.coinClaimed.includes(key)){
+  const task=Object.values(singleGameCatalog).flat().find(t=>t[0]===key);
+  if(task){data.store.coins+=Math.max(1,Math.floor(task[2]/5));day.coinClaimed.push(key);$('singleStoreMessage').textContent='كسبتِ '+Math.max(1,Math.floor(task[2]/5))+' عملة! كمّلي واستمتعي باختيار جديد 🎀';}
+ }
  data.days[today]=day;saveAll();renderSingleGame();
+});
+$('openSingleStore')?.addEventListener('click',()=>{$('singleStoreModal').classList.remove('hidden');document.body.style.overflow='hidden';renderSingleStore()});
+$('closeSingleStore')?.addEventListener('click',()=>{$('singleStoreModal').classList.add('hidden');document.body.style.overflow=''});
+$('singleStoreModal')?.addEventListener('click',e=>{if(e.target.id==='singleStoreModal'){$('singleStoreModal').classList.add('hidden');document.body.style.overflow='';return}
+ const tab=e.target.closest('[data-store-filter]');if(tab){singleStoreFilter=tab.dataset.storeFilter;renderSingleStore();return}
+ const buy=e.target.closest('[data-store-item]');if(!buy)return;
+ const item=singleStoreCatalog.find(x=>x.id===buy.dataset.storeItem);if(!item)return;
+ const st=singleGameState().store;
+ if(st.owned.includes(item.id)){st.equipped[item.type]=item.id;$('singleStoreMessage').textContent='تغيّرت إطلالتها! شوفي شكلها الجديد 💗'}
+ else if(st.coins>=item.price){st.coins-=item.price;st.owned.push(item.id);st.equipped[item.type]=item.id;$('singleStoreMessage').textContent='مبروك! اشترينا '+item.name+' لشخصيتك 🎉'}
+ else{$('singleStoreMessage').textContent='اجمعي كم عملة إضافية وارجعي للمتجر 🤍';}
+ saveAll();renderSingleGame();renderSingleStore();
 });
  
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){renderSelf();if(window.memberLifePath==='single')renderSingleGame()}else renderFamily()}
