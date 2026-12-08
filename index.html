@@ -550,7 +550,6 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint" id="familyRoomKicker">مساحتك وحياتك</span></div>
 <div class="roomhead"><h2 id="familyRoomTitle">🤍 بيتي وحياتي</h2><p id="familyRoomIntro">مساحة ترتّبين فيها بيتك وتفاصيل يومك بالطريقة اللي تناسبك.</p></div>
 
-<section class="panel hidden" id="couplePanel"><h3>💗 أنا وزوجي</h3><p class="muted" id="coupleIntro">مساحة صغيرة للاهتمام بعلاقتكما وتفاصيلكما الجميلة.</p><div class="field"><label>شيء جميل أود أن نفعله معًا</label><textarea id="coupleNotes" placeholder="موعد بسيط، حديث هادئ، مشوار، أو وقت خاص لنا…"></textarea></div></section>
 <button type="button" class="panel worship-door family-library-door" id="openFamilyLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي الوردية</b><small id="familyLibraryDoorText">تنظيم البيت، أفكار طبخ، ونصائح تناسب حياتك</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
 <div class="wellbeing-overlay hidden" id="familyLibraryWindow" role="dialog" aria-modal="true" aria-label="مكتبتي الوردية">
  <div class="wellbeing-window family-library-window">
@@ -631,7 +630,7 @@ window.defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:''
 const defaultSelf=window.defaultSelf;
 const defaultHomeTasks=[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false]];
 const defaultKidsTasks=[['تحفيظهم آية من القرآن',false],['تعليمهم معلومة مفيدة',false],['تعليم الصغير حرفًا أو رقمًا جديدًا',false],['مذاكرة الدروس ومتابعة الواجبات',false],['تحميمهم وتلبيسهم',false],['تجهيز وجباتهم',false],['الاهتمام بنظافتهم وأسنانهم',false],['وقت لعب وحديث معهم',false],['تعليمهم سلوكًا جميلًا',false],['تجهيز ملابس واحتياجات الغد',false]];
-window.defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:defaultKidsTasks.map(x=>[...x]),shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
+window.defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:defaultKidsTasks.map(x=>[...x]),shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:''});
 const defaultFamily=window.defaultFamily;
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
@@ -886,7 +885,7 @@ prayerTimes();
 (function(){
   // احتياط داخل هذا السكربت: لا نعتمد على نجاح السكربت الأول في تعريف الدوال.
   const defaultSelf=typeof window.defaultSelf==='function'?window.defaultSelf:()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
-  const defaultFamily=typeof window.defaultFamily==='function'?window.defaultFamily:()=>({home:[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false]],kids:[['تحفيظهم آية من القرآن',false],['تعليمهم معلومة مفيدة',false],['تعليم الصغير حرفًا أو رقمًا جديدًا',false],['مذاكرة الدروس ومتابعة الواجبات',false],['تحميمهم وتلبيسهم',false],['تجهيز وجباتهم',false],['الاهتمام بنظافتهم وأسنانهم',false],['وقت لعب وحديث معهم',false],['تعليمهم سلوكًا جميلًا',false],['تجهيز ملابس واحتياجات الغد',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
+  const defaultFamily=typeof window.defaultFamily==='function'?window.defaultFamily:()=>({home:[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false]],kids:[['تحفيظهم آية من القرآن',false],['تعليمهم معلومة مفيدة',false],['تعليم الصغير حرفًا أو رقمًا جديدًا',false],['مذاكرة الدروس ومتابعة الواجبات',false],['تحميمهم وتلبيسهم',false],['تجهيز وجباتهم',false],['الاهتمام بنظافتهم وأسنانهم',false],['وقت لعب وحديث معهم',false],['تعليمهم سلوكًا جميلًا',false],['تجهيز ملابس واحتياجات الغد',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:''});
  const $=id=>document.getElementById(id);
  // تاريخ محلي مستقل داخل سكربت تسجيل الدخول.
  const today=new Date().toLocaleDateString('en-CA');
