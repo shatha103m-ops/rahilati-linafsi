@@ -911,7 +911,8 @@ prayerTimes();
   window.isMotherMember=isMother;
 
   const familyDoor=document.querySelector('[data-open="family"]');
-  if(familyDoor)familyDoor.style.display='';
+  // غير المتزوجة ترى باب «نفسي» فقط؛ باب البيت لا يظهر لها إطلاقًا.
+  if(familyDoor)familyDoor.style.display=isSingle?'none':'';
   $('familyDoorTitle').textContent=isMother?'حياتي مع أطفالي':'حياتي الخاصة';
   $('familyDoorSubtitle').textContent=isMother
    ?'بيتي، زوجي، أطفالي، ووقتي لنفسي'
