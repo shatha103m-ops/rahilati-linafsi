@@ -621,7 +621,7 @@ $('backToFlower').addEventListener('click',()=>{$('home').classList.remove('show
 let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
 let self=all.dailySelf?.[today]||(Object.keys(all.dailySelf||{}).length===0?all.self:{})||{},family=all.family||{};
 const defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
-const defaultHomeTasks=[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false],['إخراج النفايات',false]];
+const defaultHomeTasks=[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false]];
 const defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:[['متابعة الواجب أو القراءة',false],['وقت لعب مع العيال',false],['تجهيز الشنط والملابس',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
@@ -631,7 +631,7 @@ const standardNames=defaultHomeTasks.map(x=>x[0]);
 const savedByName=new Map(savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[x[0].trim(),x]));
 const oldBuiltInNames=['ترتيب سريع للمجلس','ترتيب المطبخ','غسيل أو طي الملابس','تجهيز احتياجات الغد'];
 const standardHome=defaultHomeTasks.map(([name])=>[name,!!savedByName.get(name)?.[1]]);
-const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!standardNames.includes(x[0].trim())&&!oldBuiltInNames.includes(x[0].trim()));
+const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!standardNames.includes(x[0].trim())&&!oldBuiltInNames.includes(x[0].trim())&&x[0].trim()!=='إخراج النفايات');
 family.home=standardHome.concat(customHome);
 function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
