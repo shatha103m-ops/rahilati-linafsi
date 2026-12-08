@@ -631,7 +631,8 @@ window.defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:''
 const defaultSelf=window.defaultSelf;
 const defaultHomeTasks=[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false]];
 const defaultKidsTasks=[['تحفيظهم آية من القرآن',false],['تعليمهم معلومة مفيدة',false],['تعليم الصغير حرفًا أو رقمًا جديدًا',false],['مذاكرة الدروس ومتابعة الواجبات',false],['تحميمهم وتلبيسهم',false],['تجهيز وجباتهم',false],['الاهتمام بنظافتهم وأسنانهم',false],['وقت لعب وحديث معهم',false],['تعليمهم سلوكًا جميلًا',false],['تجهيز ملابس واحتياجات الغد',false]];
-const defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:defaultKidsTasks.map(x=>[...x]),shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
+window.defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:defaultKidsTasks.map(x=>[...x]),shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
+const defaultFamily=window.defaultFamily;
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
 // تحديث مهام الأطفال القديمة للقائمة الجديدة مع الاحتفاظ بأي مهام أضافتها الأم بنفسها.
