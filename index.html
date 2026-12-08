@@ -581,6 +581,36 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 #singleGamePanel .orbit-task.is-done .orbit-task-mark{background:#b982a1;border:4px solid #f4dce9;box-shadow:inset 0 0 0 2px #fff;}
 @media(min-width:650px){#singleGamePanel .adventure-scene{min-height:520px;}#singleGamePanel .princess-orbit-tasks{inset:20px 20px auto;grid-template-columns:190px 190px;justify-content:space-between;gap:14px;}#singleGamePanel .orbit-task{min-height:64px;padding:10px 13px;}#singleGamePanel .orbit-task-copy b{font-size:13px;}#singleGamePanel .orbit-task-copy small{font-size:11px;}}
 @media(max-width:430px){#singleGamePanel .adventure-scene{min-height:455px;}#singleGamePanel .princess-orbit-tasks{inset:10px 8px auto;gap:6px;}#singleGamePanel .orbit-task{min-height:49px;padding:6px 7px;border-radius:13px;}#singleGamePanel .orbit-task-copy b{font-size:10px;}#singleGamePanel .orbit-task-copy small{font-size:9px;}}
+
+/* Game polish and responsive character scene */
+#singleGamePanel .adventure-scene{isolation:isolate;background:linear-gradient(180deg,#fff7f5 0%,#f7dfe9 64%,#e9c5d6 65%,#d6a2bd 100%)}
+#singleGamePanel .adventure-scene:after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,#9d66841c 75%,#80536d24)}
+#singleGamePanel .boutique-backdrop{z-index:0}
+#singleGamePanel .single-avatar-stage{z-index:2;filter:drop-shadow(0 12px 9px #71475b45);animation:princessIdle 4.8s ease-in-out infinite}
+#singleGamePanel .single-avatar-stage:before{content:"";position:absolute;inset:8% -12% 0;border-radius:48% 48% 12% 12%;background:radial-gradient(ellipse at 50% 78%,#fff8 0,transparent 58%);z-index:-1;pointer-events:none}
+#singleGamePanel .avatar-art{overflow:visible}
+#singleGamePanel .adventure-speech{z-index:4;backdrop-filter:blur(8px);box-shadow:0 8px 22px #91516d24}
+#singleGamePanel .orbit-task{position:relative;display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px;border:1px solid #f0cadb;border-radius:15px;background:#fffdf9ed;box-shadow:0 5px 15px #8d54701a;color:#80546c;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+#singleGamePanel .orbit-task:active{transform:scale(.97)}
+#singleGamePanel .orbit-task input{position:absolute;opacity:0;pointer-events:none}
+#singleGamePanel .orbit-task-mark{width:20px;height:20px;flex:0 0 20px;border:1.5px solid #d9a4bc;border-radius:50%;background:#fff}
+#singleGamePanel .orbit-task.is-done{background:#f8e4ed;border-color:#d99bb8}
+#singleGamePanel .orbit-task.is-done .orbit-task-mark{background:#d47fa5;border-color:#d47fa5;box-shadow:inset 0 0 0 4px white}
+#singleGamePanel .orbit-task-copy{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+#singleGamePanel .orbit-task-copy b{font-size:11px;white-space:nowrap}
+#singleGamePanel .orbit-task-copy small{font-size:9px;color:#b27a96}
+#singleGamePanel .princess-orbit-tasks{position:absolute;z-index:5;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#singleGamePanel .adventure-level-card{position:relative;overflow:hidden}
+#singleGamePanel .adventure-level-card:before{content:"";position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,#fce7f0aa,transparent);pointer-events:none}
+#singleGamePanel .adventure-location{position:relative;overflow:hidden}
+#singleGamePanel .adventure-location:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff8,transparent 55%);pointer-events:none}
+#singleGamePanel .single-store-item{transition:transform .2s,box-shadow .2s}
+#singleGamePanel .single-store-item:active{transform:translateY(2px)}
+@keyframes princessIdle{0%,100%{transform:translateX(-50%) scale(1.32) translateY(0)}50%{transform:translateX(-50%) scale(1.32) translateY(-4px)}}
+@media(max-width:600px){#singleGamePanel .adventure-scene{height:390px}.single-game-member #singleGamePanel{padding:8px 8px 28px!important}#singleGamePanel .single-avatar-stage{transform:translateX(-50%) scale(1.13);transform-origin:bottom center;animation-name:princessIdleMobile}#singleGamePanel .princess-orbit-tasks{grid-template-columns:repeat(2,minmax(0,1fr));left:8px;right:8px;bottom:8px;gap:6px}#singleGamePanel .orbit-task{padding:7px 8px}#singleGamePanel .orbit-task-copy b{font-size:10px}}
+@keyframes princessIdleMobile{0%,100%{transform:translateX(-50%) scale(1.13) translateY(0)}50%{transform:translateX(-50%) scale(1.13) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#singleGamePanel .single-avatar-stage{animation:none!important;transition:none!important}}
+
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -1157,11 +1187,11 @@ function renderSingleStore(){
 function renderSingleGame(){
  const root=$('singleGamePanel');if(!root)return;
  const data=singleGameState(),day=data.days[today]||{done:[]};day.done=Array.isArray(day.done)?day.done:[];
+ const allTasks=Object.values(singleGameCatalog).flat();
  const groups=[['prayers','singleGamePrayerTasks'],['study','singleGameStudyTasks'],['life','singleGameLifeTasks']];
  groups.forEach(([group,id])=>{$(id).innerHTML=singleGameCatalog[group].map(([key,label,points])=>'<label class="single-game-task"><input type="checkbox" data-single-game-task="'+key+'" '+(day.done.includes(key)?'checked':'')+'><span>'+label+'</span><small>+'+points+' ⭐</small></label>').join('')});
  const orbitTasks=[['quran','ورد القرآن'],['care','عنايتي بنفسي'],['move','حركة لطيفة'],['study25','وقت التعلّم']];
  const orbit=$('princessOrbitTasks');if(orbit)orbit.innerHTML=orbitTasks.map(([key,label])=>{const task=allTasks.find(t=>t[0]===key);return '<label class="orbit-task '+(day.done.includes(key)?'is-done':'')+'"><input type="checkbox" data-single-game-task="'+key+'" '+(day.done.includes(key)?'checked':'')+'><span class="orbit-task-mark"></span><span class="orbit-task-copy"><b>'+label+'</b><small>+'+(task?task[2]:'0')+' نقطة</small></span></label>'}).join('');
- const allTasks=Object.values(singleGameCatalog).flat();
  const todayPoints=allTasks.filter(t=>day.done.includes(t[0])).reduce((n,t)=>n+t[2],0);
  const total=Object.values(data.days).reduce((sum,d)=>sum+(Array.isArray(d.done)?allTasks.filter(t=>d.done.includes(t[0])).reduce((n,t)=>n+t[2],0):0),0);
  const levels=[{at:0,name:'بداية مزهرة',emoji:'🌱',next:100},{at:100,name:'خطوات واثقة',emoji:'🌷',next:300},{at:300,name:'نجمة مجتهدة',emoji:'⭐',next:600},{at:600,name:'ملهمة',emoji:'🦋',next:1000},{at:1000,name:'استثنائية',emoji:'👑',next:1500},{at:1500,name:'أسطورة الإنجاز',emoji:'💎',next:2000}];
