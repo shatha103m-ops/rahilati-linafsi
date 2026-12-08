@@ -424,6 +424,29 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 
 /* Illustrated game assets instead of emoji avatar */
 .adventure-scene{background:#dceff0!important}.adventure-scene:before,.adventure-scene:after{display:none!important}.garden-art{position:absolute;inset:0;width:100%;height:100%;z-index:1}.single-avatar-stage{width:165px!important;height:220px!important;top:24px!important;border:2px solid #fff!important;border-radius:78px 78px 28px 28px!important;background:var(--avatar-room-bg,transparent)!important;box-shadow:0 9px 22px #8b66801a!important;overflow:visible!important}.avatar-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 7px #78556b25);--dress:#ed9fbd}.single-avatar-stage.hair-bun .avatar-bun{display:block!important}.single-avatar-stage.hair-long .avatar-long{display:block!important}.single-avatar-stage.accessory-crown .avatar-crown{display:block!important}.single-avatar-stage.accessory-bow .avatar-bow{display:block!important}.single-avatar-stage.accessory-purse .avatar-purse{display:block!important}.single-avatar-pet{position:absolute!important;bottom:3px!important;right:-34px!important;z-index:5;width:52px;height:48px;font-size:0!important}.single-avatar-pet svg{width:100%;height:100%}.single-store-item-icon{display:grid;place-items:center;height:62px;background:linear-gradient(145deg,#fff8fc,#f7e5ef);border-radius:13px;margin-bottom:8px}.single-store-item-icon svg{width:58px;height:54px}@media(max-width:420px){.single-avatar-stage{width:150px!important;height:205px!important;top:30px!important}}
+
+/* Temporary lock for the unmarried-member game while its full redesign is prepared */
+.single-coming-soon{max-width:720px;min-height:72vh;margin:0 auto;padding:38px 22px 54px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 15%,#fff 0,#fff7fb 42%,#f8e8f1 100%);border:1px solid #f0d4e2;border-radius:32px;box-shadow:0 18px 55px #7b45651c;overflow:hidden;position:relative}
+.single-coming-soon.hidden{display:none!important}
+.room.single-locked>.head,.room.single-locked>.roomhead,.room.single-locked>#singleGamePanel,.room.single-locked>#selfOtherContent{display:none!important}
+.room.single-locked{padding-top:12px}
+.coming-soon-art{width:min(100%,340px);height:220px;position:relative;display:grid;place-items:end center;margin-bottom:22px;background:linear-gradient(180deg,#fce8f1,#fff5e9);border-radius:180px 180px 30px 30px;border:1px solid #f2cbdc;box-shadow:inset 0 0 35px #fff}
+.coming-shop{position:relative;width:190px;height:132px;background:#fff9f5;border:4px solid #dba6bd;border-radius:12px 12px 7px 7px;box-shadow:0 10px 20px #98647b25}
+.shop-roof{position:absolute;left:-17px;right:-17px;top:-37px;height:48px;background:repeating-linear-gradient(90deg,#eaaec7 0 28px,#fff0f5 28px 56px);border:4px solid #dba6bd;border-radius:55% 55% 8px 8px}
+.shop-sign{position:absolute;top:-14px;left:24px;right:24px;background:#fff;border:2px solid #e6b5ca;border-radius:20px;padding:2px;font-size:13px;font-weight:700;color:#985a78}
+.shop-window{position:absolute;left:15px;top:31px;width:105px;height:73px;border:4px solid #e5b6c9;border-radius:8px;background:linear-gradient(135deg,#f9dce8,#fff);display:flex;align-items:end;justify-content:space-around;padding:8px}
+.shop-window span{width:20px;height:35px;border-radius:8px 8px 3px 3px;background:linear-gradient(#f4b4cf,#fff);border:1px solid #d99bb7}
+.shop-door{position:absolute;right:12px;bottom:0;width:38px;height:68px;border:3px solid #dba6bd;border-bottom:0;border-radius:20px 20px 0 0;background:#f8e5ed}
+.shop-flower{position:absolute;right:-27px;bottom:0;color:#d88eaf;font-size:42px}
+.coming-spark{position:absolute;color:#d89bb7;font-size:35px;animation:comingFloat 3s ease-in-out infinite}
+.spark-a{left:12%;top:28px}.spark-b{right:13%;top:75px;animation-delay:1s}
+@keyframes comingFloat{50%{transform:translateY(-9px) rotate(12deg)}}
+.coming-kicker{color:#b47796;font-size:13px;font-weight:700;letter-spacing:1px}
+.single-coming-soon h2{font-size:clamp(25px,6vw,34px);line-height:1.4;color:#80506a;margin:8px 0 10px}
+.single-coming-soon p{max-width:490px;color:#796775;line-height:2;margin:0 auto 20px;font-size:15px}
+.coming-progress{width:min(85%,300px);height:9px;background:#f0dce6;border-radius:20px;overflow:hidden;margin:0 auto 12px}
+.coming-progress span{display:block;width:68%;height:100%;border-radius:20px;background:linear-gradient(90deg,#e6a7c2,#c68aaa)}
+.single-coming-soon small{color:#a17f91;font-size:12px}
 </style></head>
 <body>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
@@ -489,6 +512,15 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </section>
 
 <section class="room" id="self">
+<section class="single-coming-soon hidden" id="singleComingSoon" aria-live="polite">
+ <div class="coming-soon-art" aria-hidden="true"><div class="coming-spark spark-a">✦</div><div class="coming-spark spark-b">✧</div><div class="coming-shop"><div class="shop-roof"></div><div class="shop-sign">متجر أحلامي</div><div class="shop-window"><span></span><span></span><span></span></div><div class="shop-door"></div><div class="shop-flower">✿</div></div></div>
+ <span class="coming-kicker">قريبًا في رحلتك</span>
+ <h2>عالمك الجميل قيد التجهيز</h2>
+ <p>نجهّز لكِ لعبة مختلفة تمامًا… شخصية تختارين إطلالتها، متجرًا تجمعين منه قطعك، غرفة تزيّنينها، ومهامًا ومكافآت تفتح لكِ أشياء جديدة.</p>
+ <div class="coming-progress"><span></span></div>
+ <small>نرتّب التفاصيل لتكون التجربة أجمل مما تتخيلين 💗</small>
+</section>
+
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint">مساحتك الخاصة</span></div>
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
 
@@ -1204,8 +1236,9 @@ prayerTimes();
   const isMother=path==='married_mother';
   const isMarried=path==='married_mother'||path==='married_no_kids';
   const isSingle=path==='single';
-  $('singleGamePanel').classList.toggle('hidden',!isSingle);
-  if(isSingle)renderSingleGame();
+  $('singleGamePanel').classList.add('hidden');
+  $('singleComingSoon').classList.toggle('hidden',!isSingle);
+  $('self').classList.toggle('single-locked',isSingle);
   window.memberLifePath=path;
   window.isMotherMember=isMother;
 
