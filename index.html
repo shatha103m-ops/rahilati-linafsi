@@ -717,6 +717,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .castle-change-princess{margin-right:auto;border:1px solid #efd7e4;border-radius:18px;background:#fff;color:#a46d8b;padding:7px 10px;font-size:11px}
 @media(max-width:560px){.princess-choice-grid{gap:7px}.princess-choice{padding:6px 6px 10px;border-radius:17px}.princess-choice-photo{height:145px;border-radius:12px}.princess-choice b{font-size:13px}.princess-choice small{font-size:10px}}
 
+.auth-recovery{margin-top:14px;padding:20px 16px;border:1px solid #f1d8e5;border-radius:20px;background:linear-gradient(145deg,#fffafd,#fff0f6);text-align:right}.auth-recovery h3{margin:4px 0;color:#a65f85;text-align:center;font-size:20px}.auth-recovery>p{text-align:center;color:#987b90;font-size:12px;margin:0 0 15px}.auth-recovery .auth-flower{text-align:center;font-size:30px;margin-bottom:5px}.auth-recovery .btn{width:100%}#authRecoveryPanel.hidden{display:none!important}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -751,6 +752,15 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <button id="authSubmit" class="btn" type="button">دخول إلى مساحتي</button>
   <button id="authToggle" class="auth-switch" type="button">ما عندك حساب؟ أنشئي حسابًا جديدًا</button>
   <button id="authForgot" class="auth-switch" type="button">نسيت كلمة المرور؟</button>
+  <section id="authRecoveryPanel" class="auth-recovery hidden" aria-live="polite">
+   <div class="auth-flower">🔐</div>
+   <h3>اختاري كلمة مرور جديدة</h3>
+   <p>باقي خطوة ونرجعك لمساحتك بكل بياناتك 🤍</p>
+   <div class="field"><label for="recoveryPassword">كلمة المرور الجديدة</label><input id="recoveryPassword" type="password" autocomplete="new-password" placeholder="٨ أحرف على الأقل"></div>
+   <div class="field"><label for="recoveryPasswordConfirm">تأكيد كلمة المرور</label><input id="recoveryPasswordConfirm" type="password" autocomplete="new-password" placeholder="أعيدي كتابة كلمة المرور"></div>
+   <button id="recoverySubmit" class="btn" type="button">حفظ كلمة المرور والدخول</button>
+   <div id="recoveryMsg" class="auth-msg" role="status" aria-live="polite"></div>
+  </section>
   <div id="authMsg" class="auth-msg" role="status" aria-live="polite"></div>
  </div>
 </div>
@@ -1876,7 +1886,25 @@ prayerTimes();
   if(!email){setMsg('اكتبي بريدك الإلكتروني أولًا.');return}
   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'});
   setMsg(error?error.message:'إذا كان البريد مسجلًا، بتوصلك رسالة لاستعادة كلمة المرور.');
+ }); 
+ document.getElementById('recoverySubmit').addEventListener('click',async()=>{
+  const password=document.getElementById('recoveryPassword').value;
+  const confirm=document.getElementById('recoveryPasswordConfirm').value;
+  const status=document.getElementById('recoveryMsg');
+  const btn=document.getElementById('recoverySubmit');
+  status.textContent='';
+  if(password.length<8){status.textContent='كلمة المرور لازم تكون ٨ أحرف على الأقل.';return}
+  if(password!==confirm){status.textContent='كلمتا المرور غير متطابقتين.';return}
+  btn.disabled=true;btn.textContent='جارٍ الحفظ…';
+  try{
+   const {data,error}=await client.auth.updateUser({password});
+   if(error)throw error;
+   status.textContent='تم تغيير كلمة المرور بنجاح 🤍';
+   await activateUser(data.user);
+  }catch(e){status.textContent='ما قدرنا نغيّر كلمة المرور: '+(e.message||'حاولي مرة ثانية.')}
+  finally{btn.disabled=false;btn.textContent='حفظ كلمة المرور والدخول'}
  });
+
  document.getElementById('logoutBtn').addEventListener('click',async()=>{
   await client.auth.signOut();
   loadedUserId=null;window.authUser=null;window.isMotherMember=true;window.memberLifePath='married_mother';document.querySelector('[data-open="family"]').style.display='';document.getElementById('ownerAdminBar').classList.add('hidden');document.getElementById('ownerAdminPanel').classList.add('hidden');
@@ -1894,6 +1922,20 @@ prayerTimes();
   showGate();
  });
  client.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+   document.getElementById('authNameWrap').classList.add('hidden');
+   document.getElementById('authMotherWrap').classList.add('hidden');
+   document.getElementById('authEmail').closest('.field').classList.add('hidden');
+   document.getElementById('authPassword').closest('.field').classList.add('hidden');
+   document.getElementById('authSubmit').classList.add('hidden');
+   document.getElementById('authToggle').classList.add('hidden');
+   document.getElementById('authForgot').classList.add('hidden');
+   document.getElementById('authMsg').classList.add('hidden');
+   document.getElementById('authRecoveryPanel').classList.remove('hidden');
+   document.querySelector('#authGate .auth-card h2').textContent='استعادة حسابك';
+   document.querySelector('#authGate .auth-card>p').textContent='عيّني كلمة مرور جديدة للعودة إلى مساحتك.';
+   showGate();
+  }
   if(event==='SIGNED_OUT'){loadedUserId=null;window.authUser=null;showGate()}
  });
  client.auth.getSession().then(({data,error})=>{
