@@ -361,6 +361,11 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </div>
 <div id="doorsPage" style="display:none">
 <div class="welcome"><h2>اختاري بابكِ 🌷</h2><p>مساحتك صارت جاهزة… ادخلي المكان اللي تحتاجينه اليوم.</p></div>
+<section class="panel" id="homeLifePathPanel" style="max-width:650px;margin:0 auto 16px">
+ <h3>🌷 اختاري مسارك</h3><p class="muted">عشان تظهر لك الأبواب والمحتوى المناسب لحياتك.</p>
+ <div class="field"><select id="homeLifePath"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option></select></div>
+ <button type="button" class="btn soft" id="saveHomeLifePath" style="width:100%">حفظ مساري 🤍</button><p class="hint" id="homeLifePathMsg" aria-live="polite"></p>
+</section>
 <button type="button" class="return-nav" id="backToFlower" style="margin:0 auto 15px;display:block">← رجوع إلى الزهرة</button>
 <div class="doors" id="homeDoors">
 <button class="door" data-open="self"><div class="symbol">🌷</div><b>باب لنفسي</b><span>صحتي، عبادتي، مشاعري، واهتمامي بنفسي</span><i class="enter">ادخلي مساحتك ←</i></button>
@@ -538,7 +543,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="family">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint" id="familyRoomKicker">مساحتك وحياتك</span></div>
 <div class="roomhead"><h2 id="familyRoomTitle">🤍 بيتي وحياتي</h2><p id="familyRoomIntro">مساحة ترتّبين فيها بيتك وتفاصيل يومك بالطريقة اللي تناسبك.</p></div>
-<section class="panel"><h3>🌷 اختاري مسارك</h3><p class="muted">تقدرين تغيّرينه متى ما تغيّرت ظروفك.</p><div class="field"><select id="memberLifePath"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option></select></div><button type="button" class="btn soft" id="saveLifePath" style="width:100%">حفظ مساري</button><p class="hint" id="lifePathMsg" aria-live="polite"></p></section>
+
 <section class="panel hidden" id="couplePanel"><h3>💗 أنا وزوجي</h3><p class="muted" id="coupleIntro">مساحة صغيرة للاهتمام بعلاقتكما وتفاصيلكما الجميلة.</p><div class="field"><label>شيء جميل أود أن نفعله معًا</label><textarea id="coupleNotes" placeholder="موعد بسيط، حديث هادئ، مشوار، أو وقت خاص لنا…"></textarea></div></section>
 <button type="button" class="panel worship-door family-library-door" id="openFamilyLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي الوردية</b><small id="familyLibraryDoorText">تنظيم البيت، أفكار طبخ، ونصائح تناسب حياتك</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
 <div class="wellbeing-overlay hidden" id="familyLibraryWindow" role="dialog" aria-modal="true" aria-label="مكتبتي الوردية">
@@ -751,7 +756,7 @@ function renderSavedMeals(){
  $('savedMeals').innerHTML=meals.map(([label,key,emoji])=>{
   const value=self.meals[key]||'',fb=mealFeedback(value,key);
   const card='<div style="background:'+fb.bg+';border-radius:10px;padding:9px 11px;color:'+fb.color+'"><b style="font-size:13px">'+fb.icon+' '+fb.title+'</b><p style="font-size:12px;margin:4px 0 0;line-height:1.7">'+fb.note+'</p><p style="font-size:12px;margin:6px 0 0;line-height:1.7;font-weight:600">'+fb.coach+'</p></div>';
-  return '<div style="background:#fbf3f7;border:1px solid #f0e2e9;border-radius:13px;padding:11px 13px;margin:8px 0;text-align:right"><b style="color:#8e6d86">'+emoji+' '+label+'</b><p style="white-space:pre-wrap;margin:5px 0 8px;font-size:13px;color:#665466">'+(value?esc(value):'<span style="color:#aa9aaa">لم تُسجّل الوجبة بعد</span>')+'</p>'+(value?card:'')+'</div>';
+  return '<div style="background:#fbf3f7;border:1px solid #f0e2e9;border-radius:13px;padding:11px 13px;margin:8px 0;text-align:right"><b style="color:#8e6d86">'+emoji+' '+label+'</b><p style="white-space:pre-wrap;margin:5px 0 8px;font-size:13px;color:#665466">'+(value?esc(value):'<span style="color:#aa9aaa">لم تُسجّل الوجبة بعد</span>')+'</p>'+'</div>';
  }).join('');
  renderAICoachSummary();
 }
@@ -878,17 +883,16 @@ prayerTimes();
   list.innerHTML=recent.data?.length?recent.data.map((m,i)=>'<div class="owner-member"><span><b>'+String(m.display_name||'عضوة').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</b><small>عضوة رقم '+(i+1)+'</small></span><span>'+new Date(m.created_at).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'})+'</span></div>').join(''):'<p class="empty">ما فيه عضوات مسجلات حتى الآن.</p>';
   msg.textContent='تم تحديث القائمة 🤍';
  }
- document.getElementById('saveLifePath').addEventListener('click',async()=>{
-  const path=document.getElementById('memberLifePath').value;
-  const msg=document.getElementById('lifePathMsg');
+ async function saveSelectedLifePath(selectId,msgId){
+  const path=document.getElementById(selectId).value,msg=document.getElementById(msgId);
   if(!window.authUser){msg.textContent='سجّلي الدخول أولًا.';return}
   if(!['married_mother','married_no_kids','single'].includes(path)){msg.textContent='اختاري المسار أولًا.';return}
   const {data,error}=await client.auth.updateUser({data:{life_path:path,is_mother:path==='married_mother'}});
   if(error){msg.textContent='ما قدرنا نحفظ اختيارك الآن. '+error.message;return}
-  window.authUser=data.user;
-  applyMembership(data.user);
+  window.authUser=data.user;applyMembership(data.user);
   msg.textContent='تم تحديث مسارك ومحتوى مساحتك 🤍';
- });
+ }
+ document.getElementById('saveHomeLifePath').addEventListener('click',()=>saveSelectedLifePath('homeLifePath','homeLifePathMsg'));
  document.getElementById('openOwnerAdmin').addEventListener('click',()=>{document.getElementById('ownerAdminPanel').classList.remove('hidden');loadOwnerMembers();document.getElementById('ownerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'})});
  document.getElementById('refreshOwnerAdmin').addEventListener('click',loadOwnerMembers);
  document.getElementById('closeOwnerAdmin').addEventListener('click',()=>document.getElementById('ownerAdminPanel').classList.add('hidden'));
@@ -943,6 +947,8 @@ prayerTimes();
    ?'بابان لكِ: بيتك وأطفالك · محتوى يتجدد أسبوعيًا'
    :'باب واحد لكِ: بيتك وروتينك · محتوى يتجدد أسبوعيًا';
   if($('memberLifePath'))$('memberLifePath').value=path;
+  if($('homeLifePath'))$('homeLifePath').value=path;
+  if($('homeLifePathPanel'))$('homeLifePathPanel').classList.toggle('hidden',!user);
  }
  async function activateUser(user){
   if(!user)return;
