@@ -1614,7 +1614,7 @@ function enter(id){
  if(id==='self'&&window.memberLifePath==='single'&&sessionStorage.getItem('singlePathUnlocked')!=='1'){
   $('singlePinGate').classList.remove('hidden');$('singlePinInput').value='';$('singlePinError').textContent='';setTimeout(()=>$('singlePinInput').focus(),80);return;
  }
- $('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){renderSelf();if(window.memberLifePath==='single')renderSingleGame()}else renderFamily()
+ $('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){if(window.memberLifePath==='single'){$('singleGamePanel').classList.remove('hidden');$('singleComingSoon').classList.add('hidden');}try{renderSelf()}catch(e){console.error('Self dashboard render failed:',e)}if(window.memberLifePath==='single'){try{renderSingleGame()}catch(e){console.error('Princess game render failed:',e)}}}else renderFamily()
 }
 function unlockSinglePath(){
  const value=$('singlePinInput').value.trim();
