@@ -538,7 +538,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <section class="room" id="family">
 <div class="head"><button class="back" data-home>← الباب الرئيسي</button><span class="hint" id="familyRoomKicker">مساحتك وحياتك</span></div>
 <div class="roomhead"><h2 id="familyRoomTitle">🤍 بيتي وحياتي</h2><p id="familyRoomIntro">مساحة ترتّبين فيها بيتك وتفاصيل يومك بالطريقة اللي تناسبك.</p></div>
-<section class="panel"><h3>🌷 اختاري مسارك</h3><p class="muted">تقدرين تغيّرينه متى ما تغيّرت ظروفك.</p><div class="field"><select id="memberLifePath"><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option></select></div><button type="button" class="btn soft" id="saveLifePath" style="width:100%">حفظ مساري</button><p class="hint" id="lifePathMsg" aria-live="polite"></p></section>
+<section class="panel"><h3>🌷 اختاري مسارك</h3><p class="muted">تقدرين تغيّرينه متى ما تغيّرت ظروفك.</p><div class="field"><select id="memberLifePath"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option></select></div><button type="button" class="btn soft" id="saveLifePath" style="width:100%">حفظ مساري</button><p class="hint" id="lifePathMsg" aria-live="polite"></p></section>
 <section class="panel hidden" id="couplePanel"><h3>💗 أنا وزوجي</h3><p class="muted" id="coupleIntro">مساحة صغيرة للاهتمام بعلاقتكما وتفاصيلكما الجميلة.</p><div class="field"><label>شيء جميل أود أن نفعله معًا</label><textarea id="coupleNotes" placeholder="موعد بسيط، حديث هادئ، مشوار، أو وقت خاص لنا…"></textarea></div></section>
 <button type="button" class="panel worship-door family-library-door" id="openFamilyLibrary"><span class="worship-icon">📚</span><span><b>مكتبتي الوردية</b><small id="familyLibraryDoorText">تنظيم البيت، أفكار طبخ، ونصائح تناسب حياتك</small></span><span class="worship-arrow">افتحي المكتبة ←</span></button>
 <div class="wellbeing-overlay hidden" id="familyLibraryWindow" role="dialog" aria-modal="true" aria-label="مكتبتي الوردية">
@@ -886,6 +886,7 @@ prayerTimes();
   const path=document.getElementById('memberLifePath').value;
   const msg=document.getElementById('lifePathMsg');
   if(!window.authUser){msg.textContent='سجّلي الدخول أولًا.';return}
+  if(!['married_mother','married_no_kids','single'].includes(path)){msg.textContent='اختاري المسار أولًا.';return}
   const {data,error}=await client.auth.updateUser({data:{life_path:path,is_mother:path==='married_mother'}});
   if(error){msg.textContent='ما قدرنا نحفظ اختيارك الآن. '+error.message;return}
   window.authUser=data.user;
@@ -897,31 +898,56 @@ prayerTimes();
  document.getElementById('closeOwnerAdmin').addEventListener('click',()=>document.getElementById('ownerAdminPanel').classList.add('hidden'));
  function applyMembership(user){
   const meta=user?.user_metadata||{};
-  const path=meta.life_path||(meta.is_mother===false?'single':'married_mother');
+  // لا نفترض أن العضوة أم إذا كان حسابها قديمًا ولا يحتوي على مسار محفوظ.
+  const rawPath=meta.life_path;
+  const path=['married_mother','married_no_kids','single'].includes(rawPath)
+   ? rawPath
+   : (meta.is_mother===true?'married_mother':meta.is_mother===false?'single':'');
   const isMother=path==='married_mother';
   const isMarried=path==='married_mother'||path==='married_no_kids';
+  const isSingle=path==='single';
   window.memberLifePath=path;
   window.isMotherMember=isMother;
-  document.querySelector('[data-open="family"]').style.display='';
+
+  const familyDoor=document.querySelector('[data-open="family"]');
+  if(familyDoor)familyDoor.style.display='';
   $('familyDoorTitle').textContent=isMother?'حياتي مع أطفالي':'حياتي الخاصة';
-  $('familyDoorSubtitle').textContent=isMother?'بيتي، زوجي، أطفالي، ووقتي لنفسي':(path==='married_no_kids'?'زوجي، بيتي، روتيني، ووقتي لنفسي':'مساحتي، بيتي، روتيني، واهتمامي بنفسي');
+  $('familyDoorSubtitle').textContent=isMother
+   ?'بيتي، زوجي، أطفالي، ووقتي لنفسي'
+   :isMarried?'زوجي، بيتي، روتيني، ووقتي لنفسي'
+   :isSingle?'مساحتي، بيتي، روتيني، واهتمامي بنفسي'
+   :'بيتي ومساحتي وروتيني… اختاري المسار الذي يشبهك';
   $('familyRoomKicker').textContent=isMother?'حياتك مع أطفالك':'حياتك الخاصة';
   $('familyRoomTitle').textContent=isMother?'🤍 حياتي مع أطفالي':'🤍 حياتي الخاصة';
-  $('familyRoomIntro').textContent=isMother?'بيتك وزوجك وأطفالك ووقتك لنفسك… تفاصيل تستحق ترتيبًا ورفقًا.':(path==='married_no_kids'?'بيتك وزوجك وروتينك واهتمامك بنفسك… حياة متوازنة تشبهك.':'مساحتك وبيتك وروتينك ومسؤولياتك… رتّبي يومك بالطريقة التي تناسبك.');
+  $('familyRoomIntro').textContent=isMother
+   ?'بيتك وزوجك وأطفالك ووقتك لنفسك… تفاصيل تستحق ترتيبًا ورفقًا.'
+   :isMarried?'بيتك وزوجك وروتينك واهتمامك بنفسك… حياة متوازنة تشبهك.'
+   :isSingle?'مساحتك وبيتك وروتينك واهتمامك بنفسك… رتّبي يومك بالطريقة التي تناسبك.'
+   :'مساحة للبيت والروتين والاهتمام بنفسك. اختاري مسارك ليظهر لكِ المحتوى المناسب.';
   $('couplePanel').classList.toggle('hidden',!isMarried);
   $('kidsPanel').classList.toggle('hidden',!isMother);
   $('kidsStat').classList.toggle('hidden',!isMother);
+
   const kidsLibrary=document.querySelector('[data-library-open="kids"]');
   if(kidsLibrary)kidsLibrary.classList.toggle('hidden',!isMother);
-  const momLibrary=document.querySelector('[data-library-open="mom"]');if(momLibrary)momLibrary.classList.add('hidden');
-  const momPage=document.querySelector('[data-library-page="mom"]');if(momPage)momPage.classList.add('hidden');
-  $('familyLibraryIntro').textContent=isMother?'تنظيم البيت والطبخ، وأفكار تساعدك مع أطفالك وتفاصيل يومكم 🤍':'كل ما يساعدك ترتبين بيتك، تنظفين براحة، وتجدّدين أفكار الطبخ بدون حيرة 🤍';
-  $('familyLibraryDoorText').textContent=isMother?'للبيت والتنظيف والطبخ وتربية الأطفال ونصائح يومية':'للبيت وروتين التنظيف وأفكار الطبخ ونصائح عملية';
-  $('familyLibraryCount').textContent=isMother?'بابان لكِ: بيتك وأطفالك · محتوى يتجدد أسبوعيًا':'باب واحد لكِ: بيتك وروتينك · محتوى يتجدد أسبوعيًا';
   const kidsPage=document.querySelector('[data-library-page="kids"]');
   if(kidsPage)kidsPage.classList.toggle('hidden',!isMother);
+  const momLibrary=document.querySelector('[data-library-open="mom"]');
+  if(momLibrary)momLibrary.classList.toggle('hidden',true);
+  const momPage=document.querySelector('[data-library-page="mom"]');
+  if(momPage)momPage.classList.toggle('hidden',true);
+
+  $('familyLibraryIntro').textContent=isMother
+   ?'تنظيم البيت والطبخ، وأفكار تساعدك مع أطفالك وتفاصيل يومكم 🤍'
+   :'كل ما يساعدك ترتبين بيتك، تنظفين براحة، وتجدّدين أفكار الطبخ بدون حيرة 🤍';
+  $('familyLibraryDoorText').textContent=isMother
+   ?'للبيت والتنظيف والطبخ وتربية الأطفال ونصائح يومية'
+   :'للبيت وروتين التنظيف وأفكار الطبخ ونصائح عملية';
+  $('familyLibraryCount').textContent=isMother
+   ?'بابان لكِ: بيتك وأطفالك · محتوى يتجدد أسبوعيًا'
+   :'باب واحد لكِ: بيتك وروتينك · محتوى يتجدد أسبوعيًا';
   if($('memberLifePath'))$('memberLifePath').value=path;
-}
+ }
  async function activateUser(user){
   if(!user)return;
   applyMembership(user);
