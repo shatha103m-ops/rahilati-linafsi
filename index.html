@@ -695,6 +695,28 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @media(max-width:430px){.castle-world{padding:7px 5px 24px}.castle-gate-screen{min-height:68vh;background-position:55% center}.castle-gate-copy{padding:25px 14px 32px}.castle-doors{gap:10px}.castle-door{min-height:165px;padding:12px;border-width:4px}.castle-door-label{font-size:18px}.castle-section-title span{font-size:18px}.castle-content-grid{grid-template-columns:1fr}.castle-room-head{min-height:205px}.castle-room-head h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.castle-door,.castle-enter{transition:none!important}}
 
+
+/* Princess journey: choose a heroine before entering the palace */
+.princess-select-screen{padding:30px 15px 34px;text-align:center;border:1px solid #efd5e2;border-radius:30px;background:linear-gradient(155deg,#fffafd,#f8e5ee);box-shadow:0 18px 42px #8c58751c}
+.princess-select-screen h2{margin:5px 0;color:#89536f;font-family:Georgia,serif;font-size:clamp(30px,6vw,43px)}
+.princess-select-screen>p{max-width:520px;margin:0 auto 20px;color:#98788d;font-size:13px}
+.princess-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:850px;margin:0 auto}
+.princess-choice{min-width:0;padding:9px 9px 14px;border:2px solid #f1d8e5;border-radius:22px;background:#fff;box-shadow:0 8px 22px #89536f12;color:#80516b;transition:.2s}
+.princess-choice:active{transform:scale(.97)}
+.princess-choice.selected{border-color:#c47b9e;box-shadow:0 0 0 4px #eac6d8,0 12px 28px #89536f22}
+.princess-choice-photo{display:block;width:100%;height:210px;margin-bottom:10px;border-radius:15px;background-position:center 28%;background-size:cover}
+.princess-rose{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85')}
+.princess-luna{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85')}
+.princess-maya{background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85')}
+.princess-choice b,.princess-choice small{display:block}.princess-choice b{font-size:16px}.princess-choice small{font-size:11px;color:#a18498;margin-top:3px}
+.princess-select-note{margin-top:18px!important;font-size:11px!important}
+#castleGateScreen[hidden]{display:none!important}
+.castle-companion{display:flex;align-items:center;gap:10px;margin:0 0 13px;padding:10px 13px;border:1px solid #efd9e5;border-radius:18px;background:#fff9fc;color:#8d5d78}
+.castle-companion .companion-avatar{width:48px;height:58px;flex:0 0 48px;border-radius:13px;background-size:cover;background-position:center 25%}
+.castle-companion b{display:block}.castle-companion small{display:block;color:#a28296;font-size:11px}
+.castle-change-princess{margin-right:auto;border:1px solid #efd7e4;border-radius:18px;background:#fff;color:#a46d8b;padding:7px 10px;font-size:11px}
+@media(max-width:560px){.princess-choice-grid{gap:7px}.princess-choice{padding:6px 6px 10px;border-radius:17px}.princess-choice-photo{height:145px;border-radius:12px}.princess-choice b{font-size:13px}.princess-choice small{font-size:10px}}
+
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -785,8 +807,19 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 
 <div class="single-game hidden" id="singleGamePanel">
 
-  <section id="princessCastleWorld" class="castle-world" aria-label="قصر الورد">
-    <div class="castle-gate-screen" id="castleGateScreen">
+  <section id="princessCastleWorld" class="castle-world" aria-label="أميرة الجمال والمعرفة والإنجاز">
+    <div class="princess-select-screen" id="princessSelectScreen">
+      <span class="castle-kicker">حكايتك تبدأ باختيارها</span>
+      <h2>اختاري أميرتك</h2>
+      <p>اختاري الشخصية التي سترافقك في رحلة الجمال والمعرفة والإنجاز</p>
+      <div class="princess-choice-grid">
+        <button type="button" class="princess-choice" data-princess="rose"><span class="princess-choice-photo princess-rose"></span><b>أميرة الورد</b><small>رقيقة، محبة للجمال</small></button>
+        <button type="button" class="princess-choice" data-princess="luna"><span class="princess-choice-photo princess-luna"></span><b>أميرة القمر</b><small>فضولية، عاشقة للمعرفة</small></button>
+        <button type="button" class="princess-choice" data-princess="maya"><span class="princess-choice-photo princess-maya"></span><b>أميرة النجوم</b><small>طموحة، تحب الإنجاز</small></button>
+      </div>
+      <p class="princess-select-note">اختيارك بداية الرحلة، ويمكنك تغيير أميرتك لاحقًا.</p>
+    </div>
+    <div class="castle-gate-screen" id="castleGateScreen" hidden>
       <div class="castle-gate-copy">
         <span class="castle-kicker">عالمكِ ينتظرك</span>
         <h2>قصر الورد</h2>
@@ -1880,7 +1913,7 @@ prayerTimes();
  const key=()=> 'rahilati_castle_v1_'+userKey();
  const load=()=>{try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return {}}};
  let state=load();
- const defaults=()=>({points:0,days:{},badges:[],quizDay:'',weeklyDone:false,weeklyAwarded:false,redeemed:[]});
+ const defaults=()=>({points:0,days:{},badges:[],quizDay:'',weeklyDone:false,weeklyAwarded:false,redeemed:[],princess:''});
  state={...defaults(),...state,days:state.days||{},badges:state.badges||[],redeemed:state.redeemed||[]};
  const arabic=n=>Number(n||0).toLocaleString('ar-SA');
  const today=dayKey();
@@ -1949,13 +1982,17 @@ prayerTimes();
   ideas:['خلطات آمنة أم تجارب خطرة؟','لا تضعي الليمون أو بيكربونات الصوديوم أو معجون الأسنان على البشرة. تجنبي خلط المواد الكيميائية أو المنتجات العلاجية.','فكرة منزلية لطيفة','حضري دفترًا صغيرًا لمتابعة روتينك، أو رتبي ركن العناية، أو اصنعي بطاقة تذكير بعادة تحبينها.']
  };
  function save(){localStorage.setItem(key(),JSON.stringify(state));$('castlePoints').textContent=arabic(state.points);const level=Math.floor(state.points/100),names=['بداية الحكاية','زهرة متألقة','جوهرة القصر','نجمة المملكة','أميرة ملهمة'];$('castleLevel').textContent=names[Math.min(level,names.length-1)];$('castleProgressBar').style.width=(state.points%100)+'%';$('castleProgressText').textContent=arabic(100-state.points%100)+' نقطة للمستوى التالي';}
- function openRoom(id){const data=roomData[id];if(!data)return;lobby.hidden=true;room.classList.add('active');room.innerHTML='<button type="button" class="castle-back" id="castleBack">← العودة إلى القصر</button><header class="castle-room-head" style="background-image:linear-gradient(0deg,#39243ddd,transparent 95%),url(\''+data.image+'\')"><div><span class="castle-kicker">من أجنحة قصر الورد</span><h2>'+data.title+'</h2><p>'+data.sub+'</p></div></header><div class="castle-room-body">'+data.html+'</div>';room.querySelector('#castleBack').addEventListener('click',closeRoom);if(id==='challenge')renderTasks();if(id==='library')bindLibrary();if(id==='challenge')bindChallenge();}
+ function openRoom(id){const data=roomData[id];if(!data)return;lobby.hidden=true;room.classList.add('active');room.innerHTML='<div class="castle-companion"><span class="companion-avatar" style="background-image:url(\''+(princesses[state.princess]||princesses.rose).image+'\')"></span><span><b>'+(princesses[state.princess]||princesses.rose).name+'</b><small>مرافقتك في رحلة الأميرة</small></span><button type="button" class="castle-change-princess" id="castleChangePrincess">تغيير الأميرة</button></div><button type="button" class="castle-back" id="castleBack">← العودة إلى القصر</button><header class="castle-room-head" style="background-image:linear-gradient(0deg,#39243ddd,transparent 95%),url(\''+data.image+'\')"><div><span class="castle-kicker">من أجنحة قصر الورد</span><h2>'+data.title+'</h2><p>'+data.sub+'</p></div></header><div class="castle-room-body">'+data.html+'</div>';room.querySelector('#castleBack').addEventListener('click',closeRoom);room.querySelector('#castleChangePrincess').addEventListener('click',()=>{closeRoom();lobby.hidden=true;$('castleGateScreen').hidden=true;$('princessSelectScreen').hidden=false;});if(id==='challenge')renderTasks();if(id==='library')bindLibrary();if(id==='challenge')bindChallenge();}
  function closeRoom(){room.classList.remove('active');room.innerHTML='';lobby.hidden=false;lobby.scrollIntoView({behavior:'smooth',block:'start'});}
  function renderTasks(){const day=state.days[today]||{done:[],claimed:[]};day.done=day.done||[];day.claimed=day.claimed||[];$('castleTasks').innerHTML=tasks.map(([id,title,desc])=>'<label class="castle-task"><input type="checkbox" data-castle-task="'+id+'" '+(day.done.includes(id)?'checked':'')+'><span>'+title+'<small style="display:block;color:#a58a9c;margin-top:3px">'+desc+'</small></span><small>+١٠ وردات</small></label>').join('');$('castleTaskResult').textContent='أنجزتِ '+arabic(day.done.length)+' من ٥ مهام اليوم.';room.querySelectorAll('[data-castle-task]').forEach(input=>input.addEventListener('change',()=>{const d=state.days[today]||{done:[],claimed:[]};d.done=d.done||[];d.claimed=d.claimed||[];const id=input.dataset.castleTask;if(input.checked&&!d.done.includes(id)){d.done.push(id);if(!d.claimed.includes(id)){d.claimed.push(id);state.points+=10;}}if(!input.checked)d.done=d.done.filter(x=>x!==id);state.days[today]=d;save();renderTasks();}));}
  function bindLibrary(){room.querySelectorAll('[data-library-cat]').forEach(btn=>btn.addEventListener('click',()=>{const data=articles[btn.dataset.libraryCat];$('castleLibraryArticle').innerHTML=data.map((v,i)=>'<details class="castle-library-article" '+(i===0?'open':'')+'><summary>'+v+'</summary><p>'+data[i+1]+'</p></details>').join('');}));}
  function renderCastleRewards(){const prizes=[{id:'petal',name:'لقب زهرة القصر',cost:50,desc:'أول ألقابك الجميلة'},{id:'star',name:'لقب نجمة متألقة',cost:120,desc:'للمثابرات وصاحبات الهمة'},{id:'royal',name:'وسام أميرة ملهمة',cost:220,desc:'وسامك الذهبي الخاص'}];$('castleRewards').innerHTML=prizes.map(p=>{const unlocked=state.redeemed.includes(p.id),ready=state.points>=p.cost;return '<div class="castle-reward '+(unlocked?'unlocked':'')+'"><b>'+p.name+'</b><small>'+p.desc+' · '+arabic(p.cost)+' وردة</small><button type="button" data-castle-reward="'+p.id+'" '+(unlocked||!ready?'disabled':'')+'>'+(unlocked?'تم الفتح ✓':ready?'افتحي المكافأة':'تحتاجين '+arabic(p.cost-state.points)+' وردة')+'</button></div>';}).join('');room.querySelectorAll('[data-castle-reward]').forEach(btn=>btn.addEventListener('click',()=>{const p=prizes.find(x=>x.id===btn.dataset.castleReward);if(!p||state.points<p.cost||state.redeemed.includes(p.id))return;state.redeemed.push(p.id);save();renderCastleRewards();$('castleRewardMessage').textContent='مبروك! فتحتي '+p.name+'، صارت من إنجازاتك في القصر.';}));}
  function bindChallenge(){const weekly=$('castleWeekly');weekly.checked=!!state.weeklyDone;$('castleWeeklyResult').textContent=state.weeklyDone?'أحسنتِ! أكملتِ تحدي الأسبوع.':'كل محاولة تستحق التقدير.';weekly.addEventListener('change',()=>{state.weeklyDone=weekly.checked;if(weekly.checked&&!state.weeklyAwarded){state.weeklyAwarded=true;state.points+=30;}save();$('castleWeeklyResult').textContent=weekly.checked?'أحسنتِ! أضفنا ٣٠ وردة إلى رصيدك.':'يمكنك العودة للتحدي متى أحببتِ.';renderCastleRewards();});const bank=[['أي عادة تساعد على حماية البشرة نهارًا؟',['استخدام الليمون','واقي شمس مناسب','فرك البشرة بقوة'],1,'واقي الشمس المناسب يحمي البشرة من الأشعة فوق البنفسجية.'],['ما الطريقة الأفضل لتثبيت المعلومات؟',['قراءة الدرس مرة واحدة فقط','اختبار نفسك بعد المذاكرة','السهر طوال الليل'],1,'استرجاع المعلومات من الذاكرة يساعد على تثبيتها.'],['أي خيار يدعم صحة الجسم؟',['وجبات متنوعة ونوم كافٍ','تخطي الوجبات','منع النشويات تمامًا'],0,'التنوع والنوم والحركة المتوازنة تدعم الصحة والنمو.']];const q=bank[new Date(today+'T00:00:00').getDate()%bank.length];$('castleQuizQuestion').textContent=q[0];$('castleQuizOptions').innerHTML=q[1].map((v,i)=>'<button class="castle-quiz-option" data-quiz="'+(i===q[2]?'right':'wrong')+'">'+v+'</button>').join('');const done=state.quizDay===today;if(done){$('castleQuizResult').classList.remove('hidden');$('castleQuizResult').textContent='أنهيتِ مسابقة اليوم بالفعل. عودي غدًا لتحدٍ جديد.';room.querySelectorAll('[data-quiz]').forEach(b=>{b.disabled=true;if(b.dataset.quiz==='right')b.classList.add('correct');});}room.querySelectorAll('[data-quiz]').forEach(btn=>btn.addEventListener('click',()=>{const box=$('castleQuizResult');if(state.quizDay===today)return;box.classList.remove('hidden');const correct=btn.dataset.quiz==='right';box.textContent=correct?'إجابة صحيحة! أضفنا ٢٠ وردة إلى رصيدك.':('محاولة جميلة! '+q[3]);room.querySelectorAll('[data-quiz]').forEach(b=>{b.disabled=true;if(b.dataset.quiz==='right')b.classList.add('correct');else if(b===btn)b.classList.add('wrong');});if(correct)state.points+=20;state.quizDay=today;save();renderCastleRewards();}));renderCastleRewards();}
  root.querySelectorAll('[data-castle-room]').forEach(btn=>btn.addEventListener('click',()=>openRoom(btn.dataset.castleRoom)));
+ const princesses={rose:{name:'أميرة الورد',image:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85'},luna:{name:'أميرة القمر',image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85'},maya:{name:'أميرة النجوم',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85'}};
+ const selectScreen=$('princessSelectScreen');
+ if(state.princess&&princesses[state.princess]){selectScreen.hidden=true;gate.hidden=false;gate.querySelector('h2').textContent='رحلة '+princesses[state.princess].name;gate.querySelector('p').textContent='اختارتكِ لتكملي معها حكاية الجمال والمعرفة والإنجاز.';}
+ root.querySelectorAll('[data-princess]').forEach(btn=>btn.addEventListener('click',()=>{state.princess=btn.dataset.princess;save();selectScreen.hidden=true;gate.hidden=false;gate.querySelector('h2').textContent='رحلة '+princesses[state.princess].name;gate.querySelector('p').textContent='اختارتكِ لتكملي معها حكاية الجمال والمعرفة والإنجاز.';gate.scrollIntoView({behavior:'smooth',block:'center'});}));
  $('castleEnter').addEventListener('click',()=>{gate.classList.add('castle-gate-opening');window.setTimeout(()=>{gate.hidden=true;lobby.hidden=false;lobby.scrollIntoView({behavior:'smooth',block:'start'});},420);});
  $('castleDailyQuote').textContent=['لا تحتاجين أن تصبحي نسخة أخرى؛ اكتشفي أجمل ما فيكِ واعتني به.','كل عادة جميلة تبدأ بخطوة صغيرة، وأنتِ قادرة على البدء.','تعلمي شيئًا جديدًا اليوم؛ المعرفة تزيدك قوة وثقة.','كوني لطيفة مع نفسك، فالنمو يحتاج وقتًا.'][new Date().getDate()%4];
  save();
