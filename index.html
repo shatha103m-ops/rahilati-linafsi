@@ -611,6 +611,80 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @keyframes princessIdleMobile{0%,100%{transform:translateX(-50%) scale(1.13) translateY(0)}50%{transform:translateX(-50%) scale(1.13) translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#singleGamePanel .single-avatar-stage{animation:none!important;transition:none!important}}
 
+
+/* Rose Palace — immersive teen-friendly game world */
+.room.single-game-member #singleGamePanel>.adventure-world,
+.room.single-game-member #singleGamePanel>.single-missions-view,
+.room.single-game-member #singleGamePanel>.single-awards-view,
+.room.single-game-member #singleGamePanel>.single-store-overlay{display:none!important}
+.room.single-game-member #singleGamePanel #princessCastleWorld{display:block!important}
+.room.single-game-member #singleGamePanel #castleRoomView{display:none}
+.room.single-game-member #singleGamePanel #castleRoomView.active{display:block;animation:castleRise .38s ease}
+.castle-world{max-width:1180px;margin:0 auto;padding:12px 10px 30px;color:#68485b}
+.castle-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 5px 14px}
+.castle-top>div:first-child{display:grid;gap:1px}
+.castle-kicker{font-size:10px;letter-spacing:2px;color:#b27b96;font-weight:800}
+.castle-top strong{font-family:Georgia,serif;font-size:23px;color:#874c6b}
+.castle-wallet{display:flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid #e4c58c;border-radius:30px;background:linear-gradient(145deg,#fffdf6,#f7e8c7);color:#8e6836;box-shadow:0 4px 12px #9b77421a}
+.castle-wallet span{font-size:11px}.castle-wallet b{font-size:19px}
+.castle-hero{position:relative;min-height:390px;display:flex;align-items:flex-end;overflow:hidden;border:6px solid #fff;border-radius:27px;background:linear-gradient(90deg,#4b304eaa 0%,#58384d55 52%,#58384d0a 100%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90') center 52%/cover;box-shadow:0 17px 40px #70455d2a}
+.castle-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#3f293e8c,transparent 65%),linear-gradient(115deg,#fff2,transparent 35%);pointer-events:none}
+.castle-hero-copy{position:relative;z-index:1;max-width:540px;padding:28px 26px 30px;color:#fff}
+.castle-hero-copy .castle-kicker{color:#ffe3ef}
+.castle-hero-copy h2{font-family:Georgia,serif;font-size:clamp(29px,6vw,48px);line-height:1.25;margin:8px 0 10px;text-shadow:0 3px 14px #30203366}
+.castle-hero-copy p{max-width:390px;margin:0 0 17px;color:#fff8;font-size:13px;line-height:1.9}
+.castle-enter{border:1px solid #f6dfbd;border-radius:30px;padding:11px 24px;background:linear-gradient(145deg,#fff8e9,#e9c98b);color:#76512e;font-weight:800;box-shadow:0 6px 16px #2e1c2c44}
+.castle-enter:active{transform:scale(.97)}
+.castle-hero-caption{position:absolute;top:18px;right:20px;padding:7px 13px;border:1px solid #fff7;border-radius:30px;background:#fff2;color:#fff;font-size:11px;backdrop-filter:blur(8px)}
+.castle-progress{margin:15px 0 20px;padding:14px 16px;border:1px solid #ebd5e0;border-radius:18px;background:linear-gradient(110deg,#fff,#fff5f9);box-shadow:0 6px 18px #925a7610}
+.castle-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;color:#987187;font-size:12px}.castle-progress b{color:#985573}
+.castle-progress-track{height:9px;margin:10px 0 6px;border-radius:20px;background:#f0e0e8;overflow:hidden}.castle-progress-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#e9b4c9,#b77b9d);transition:width .3s}
+.castle-progress small{color:#a68a9b;font-size:10px}
+.castle-section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 4px 12px}.castle-section-title span{font-family:Georgia,serif;font-size:21px;color:#87516e;font-weight:700}.castle-section-title small{font-size:10px;color:#a68a9b}
+.castle-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.castle-door{position:relative;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;padding:15px;text-align:right;overflow:hidden;border:5px solid #fff;border-radius:20px;background-size:cover;background-position:center;box-shadow:0 10px 22px #81516b20;cursor:pointer;transition:transform .22s,box-shadow .22s}
+.castle-door:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#39243dbb 0%,#39243d20 70%,#39243d00 100%);transition:background .2s}
+.castle-door:after{content:"";position:absolute;inset:7px;border:1px solid #fff8;border-radius:13px;pointer-events:none}
+.castle-door:hover{transform:translateY(-4px);box-shadow:0 15px 28px #81516b30}
+.castle-door>*{position:relative;z-index:1;color:#fff}
+.castle-door-label{font-family:Georgia,serif;font-size:21px;font-weight:700;text-shadow:0 2px 8px #24162688}
+.castle-door small{font-size:11px;color:#fffD;line-height:1.6}
+.castle-door i{font-style:normal;font-size:10px;color:#ffe6c6;margin-top:5px}
+.castle-door.beauty{background-image:url('https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85')}
+.castle-door.library{background-image:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85')}
+.castle-door.health{background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85')}
+.castle-door.study{background-image:url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=85')}
+.castle-door.faith{background-image:url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=900&q=85')}
+.castle-door.challenge{background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85')}
+.castle-daily-note{margin:16px 0 3px;padding:17px 18px;border:1px solid #ecd5e1;border-radius:18px;background:linear-gradient(120deg,#fff7fb,#fff);text-align:center}
+.castle-daily-note b{color:#a26988;font-family:Georgia,serif;font-size:16px}.castle-daily-note p{margin:5px 0 0;color:#8f7487;font-size:12px;line-height:1.8}
+.castle-room-view{max-width:1000px;margin:0 auto;padding:5px 0 20px}
+.castle-room-head{position:relative;min-height:205px;display:flex;align-items:flex-end;overflow:hidden;padding:23px;border:5px solid #fff;border-radius:23px;background-size:cover;background-position:center;box-shadow:0 12px 30px #80516c22}
+.castle-room-head:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#39243ddd,transparent 90%)}
+.castle-room-head>div{position:relative;z-index:1;color:#fff}.castle-room-head h2{margin:4px 0;font-family:Georgia,serif;font-size:30px}.castle-room-head p{margin:0;color:#fffD;font-size:12px}
+.castle-back{margin:0 0 12px;padding:9px 14px;border:1px solid #e8d3df;border-radius:25px;background:#fff;color:#956a83;font-size:12px;font-weight:700}
+.castle-content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.castle-content-card{padding:16px;border:1px solid #efdae5;border-radius:18px;background:#fff;box-shadow:0 7px 19px #86566e0d}
+.castle-content-card h3{margin:0 0 7px;color:#955c7b;font-size:15px}.castle-content-card p,.castle-content-card li{color:#786779;font-size:12px;line-height:1.95}
+.castle-content-card ul{padding:0 18px 0 0;margin:8px 0}.castle-content-card li{margin:4px 0}
+.castle-library-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.castle-library-cat{padding:14px;border:1px solid #ecd6e2;border-radius:16px;background:linear-gradient(145deg,#fff,#fff4f8);text-align:right;color:#80536d;cursor:pointer}
+.castle-library-cat b{display:block;font-size:13px}.castle-library-cat small{display:block;color:#a08799;font-size:10px;margin-top:4px}
+.castle-library-article{margin:10px 0;padding:14px 16px;border:1px solid #eedce6;border-radius:16px;background:#fff}
+.castle-library-article summary{cursor:pointer;color:#8e5c78;font-size:13px;font-weight:700}.castle-library-article p,.castle-library-article li{color:#776579;font-size:12px;line-height:2}
+.castle-library-article ul{padding:0 18px 0 0}
+.castle-task-list{display:grid;gap:9px;margin:13px 0}
+.castle-task{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #efdae5;border-radius:14px;background:#fff;cursor:pointer}
+.castle-task input{width:19px;height:19px;flex:0 0 19px;accent-color:#c27e9e}
+.castle-task span{flex:1;color:#755b70;font-size:12px}.castle-task small{color:#b27a98;font-size:10px}
+.castle-quiz-option{display:block;width:100%;margin:7px 0;padding:11px 13px;border:1px solid #ecd5e1;border-radius:13px;background:#fff;text-align:right;color:#765a70;font-size:12px}
+.castle-quiz-option.correct{background:#edf7ef;border-color:#9fc5a5}.castle-quiz-option.wrong{background:#fff0f2;border-color:#e5a8b4}
+.castle-result{margin:12px 0;padding:14px;border-radius:15px;background:#fff3f8;color:#8b5b78;font-size:12px;line-height:1.9}
+@keyframes castleRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.castle-doors{grid-template-columns:repeat(2,minmax(0,1fr))}.castle-door{min-height:165px}.castle-hero{min-height:340px}}
+@media(max-width:430px){.castle-world{padding:8px 5px 24px}.castle-hero{min-height:320px;background-position:58% center}.castle-hero-copy{padding:20px 16px}.castle-door{min-height:145px;padding:11px;border-width:4px}.castle-door-label{font-size:18px}.castle-section-title span{font-size:18px}.castle-content-grid{grid-template-columns:1fr}.castle-room-head{min-height:175px}.castle-room-head h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.castle-door,.castle-enter{transition:none!important}}
+
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -700,6 +774,39 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <div class="roomhead"><h2>🌷 باب لنفسي</h2><p>اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.</p></div>
 
 <div class="single-game hidden" id="singleGamePanel">
+
+  <section id="princessCastleWorld" class="castle-world" aria-label="قصر الورد">
+    <header class="castle-top">
+      <div><span class="castle-kicker">عالمكِ الخاص</span><strong>قصر الورد</strong></div>
+      <div class="castle-wallet"><span>ورودك</span><b id="castlePoints">٠</b></div>
+    </header>
+    <section class="castle-hero">
+      <div class="castle-hero-copy">
+        <span class="castle-kicker">مرحبًا بكِ في عالمك</span>
+        <h2>كل باب يخفي حكاية جميلة</h2>
+        <p>اكتشفي، تعلّمي، اهتمي بنفسك، واجمعي ورودك مع كل خطوة.</p>
+        <button type="button" class="castle-enter" id="castleEnter">ادخلي القصر</button>
+      </div>
+      <div class="castle-hero-caption">مملكتكِ تبدأ من هنا</div>
+    </section>
+    <section class="castle-progress">
+      <div><span>مستواكِ الحالي</span><b id="castleLevel">بداية الحكاية</b></div>
+      <div class="castle-progress-track"><i id="castleProgressBar"></i></div>
+      <small id="castleProgressText">اجمعي أول ورودك لفتح ألقاب جديدة</small>
+    </section>
+    <div class="castle-section-title"><span>استكشفي أجنحة القصر</span><small>اختاري بابًا وابدئي مغامرتك</small></div>
+    <div class="castle-doors">
+      <button class="castle-door beauty" data-castle-room="beauty"><span class="castle-door-label">جناح الجمال</span><small>البشرة والشعر والعناية</small><i>افتحي الباب</i></button>
+      <button class="castle-door library" data-castle-room="library"><span class="castle-door-label">المكتبة الملكية</span><small>معلومات وأفكار وأسرار</small><i>افتحي الباب</i></button>
+      <button class="castle-door health" data-castle-room="health"><span class="castle-door-label">حديقة الصحة</span><small>الغذاء والحركة والنوم</small><i>افتحي الباب</i></button>
+      <button class="castle-door study" data-castle-room="study"><span class="castle-door-label">قاعة التفوق</span><small>الدراسة وتنظيم الوقت</small><i>افتحي الباب</i></button>
+      <button class="castle-door faith" data-castle-room="faith"><span class="castle-door-label">جناح الطمأنينة</span><small>العبادة والقرآن والأذكار</small><i>افتحي الباب</i></button>
+      <button class="castle-door challenge" data-castle-room="challenge"><span class="castle-door-label">ساحة التحديات</span><small>مسابقات ومهام وجوائز</small><i>ادخلي المنافسة</i></button>
+    </div>
+    <div class="castle-daily-note"><b>رسالة اليوم</b><p id="castleDailyQuote">لا تحتاجين أن تصبحي نسخة أخرى؛ اكتشفي أجمل ما فيكِ واعتني به.</p></div>
+  </section>
+  <section id="castleRoomView" class="castle-room-view" aria-live="polite"></section>
+
  <div class="adventure-world">
   <div class="adventure-topline"><span>✦ عالمك الصغير</span><span class="adventure-wallet">🪙 <b id="singleStoreCoins">٠</b></span></div>
   <div class="adventure-title"><span>رحلتك تبدأ من هنا</span><h2>بوتيك أحلامي</h2><p>كل خطوة حلوة تسوينها تفتح لك شيئًا جديدًا 🌷</p></div>
@@ -1742,4 +1849,95 @@ prayerTimes();
   else showGate();
  });
 })();
-</script></body></html>
+</script>
+<script>
+(function initPrincessCastle(){
+ const root=document.getElementById('princessCastleWorld'),panel=document.getElementById('singleGamePanel'),room=document.getElementById('castleRoomView');
+ if(!root||!panel||!room)return;
+ const $=id=>document.getElementById(id);
+ const dayKey=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+ const userKey=()=>String(window.authUser?.id||'guest');
+ const key=()=> 'rahilati_castle_v1_'+userKey();
+ const load=()=>{try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return {}}};
+ let state=load();
+ const defaults=()=>({points:0,days:{},badges:[],quizDay:'',weeklyDone:false});
+ state={...defaults(),...state,days:state.days||{},badges:state.badges||[]};
+ const arabic=n=>Number(n||0).toLocaleString('ar-SA');
+ const today=dayKey();
+ const tasks=[
+  ['care','روتين عناية لطيف','تنظيف وترطيب يناسب بشرتك'],
+  ['learn','تعلمت شيئًا جديدًا','قراءة أو معلومة مفيدة لمدة قصيرة'],
+  ['move','تحركت بطريقة أحبها','مشي أو تمدد أو نشاط يناسبني'],
+  ['soul','خصصت وقتًا لروحي','صلاة وذكر أو ورد من القرآن'],
+  ['rest','اهتممت براحتى','نوم كافٍ أو استراحة بعيدًا عن الشاشة']
+ ];
+ const roomData={
+  beauty:{title:'جناح الجمال',sub:'عناية لطيفة، معرفة صحيحة، وجمال بلا مبالغة',image:'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1400&q=85',html:`
+   <div class="castle-content-grid">
+    <article class="castle-content-card"><h3>روتين بشرتك البسيط</h3><ul><li>غسول لطيف يناسب نوع بشرتك دون فرك قوي.</li><li>مرطب مناسب، وواقي شمس واسع الطيف SPF 30 أو أعلى نهارًا.</li><li>لا تحتاجين منتجات كثيرة؛ الاستمرار أهم من كثرتها.</li></ul></article>
+    <article class="castle-content-card"><h3>اهتمامك بشعرك</h3><ul><li>اختاري شامبو لفروة الرأس وبلسمًا للأطراف.</li><li>خففي الحرارة والشد والتسريحات القاسية.</li><li>الزيوت ليست علاجًا لكل مشكلة؛ أوقفي أي منتج يسبب حكة أو تهيجًا.</li></ul></article>
+    <article class="castle-content-card"><h3>خلطات منزلية؟ بحذر</h3><p>اختاري وصفات بسيطة وآمنة، وجربي أي منتج على مساحة صغيرة أولًا. ابتعدي عن الليمون وبيكربونات الصوديوم ومعجون الأسنان على الوجه؛ قد تسبب تهيجًا أو حروقًا.</p></article>
+    <article class="castle-content-card"><h3>جمالك مو مقارنة</h3><p>النوم والغذاء المتنوع والنظافة والراحة أساس العناية. لا تحتاجين تفتيحًا أو تغيير ملامحك لتكوني جميلة.</p></article>
+   </div>`},
+  health:{title:'حديقة الصحة',sub:'قوة وراحة وعادات تناسب عمرك وجسمك',image:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1400&q=85',html:`
+   <div class="castle-content-grid">
+    <article class="castle-content-card"><h3>طبق متنوع</h3><p>اجمعي بين خضار أو فاكهة، ومصدر بروتين، ونشويات تمدك بالطاقة. لا تمنعي نفسك من مجموعات غذائية ولا تتبعي حميات قاسية.</p></article>
+    <article class="castle-content-card"><h3>حركة تحبينها</h3><p>الرقص والمشي والسباحة والرياضات الجماعية كلها خيارات جميلة. اختاري نشاطًا ممتعًا، وخذي أيام راحة.</p></article>
+    <article class="castle-content-card"><h3>نومك مهم</h3><p>حاولي تثبيت وقت نوم واستيقاظ مناسب، وابتعدي عن الشاشة قبل النوم بقليل إذا استطعتِ.</p></article>
+    <article class="castle-content-card"><h3>افهمي جسمك</h3><p>التغيرات في البلوغ طبيعية وتختلف بين البنات. إذا أقلقك عرض أو ألم، اسألي طبيبة أو شخصًا بالغًا موثوقًا.</p></article>
+   </div>`},
+  study:{title:'قاعة التفوق',sub:'أفكار صغيرة تخلي الدراسة أسهل وأمتع',image:'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1400&q=85',html:`
+   <div class="castle-content-grid">
+    <article class="castle-content-card"><h3>ابدئي بعشر دقائق</h3><p>اختاري مهمة واحدة، أغلقي المشتتات، وابدئي بعشر دقائق فقط. غالبًا البداية هي أصعب جزء.</p></article>
+    <article class="castle-content-card"><h3>اختبري نفسك</h3><p>بعد قراءة الدرس، أغلقي الكتاب واكتبي ما تتذكرينه. الاسترجاع النشط يساعدك على تثبيت المعلومات.</p></article>
+    <article class="castle-content-card"><h3>قسّمي وقتك</h3><p>25 دقيقة تركيز ثم استراحة قصيرة، أو مدة أقصر تناسبك. لا تنسي الماء والحركة.</p></article>
+    <article class="castle-content-card"><h3>جهزي يومك</h3><p>اكتبي أهم ثلاث مهام لليوم التالي، وجهزي كتبك وأدواتك قبل النوم.</p></article>
+   </div>`},
+  faith:{title:'جناح الطمأنينة',sub:'مساحة هادئة تقرّبك من الله وتطمئن قلبك',image:'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1400&q=85',html:`
+   <div class="castle-content-grid">
+    <article class="castle-content-card"><h3>ورد صغير ثابت</h3><p>اختاري مقدارًا من القرآن تستطيعين الاستمرار عليه، ولو صفحة أو بضع آيات.</p></article>
+    <article class="castle-content-card"><h3>أذكارك</h3><p>اجعلي للأذكار وقتًا يسهل تذكره، مثل الصباح والمساء وبعد الصلاة.</p></article>
+    <article class="castle-content-card"><h3>دعوة من قلبك</h3><p>اكتبي دعاءً تتمنين تكراره، وادعي الله بما تحتاجينه بلغتك وبكل صدق.</p></article>
+    <article class="castle-content-card"><h3>رفق لا قسوة</h3><p>إذا فاتتك عادة، عودي بهدوء. لا تجعلي التعثر سببًا لترك الخير كله.</p></article>
+   </div>`},
+  library:{title:'المكتبة الملكية',sub:'موسوعة صغيرة تكبر مع فضولك كل يوم',image:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85',html:`
+   <div class="castle-library-cats">
+    <button class="castle-library-cat" data-library-cat="skin"><b>البشرة والعناية</b><small>أنواع البشرة، الروتين، المكونات</small></button>
+    <button class="castle-library-cat" data-library-cat="hair"><b>الشعر</b><small>الفروة، الترطيب، التسريحات</small></button>
+    <button class="castle-library-cat" data-library-cat="body"><b>الجسم والبلوغ</b><small>النظافة والتغيرات الطبيعية</small></button>
+    <button class="castle-library-cat" data-library-cat="food"><b>الصحة والغذاء</b><small>التغذية والنوم والحركة</small></button>
+    <button class="castle-library-cat" data-library-cat="study"><b>الدراسة والذكاء</b><small>التركيز والذاكرة وتنظيم الوقت</small></button>
+    <button class="castle-library-cat" data-library-cat="confidence"><b>الشخصية والثقة</b><small>الحدود والذوق والتواصل</small></button>
+    <button class="castle-library-cat" data-library-cat="faith"><b>العبادة والطمأنينة</b><small>القرآن والأذكار والعادات</small></button>
+    <button class="castle-library-cat" data-library-cat="ideas"><b>أفكار وخلطات آمنة</b><small>أفكار منزلية ونصائح عملية</small></button>
+   </div><div id="castleLibraryArticle"></div>`},
+  challenge:{title:'ساحة التحديات',sub:'تحديات لطيفة ومسابقات ومكافآت بانتظارك',image:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=85',html:`
+   <article class="castle-content-card"><h3>مهمة اليوم</h3><p>اختاري إنجازاتك الصغيرة واجمعي ورودك. لا يوجد خصم أو عقوبة عند ترك مهمة.</p><div class="castle-task-list" id="castleTasks"></div><div class="castle-result" id="castleTaskResult"></div></article>
+   <article class="castle-content-card" style="margin-top:12px"><h3>مسابقة المعرفة</h3><p id="castleQuizQuestion">أي عادة تساعد على حماية البشرة نهارًا؟</p><div id="castleQuizOptions"><button class="castle-quiz-option" data-quiz="wrong">استخدام الليمون على الوجه</button><button class="castle-quiz-option" data-quiz="right">واقي شمس مناسب</button><button class="castle-quiz-option" data-quiz="wrong">فرك البشرة بقوة</button></div><div class="castle-result hidden" id="castleQuizResult"></div></article>
+   <article class="castle-content-card" style="margin-top:12px"><h3>تحدي الأسبوع</h3><p>اختاري عادة واحدة تودين تجربتها هذا الأسبوع، واحتفلي بمحاولاتك.</p><label class="castle-task"><input type="checkbox" id="castleWeekly"><span>أكملت تحدي الأسبوع أو بذلت جهدًا حقيقيًا</span></label><div class="castle-result" id="castleWeeklyResult"></div></article>
+  `}
+ };
+ const articles={
+  skin:['كيف أعرف نوع بشرتي؟','راقبي بشرتك بعد غسل لطيف وتركها دون منتجات لفترة قصيرة. اللمعان في أغلب الوجه قد يشير إلى بشرة دهنية، والشد والجفاف إلى جافة، واختلاف المناطق إلى مختلطة. هذه ملاحظات تقريبية وليست تشخيصًا.','ما الذي يهم في واقي الشمس؟','اختاري واقيًا واسع الطيف SPF 30 أو أعلى، وجدديه عند البقاء خارجًا حسب تعليمات المنتج.'],
+  hair:['فروة الرأس أولًا','اختاري الشامبو حسب احتياج الفروة، وركزي البلسم على منتصف الشعر والأطراف.','هل الزيت يناسب الجميع؟','ليس بالضرورة؛ قد يثقل بعض أنواع الشعر أو يهيج الفروة. جربي كمية صغيرة وأوقفيه عند التهيج.'],
+  body:['النظافة الشخصية','الغسل اللطيف وتجفيف الثنيات وتغيير الملابس الداخلية يوميًا عادات مفيدة. تجنبي العطور والغسولات القوية داخل المنطقة الحساسة؛ يكفي تنظيف خارجي لطيف.','التغيرات في البلوغ','تفاوت توقيت البلوغ وشكل الجسم أمر شائع. لا تقارني نموك بصديقاتك.'],
+  food:['هل أحتاج حمية؟','في مرحلة النمو، الحميات القاسية وتخطي الوجبات قد يضران بالطاقة والتركيز. اهتمي بالتنوع والوجبات المنتظمة.','طبق متوازن','اجمعي بين مصدر بروتين ونشويات وخضار أو فاكهة، مع ماء حسب العطش.'],
+  study:['طريقة الاسترجاع','أغلقي الكتاب واسألي نفسك: ماذا أتذكر؟ ثم راجعي ما فاتك.','مذاكرة أذكى','قسمي الدرس إلى أجزاء صغيرة وراجعيها على فترات بدل حشرها في ليلة واحدة.'],
+  confidence:['حدودك الشخصية','من حقك رفض ما يزعجك، وطلب المساعدة من شخص بالغ موثوق إذا شعرتِ بضغط أو تهديد.','مقارنة أقل','خففي متابعة الحسابات التي تجعلك تكرهين شكلك أو حياتك. ما ترينه على الشاشة ليس الصورة الكاملة.'],
+  faith:['ورد قابل للاستمرار','اختاري وقتًا ومقدارًا يناسبان يومك، وزيدي تدريجيًا إن رغبتِ.','الذكر والدعاء','اجعلي الذكر جزءًا من يومك دون تحميل نفسك فوق طاقتها.'],
+  ideas:['خلطات آمنة أم تجارب خطرة؟','لا تضعي الليمون أو بيكربونات الصوديوم أو معجون الأسنان على البشرة. تجنبي خلط المواد الكيميائية أو المنتجات العلاجية.','فكرة منزلية لطيفة','حضري دفترًا صغيرًا لمتابعة روتينك، أو رتبي ركن العناية، أو اصنعي بطاقة تذكير بعادة تحبينها.']
+ };
+ function save(){localStorage.setItem(key(),JSON.stringify(state));$('castlePoints').textContent=arabic(state.points);const level=Math.floor(state.points/100),names=['بداية الحكاية','زهرة متألقة','جوهرة القصر','نجمة المملكة','أميرة ملهمة'];$('castleLevel').textContent=names[Math.min(level,names.length-1)];$('castleProgressBar').style.width=(state.points%100)+'%';$('castleProgressText').textContent=arabic(100-state.points%100)+' نقطة للمستوى التالي';}
+ function openRoom(id){const data=roomData[id];if(!data)return;root.style.display='none';room.classList.add('active');room.innerHTML='<button type="button" class="castle-back" id="castleBack">← العودة إلى القصر</button><header class="castle-room-head" style="background-image:linear-gradient(0deg,#39243ddd,transparent 95%),url(\''+data.image+'\')"><div><span class="castle-kicker">من أجنحة قصر الورد</span><h2>'+data.title+'</h2><p>'+data.sub+'</p></div></header><div class="castle-room-body">'+data.html+'</div>';room.querySelector('#castleBack').addEventListener('click',closeRoom);if(id==='challenge')renderTasks();if(id==='library')bindLibrary();if(id==='challenge')bindChallenge();}
+ function closeRoom(){room.classList.remove('active');room.innerHTML='';root.style.display='block';root.scrollIntoView({behavior:'smooth',block:'start'});}
+ function renderTasks(){const day=state.days[today]||{done:[]};const done=day.done||[];$('castleTasks').innerHTML=tasks.map(([id,title,desc])=>'<label class="castle-task"><input type="checkbox" data-castle-task="'+id+'" '+(done.includes(id)?'checked':'')+'><span>'+title+'<small style="display:block;color:#a58a9c;margin-top:3px">'+desc+'</small></span><small>+١٠ وردات</small></label>').join('');$('castleTaskResult').textContent='أنجزتِ '+arabic(done.length)+' من ٥ مهام اليوم.';room.querySelectorAll('[data-castle-task]').forEach(input=>input.addEventListener('change',()=>{const d=state.days[today]||{done:[]};d.done=d.done||[];if(input.checked&&!d.done.includes(input.dataset.castleTask)){d.done.push(input.dataset.castleTask);state.points+=10;}if(!input.checked){d.done=d.done.filter(x=>x!==input.dataset.castleTask);}state.days[today]=d;save();renderTasks();}));}
+ function bindLibrary(){room.querySelectorAll('[data-library-cat]').forEach(btn=>btn.addEventListener('click',()=>{const data=articles[btn.dataset.libraryCat];$('castleLibraryArticle').innerHTML=data.map((v,i)=>'<details class="castle-library-article" '+(i===0?'open':'')+'><summary>'+v+'</summary><p>'+data[i+1]+'</p></details>').join('');}));}
+ function bindChallenge(){const weekly=$('castleWeekly');weekly.checked=!!state.weeklyDone;$('castleWeeklyResult').textContent=state.weeklyDone?'أحسنتِ! أكملتِ تحدي الأسبوع.':'كل محاولة تستحق التقدير.';weekly.addEventListener('change',()=>{if(weekly.checked&&!state.weeklyDone){state.weeklyDone=true;state.points+=30;}else if(!weekly.checked&&state.weeklyDone){state.weeklyDone=false;state.points=Math.max(0,state.points-30);}save();$('castleWeeklyResult').textContent=weekly.checked?'أحسنتِ! أضفنا ٣٠ وردة إلى رصيدك.':'يمكنك العودة للتحدي متى أحببتِ.';});room.querySelectorAll('[data-quiz]').forEach(btn=>btn.addEventListener('click',()=>{const box=$('castleQuizResult');if(state.quizDay===today){box.classList.remove('hidden');box.textContent='أنهيتِ مسابقة اليوم بالفعل. عودي غدًا لتحدٍ جديد.';return;}box.classList.remove('hidden');const correct=btn.dataset.quiz==='right';box.textContent=correct?'إجابة صحيحة! أضفنا ٢٠ وردة إلى رصيدك.':'محاولة جميلة! الإجابة الصحيحة هي استخدام واقي شمس مناسب.';room.querySelectorAll('[data-quiz]').forEach(b=>{b.disabled=true;if(b.dataset.quiz==='right')b.classList.add('correct');});if(correct)state.points+=20;state.quizDay=today;save();}));}
+ root.querySelectorAll('[data-castle-room]').forEach(btn=>btn.addEventListener('click',()=>openRoom(btn.dataset.castleRoom)));
+ $('castleEnter').addEventListener('click',()=>{document.querySelector('.castle-section-title').scrollIntoView({behavior:'smooth',block:'start'});});
+ $('castleDailyQuote').textContent=['لا تحتاجين أن تصبحي نسخة أخرى؛ اكتشفي أجمل ما فيكِ واعتني به.','كل عادة جميلة تبدأ بخطوة صغيرة، وأنتِ قادرة على البدء.','تعلمي شيئًا جديدًا اليوم؛ المعرفة تزيدك قوة وثقة.','كوني لطيفة مع نفسك، فالنمو يحتاج وقتًا.'][new Date().getDate()%4];
+ save();
+})();
+</script>
+
+</body></html>
