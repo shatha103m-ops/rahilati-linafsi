@@ -541,6 +541,19 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 /* Gentle neglected state: the princess looks a little tired until she is cared for */
 #singleGamePanel .single-avatar-stage.avatar-neglected .avatar-art{filter:saturate(.48) brightness(.94)}
 #singleGamePanel .single-avatar-stage.avatar-neglected:after{content:'تحتاج عنايتك';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8;border:1px solid #d7b6c4;border-radius:20px;padding:3px 10px;color:#8e6d7d;font-size:9px;font-weight:700}
+
+/* Boutique scene polish and richly illustrated princess avatar */
+#singleGamePanel .adventure-scene{height:clamp(390px,65vw,530px);background:linear-gradient(#fff6f8,#f3d9e6 70%,#c78da9);border:5px solid #fff8fb;box-shadow:0 12px 32px #8d526c35,inset 0 0 0 1px #e9c4d4}
+#singleGamePanel .garden-art{width:100%;height:100%;object-fit:cover}
+#singleGamePanel .single-avatar-stage{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:min(43%,245px);height:88%;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 9px #75455b35)}
+#singleGamePanel .avatar-art{width:100%;height:100%;overflow:visible;animation:princess-breathe 4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes princess-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#singleGamePanel .adventure-speech{z-index:4;bottom:12px;box-shadow:0 5px 18px #87516b20;border:1px solid #f1ccda;background:#fffafc}
+#singleGamePanel .adventure-world-map{gap:12px}
+#singleGamePanel .adventure-location{border:1px solid #e8bfd0;box-shadow:0 7px 18px #8b58701a,inset 0 1px #fff;background:linear-gradient(145deg,#fff,#fff1f6)}
+#singleGamePanel .adventure-location>span{filter:drop-shadow(0 3px 2px #9d647326)}
+#singleGamePanel .single-avatar-stage.avatar-neglected{filter:grayscale(.35) saturate(.62) drop-shadow(0 10px 8px #75455b28)}
+@media(max-width:560px){#singleGamePanel .single-avatar-stage{width:52%;height:82%;bottom:4%}#singleGamePanel .adventure-scene{height:410px}}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -634,20 +647,106 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <div class="adventure-topline"><span>✦ عالمك الصغير</span><span class="adventure-wallet">🪙 <b id="singleStoreCoins">٠</b></span></div>
   <div class="adventure-title"><span>رحلتك تبدأ من هنا</span><h2>بوتيك أحلامي</h2><p>كل خطوة حلوة تسوينها تفتح لك شيئًا جديدًا 🌷</p></div>
   <div class="adventure-scene">
-   <svg class="garden-art" viewBox="0 0 700 300" aria-hidden="true"><defs><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#cceaf2"/><stop offset="1" stop-color="#f8e7ee"/></linearGradient></defs><rect width="700" height="300" fill="url(#gs)"/><circle cx="570" cy="55" r="27" fill="#fff0c8"/><path d="M0 190Q120 130 250 190T500 170T700 190V300H0Z" fill="#b8d9b7"/><path d="M0 230Q170 180 330 225T700 220V300H0Z" fill="#85b98e"/><g transform="translate(480 68)"><path d="M0 75 82 5l90 70v130H0Z" fill="#fff8f0" stroke="#d6a2b7" stroke-width="4"/><path d="M-10 78 82-4l100 82" fill="none" stroke="#bb819e" stroke-width="13"/><path d="M67 205v-65q0-25 24-25t24 25v65" fill="#b77e98"/><rect x="17" y="99" width="34" height="39" rx="4" fill="#b9dbe4" stroke="#fff" stroke-width="4"/><rect x="133" y="99" width="27" height="39" rx="4" fill="#b9dbe4" stroke="#fff" stroke-width="4"/></g><path d="M260 300q70-85 95-100 25 15 95 100" fill="#f1d9d4"/><g fill="#e9a6c3"><circle cx="45" cy="215" r="8"/><circle cx="60" cy="199" r="8"/><circle cx="75" cy="215" r="8"/><circle cx="60" cy="231" r="8"/></g><circle cx="60" cy="215" r="5" fill="#f4d46f"/><g fill="#fff" opacity=".8"><path d="m200 50 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="m390 95 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g></svg>
+   <svg class="garden-art boutique-backdrop" viewBox="0 0 700 420" aria-hidden="true">
+<defs>
+ <linearGradient id="roomWall" x2="0" y2="1"><stop stop-color="#fff8f6"/><stop offset="1" stop-color="#f2dce7"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#e8bfd0"/><stop offset="1" stop-color="#c78da9"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#d8aa5b"/><stop offset="1" stop-color="#fff0c2"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#dff4f3"/><stop offset="1" stop-color="#fff4f6"/></linearGradient>
+ <filter id="softShadow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="700" height="420" fill="url(#roomWall)"/>
+<path d="M0 0H700V24Q350 58 0 24Z" fill="#e7b6ca"/>
+<path d="M0 29H700M0 35H700" stroke="#fff" stroke-width="4" opacity=".8"/>
+<g opacity=".45" stroke="#d6a6bc" fill="none"><path d="M30 0V300M670 0V300M350 0V300" stroke-width="2"/><path d="M0 150H700"/></g>
+<g transform="translate(42 48)">
+ <path d="M0 15Q0 0 16 0H178Q194 0 194 15V216H0Z" fill="#fff" stroke="#d9a8bd" stroke-width="7"/>
+ <path d="M12 18H182V204H12Z" fill="url(#glass)" stroke="#e8c6d4" stroke-width="3"/>
+ <path d="M97 18V204M12 111H182" stroke="#fff" stroke-width="8"/>
+ <path d="M-8 18Q96 -24 202 18L188 42Q96 10 6 42Z" fill="#d58eae"/>
+ <path d="M-8 18Q96 -24 202 18" fill="none" stroke="#fff1f6" stroke-width="7"/>
+ <g fill="#fff" opacity=".8"><circle cx="35" cy="60" r="5"/><circle cx="148" cy="145" r="7"/><path d="m60 36 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></g>
+ <path d="M20 204V145Q20 130 36 130H68V204M122 204V145Q122 130 138 130H170V204" fill="#f4d8e4" opacity=".7"/>
+</g>
+<g transform="translate(470 48)">
+ <path d="M0 36Q90 -18 180 36V225H0Z" fill="#fff8f2" stroke="#d9a8bd" stroke-width="6"/>
+ <path d="M12 45Q90 0 168 45V215H12Z" fill="#f9e9ef"/>
+ <path d="M22 56Q90 18 158 56" fill="none" stroke="#e2b4c8" stroke-width="8"/>
+ <rect x="33" y="83" width="114" height="93" rx="8" fill="#fff" stroke="#dfb5c7" stroke-width="4"/>
+ <path d="M44 163V104Q90 70 136 104V163Z" fill="url(#glass)"/>
+ <path d="M90 84V164M44 132H136" stroke="#fff" stroke-width="5"/>
+ <path d="M55 215V183Q90 162 125 183V215" fill="#d89eb8"/>
+</g>
+<g transform="translate(252 18)">
+ <path d="M0 78Q98 -20 196 78" fill="none" stroke="#d5a2b9" stroke-width="13"/>
+ <path d="M14 76Q98 2 182 76" fill="none" stroke="#fff" stroke-width="8"/>
+ <path d="M20 77V210M176 77V210" stroke="#d7a7bb" stroke-width="8"/>
+ <path d="M35 95Q98 66 161 95V210H35Z" fill="#fff7f4" stroke="#e4bfd0" stroke-width="4"/>
+ <path d="M47 111Q98 91 149 111V202H47Z" fill="#f7e3eb"/>
+ <g fill="#e6b6c9"><circle cx="62" cy="130" r="4"/><circle cx="135" cy="130" r="4"/><circle cx="98" cy="119" r="5"/></g>
+</g>
+<path d="M0 300Q170 265 350 300T700 290V420H0Z" fill="url(#floor)"/>
+<path d="M0 326Q180 295 350 326T700 318" fill="none" stroke="#f9e7ef" stroke-width="5"/>
+<ellipse cx="350" cy="365" rx="190" ry="26" fill="#885b77" opacity=".17" filter="url(#softShadow)"/>
+<g transform="translate(560 250)"><path d="M0 70Q-5 30 16 8Q35 28 29 70Z" fill="#8eae83"/><path d="M18 70Q25 26 49 18Q53 50 29 73Z" fill="#a6bd91"/><path d="M-8 72H53L44 112H2Z" fill="#e9bfd0" stroke="#fff" stroke-width="4"/><path d="M-5 76Q23 63 50 76" fill="none" stroke="#fff" stroke-width="5"/><circle cx="22" cy="12" r="8" fill="#eeb7cb"/></g>
+<g fill="#fff" opacity=".9"><path d="m218 54 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m432 40 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
+</svg>
    <div class="single-avatar-stage" id="singleAvatarStage" aria-label="شخصيتك المرسومة">
-    <svg class="avatar-art" id="singleAvatarArt" viewBox="0 0 180 240" role="img" aria-label="شخصية فتاة مرسومة">
-     <ellipse cx="90" cy="230" rx="42" ry="7" fill="#76556c" opacity=".18"/>
-     <path d="M68 174 62 218q-2 10 8 11h12l9-54M108 174l10 44q2 11 12 11h8q8-2 3-12l-16-55" fill="#f3c4a8"/><path d="M62 221q-8 7-4 13h30q2-8-7-13m40 0q-4 8 1 13h29q0-8-12-13" fill="#d88eaa"/>
-     <path d="M51 105Q43 26 90 25q55-1 48 85l-9 65H61Z" fill="#68453f"/>
-     <path d="M62 160q-18 10-24 47l-6 17q-2 9 7 11 7 1 11-8l18-34 7-24m47-9q18 10 24 47l6 17q2 9-7 11-7 1-11-8l-18-34-7-24" fill="#f1c1a4"/>
-     <path d="M57 126q-5 25 4 49 13 17 29 17t29-17q9-24 4-49l-13-11H70Z" fill="var(--dress,#ed9fbd)" stroke="#d68ba9" stroke-width="2"/><path d="M72 119q18 14 36 0l8 18q-26 17-52 0Z" fill="#fff0f4"/>
-     <path d="M80 89h20v30H80Z" fill="#efb99b"/><ellipse cx="90" cy="76" rx="33" ry="40" fill="#f5c9ad"/>
-     <path d="M57 73Q51 27 90 25q44 0 37 51-12-17-20-22-20 12-50 7Z" fill="#68453f"/><path d="M57 65q-9 45 7 62l-8 9Q33 119 42 75q3-25 15-35m70 25q12 45-7 64l9 8q21-22 12-64-4-24-17-33" fill="#68453f"/>
-     <path d="M72 78q7-6 13 0m12 0q7-6 13 0" fill="none" stroke="#68453f" stroke-width="3" stroke-linecap="round"/><ellipse cx="79" cy="87" rx="3" ry="4" fill="#49343b"/><ellipse cx="102" cy="87" rx="3" ry="4" fill="#49343b"/><path d="M86 99q4 5 9 0" fill="none" stroke="#b86e78" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="69" cy="97" rx="6" ry="3.5" fill="#ed9ba7" opacity=".5"/><ellipse cx="111" cy="97" rx="6" ry="3.5" fill="#ed9ba7" opacity=".5"/>
-     <g class="avatar-bun" style="display:none"><circle cx="123" cy="38" r="14" fill="#68453f"/></g><g class="avatar-long" style="display:none"><path d="M49 64q-12 60 3 105 11 12 17-5l-5-82m66-19q14 60-3 106-11 12-17-5l6-82" fill="#68453f"/></g>
-     <g class="avatar-bow"><path d="M119 42q-19-19-24 0 9 12 24 0 15 17 24 0-6-17-24 0Z" fill="#ed9fbd" stroke="#cf7e9f" stroke-width="2"/><circle cx="119" cy="42" r="4" fill="#ffe8f0"/></g><g class="avatar-crown" style="display:none"><path d="m70 38 6-18 14 13 13-13 7 18Z" fill="#e9c56e" stroke="#bd9650" stroke-width="2"/></g><g class="avatar-purse" style="display:none"><path d="M124 154q14-9 23 3l5 24h-30Z" fill="#f2b3cb" stroke="#d88eaa" stroke-width="2"/><path d="M130 155q1-12 8-12t8 12" fill="none" stroke="#d88eaa" stroke-width="3"/></g>
-    </svg><div class="single-avatar-pet" id="singleAvatarPet" aria-label="حيوانك الأليف"></div>
+    <svg class="avatar-art" id="singleAvatarArt" viewBox="0 0 240 330" role="img" aria-label="شخصية أميرة مرسومة بتفاصيل">
+<defs>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#9a6650"/><stop offset=".48" stop-color="#57352f"/><stop offset="1" stop-color="#38242a"/></linearGradient>
+ <linearGradient id="skin" x2="1" y2="1"><stop stop-color="#ffe0c8"/><stop offset="1" stop-color="#dfa98e"/></linearGradient>
+ <linearGradient id="gown" x2="0" y2="1"><stop stop-color="#fff0f5"/><stop offset=".45" stop-color="var(--dress,#e99fbd)"/><stop offset="1" stop-color="#bd6f96"/></linearGradient>
+ <linearGradient id="goldTrim" x2="0" y2="1"><stop stop-color="#fff1bd"/><stop offset=".5" stop-color="#c79742"/><stop offset="1" stop-color="#fff0b6"/></linearGradient>
+ <filter id="avatarShadow"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<ellipse cx="120" cy="318" rx="58" ry="8" fill="#624259" opacity=".22" filter="url(#avatarShadow)"/>
+<!-- hair silhouette -->
+<path d="M62 126Q35 45 91 24Q157 -3 184 65Q203 118 181 211L165 279H70L51 216Q35 162 62 126Z" fill="url(#hair)" stroke="#49302e" stroke-width="3"/>
+<path d="M72 198Q50 232 63 289Q78 304 91 278L88 183M168 187Q190 230 174 290Q159 304 147 277L151 181" fill="url(#hair)" stroke="#49302e" stroke-width="2"/>
+<path d="M70 74Q86 25 132 33Q174 38 177 92Q150 72 130 63Q105 85 70 74Z" fill="url(#hair)"/>
+<path d="M73 82Q58 151 80 187M164 80Q183 144 159 190" fill="none" stroke="#bd8a6b" stroke-width="5" opacity=".42"/>
+<!-- legs and shoes -->
+<path d="M96 252 91 294Q88 306 99 309H112L121 257M137 253 145 293Q147 306 160 307H171Q179 302 169 292L158 248" fill="url(#skin)" stroke="#d69e85" stroke-width="2"/>
+<path d="M88 301Q77 307 81 319Q101 327 121 319L117 309 99 306M146 303Q137 313 145 322Q166 328 183 317L173 306 159 307" fill="#d68ca9" stroke="#ad6687" stroke-width="2"/>
+<path d="M85 315Q103 321 119 315M148 316Q165 322 179 315" stroke="#ffe5ef" stroke-width="3" fill="none"/>
+<!-- arms -->
+<path d="M83 142Q62 151 54 190L43 222Q39 235 50 239Q61 239 66 222L91 174M154 142Q177 150 185 188L197 221Q202 235 190 239Q179 239 175 221L147 174" fill="url(#skin)" stroke="#d69e85" stroke-width="2"/>
+<!-- gown skirt -->
+<path d="M88 145Q120 162 151 145Q159 183 181 251Q190 282 205 305Q165 324 120 319Q76 324 35 305Q57 267 65 230Q78 178 88 145Z" fill="url(#gown)" stroke="#c77d9e" stroke-width="3"/>
+<path d="M80 183Q120 207 160 183M66 236Q120 259 177 235M48 287Q120 309 192 286" fill="none" stroke="#ffeaf2" stroke-width="6" opacity=".85"/>
+<path d="M71 164Q120 189 169 164L181 204Q120 229 59 204Z" fill="#fff1f5" opacity=".55"/>
+<path d="M54 301Q120 321 195 301" fill="none" stroke="url(#goldTrim)" stroke-width="5"/>
+<g fill="none" stroke="url(#goldTrim)" stroke-width="2"><path d="M120 196l-8 11 8 11 8-11Z M91 238l-7 10 7 10 7-10Z M150 237l-7 10 7 10 7-10Z"/><path d="M120 265v25m-8-13h16"/></g>
+<g fill="#fff4c9" stroke="#d2a04e"><circle cx="120" cy="210" r="4"/><circle cx="91" cy="248" r="3"/><circle cx="150" cy="247" r="3"/><circle cx="120" cy="286" r="3"/></g>
+<!-- bodice -->
+<path d="M87 119Q120 135 153 119L166 170Q120 192 74 170Z" fill="url(#gown)" stroke="#c77d9e" stroke-width="2"/>
+<path d="M89 125Q120 146 151 125L145 151Q120 165 95 151Z" fill="#fff4f6" stroke="#e7b6ca" stroke-width="2"/>
+<path d="M92 157Q120 171 148 157" fill="none" stroke="url(#goldTrim)" stroke-width="4"/>
+<path d="M88 124Q75 113 67 128Q61 144 79 159L94 148M152 124Q165 113 173 128Q179 144 161 159L146 148" fill="#f6d9e4" stroke="#d9a0b8" stroke-width="2"/>
+<!-- neck and face -->
+<path d="M105 104H136V132Q120 148 105 132Z" fill="url(#skin)"/>
+<ellipse cx="120" cy="83" rx="39" ry="48" fill="url(#skin)" stroke="#d99f87" stroke-width="1.5"/>
+<path d="M82 79Q76 27 120 25Q168 24 159 84Q147 60 130 54Q105 72 82 66Z" fill="url(#hair)"/>
+<path d="M82 77Q75 119 95 139Q75 138 66 110Q61 69 82 48M158 75Q169 119 146 139Q168 134 177 105Q180 65 158 47" fill="url(#hair)"/>
+<path d="M91 80Q101 72 109 80M132 80Q141 72 149 80" fill="none" stroke="#543b38" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="101" cy="88" rx="4.5" ry="6" fill="#49353b"/><ellipse cx="139" cy="88" rx="4.5" ry="6" fill="#49353b"/>
+<circle cx="102" cy="86" r="1.7" fill="#fff"/><circle cx="140" cy="86" r="1.7" fill="#fff"/>
+<path d="M117 95q3 5 6 0" fill="none" stroke="#c78378" stroke-width="2" stroke-linecap="round"/>
+<path d="M110 109Q120 117 131 109" fill="none" stroke="#a95f6e" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="91" cy="103" rx="8" ry="4" fill="#ed9baa" opacity=".48"/><ellipse cx="149" cy="103" rx="8" ry="4" fill="#ed9baa" opacity=".48"/>
+<!-- jewelry and crown -->
+<path d="M93 43 101 19 120 35 139 17 149 44Z" fill="url(#goldTrim)" stroke="#a97838" stroke-width="2"/>
+<circle cx="101" cy="21" r="4" fill="#e98eaa"/><circle cx="120" cy="35" r="5" fill="#fff1bd"/><circle cx="139" cy="19" r="4" fill="#e98eaa"/>
+<path d="M92 119Q120 130 148 119" fill="none" stroke="url(#goldTrim)" stroke-width="3"/>
+<circle cx="120" cy="132" r="5" fill="#fff0bc" stroke="#c49548" stroke-width="2"/>
+<!-- dynamic accessories retained for game logic -->
+<g class="avatar-bun" style="display:none"><circle cx="165" cy="45" r="17" fill="url(#hair)" stroke="#49302e" stroke-width="2"/></g>
+<g class="avatar-long" style="display:none"><path d="M78 90Q59 155 79 230Q90 245 98 216L91 135M159 89Q183 157 160 231Q148 244 141 215L149 135" fill="none" stroke="#54352f" stroke-width="10" stroke-linecap="round"/></g>
+<g class="avatar-bow"><path d="M168 47Q145 25 145 48Q153 63 168 51Q186 69 195 49Q188 30 168 47Z" fill="#f3b5cf" stroke="#bd7897" stroke-width="2"/><circle cx="168" cy="49" r="4" fill="#fff1c8"/></g>
+<g class="avatar-crown" style="display:none"><path d="m88 39 8-24 24 18 23-18 9 24Z" fill="url(#goldTrim)" stroke="#a97838" stroke-width="2"/></g>
+<g class="avatar-purse" style="display:none"><path d="M174 180Q190 170 202 184L207 217H169Z" fill="#f1b5cf" stroke="#b97898" stroke-width="3"/><path d="M177 183Q180 163 192 164Q204 165 204 183" fill="none" stroke="#c3934b" stroke-width="4"/><circle cx="189" cy="197" r="4" fill="#fff1c8"/></g>
+</svg><div class="single-avatar-pet" id="singleAvatarPet" aria-label="حيوانك الأليف"></div>
    </div>
    <div class="adventure-speech" id="singleGameCheer">أهلًا! مستعدة نبدأ مغامرتنا؟</div>
   </div>
