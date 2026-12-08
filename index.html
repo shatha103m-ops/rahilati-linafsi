@@ -1035,7 +1035,9 @@ prayerTimes();
    family=defaultFamily();
    challengeStart=today;
   }
-  // ترحيل القوائم القديمة بعد استرجاع بيانات العضوة من السحابة.\n  migrateFamilyTasks();\n  all.dailySelf=all.dailySelf||{};
+  // ترحيل القوائم القديمة بعد استرجاع بيانات العضوة من السحابة.
+  migrateFamilyTasks();
+  all.dailySelf=all.dailySelf||{};
   all.self=self;
   all.family=family;
   all.challengeStart=challengeStart;
