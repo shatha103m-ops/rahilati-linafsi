@@ -632,6 +632,13 @@ const defaultKidsTasks=[['تحفيظهم آية من القرآن',false],['تع
 const defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:defaultKidsTasks.map(x=>[...x]),shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
+// تحديث مهام الأطفال القديمة للقائمة الجديدة مع الاحتفاظ بأي مهام أضافتها الأم بنفسها.
+const oldKidsDefaults=['متابعة الواجب أو القراءة','وقت لعب مع العيال','تجهيز الشنط والملابس'];
+const savedKids=Array.isArray(family.kids)?family.kids:[];
+const newKidsNames=defaultKidsTasks.map(x=>x[0]);
+const customKids=savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!oldKidsDefaults.includes(x[0].trim())&&!newKidsNames.includes(x[0].trim()));
+family.kids=defaultKidsTasks.map(([name])=>[name,false]).concat(customKids.map(x=>[x[0],false]));
+if(family.kidsLastDate!==today){family.kids=family.kids.map(x=>[x[0],false]);family.kidsLastDate=today;}
 // حدّثي قائمة مهام البيت للحسابات الموجودة دون حذف مهام العضوة أو حالاتها.
 const savedHome=Array.isArray(family.home)?family.home:[];
 const standardNames=defaultHomeTasks.map(x=>x[0]);
@@ -809,6 +816,8 @@ $('score').textContent=selfScore()+'%';$('ss').textContent=Number(self.steps).to
 }
 
 function drawChecks(id,arr,group){$(id).innerHTML=arr.map((v,i)=>'<label class="listitem"><input type="checkbox" data-group="'+group+'" data-index="'+i+'" '+(v[1]?'checked':'')+'><span>'+esc(v[0])+'</span><button type="button" class="back" data-del="'+group+'" data-index="'+i+'" aria-label="حذف">×</button></label>').join('')||'<div class="empty">ما فيه مهام مضافة حتى الآن.</div>'}
+const dailyFlowerCards=[{title:'سؤال اليوم: لماذا نرى قوس قزح؟',answer:'لأن ضوء الشمس يتفرق داخل قطرات المطر، فيظهر لنا بألوان جميلة 🌈'},{title:'معلومة لطيفة: للأخطبوط ثلاثة قلوب!',answer:'قلبان يساعدان على ضخ الدم إلى الخياشيم، والثالث يضخ الدم إلى بقية الجسم 🐙'},{title:'سؤال اليوم: ماذا يحتاج النبات لينمو؟',answer:'يحتاج إلى الماء والضوء والهواء، ومعها تربة مناسبة 🌱'}];
+document.querySelectorAll('[data-flower]').forEach(btn=>btn.addEventListener('click',()=>{const item=dailyFlowerCards[Number(btn.dataset.flower)],box=$('flowerKnowledge');box.innerHTML='<b>'+item.title+'</b><span class="answer">'+item.answer+'</span>';box.classList.remove('hidden');document.querySelectorAll('[data-flower]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));}));
 function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('kidsTasks',family.kids,'kids');$('homeDone').textContent=family.home.filter(x=>x[1]).length+' / '+family.home.length;$('kidsDone').textContent=family.kids.filter(x=>x[1]).length+' / '+family.kids.length;
 ['bf','lunch','dinner','mealNotes','familyNotes','coupleNotes'].forEach(k=>{if($(k)){$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}}});
 }
