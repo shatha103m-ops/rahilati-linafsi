@@ -653,13 +653,7 @@ const standardHome=defaultHomeTasks.map(([name])=>[name,!!savedByName.get(name)?
 const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!standardNames.includes(x[0].trim())&&!oldBuiltInNames.includes(x[0].trim())&&x[0].trim()!=='إخراج النفايات');
 
 family.home=standardHome.concat(customHome);
-// تحديث مهام الأطفال للحسابات الحالية مع الاحتفاظ بالمهام التي أضافتها الأم.
-const savedKids=Array.isArray(family.kids)?family.kids:[];
-const standardKidNames=defaultKidsTasks.map(x=>x[0]);
-const savedKidsByName=new Map(savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[x[0].trim(),x]));
-const customKids=savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!standardKidNames.includes(x[0].trim())&&!['متابعة الواجب أو القراءة','وقت لعب مع العيال','تجهيز الشنط والملابس'].includes(x[0].trim()));
-family.kids=defaultKidsTasks.map(([name])=>[name,!!savedKidsByName.get(name)?.[1]]).concat(customKids);
-if(family.kidsDate!==today){family.kids=family.kids.map(x=>[x[0],false]);family.kidsDate=today;}
+// تم حذف كتلة تحديث مهام الأطفال المكررة؛ التحديث الآمن موجود أعلاه.
 
 function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
