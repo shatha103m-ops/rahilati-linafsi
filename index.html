@@ -310,6 +310,12 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 /* Family library adapts to members without children */
 .family-library-grid:has(.family-library-card:nth-child(1):last-child){grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto}
 .family-library-grid:has(.family-library-card:nth-child(1):last-child) .family-library-card{min-height:155px}
+
+.kids-flowers{margin-top:22px;padding:16px;border-radius:18px;background:rgba(250,235,243,.7);text-align:center}
+.flower-buttons{display:flex;gap:10px;justify-content:space-around;flex-wrap:wrap}
+.flower-choice{border:1px solid #efd5e2;border-radius:16px;background:#fff;padding:12px 10px;min-width:82px;color:inherit;font-size:27px;cursor:pointer}
+.flower-choice span{display:block;font-size:12px;margin-top:5px}
+.flower-fact{margin-top:14px;padding:14px;border-radius:14px;background:#fff;text-align:right;line-height:1.8}
 </style></head>
 <body>
 <div id="memberWelcome" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="memberWelcomeTitle" style="z-index:1200;place-items:center;padding:22px">
@@ -599,7 +605,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 <div class="stats"><div class="stat"><small>مهام البيت</small><b id="homeDone">0 / 0</b></div><div class="stat" id="kidsStat"><small>مهام العيال</small><b id="kidsDone">0 / 0</b></div></div>
 <div class="grid"><div>
 <section class="panel"><h3>🧹 مهام بيتي</h3><div id="homeTasks"></div><div class="field"><label>أضيفي مهمة للبيت</label><div class="row"><input id="newHome" placeholder="مثال: ترتيب المطبخ"><button class="btn" id="addHome">إضافة</button></div></div></section>
-<section class="panel" id="kidsPanel"><h3>🎒 عيالي ويومهم</h3><div id="kidsTasks"></div><div class="field"><label>أضيفي مهمة أو نشاطًا للعيال</label><div class="row"><input id="newKid" placeholder="مثال: قراءة قصة"><button class="btn" id="addKid">إضافة</button></div></div></section>
+<section class="panel" id="kidsPanel"><h3>🎒 عيالي ويومهم</h3><p class="muted">اختاري المهام المناسبة لأعمار أطفالك، وكلما أنجزتِ واحدة ضعي علامة صح 🤍</p><div id="kidsTasks"></div><div class="field"><label>أضيفي مهمة من اختيارك</label><div class="row"><input id="newKid" placeholder="مثال: تدريب على القراءة"><button class="btn" id="addKid">إضافة</button></div></div><div class="kids-flowers"><h3>🌸 وردات المعرفة</h3><p class="muted">افتحي وردة، وخذي منها معلومة أو سؤالًا لطيفًا تحكينه لأطفالك اليوم.</p><div class="flower-buttons"><button type="button" class="flower-choice" data-flower="0">🌷<span>الوردة الأولى</span></button><button type="button" class="flower-choice" data-flower="1">🌼<span>الوردة الثانية</span></button><button type="button" class="flower-choice" data-flower="2">🌸<span>الوردة الثالثة</span></button></div><div id="flowerFact" class="flower-fact hidden" aria-live="polite"></div></div></section>
 <section class="panel"><h3>🍽️ وجبات العائلة</h3><div class="field"><label>الفطور</label><input id="bf" placeholder="وش نفطر؟"></div><div class="field"><label>الغداء</label><input id="lunch" placeholder="وش نتغدى؟"></div><div class="field"><label>العشاء</label><input id="dinner" placeholder="وش نتعشى؟"></div><div class="field"><label>ملاحظات أو تجهيز مسبق</label><textarea id="mealNotes" placeholder="أشياء أحتاج أجهزها…"></textarea></div></section>
 </div><div>
 
@@ -622,7 +628,7 @@ let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
 let self=all.dailySelf?.[today]||(Object.keys(all.dailySelf||{}).length===0?all.self:{})||{},family=all.family||{};
 const defaultSelf=()=>({prayers:{},pages:0,food:'',meals:{breakfast:'',lunch:'',dinner:'',snack:''},water:0,steps:0,exercise:false,stretch:false,weight:'',selfcare:false,kindness:'',mood:'',photo:''});
 const defaultHomeTasks=[['ترتيب البيت',false],['تنظيف الحمام',false],['تنظيف المطبخ',false],['غسل الملابس',false],['نشر وطي الملابس',false],['طبخ وتجهيز الوجبات',false],['ترتيب غرف النوم',false],['كنس ومسح الأرضيات',false],['ترتيب الصالة والمجلس',false]];
-const defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:[['متابعة الواجب أو القراءة',false],['وقت لعب مع العيال',false],['تجهيز الشنط والملابس',false]],shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
+const defaultKidsTasks=[['تحفيظهم آية من القرآن',false],['تعليمهم معلومة مفيدة',false],['تعليم الصغير حرفًا أو رقمًا جديدًا',false],['مذاكرة الدروس ومتابعة الواجبات',false],['تحميمهم وتلبيسهم',false],['تجهيز وجباتهم',false],['الاهتمام بنظافتهم وأسنانهم',false],['وقت لعب وحديث معهم',false],['تعليمهم سلوكًا جميلًا',false],['تجهيز ملابس واحتياجات الغد',false]];\nconst defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:defaultKidsTasks.map(x=>[...x]),shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:'',coupleNotes:''});
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
 self=Object.assign(defaultSelf(),self);family=Object.assign(defaultFamily(),family);
 // حدّثي قائمة مهام البيت للحسابات الموجودة دون حذف مهام العضوة أو حالاتها.
@@ -632,7 +638,16 @@ const savedByName=new Map(savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='s
 const oldBuiltInNames=['ترتيب سريع للمجلس','ترتيب المطبخ','غسيل أو طي الملابس','تجهيز احتياجات الغد'];
 const standardHome=defaultHomeTasks.map(([name])=>[name,!!savedByName.get(name)?.[1]]);
 const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!standardNames.includes(x[0].trim())&&!oldBuiltInNames.includes(x[0].trim())&&x[0].trim()!=='إخراج النفايات');
+
 family.home=standardHome.concat(customHome);
+// تحديث مهام الأطفال للحسابات الحالية مع الاحتفاظ بالمهام التي أضافتها الأم.
+const savedKids=Array.isArray(family.kids)?family.kids:[];
+const standardKidNames=defaultKidsTasks.map(x=>x[0]);
+const savedKidsByName=new Map(savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[x[0].trim(),x]));
+const customKids=savedKids.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!standardKidNames.includes(x[0].trim())&&!['متابعة الواجب أو القراءة','وقت لعب مع العيال','تجهيز الشنط والملابس'].includes(x[0].trim()));
+family.kids=defaultKidsTasks.map(([name])=>[name,!!savedKidsByName.get(name)?.[1]]).concat(customKids);
+if(family.kidsDate!==today){family.kids=family.kids.map(x=>[x[0],false]);family.kidsDate=today;}
+
 function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}} 
 function enter(id){$('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self')renderSelf();else renderFamily()}
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
@@ -798,6 +813,13 @@ function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('k
 }
 function addItem(input,group){let v=$(input).value.trim();if(!v)return;family[group].push([v,false]);$(input).value='';saveAll();renderFamily()}
 $('addHome').onclick=()=>addItem('newHome','home');$('addKid').onclick=()=>addItem('newKid','kids');
+const dailyFlowers=[
+{title:'معلومة لطيفة 🐙',body:'للأخطبوط ثلاثة قلوب، ودمه أزرق! اسألي أطفالك: كم قلبًا لدى الأخطبوط؟'},
+{title:'سؤال نفكر فيه 🌱',body:'ماذا يحتاج النبات لينمو؟ الماء والضوء والهواء والتربة تساعده على النمو.'},
+{title:'معلومة عن أجسامنا ❤️',body:'القلب يعمل طوال الوقت ليضخ الدم إلى الجسم. اسأليهم: هل نستطيع الإحساس بنبض القلب؟'}
+];
+document.querySelectorAll('[data-flower]').forEach(btn=>btn.addEventListener('click',()=>{const item=dailyFlowers[Number(btn.dataset.flower)];$('flowerFact').innerHTML='<b>'+item.title+'</b><p>'+item.body+'</p>';$('flowerFact').classList.remove('hidden');}));
+
 ['newHome','newKid'].forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();['addHome','addKid'].map(x=>$(x))[i].click()}}));
 $('family').addEventListener('change',e=>{let g=e.target.dataset.group,i=+e.target.dataset.index;if(g&&family[g][i]){family[g][i][1]=e.target.checked;saveAll();renderFamily()}});
 $('family').addEventListener('click',e=>{let g=e.target.dataset.del,i=+e.target.dataset.index;if(g&&family[g]){family[g].splice(i,1);saveAll();renderFamily()}});
