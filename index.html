@@ -757,18 +757,14 @@ function renderSavedMeals(){
 }
 function renderAICoachSummary(){
  const box=$('aiCoachResult');if(!box)return;
- const review=localDayCoach(self.meals||{});
- const hasMeals=review.count>0;
  const allText=Object.values(self.meals||{}).join(' ').toLowerCase();
  const hadSlip=['خبص','خربط','لخبط','حلويات كثير','أكلت كثير','زيادة','ما التزمت','ما قدرت ألتزم'].some(w=>allText.includes(w))||['خبص','خربط','لخبط','أكلت كثير','ما التزمت'].some(w=>String(self.mealResetNote||'').includes(w));
- const tomorrow=hadSlip
-  ? ['وإذا خبصتي اليوم، بكرة أنتِ قدّها. لا تعاقبين نفسك ولا تبدئين بحرمان؛ ارجعي لوجباتك الطبيعية وخطوة صغيرة، وأنا معك 🤍','اليوم ما يحدد رحلتك كلها. بكرة فرصة جديدة، مو عقوبة ولا بداية من الصفر. أنتِ تقدرين تكمّلين بهدوء 🌷','يمكن اليوم ما مشى مثل ما تمنّيتي، عادي… نامي مرتاحة، وبكرة نختار خطوة ألطف وأقرب لحلمك. أنا معك.']
-  : ['بكرة فرصة جديدة تقرّبك من حلمك. اختاري خطوة واحدة تقدرين عليها، حتى لو كانت بسيطة؛ الاستمرار هو اللي يصنع الفرق 🤍','تخيّلي فرحتك وأنتِ تلاحظين صحتك وطاقتك وعاداتك تتحسن شوي شوي. لا تستعجلين النتيجة؛ كل خطوة منك لها قيمة 🌷','أنا معك، مو مطلوب منك تكونين مثالية. بكرة نكمل بهدوء: وجبة متوازنة، حركة تناسبك، واهتمام بنفسك. أنتِ قدّها 🤍'];
+ const messages=hadSlip
+  ?['يا حبيبتي، لا تخلين يوم واحد يسرق منك فرحة الرحلة كلها. بكرة صفحة جديدة، وأنتِ قدّها. لا لوم ولا حرمان… نكمل بحب، وأنا معك 🤍','حتى لو ما كان اليوم مثل ما تمنّيتي، هذا ما يلغي كل محاولاتك. ارتاحي الليلة، وبكرة نرجع بهدوء. حلمك يستاهل، وأنتِ تستاهلين الرفق 🌷','اسمعيني: ما فشلتي، وما رجعتي للصفر. أنتِ إنسانة تتعلم وتحاول، وبكرة عندك فرصة جديدة. خطوة وراء خطوة، بنوصل بإذن الله 🤍']
+  :['أنا فخورة فيك لأنك اخترتِ تهتمين بنفسك. لا تستعجلين التغيير؛ تخيّلي فرحتك مع كل تحسّن في صحتك وطاقتك وثقتك بنفسك. أنتِ تستاهلين هالشعور، وأنا معك خطوة بخطوة 🤍','يا جميلة، لا تنتظرين يومًا مثاليًا عشان تبدئين تعيشين النسخة اللي تحلمين فيها. كل محاولة منك لها قيمة، وبإذن الله يجي يوم تلاحظين فيه الفرق وتبتسمين لنفسك بفخر 🌸','تذكّري: أنتِ مو في سباق مع أحد. تبنين عادات تحبينها وحياة تهتمين فيها بنفسك. خذيها يوم بيوم، واحتفلي بكل تقدم مهما كان صغيرًا. أنتِ قدّها وأنا معك 🤍','بكرة فرصة جديدة تقرّبك من حلمك. مو لازم تسوين كل شيء، ولا تكونين مثالية؛ بس لا تتخلين عن نفسك. صحتك وراحتك وفرحتك تستاهل منك هالحب 🌷'];
  const dateSeed=today.split('-').join('').split('').reduce((a,n)=>a+Number(n),0);
- const cheer=tomorrow[dateSeed%tomorrow.length];
- const dayline=hasMeals?review.summary:'حتى لو ما سجلتي وجباتك اليوم، هذا ما يعني إنك قصّرتي. تقدرين تبدئين من وجبتك القادمة أو من بكرة.';
- const step=hasMeals?review.next:'بكرة اختاري خطوة واحدة سهلة: فطور يشبعك، أو مشي خفيف، أو شرب ماء بانتظام.';
- box.innerHTML='<div style="margin-top:12px;padding:15px;border-radius:15px;background:linear-gradient(145deg,#fff5fa,#fff);border:1px solid #f0d9e5;color:#70546a"><b style="color:#a65f85;font-size:15px">🤍 أنا معك… خطوة بخطوة</b><p style="font-size:13px;line-height:1.9;margin:9px 0">'+esc(dayline)+'</p><p style="font-size:13px;line-height:1.9;margin:8px 0"><b>خطوة بسيطة لبكرة:</b> '+esc(step)+'</p><div style="margin-top:11px;padding:12px;border-radius:12px;background:#fff;border:1px solid #f5e5ed"><b style="color:#a65f85">🌷 رسالة لك قبل ما تنهي يومك</b><p style="font-size:14px;line-height:2;margin:6px 0 0">'+esc(cheer)+'</p></div><p style="font-size:12px;color:#987b90;line-height:1.8;margin:10px 0 0">اهتمامك بصحتك مو سباق ولا عقاب؛ هو حب لنفسك، وكل يوم تعطينها فيه فرصة جديدة.</p></div>';
+ const cheer=messages[dateSeed%messages.length];
+ box.innerHTML='<div style="margin-top:12px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#fff5fa,#fff);border:1px solid #f0d9e5;color:#70546a"><b style="color:#a65f85;font-size:16px">🤍 أنا معك… خطوة بخطوة</b><p style="font-size:15px;line-height:2.1;margin:12px 0">'+esc(cheer)+'</p><div style="margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1px solid #f5e5ed"><p style="font-size:14px;line-height:2;margin:0;color:#986b87">🌷 وعدنا لبكرة: نبدأ من جديد، نرفق بأنفسنا، وما نستسلم لحلمنا.</p></div></div>';
 }
 renderSavedMeals();$('mealResetNote').value=self.mealResetNote||'';resetFoodFeedback(self.mealResetNote||'');$('mealResetNote').oninput=e=>resetFoodFeedback(e.target.value);$('saveMealReset').onclick=()=>{self.mealResetNote=$('mealResetNote').value.trim();saveAll();resetFoodFeedback(self.mealResetNote);$('foodSaved').textContent='مساحتك محفوظة، وارجعي لها متى ما احتجتي 🤍';};$('saveFood').onclick=()=>{self.meals={breakfast:$('breakfastFood').value.trim(),lunch:$('lunchFood').value.trim(),dinner:$('dinnerFood').value.trim(),snack:$('snackFood').value.trim()};saveAll();renderSavedMeals();$('foodSaved').textContent='انحفظت وجباتك 🤍';};
 $('askFoodCoach').onclick=()=>{
