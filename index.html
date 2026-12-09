@@ -2621,7 +2621,10 @@ prayerTimes();
  function bindQueenJourney(chosen){
   state.queenJourney=state.queenJourney||{startedAt:'',completedDays:[],lastChatDate:'',questionIndex:0,history:[]};
   const q=state.queenJourney;q.completedDays=Array.isArray(q.completedDays)?q.completedDays:[];q.history=Array.isArray(q.history)?q.history:[];
-  const date=today,questions=[
+  const date=today;
+  // Keep princess chat private to the current day; clear it automatically on the next day.
+  if(q.lastChatDate!==date){q.history=[];q.lastChatDate=date;save();}
+  const questions=[
    'ما أكثر شيء تتمنين أن يتحسن في حياتك خلال الستين يومًا؟',
    'ما صفة جميلة فيكِ تتمنين أن تقوى أكثر؟',
    'ما الشيء الذي يشغل بالك هذه الأيام، وكيف أقدر أساندك؟',
