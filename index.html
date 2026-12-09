@@ -1011,6 +1011,8 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @media(max-width:650px){.health-meals{grid-template-columns:1fr}.health-meal{padding:14px}.health-photo-preview{height:180px}.health-habits{grid-template-columns:1fr}.health-garden-section{padding:13px}.health-welcome h3{font-size:21px}}
 
 /* Royal festival challenge experience */
+.festival-ribbon{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:7px 16px;border:1px solid #f5dfbd99;border-radius:30px;background:#fff4e51c;color:#ffe8c5;font-size:11px;letter-spacing:.2px;backdrop-filter:blur(5px)}.festival-intro{position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.festival-intro h3{font-size:clamp(29px,6vw,38px);text-shadow:0 3px 18px #2d203d88;letter-spacing:.3px}.festival-intro p{max-width:440px;font-size:13px}.festival-intro>span{font-size:11px;letter-spacing:1px}
+
 .royal-festival{max-width:850px;margin:14px auto 30px;color:#70566b}
 .festival-intro{padding:25px 18px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(120deg,#30243eaa,#6d4a68bb),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=85') center 46%/cover;box-shadow:0 13px 30px #49334e35}
 .festival-intro>span{font-size:10px;letter-spacing:2px;color:#f6dfb3}.festival-intro h3{margin:9px 0;color:#fff!important;font-family:Georgia,serif;font-size:25px}.festival-intro p{margin:0;color:#fff4fa;font-size:12px;line-height:1.9}
@@ -2468,7 +2470,7 @@ prayerTimes();
    </div><div id="castleLibraryArticle"></div>`},
   challenge:{title:'مهرجان القصر',sub:'كل زيارة مغامرة جديدة… العبي، اكتشفي، واجمعي جواهر القصر',image:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=85',html:`
    <div class="royal-festival">
-    <div class="festival-intro"><span>THE ROYAL FESTIVAL · ✦</span><h3>أهلًا بكِ في مهرجان القصر</h3><p>لا توجد واجبات مملة هنا… أمامكِ لعبة اليوم، اختاري وجربي واكسبي الورود.</p></div>
+    <div class="festival-intro"><span>✦ أمسية من عالم القصر ✦</span><h3>ليلتكِ الملكية</h3><p>خلف هذه الأبواب مفاجآت تنتظركِ… اختاري مغامرتكِ، أظهري ذكاءكِ، واجمعي ورودكِ لتتألقي بين أميرات القصر.</p><div class="festival-ribbon">مغامرة جديدة · جائزة بانتظارك</div></div>
     <section class="festival-game"><div class="festival-game-top"><span>مغامرة اليوم</span><small id="festivalDayLabel">تتجدد كل يوم</small></div><h3 id="festivalGameTitle">بوابة الأسرار</h3><p id="festivalGameStory" class="festival-story"></p><div id="festivalGameOptions" class="festival-options"></div><div id="festivalGameResult" class="festival-result" aria-live="polite">اختاري إجابتك لتكتشفي ما وراء البوابة.</div></section>
     <section class="festival-weekly"><span>✧ تحدي الأسبوع ✧</span><h3>مهمة بطلة القصر</h3><p id="festivalWeeklyText">اختاري مهمة صغيرة من القائمة وأنجزيها في وقتك.</p><button type="button" id="festivalWeeklyClaim" class="festival-claim">أنجزت المهمة</button><div id="festivalWeeklyResult" class="festival-result"></div></section>
     <section class="festival-rewards"><h3>خزانة الجوائز الملكية</h3><p>كل جولة تكسبين فيها ورودًا تقرّبك من لقب أو مفاجأة جديدة.</p><div id="castleRewards" class="castle-rewards-grid"></div><div class="castle-result" id="castleRewardMessage">جائزتك القادمة تنتظرك!</div></section>
