@@ -1240,9 +1240,9 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
  .room.active .pg-side .pg-panel{width:100%}
 }
 
-/* Keep the mirror populated if Pia's 3D model or its external libraries fail to load. */
+/* Keep the mirror fallback visible only when Alya's 3D model fails to load. */
 .room.active .princess-game #pgAvatar{display:block!important;opacity:1!important;position:relative;z-index:2;width:min(88%,350px);height:auto;max-height:490px;}
-.room.active .princess-game .pg-stage.pia-ready #pgAvatar{display:block!important;opacity:1!important;visibility:visible!important;}
+.room.active .princess-game .pg-stage.pia-ready #pgAvatar{display:none!important;opacity:0!important;visibility:hidden!important;}
 .room.active .princess-game .pg-pia-view:not([data-alya-mounted]){display:none!important;}
 </style>
 
