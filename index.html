@@ -612,6 +612,8 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @media(prefers-reduced-motion:reduce){#singleGamePanel .single-avatar-stage{animation:none!important;transition:none!important}}
 
 
+.study-mission-room{padding:18px 0;color:#68485b}.study-mission-welcome{text-align:center;padding:22px 18px;border:1px solid #ecd8e2;border-radius:22px;background:linear-gradient(135deg,#fff8fb,#fffdf7)}.study-mission-welcome>span{font-size:11px;color:#b28a54;letter-spacing:1px}.study-mission-welcome h3{font-family:Georgia,serif;font-size:27px;margin:7px 0;color:#80566e}.study-mission-welcome p{font-size:12px;color:#967c8b;margin:0}.study-mission-progress{margin:16px 0;padding:16px 18px;border-radius:17px;background:#fff;border:1px solid #f0e1e8}.study-mission-progress>div:first-child{display:flex;justify-content:space-between;font-size:12px;color:#80566e}.study-mission-progress strong{color:#b17b9a}.study-progress-track{height:8px;background:#f5e8ef;border-radius:20px;margin-top:11px;overflow:hidden}.study-progress-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#d79dbb,#c6a36b);transition:width .25s}.study-task-list{display:grid;gap:10px}.study-task{display:flex;align-items:center;gap:13px;padding:14px 15px;border:1px solid #efdfE7;border-radius:16px;background:#fff;cursor:pointer;box-shadow:0 5px 14px #80516c0a}.study-task input{width:19px;height:19px;accent-color:#bd86a4;flex:none}.study-task span{display:grid;gap:4px;flex:1}.study-task b{font-size:13px;color:#755168}.study-task small{font-size:11px;color:#9a8492}.study-task em{font-style:normal;color:#c5a36f;font:12px Georgia,serif}.study-task:has(input:checked){background:#fff8fb;border-color:#d9b5c8}.study-task:has(input:checked) b{text-decoration:line-through;color:#a58b9a}.study-mission-cheer{text-align:center;margin-top:15px;padding:15px;border-radius:16px;background:#fbf3f7;color:#986d86;font-size:12px;line-height:1.8}
+
 /* Rose Palace — sequential palace journey */
 .room.single-game-member #singleGamePanel>.adventure-world,
 .room.single-game-member #singleGamePanel>.single-missions-view,
@@ -2441,12 +2443,19 @@ prayerTimes();
     <div class="health-celebration" id="healthCelebration" aria-live="polite">كل مرة تختارين فيها العناية بنفسك، أنتِ تصنعين فرقًا جميلًا. 💗</div>
     <div class="health-garden-quote">«لا تنتظري يومًا مثاليًا… اصنعي من يومك العادي لحظة فخر صغيرة.»</div>
    </div>`},
-  study:{title:'قاعة التفوق',sub:'أفكار صغيرة تخلي الدراسة أسهل وأمتع',image:'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1400&q=85',html:`
-   <div class="castle-content-grid">
-    <article class="castle-content-card"><h3>ابدئي بعشر دقائق</h3><p>اختاري مهمة واحدة، أغلقي المشتتات، وابدئي بعشر دقائق فقط. غالبًا البداية هي أصعب جزء.</p></article>
-    <article class="castle-content-card"><h3>اختبري نفسك</h3><p>بعد قراءة الدرس، أغلقي الكتاب واكتبي ما تتذكرينه. الاسترجاع النشط يساعدك على تثبيت المعلومات.</p></article>
-    <article class="castle-content-card"><h3>قسّمي وقتك</h3><p>25 دقيقة تركيز ثم استراحة قصيرة، أو مدة أقصر تناسبك. لا تنسي الماء والحركة.</p></article>
-    <article class="castle-content-card"><h3>جهزي يومك</h3><p>اكتبي أهم ثلاث مهام لليوم التالي، وجهزي كتبك وأدواتك قبل النوم.</p></article>
+  study:{title:'قاعة التفوق',sub:'إنجازاتك الصغيرة تصنع فرقًا كبيرًا',image:'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1400&q=85',html:`
+   <div class="study-mission-room">
+    <div class="study-mission-welcome"><span>✦ خطوتك نحو التميز ✦</span><h3>مهام اليوم</h3><p>اختاري ما يناسب يومك، وكل مهمة تنجزينها تستحق أن تفخري بها.</p></div>
+    <div class="study-mission-progress"><div><b>إنجازاتي اليوم</b><strong id="studyProgressText">٠ / ٦</strong></div><div class="study-progress-track"><i id="studyProgressBar"></i></div></div>
+    <div class="study-task-list">
+     <label class="study-task"><input type="checkbox" data-study-task="review"><span><b>مراجعة سريعة</b><small>راجعي درسًا واحدًا لمدة ١٥ دقيقة.</small></span><em>01</em></label>
+     <label class="study-task"><input type="checkbox" data-study-task="homework"><span><b>إنجاز واجب</b><small>أنهي واجبًا أو جزءًا من مهمة مؤجلة.</small></span><em>02</em></label>
+     <label class="study-task"><input type="checkbox" data-study-task="reading"><span><b>صفحات من كتاب</b><small>اقرئي خمس صفحات أو موضوعًا جديدًا.</small></span><em>03</em></label>
+     <label class="study-task"><input type="checkbox" data-study-task="learn"><span><b>معلومة جديدة</b><small>تعلمي شيئًا يثير فضولك واكتبيه.</small></span><em>04</em></label>
+     <label class="study-task"><input type="checkbox" data-study-task="organize"><span><b>ترتيب مكتبي</b><small>جهزي أدواتك ومكانك لجلسة هادئة.</small></span><em>05</em></label>
+     <label class="study-task"><input type="checkbox" data-study-task="focus"><span><b>جلسة تركيز</b><small>ابتعدي عن المشتتات وركزي ٢٠ دقيقة.</small></span><em>06</em></label>
+    </div>
+    <div class="study-mission-cheer" id="studyCheer">ابدئي بمهمة واحدة… والباقي يأتي خطوة خطوة 🌷</div>
    </div>`},
   faith:{title:'جناح الطمأنينة',sub:'مساحة هادئة تقرّبك من الله وتطمئن قلبك',image:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=85',html:`
    <div class="faith-garden">
@@ -2490,8 +2499,15 @@ prayerTimes();
   ideas:['خلطات آمنة أم تجارب خطرة؟','لا تضعي الليمون أو بيكربونات الصوديوم أو معجون الأسنان على البشرة. تجنبي خلط المواد الكيميائية أو المنتجات العلاجية.','فكرة منزلية لطيفة','حضري دفترًا صغيرًا لمتابعة روتينك، أو رتبي ركن العناية، أو اصنعي بطاقة تذكير بعادة تحبينها.']
  };
  function save(){localStorage.setItem(key(),JSON.stringify(state));$('castlePoints').textContent=arabic(state.points);const level=Math.floor(state.points/100),names=['بداية الحكاية','زهرة متألقة','جوهرة القصر','نجمة المملكة','أميرة ملهمة'];$('castleLevel').textContent=names[Math.min(level,names.length-1)];$('castleProgressBar').style.width=(state.points%100)+'%';$('castleProgressText').textContent=arabic(100-state.points%100)+' نقطة للمستوى التالي';}
- function openRoom(id){const data=roomData[id];if(!data)return;const friend=princesses[state.princess]||princesses.rose;lobby.hidden=true;room.classList.add('active');room.innerHTML='<div class="castle-companion"><span class="companion-avatar" style="background-image:url(\''+friend.image+'\')"></span><span><b>'+friend.name+'</b><small>صديقتك في القصر</small><span class="companion-says">'+friend.advice+'</span></span><button type="button" class="castle-change-princess" id="castleChangePrincess">تغيير أميرتي</button></div><button type="button" class="castle-back" id="castleBack">← العودة إلى القصر</button><header class="castle-room-head" style="background-image:linear-gradient(0deg,#39243ddd,transparent 95%),url(\''+data.image+'\')"><div><span class="castle-kicker">من عالم قصر الورد</span><h2>'+data.title+'</h2><p>'+data.sub+'</p></div></header><div class="castle-room-body">'+data.html+'</div>';room.querySelector('#castleBack').addEventListener('click',closeRoom);room.querySelector('#castleChangePrincess').addEventListener('click',()=>{closeRoom();lobby.hidden=true;$('castleGateScreen').hidden=true;$('princessSelectScreen').hidden=false;});if(id==='beauty')bindBeauty();if(id==='library')bindLibrary();if(id==='challenge')bindChallenge();if(id==='health')bindHealth();if(id==='faith')bindFaith();}
+ function openRoom(id){const data=roomData[id];if(!data)return;const friend=princesses[state.princess]||princesses.rose;lobby.hidden=true;room.classList.add('active');room.innerHTML='<div class="castle-companion"><span class="companion-avatar" style="background-image:url(\''+friend.image+'\')"></span><span><b>'+friend.name+'</b><small>صديقتك في القصر</small><span class="companion-says">'+friend.advice+'</span></span><button type="button" class="castle-change-princess" id="castleChangePrincess">تغيير أميرتي</button></div><button type="button" class="castle-back" id="castleBack">← العودة إلى القصر</button><header class="castle-room-head" style="background-image:linear-gradient(0deg,#39243ddd,transparent 95%),url(\''+data.image+'\')"><div><span class="castle-kicker">من عالم قصر الورد</span><h2>'+data.title+'</h2><p>'+data.sub+'</p></div></header><div class="castle-room-body">'+data.html+'</div>';room.querySelector('#castleBack').addEventListener('click',closeRoom);room.querySelector('#castleChangePrincess').addEventListener('click',()=>{closeRoom();lobby.hidden=true;$('castleGateScreen').hidden=true;$('princessSelectScreen').hidden=false;});if(id==='study')bindStudy();if(id==='beauty')bindBeauty();if(id==='library')bindLibrary();if(id==='challenge')bindChallenge();if(id==='health')bindHealth();if(id==='faith')bindFaith();}
 
+
+ function bindStudy(){
+  const key='rahilati_study_missions_v1';let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){data={};}
+  const day=dayKey();data.days=data.days||{};const today=data.days[day]||{};const boxes=[...room.querySelectorAll('[data-study-task]')];
+  const update=()=>{const done=boxes.filter(b=>b.checked).length;const count=room.querySelector('#studyProgressText');const bar=room.querySelector('#studyProgressBar');const cheer=room.querySelector('#studyCheer');if(count)count.textContent=arabic(done)+' / ٦';if(bar)bar.style.width=(done/6*100)+'%';if(cheer)cheer.textContent=done===6?'يا سلام! أنهيتِ مهامكِ كلها… تستحقين لحظة فخر واحتفال ✨':done>=3?'إنجاز رائع! اقتربتِ من إكمال مهام اليوم 💗':'ابدئي بمهمة واحدة… والباقي يأتي خطوة خطوة 🌷';};
+  boxes.forEach(box=>{box.checked=!!today[box.dataset.studyTask];box.addEventListener('change',()=>{today[box.dataset.studyTask]=box.checked;data.days[day]=today;localStorage.setItem(key,JSON.stringify(data));update();});});update();
+ }
 
  function bindBeauty(){
   const key='rahilati_beauty_suite_v1';let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){data={};}
