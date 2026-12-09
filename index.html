@@ -2617,7 +2617,7 @@ prayerTimes();
     <header class="pg-hero"><span class="eyebrow">THE ROYAL ATELIER</span><h2>مرسم الأميرات الملكي</h2><p>أميرتكِ تنتظر لمستكِ. اختاري تسريحتها وفستانها ومكياجها، وواصلي الإنجاز لتفتحي قطعًا جديدة في خزانتها.</p></header>
     <div class="pg-stats"><div class="pg-stat"><b id="pgPoints">0</b><span>نقاطكِ الملكية</span></div><div class="pg-stat"><b id="pgLevel">1</b><span>مستوى الأميرة</span></div><div class="pg-stat"><b id="pgUnlocked">1</b><span>قطع مفتوحة</span></div></div>
     <div class="pg-layout">
-     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><div class="pg-pia-view" id="pgPiaView" aria-label="بيا، شخصية الأميرة ثلاثية الأبعاد"></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
+     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><div class="pg-pia-view" id="pgAlyaView" aria-label="بيا، شخصية الأميرة ثلاثية الأبعاد"></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
      <div class="pg-side">
       <section class="pg-panel"><h3>خزانة الأميرة</h3><div class="pg-tabs"><button class="pg-tab active" data-pg-tab="hair" type="button">الشعر</button><button class="pg-tab" data-pg-tab="dress" type="button">الفساتين</button><button class="pg-tab" data-pg-tab="accessory" type="button">الإكسسوارات</button><button class="pg-tab" data-pg-tab="makeup" type="button">المكياج</button></div><div class="pg-items" id="pgItems"></div><p class="pg-note">القطع المقفلة تُفتح بالنقاط. اختاري القطعة المفتوحة لتجربتها فورًا على الشخصية.</p></section>
       <section class="pg-panel"><h3>مهام اليوم</h3><div class="pg-tasks" id="pgTasks"></div><div class="pg-progress"><i id="pgTaskBar" style="width:0%"></i></div><p class="pg-note" id="pgTaskProgress">أنجزي المهام لتحصلي على نقاط وتفتحي مقتنيات جديدة.</p></section>
@@ -2949,8 +2949,8 @@ prayerTimes();
 <script type="module">
 (async()=>{
  const mount=async(host)=>{
-  if(!host||host.dataset.piaMounted==='1')return;
-  host.dataset.piaMounted='1';
+  if(!host||host.dataset.alyaMounted==='1')return;
+  host.dataset.alyaMounted='1';
   try{
    const THREE=await import('three');
    const [{GLTFLoader},{VRMLoaderPlugin}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
@@ -2962,8 +2962,8 @@ prayerTimes();
    const key=new THREE.DirectionalLight(0xfff1e7,2);key.position.set(-2,4,4);scene.add(key);
    const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
    const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
-   const response=await fetch(new URL('./assets/Pia-Broadside-1475.vrm',document.baseURI).href,{cache:'force-cache'});
-   if(!response.ok)throw new Error('تعذر الوصول إلى ملف بيا');
+   const response=await fetch(new URL('./assets/Alya-Broadside-473.vrm',document.baseURI).href,{cache:'force-cache'});
+   if(!response.ok)throw new Error('تعذر الوصول إلى ملف آيلا');
    const gltf=await loader.parseAsync(await response.arrayBuffer(),'');const vrm=gltf.userData.vrm;
    if(!vrm)throw new Error('ملف الشخصية ليس VRM صالحًا');
    vrm.scene.traverse(o=>o.frustumCulled=false);scene.add(vrm.scene);
@@ -2980,14 +2980,14 @@ prayerTimes();
    new ResizeObserver(resize).observe(host);resize();
    function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;const head=vrm.humanoid?.getNormalizedBoneNode('head');if(head)head.rotation.z=Math.sin(t*.8)*.025;vrm.update(dt);renderer.render(scene,camera)}
    frame();
-   const look=document.getElementById('pgLookName');if(look)look.textContent='بيا · أميرة القصر ثلاثية الأبعاد';
-  }catch(error){console.warn('Pia 3D viewer fallback:',error);host.dataset.piaMounted='';host.remove()}
+   const look=document.getElementById('pgLookName');if(look)look.textContent='آيلا · أميرة القصر ثلاثية الأبعاد';
+  }catch(error){console.warn('Alya 3D viewer fallback:',error);host.dataset.alyaMounted='';host.remove()}
  };
- const existing=document.getElementById('pgPiaView');
+ const existing=document.getElementById('pgAlyaView');
  if(existing)await mount(existing);
  const observer=new MutationObserver(()=>{
-  const host=document.getElementById('pgPiaView');
-  if(host&&!host.dataset.piaMounted){observer.disconnect();mount(host)}
+  const host=document.getElementById('pgAlyaView');
+  if(host&&!host.dataset.alyaMounted){observer.disconnect();mount(host)}
  });
  observer.observe(document.body,{childList:true,subtree:true});
 })();
