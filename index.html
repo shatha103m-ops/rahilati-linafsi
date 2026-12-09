@@ -2286,7 +2286,7 @@ prayerTimes();
   root.querySelectorAll('[data-princess]').forEach(x=>x.classList.toggle('selected',x===btn));
   enterPalace();
  }));
- $('castleChangeFromLobby').addEventListener('click',()=>{lobby.hidden=true;gate.hidden=false;gate.scrollIntoView({behavior:'smooth',block:'start'});});
+ $('castleChangeFromLobby').addEventListener('click',()=>{lobby.hidden=true;room.classList.remove('active');room.innerHTML='';gate.hidden=true;selectScreen.hidden=false;root.querySelectorAll('[data-princess]').forEach(btn=>{btn.classList.remove('revealed','selected');const hint=btn.querySelector('.princess-open-hint');if(hint)hint.textContent='افتحي الباب';});selectScreen.scrollIntoView({behavior:'smooth',block:'start'});});
  $('castleDailyQuote').textContent=(princesses[state.princess]||princesses.rose).advice;
  save();
 })();
