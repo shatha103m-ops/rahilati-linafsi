@@ -1868,6 +1868,20 @@ prayerTimes();
  function showApp(user){
   gate.classList.add('hidden');
   document.getElementById('accountBar').classList.remove('hidden');
+  // Recovery guard: restore the member landing screen after authentication.
+  const home=document.getElementById('home');
+  if(home){
+   home.classList.remove('hidden');
+   if(!home.querySelector('.room.active')){
+    home.classList.remove('show-doors');
+    const flower=document.getElementById('flowerPage');
+    const doors=document.getElementById('doorsPage');
+    const homeDoors=document.getElementById('homeDoors');
+    if(flower)flower.style.display='block';
+    if(doors)doors.style.display='none';
+    if(homeDoors){homeDoors.style.display='none';homeDoors.style.opacity='0';homeDoors.style.transform='translateY(14px)';}
+   }
+  }
   document.getElementById('accountEmail').textContent=user.email||'حسابك الخاص';
   const owner=user.id==='c96c89ab-4ac0-406a-8f0c-390c77af9253';
   document.getElementById('ownerAdminBar').classList.toggle('hidden',!owner);
