@@ -1155,50 +1155,66 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </style><script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://esm.sh/@pixiv/three-vrm@3.4.2?external=three"}}</script>
 
 <style id="unmarried-palace-game-skin">
-/* Unmarried princess path: immersive palace-game layout */
+/* Full palace game layout for the unmarried member area */
 #princessCastleWorld{max-width:100%;padding:0!important;background:transparent!important}
-#princessCastleWorld .princess-select-screen{max-width:900px;margin:24px auto}
-#princessCastleWorld .princess-game{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(175px,220px) minmax(320px,1fr) minmax(270px,330px);grid-template-rows:auto minmax(470px,1fr) auto;gap:14px;align-items:start;min-height:760px;padding:18px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#f9e8f3 0%,#f8e8e7 46%,#e8d1df 100%);box-shadow:0 18px 48px #76516b25}
-#princessCastleWorld .princess-game:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 50% 25%,#fff9 0 8%,transparent 48%),radial-gradient(ellipse at 8% 72%,#8ca77b66 0 12%,transparent 35%),radial-gradient(ellipse at 93% 65%,#8ea87d66 0 14%,transparent 38%),linear-gradient(135deg,#f9d9e9aa,#fff0e5aa 48%,#d9bfd9aa)}
-#princessCastleWorld .princess-game:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.7;background:repeating-linear-gradient(90deg,transparent 0 12%,#fff2 12.2% 12.5%,transparent 12.7% 25%),linear-gradient(0deg,#c69bb455,transparent 26%)}
+#princessCastleWorld .princess-game{
+ display:grid!important;grid-template-columns:minmax(165px,205px) minmax(300px,1fr) minmax(265px,315px);
+ grid-template-rows:76px minmax(500px,1fr) auto;gap:12px;align-items:start;
+ position:relative;isolation:isolate;max-width:1500px;min-height:790px;margin:8px auto 28px;padding:15px;
+ overflow:hidden;border:1px solid #f0d4e3;border-radius:28px;color:#704c65;
+ background:#f4e3ee url('assets/princess-palace-world.svg') center center/cover no-repeat;
+ box-shadow:0 20px 55px #6f4d6829;
+}
+#princessCastleWorld .princess-game:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#fff4 0%,#fff0 30%,#fff1 70%,#fff5 100%),linear-gradient(0deg,#fff3 0%,transparent 38%,#fff2 100%);pointer-events:none}
 #princessCastleWorld .royal-level-hub{display:contents}
-#princessCastleWorld .rl-top{grid-column:1;grid-row:1;display:block;padding:13px;border:1px solid #f2cddd;border-radius:23px;background:#fff0f6eF;box-shadow:0 8px 22px #9b65851c}
-#princessCastleWorld .rl-top h2{font-size:23px}
-#princessCastleWorld .rl-level{float:left;width:48px;height:48px;border-radius:16px}
-#princessCastleWorld .rl-level b{font-size:20px}
-#princessCastleWorld .rl-progress-line{grid-column:1;grid-row:2;align-self:start;margin:0;padding:13px;border:1px solid #f2cddd;border-radius:20px;background:#fff2f7eF}
-#princessCastleWorld .rl-section-title{grid-column:3;grid-row:1;margin:0;padding:13px 15px;border-radius:20px 20px 0 0;background:#fff0f6f2;border:1px solid #f0ccdc;border-bottom:0}
-#princessCastleWorld .rl-section-title h3{font-size:18px}
-#princessCastleWorld .rl-tasks{grid-column:3;grid-row:2;align-self:start;padding:0 12px 14px;border:1px solid #f0ccdc;border-top:0;border-radius:0 0 20px 20px;background:#fff0f6f2;gap:10px}
-#princessCastleWorld .rl-task{border:1px solid #f0d5e1;border-radius:15px;background:#fffafc;padding:11px}
-#princessCastleWorld .rl-task button{border-radius:20px}
-#princessCastleWorld .rl-nav{grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#princessCastleWorld .rl-nav button{min-height:62px;border:1px solid #e8c2d4;border-radius:17px;background:linear-gradient(145deg,#fff7fb,#f4d9e7);color:#81536d;box-shadow:0 5px 13px #8d5d7515}
-#princessCastleWorld .rl-nav button b{font-size:13px}
-#princessCastleWorld .rl-nav button small{font-size:10px}
-#princessCastleWorld .rl-extra{grid-column:1;grid-row:4;padding:13px;border-radius:18px;background:#fff1f7;border:1px solid #edcada}
-#princessCastleWorld .pg-hero{display:none}
-#princessCastleWorld .pg-stats{grid-column:2;grid-row:1;display:flex;justify-content:center;gap:9px;margin:0}
-#princessCastleWorld .pg-stat{min-width:90px;padding:10px 14px;border:1px solid #efd0df;border-radius:18px;background:#fff4f8eF;text-align:center}
+#princessCastleWorld .rl-top{grid-column:1;grid-row:1;min-width:0;display:flex;gap:8px;padding:9px 12px;align-items:center;border:1px solid #f2cada;border-radius:20px;background:#fff1f7ed;box-shadow:0 5px 18px #8d59731d;backdrop-filter:blur(8px)}
+#princessCastleWorld .rl-top h2{font-size:20px;margin:0}
+#princessCastleWorld .rl-top p{font-size:10px;margin:2px 0}
+#princessCastleWorld .rl-top>div:first-child small{font-size:10px}
+#princessCastleWorld .rl-level{width:44px;height:44px;min-width:44px;border-radius:15px}
+#princessCastleWorld .rl-level b{font-size:18px}
+#princessCastleWorld .rl-progress-line{grid-column:1;grid-row:2;align-self:start;margin:0;padding:14px;border:1px solid #f0cbdc;border-radius:19px;background:#fff0f6eF;box-shadow:0 6px 18px #8d59731a;backdrop-filter:blur(8px)}
+#princessCastleWorld .rl-progress-line>div:first-child{font-size:21px}
+#princessCastleWorld .rl-section-title{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:center;margin:0;padding:10px 14px;border:1px solid #f0cbdc;border-radius:20px 20px 0 0;background:#fff0f7f2;box-shadow:0 5px 18px #8d59731a;backdrop-filter:blur(8px)}
+#princessCastleWorld .rl-section-title h3{font-size:17px}
+#princessCastleWorld .rl-section-title small{font-size:10px}
+#princessCastleWorld .rl-tasks{grid-column:3;grid-row:2;align-self:stretch;display:grid;align-content:start;gap:9px;margin:0;padding:12px;border:1px solid #f0cbdc;border-top:0;border-radius:0 0 20px 20px;background:#fff0f7eF;box-shadow:0 8px 22px #8d59731a;backdrop-filter:blur(8px)}
+#princessCastleWorld .rl-task{padding:11px;border-radius:15px;background:#fffafc;border:1px solid #f0d8e4}
+#princessCastleWorld .rl-task b{font-size:13px}
+#princessCastleWorld .rl-task small{font-size:11px}
+#princessCastleWorld .rl-task button{padding:8px;border-radius:18px}
+#princessCastleWorld .rl-nav{grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+#princessCastleWorld .rl-nav button{min-height:62px;padding:8px 4px;border:1px solid #e8bfd2;border-radius:17px;background:linear-gradient(145deg,#fff9fcf5,#f4d9e8f5);color:#80536c;box-shadow:0 5px 12px #79516b1c}
+#princessCastleWorld .rl-nav b{font-size:12px}
+#princessCastleWorld .rl-nav small{font-size:9px}
+#princessCastleWorld .rl-extra{grid-column:1;grid-row:4;padding:12px;border:1px solid #efcada;border-radius:18px;background:#fff0f6ed;backdrop-filter:blur(8px)}
+#princessCastleWorld .pg-hero{display:none!important}
+#princessCastleWorld .pg-stats{grid-column:2;grid-row:1;display:flex;justify-content:center;gap:8px;margin:0;min-width:0}
+#princessCastleWorld .pg-stat{flex:1;min-width:0;padding:9px 10px;border:1px solid #efcbdc;border-radius:17px;background:#fff2f8ed;box-shadow:0 5px 15px #79516b18;backdrop-filter:blur(8px)}
+#princessCastleWorld .pg-stat b{font-size:18px}
+#princessCastleWorld .pg-stat span{font-size:10px}
 #princessCastleWorld .pg-layout{display:contents}
-#princessCastleWorld .pg-stage-card{grid-column:2;grid-row:2;min-width:0;border:0;border-radius:24px;background:transparent;box-shadow:none;overflow:visible}
-#princessCastleWorld .pg-stage-head{justify-content:center;border:0;background:#fff2f7d9;border-radius:18px 18px 0 0}
-#princessCastleWorld .pg-stage{height:590px;min-height:590px;border:1px solid #f0d3e1;border-radius:0 0 24px 24px;background:radial-gradient(ellipse at 50% 75%,#fff8 0 10%,transparent 45%),linear-gradient(180deg,#f8e7f4 0%,#e9d9e9 62%,#d9c3d7 100%);box-shadow:0 14px 30px #69445d20}
-#princessCastleWorld .pg-stage:before{inset:18px 12% 0;border-color:#d6b2c9;background:linear-gradient(90deg,#fff3 0 8%,transparent 8% 92%,#fff3 92%)}
-#princessCastleWorld .pg-stage:after{content:"";position:absolute;bottom:0;left:0;right:0;height:22%;background:linear-gradient(0deg,#b994aa88,transparent);pointer-events:none}
-#princessCastleWorld .pg-pia-view{z-index:4}
-#princessCastleWorld .pg-avatar{z-index:3}
-#princessCastleWorld .pg-floor-label{z-index:5}
-#princessCastleWorld .pg-stage-card>.pg-panel{background:#fff5fa;border:1px solid #edcfdd!important;border-radius:0 0 20px 20px!important}
-#princessCastleWorld .pg-side{grid-column:2 / 4;grid-row:3;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;min-width:0}
-#princessCastleWorld .pg-side .pg-panel{border-radius:18px;background:#fff5faeF}
-#princessCastleWorld .pg-side .pg-panel h3{font-size:15px}
+#princessCastleWorld .pg-stage-card{grid-column:2;grid-row:2;min-width:0;align-self:stretch;overflow:hidden;border:1px solid #edcbdc;border-radius:22px;background:#fff0f6a8;box-shadow:0 10px 30px #64415d25}
+#princessCastleWorld .pg-stage-head{height:36px;justify-content:center;padding:8px;border:0;background:#fff0f7df;color:#87546e;font-weight:700}
+#princessCastleWorld .pg-stage{height:510px;min-height:510px;position:relative;overflow:hidden;border:0;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#fff0 0%,#fff1 72%,#d8b6c455 100%)}
+#princessCastleWorld .pg-stage:before{display:none}
+#princessCastleWorld .pg-stage:after{content:"";position:absolute;z-index:1;bottom:1%;left:12%;right:12%;height:28px;border-radius:50%;background:#76536b30;filter:blur(12px)}
+#princessCastleWorld .pg-mirror{display:none}
+#princessCastleWorld .pg-pia-view{position:absolute;z-index:3;inset:0;width:100%;height:100%;background:transparent}
+#princessCastleWorld .pg-pia-view canvas{width:100%;height:100%;display:block}
+#princessCastleWorld .pg-stage.pia-ready #pgAvatar{display:none}
+#princessCastleWorld .pg-avatar{width:min(88%,350px);max-height:490px;height:auto;z-index:2}
+#princessCastleWorld .pg-floor-label{z-index:4;color:#966d88}
+#princessCastleWorld .pg-stage-card>.pg-panel{background:#fff5faeF;border:0!important}
+#princessCastleWorld .pg-side{grid-column:2/4;grid-row:3;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px;min-width:0}
+#princessCastleWorld .pg-side .pg-panel{min-width:0;padding:12px;border:1px solid #efcbdc;border-radius:17px;background:#fff2f8ed;box-shadow:0 6px 18px #79516b18;backdrop-filter:blur(8px)}
+#princessCastleWorld .pg-side .pg-panel h3{font-size:14px}
 #princessCastleWorld .pg-tabs{display:flex;flex-wrap:wrap}
-#princessCastleWorld .pg-tab{font-size:11px;padding:8px}
-#princessCastleWorld .pg-items{max-height:170px;overflow:auto}
-#princessCastleWorld .pg-achievements{max-height:190px;overflow:auto}
+#princessCastleWorld .pg-tab{font-size:10px;padding:7px}
+#princessCastleWorld .pg-items,#princessCastleWorld .pg-achievements{max-height:145px;overflow:auto}
+#princessCastleWorld .pg-task{font-size:11px}
 @media(max-width:900px){
- #princessCastleWorld .princess-game{grid-template-columns:145px minmax(210px,1fr);grid-template-rows:auto auto auto auto;gap:9px;padding:10px;min-height:0}
+ #princessCastleWorld .princess-game{grid-template-columns:145px minmax(210px,1fr);grid-template-rows:auto auto auto auto;gap:9px;padding:10px;min-height:0;background-position:center}
  #princessCastleWorld .rl-top{grid-column:1;grid-row:1}
  #princessCastleWorld .rl-progress-line{grid-column:1;grid-row:2}
  #princessCastleWorld .rl-section-title{grid-column:2;grid-row:1}
@@ -1207,19 +1223,19 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
  #princessCastleWorld .rl-extra{grid-column:1;grid-row:4}
  #princessCastleWorld .pg-stats{grid-column:2;grid-row:3;flex-wrap:wrap}
  #princessCastleWorld .pg-stage-card{grid-column:2;grid-row:4}
- #princessCastleWorld .pg-stage{height:480px;min-height:480px}
- #princessCastleWorld .pg-side{grid-column:1 / 3;grid-row:5;grid-template-columns:1fr 1fr}
- #princessCastleWorld .pg-side .pg-panel:first-child{grid-column:1 / 3}
+ #princessCastleWorld .pg-stage{height:440px;min-height:440px}
+ #princessCastleWorld .pg-side{grid-column:1/3;grid-row:5;grid-template-columns:1fr 1fr}
+ #princessCastleWorld .pg-side .pg-panel:first-child{grid-column:1/3}
 }
 @media(max-width:560px){
- #princessCastleWorld .princess-game{display:flex;flex-direction:column;padding:9px;border-radius:20px}
+ #princessCastleWorld .princess-game{display:flex!important;flex-direction:column;gap:9px;padding:8px;border-radius:18px}
  #princessCastleWorld .rl-top,#princessCastleWorld .rl-progress-line,#princessCastleWorld .rl-section-title,#princessCastleWorld .rl-tasks,#princessCastleWorld .rl-nav,#princessCastleWorld .rl-extra,#princessCastleWorld .pg-stats,#princessCastleWorld .pg-stage-card,#princessCastleWorld .pg-side{width:100%}
- #princessCastleWorld .rl-top{display:block}
  #princessCastleWorld .rl-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
- #princessCastleWorld .rl-nav button{padding:7px 3px;min-height:58px}
- #princessCastleWorld .rl-nav button b{font-size:11px}
- #princessCastleWorld .rl-nav button small{display:none}
- #princessCastleWorld .pg-stage{height:430px;min-height:430px}
+ #princessCastleWorld .rl-nav button{min-height:55px;padding:5px 2px}
+ #princessCastleWorld .rl-nav b{font-size:10px}
+ #princessCastleWorld .rl-nav small{display:none}
+ #princessCastleWorld .rl-section-title{display:block;text-align:center}
+ #princessCastleWorld .pg-stage{height:420px;min-height:420px}
  #princessCastleWorld .pg-side{display:flex;flex-direction:column}
  #princessCastleWorld .pg-side .pg-panel{width:100%}
 }
