@@ -2516,7 +2516,7 @@ prayerTimes();
    {id:'petal',name:'زهرة القصر',cost:50,kind:'إطلالة ملكية',desc:'افتحي فستان الورد الوردي واحتفظي بلقب زهرة القصر.',gift:'فستان الورد + لقب زهرة القصر',image:'https://images.stockcake.com/public/f/0/1/f0148022-ffcd-4c58-9da0-b60dcc172e21_medium/vintage-anime-princess-stockcake.jpg',alt:'إطلالة أميرة بفستان وردي ملكي',mark:'✿'},
    {id:'star',name:'نجمة متألقة',cost:120,kind:'طقم النجوم',desc:'تاج مرصع بالنجوم وخلفية ليلية خاصة بأميرتك.',gift:'تاج النجوم + خلفية ليلية',image:'https://images.stockcake.com/public/f/b/d/fbd9412f-0895-466d-b0d6-c66ecd99cfd8_medium/elegant-anime-princess-stockcake.jpg',alt:'أميرة بإطلالة ملكية مرصعة بالنجوم',mark:'✧'},
    {id:'royal',name:'أميرة ملهمة',cost:220,kind:'الطقم الذهبي',desc:'فستان ذهبي فاخر ووسام يظهر في معرض إنجازاتك.',gift:'الفستان الذهبي + الوسام الملكي',image:'https://storage.vivago.ai/image/p_ccccc446-bee2-11ef-8c7d-9e157612aa42.jpg',alt:'أميرة بفستان ذهبي فاخر',mark:'♛'},
-   {id:'mystery',name:'صندوق المفاجآت',cost:300,kind:'هدية سرية',desc:'افتحي صندوقًا ملكيًا لتحصلي على زينة نادرة للقصر.',gift:'زينة سرية لغرفتك الملكية',image:'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=85',alt:'صندوق هدية فاخر مزين',mark:'🎁'}
+   {id:'mystery',name:'صندوق المفاجآت',cost:300,kind:'هدية سرية',desc:'افتحي صندوقًا ملكيًا لتحصلي على زينة نادرة للقصر.',gift:'زينة سرية لغرفتك الملكية',image:'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=85',alt:'صندوق هدية فاخر مزين',mark:'✧'}
   ];
   const opened=prizes.filter(p=>state.redeemed.includes(p.id));
   const next=prizes.find(p=>!state.redeemed.includes(p.id));
@@ -2528,7 +2528,7 @@ prayerTimes();
    const p=prizes.find(x=>x.id===btn.dataset.castleReward);
    if(!p||state.points<p.cost||state.redeemed.includes(p.id))return;
    state.redeemed.push(p.id);save();renderCastleRewards();
-   $('castleRewardMessage').textContent=p.id==='mystery'?'يا لها من مفاجأة! انفتح الصندوق وأُضيفت زينته السرية إلى مجموعتك! 🎁':'مبروك! حصلتِ على '+p.gift+'، وصارت من مقتنيات أميرتك! ✨';
+   $('castleRewardMessage').textContent=p.id==='mystery'?'يا لها من مفاجأة! انفتح الصندوق وأُضيفت زينته السرية إلى مجموعتك! ✧':'مبروك! حصلتِ على '+p.gift+'، وصارت من مقتنيات أميرتك! ✧';
    const openedCard=room.querySelector('[data-castle-reward="'+p.id+'"]');if(openedCard){openedCard.closest('.royal-prize-card').classList.add('just-opened');}
   }));
  }
