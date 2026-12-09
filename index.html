@@ -1141,7 +1141,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @media(max-width:650px){.single-princess-grid{grid-template-columns:minmax(0,1fr);max-width:320px}.single-princess-grid .princess-choice-photo{height:330px}}
 
 
-/* Pia live 3D companion layer */
+/* Alya live 3D companion layer */
 .pg-stage{isolation:isolate}.pg-pia-view{position:absolute;inset:0;z-index:3;width:100%;height:100%;touch-action:pan-y}.pg-pia-view canvas{display:block;width:100%;height:100%;touch-action:pan-y}.pg-stage.pia-ready #pgAvatar{opacity:0;pointer-events:none}.pg-stage.pia-ready .pg-pia-view{background:transparent}
 </style><style id="royal-level-style">
 .royal-level-hub{margin:0 0 24px;padding:22px;border:1px solid #f0d5e2;border-radius:27px;background:linear-gradient(145deg,#fffafd,#f9e8f0);box-shadow:0 15px 38px #b77c9820;color:#67475d}
@@ -1243,7 +1243,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 /* Keep the mirror populated if Pia's 3D model or its external libraries fail to load. */
 .room.active .princess-game #pgAvatar{display:block!important;opacity:1!important;position:relative;z-index:2;width:min(88%,350px);height:auto;max-height:490px;}
 .room.active .princess-game .pg-stage.pia-ready #pgAvatar{display:block!important;opacity:1!important;visibility:visible!important;}
-.room.active .princess-game .pg-pia-view:not([data-pia-mounted]){display:none!important;}
+.room.active .princess-game .pg-pia-view:not([data-alya-mounted]){display:none!important;}
 </style>
 
 </head>
@@ -2617,7 +2617,7 @@ prayerTimes();
     <header class="pg-hero"><span class="eyebrow">THE ROYAL ATELIER</span><h2>مرسم الأميرات الملكي</h2><p>أميرتكِ تنتظر لمستكِ. اختاري تسريحتها وفستانها ومكياجها، وواصلي الإنجاز لتفتحي قطعًا جديدة في خزانتها.</p></header>
     <div class="pg-stats"><div class="pg-stat"><b id="pgPoints">0</b><span>نقاطكِ الملكية</span></div><div class="pg-stat"><b id="pgLevel">1</b><span>مستوى الأميرة</span></div><div class="pg-stat"><b id="pgUnlocked">1</b><span>قطع مفتوحة</span></div></div>
     <div class="pg-layout">
-     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><div class="pg-pia-view" id="pgAlyaView" aria-label="بيا، شخصية الأميرة ثلاثية الأبعاد"></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
+     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><div class="pg-pia-view" id="pgAlyaView" aria-label="آيلا، شخصية الأميرة ثلاثية الأبعاد"></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
      <div class="pg-side">
       <section class="pg-panel"><h3>خزانة الأميرة</h3><div class="pg-tabs"><button class="pg-tab active" data-pg-tab="hair" type="button">الشعر</button><button class="pg-tab" data-pg-tab="dress" type="button">الفساتين</button><button class="pg-tab" data-pg-tab="accessory" type="button">الإكسسوارات</button><button class="pg-tab" data-pg-tab="makeup" type="button">المكياج</button></div><div class="pg-items" id="pgItems"></div><p class="pg-note">القطع المقفلة تُفتح بالنقاط. اختاري القطعة المفتوحة لتجربتها فورًا على الشخصية.</p></section>
       <section class="pg-panel"><h3>مهام اليوم</h3><div class="pg-tasks" id="pgTasks"></div><div class="pg-progress"><i id="pgTaskBar" style="width:0%"></i></div><p class="pg-note" id="pgTaskProgress">أنجزي المهام لتحصلي على نقاط وتفتحي مقتنيات جديدة.</p></section>
