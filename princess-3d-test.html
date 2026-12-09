@@ -11,7 +11,7 @@
 main{width:min(100%,760px);margin:auto;padding:22px 16px 34px}.top{text-align:center;padding:8px 0 14px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}.top h1{font-family:Georgia,serif;font-size:clamp(27px,6vw,38px);font-weight:500;margin:7px 0}.top p{margin:0;color:var(--muted);font-size:13px}
 .stage{height:min(62svh,540px);min-height:360px;position:relative;border:1px solid #ead8e2;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#fff 0,#f9edf3 48%,#ead7e2 100%);box-shadow:0 18px 50px #6d40501a}
 canvas{display:block;width:100%;height:100%;touch-action:pan-y}.stage:after{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:25px;border-radius:50%;background:#98758b24;filter:blur(13px);pointer-events:none}
-.hint{position:absolute;top:14px;left:14px;right:14px;text-align:center;color:#876d7e;font-size:12px;pointer-events:none}.loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;background:#fbf3f7eF;color:#745b6c;font-size:13px;padding:24px}.loading[hidden]{display:none}.spinner{width:28px;height:28px;border:2px solid #e8cbd9;border-top-color:#b96e91;border-radius:50%;margin:auto;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.hint{position:absolute;top:14px;left:14px;right:14px;text-align:center;color:#876d7e;font-size:12px;pointer-events:none}.loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;background:#fbf3f7eF;color:#745b6c;font-size:13px;padding:24px}.loading[hidden]{display:none}
 .panel{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:22px;background:#ffffffc9}.panel h2{font-size:15px;margin:0 0 12px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.actions button,.upload{border:1px solid #e5ceda;background:#fff7fa;color:#755365;border-radius:14px;padding:12px 8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.actions button.active{background:#a95e83;color:white;border-color:#a95e83}.upload{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;background:#fff}.upload input{display:none}.note{font-size:11px;line-height:1.8;color:var(--muted);margin:10px 2px 0}.status{font-size:12px;color:#816778;margin-top:10px;min-height:20px}.credit{font-size:10px;text-align:center;color:#a38b99;margin-top:16px}
 @media(max-width:430px){main{padding:16px 12px 26px}.stage{min-height:340px;height:58svh;border-radius:22px}.panel{padding:13px}.actions button{font-size:12px;padding:11px 4px}}
 </style>
@@ -41,11 +41,12 @@ canvas{display:block;width:100%;height:100%;touch-action:pan-y}.stage:after{cont
 </main>
 <script type="module">
 const loading=document.getElementById('loading'),status=document.getElementById('status');
-function showError(err){console.error(err);loading.hidden=false;loading.innerHTML='<strong>تعذر تشغيل محرك العرض</strong><span>تأكدي من الاتصال بالإنترنت ثم أعيدي فتح الصفحة.</span>';status.textContent='تعذر تحميل مكتبات العرض ثلاثي الأبعاد: '+(err?.message||'خطأ اتصال');}
+function showError(err){console.error(err);loading.hidden=false;loading.innerHTML='<strong>تعذر تشغيل محرك العرض</strong><span>توقف التحميل بدل الانتظار. أغلقي الصفحة وافتحيها لاحقًا مع اتصال ثابت.</span>';status.textContent='سبب التعذر: '+(err?.message||'انتهت مهلة تحميل المكتبات');}
+const importWithTimeout=(promise,label)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تحميل '+label+' بعد 15 ثانية')),15000))]);
 try {
- const THREE=await import('three');
- const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
- const {VRMLoaderPlugin,VRMUtils}=await import('@pixiv/three-vrm');
+ const THREE=await importWithTimeout(import('three'),'محرك Three.js');
+ const {GLTFLoader}=await importWithTimeout(import('three/addons/loaders/GLTFLoader.js'),'عارض النماذج');
+ const {VRMLoaderPlugin,VRMUtils}=await importWithTimeout(import('@pixiv/three-vrm'),'دعم VRM');
  const stage=document.getElementById('stage');
  const scene=new THREE.Scene();
  const camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,1.35,4.6);
@@ -65,7 +66,7 @@ try {
  document.querySelectorAll('[data-motion]').forEach(b=>b.addEventListener('click',()=>setMotion(b.dataset.motion)));
  document.getElementById('modelFile').addEventListener('change',async e=>{
   const file=e.target.files?.[0];if(!file)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(file);
-  loading.hidden=false;loading.innerHTML='<div class="spinner"></div><strong>نحمّل الأميرة…</strong><span>قد يستغرق ذلك لحظات</span>';setStatus('جارٍ تحميل الشخصية ثلاثية الأبعاد…');
+  loading.hidden=false;loading.innerHTML='<strong>نحمّل الأميرة…</strong><span>انتظري قليلًا، وإذا تعذر الملف سنعرض السبب بدل الدوران.</span>';setStatus('جارٍ تحميل الشخصية ثلاثية الأبعاد…');
   try{
    const gltf=await loader.loadAsync(currentUrl),next=gltf.userData.vrm;if(!next)throw new Error('الملف لا يحتوي على شخصية VRM صالحة');
    if(vrm){scene.remove(vrm.scene);VRMUtils.deepDispose(vrm.scene)}vrm=next;
