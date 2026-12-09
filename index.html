@@ -1137,6 +1137,9 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
  #princessCastleWorld .palace-door b{font-size:16px}
 }
 
+</style><style id="royal-level-style">
+.royal-level-hub{margin:0 0 24px;padding:22px;border:1px solid #f0d5e2;border-radius:27px;background:linear-gradient(145deg,#fffafd,#f9e8f0);box-shadow:0 15px 38px #b77c9820;color:#67475d}
+.rl-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.rl-top small,.rl-progress-line small,.rl-section-title small{color:#a17d92;font-size:12px}.rl-top h2{margin:0;font-size:27px;color:#88536f}.rl-top p{margin:2px 0;color:#9c7b90;font-size:13px}.rl-level{width:65px;height:65px;border-radius:22px;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#edc4d6,#d998b6);color:white;box-shadow:0 7px 18px #d48baa40}.rl-level small{color:white!important;font-weight:700}.rl-level b{font-size:24px;line-height:1.1}.rl-progress-line{margin:18px 0}.rl-progress-line>div:first-child{display:flex;align-items:baseline;gap:4px;font-size:19px;color:#9b6382}.rl-progress-line>div:first-child span{font-size:13px;color:#b38da2}.rl-track{height:10px;background:#f1dce7;border-radius:20px;overflow:hidden;margin:8px 0}.rl-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f1b3cb,#bd7e9e);border-radius:20px;transition:width .35s}.rl-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 10px}.rl-section-title h3,.rl-extra h3{margin:0;color:#87546e;font-size:18px}.rl-tasks{display:grid;gap:9px}.rl-task{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:13px;border:1px solid #f1dce7;border-radius:17px;background:#fff}.rl-task b{display:block;color:#76536a;font-size:14px}.rl-task small{display:block;color:#aa8c9f;font-size:12px}.rl-task strong{grid-column:2;grid-row:1;color:#b66d91;font-size:14px}.rl-task button{grid-column:1/-1;width:100%;border:0;border-radius:12px;padding:9px;background:linear-gradient(120deg,#e9a6c1,#cb82a3);color:white;font-weight:700}.rl-task button:disabled{background:#f1e5eb;color:#a78d9d}.rl-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}.rl-nav button{border:1px solid #efd9e5;border-radius:15px;background:#fff;padding:12px 5px;color:#87566f}.rl-nav b,.rl-nav small{display:block}.rl-nav b{font-size:12px}.rl-nav small{font-size:9px;color:#b18da1}.rl-extra{border-radius:17px;padding:14px;background:#fff4f8;text-align:center}.rl-extra p{margin:5px 0;color:#a26887;font-weight:700}.rl-extra small{color:#a98b9e;font-size:12px}.pg-hero{margin-top:24px}@media(max-width:520px){.royal-level-hub{padding:16px}.rl-nav{grid-template-columns:repeat(2,1fr)}.rl-section-title{display:block}.rl-section-title small{display:block}}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -2493,6 +2496,19 @@ prayerTimes();
    </div><div id="castleLibraryArticle"></div>`},
   challenge:{title:'مهرجان القصر',sub:'صممي أميرتك، أنجزي مهامك، وافتحي عالمًا جديدًا من الإطلالات',image:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85',html:`
    <div class="princess-game">
+    <section class="royal-level-hub">
+     <div class="rl-top"><div><small>مملكتي الخاصة</small><h2>أميرتي</h2><p>أنتِ مميزة دائمًا… واصلي تألقك.</p></div><div class="rl-level"><small>LV.</small><b id="rlLevel">1</b></div></div>
+     <div class="rl-progress-line"><div><b id="rlPoints">0</b><span id="rlNext"> / 300</span></div><div class="rl-track"><i id="rlBar"></i></div><small id="rlLevelName">مبتدئة النجوم</small></div>
+     <div class="rl-section-title"><h3>مهام اليوم</h3><small>كل خطوة تقرّبك من مستوى جديد</small></div>
+     <div class="rl-tasks" id="rlTasks"></div>
+     <div class="rl-nav">
+      <button type="button" data-rl-tab="store"><b>متجري</b><small>ملابس ومقتنيات</small></button>
+      <button type="button" data-rl-tab="achievements"><b>إنجازاتي</b><small>أوسمتي وتقدمي</small></button>
+      <button type="button" data-rl-tab="pets"><b>حيواناتي الأليفة</b><small>رفقاء المملكة</small></button>
+      <button type="button" data-rl-tab="explore"><b>استكشفي عالمك</b><small>عوالم وأبواب</small></button>
+     </div>
+     <div class="rl-extra" id="rlExtra"><h3>مستواك الحالي</h3><p>مبتدئة النجوم</p><small>اجمعي النقاط وافتحي أوسمة ومقتنيات جديدة.</small></div>
+    </section>
     <header class="pg-hero"><span class="eyebrow">THE ROYAL ATELIER</span><h2>مرسم الأميرات الملكي</h2><p>أميرتكِ تنتظر لمستكِ. اختاري تسريحتها وفستانها ومكياجها، وواصلي الإنجاز لتفتحي قطعًا جديدة في خزانتها.</p></header>
     <div class="pg-stats"><div class="pg-stat"><b id="pgPoints">0</b><span>نقاطكِ الملكية</span></div><div class="pg-stat"><b id="pgLevel">1</b><span>مستوى الأميرة</span></div><div class="pg-stat"><b id="pgUnlocked">1</b><span>قطع مفتوحة</span></div></div>
     <div class="pg-layout">
@@ -2610,7 +2626,7 @@ prayerTimes();
    makeup:[{id:'makeup1',name:'مكياج ناعم',cost:0,style:1},{id:'makeup2',name:'وردي مخملي',cost:30,style:2},{id:'makeup3',name:'سحر المساء',cost:75,style:3},{id:'makeup4',name:'لمعة ملكية',cost:120,style:4}]
   };
   const tabs=[...room.querySelectorAll('[data-pg-tab]')];let active='hair';
-  const tasks=[{id:'care',title:'طقس العناية',desc:'أكملي مهمة عناية في جناح الجمال',points:10},{id:'study',title:'خطوة نحو التفوق',desc:'أنجزي مهمة في قاعة التفوق',points:10},{id:'faith',title:'لحظة طمأنينة',desc:'أكملي وردكِ أو أذكاركِ اليوم',points:10},{id:'creative',title:'لمستكِ الإبداعية',desc:'اختاري إطلالة جديدة واحفظيها',points:10}];
+  const tasks=[{id:'dhuhr',title:'أدي صلاة الظهر',desc:'في وقتها',points:10},{id:'quran',title:'اقرئي القرآن',desc:'صفحة واحدة',points:10},{id:'study30',title:'ذاكري درسك',desc:'30 دقيقة',points:15}];
   state.festivalDressup=state.festivalDressup||{day:'',done:[],claimed:[],looksSaved:0};
   const fd=state.festivalDressup;fd.done=Array.isArray(fd.done)?fd.done:[];fd.claimed=Array.isArray(fd.claimed)?fd.claimed:[];if(fd.day!==today){fd.day=today;fd.done=[];fd.claimed=[];}
   const $p=id=>room.querySelector('#'+id);
@@ -2666,15 +2682,26 @@ prayerTimes();
    room.querySelectorAll('[data-pg-item]').forEach(btn=>btn.addEventListener('click',()=>{const item=items.find(x=>x.id===btn.dataset.pgItem);if(!item||state.points<item.cost)return;look[active]=item.id;state.princessLook=look;save();renderItems();renderAvatar();$p('pgLookMessage').textContent='تم تطبيق '+item.name+' على أميرتكِ.';}));
   }
   function renderTasks(){
-   $p('pgTasks').innerHTML=tasks.map(t=>'<label class="pg-task"><input type="checkbox" data-pg-task="'+t.id+'" '+(fd.done.includes(t.id)?'checked':'')+' '+(fd.claimed.includes(t.id)?'disabled':'')+'><span><b>'+t.title+'</b><small>'+t.desc+'</small></span><em>+'+arabic(t.points)+'</em></label>').join('');
-   const n=fd.done.length;$p('pgTaskBar').style.width=(n/tasks.length*100)+'%';$p('pgTaskProgress').textContent='أنجزتِ '+arabic(n)+' من '+arabic(tasks.length)+' مهام اليوم. كل مهمة تمنحكِ ١٠ نقاط.';
-   room.querySelectorAll('[data-pg-task]').forEach(box=>box.addEventListener('change',()=>{if(!box.checked||fd.claimed.includes(box.dataset.pgTask))return;fd.done.push(box.dataset.pgTask);fd.claimed.push(box.dataset.pgTask);state.points+=10;save();renderTasks();renderStats();renderItems();renderAchievements();$p('pgLookMessage').textContent='أحسنتِ! أضيفت ١٠ نقاط إلى رصيدكِ الملكي.';}));
+   const hub=room.querySelector('#rlTasks');
+   if(hub)hub.innerHTML=tasks.map(t=>'<div class="rl-task '+(fd.claimed.includes(t.id)?'done':'')+'"><div><b>'+t.title+'</b><small>'+t.desc+'</small></div><strong>+'+arabic(t.points)+'</strong><button type="button" data-rl-claim="'+t.id+'" '+(fd.claimed.includes(t.id)?'disabled':'')+'>'+(fd.claimed.includes(t.id)?'أُنجزت':'بدء المهمة')+'</button></div>').join('');
+   const legacy=$p('pgTasks');if(legacy)legacy.innerHTML=tasks.map(t=>'<div class="pg-task"><span><b>'+t.title+'</b><small>'+t.desc+'</small></span><em>+'+arabic(t.points)+'</em></div>').join('');
+   const n=fd.claimed.length,bar=room.querySelector('#rlBar');if(bar)bar.style.width=(state.points%300/300*100)+'%';
+   const count=room.querySelector('#rlPoints');if(count)count.textContent=arabic(state.points);
+   const next=room.querySelector('#rlNext');if(next)next.textContent=' / 300';
+   const levelNo=room.querySelector('#rlLevel');if(levelNo)levelNo.textContent=arabic(level());
+   const names=['مبتدئة النجوم','صديقة القصر','نجمة متألقة','أميرة مبدعة','سيدة المملكة'];const nm=names[Math.min(4,Math.floor(state.points/300))];
+   const name=room.querySelector('#rlLevelName');if(name)name.textContent=nm;
+   const extra=room.querySelector('#rlExtra');if(extra)extra.innerHTML='<h3>مستواك الحالي</h3><p>'+nm+'</p><small>'+arabic(Math.max(0,300-state.points%300))+' نقطة للمستوى التالي</small>';
+   const oldBar=$p('pgTaskBar');if(oldBar)oldBar.style.width=(n/tasks.length*100)+'%';
+   const oldProgress=$p('pgTaskProgress');if(oldProgress)oldProgress.textContent='أنجزتِ '+arabic(n)+' من '+arabic(tasks.length)+' مهام اليوم.';
+   hub&&hub.querySelectorAll('[data-rl-claim]').forEach(btn=>btn.addEventListener('click',()=>{const t=tasks.find(x=>x.id===btn.dataset.rlClaim);if(!t||fd.claimed.includes(t.id))return;fd.done.push(t.id);fd.claimed.push(t.id);state.points+=t.points;save();renderTasks();renderStats();renderItems();renderAchievements();const msg=room.querySelector('#rlToast');if(msg)msg.textContent='أحسنتِ، أضيفت '+arabic(t.points)+' نقطة إلى رصيدك.';}));
+   room.querySelectorAll('[data-rl-tab]').forEach(btn=>btn.onclick=()=>{const tab=btn.dataset.rlTab,box=room.querySelector('#rlExtra');const content={store:'متجرك الملكي: افتحي الملابس والإكسسوارات من خزانة الأميرة بالنقاط التي تجمعينها.',achievements:'إنجازاتك وأوسمتك تظهر هنا كلما ارتفع مستواك.',pets:'حيواناتك الأليفة: ستنضم رفيقة جديدة إلى مملكتك مع تقدمك في المستويات.',explore:'استكشفي عالمك: افتحي أجنحة الجمال والصحة والتفوق والطمأنينة من أبواب القصر.'};box.innerHTML='<h3>'+btn.querySelector('b').textContent+'</h3><p>'+content[tab]+'</p>';});
   }
   function renderAchievements(){
    const items=[{name:'أول خطوة',desc:'احصلي على أول ١٠ نقاط',cost:10},{name:'ذوق ملكي',desc:'اجمعي ٥٠ نقطة',cost:50},{name:'مصممة القصر',desc:'اجمعي ١٠٠ نقطة',cost:100},{name:'أيقونة الأناقة',desc:'اجمعي ٢٠٠ نقطة',cost:200}];
    $p('pgAchievements').innerHTML=items.map(x=>'<div class="pg-achievement '+(state.points>=x.cost?'':'locked')+'"><b>'+x.name+'</b><small>'+(state.points>=x.cost?'تم فتح الإنجاز':'المطلوب '+arabic(x.cost)+' نقطة')+'</small></div>').join('');
   }
-  function renderStats(){$p('pgPoints').textContent=arabic(state.points);$p('pgLevel').textContent=arabic(level());$p('pgUnlocked').textContent=arabic(unlockedCount());}
+  function renderStats(){$p('pgPoints').textContent=arabic(state.points);$p('pgLevel').textContent=arabic(level());$p('pgUnlocked').textContent=arabic(unlockedCount());const p=room.querySelector('#rlPoints');if(p)p.textContent=arabic(state.points);const l=room.querySelector('#rlLevel');if(l)l.textContent=arabic(level());const b=room.querySelector('#rlBar');if(b)b.style.width=(state.points%300/300*100)+'%';}
   tabs.forEach(tab=>tab.addEventListener('click',()=>{active=tab.dataset.pgTab;tabs.forEach(x=>x.classList.toggle('active',x===tab));renderItems();}));
   $p('pgReset').addEventListener('click',()=>{Object.assign(look,{hair:'hair1',dress:'dress1',accessory:'acc0',makeup:'makeup1'});save();renderAvatar();renderItems();$p('pgLookMessage').textContent='عادت الإطلالة إلى تصميمها الأول.';});
   $p('pgSaveLook').addEventListener('click',()=>{state.princessLook=look;fd.looksSaved=(fd.looksSaved||0)+1;save();$p('pgLookMessage').textContent='حُفظت إطلالتكِ في مرسم الأميرة.';});
