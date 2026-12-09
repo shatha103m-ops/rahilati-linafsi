@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8edf2">
+<title>تجربة الأميرة ثلاثية الأبعاد | رحلتي</title>
+<style>
+:root{color-scheme:light;--ink:#493443;--muted:#927b89;--rose:#b96e91;--line:#ead7e1;--gold:#c8a66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#fff 0,#f9eef3 48%,#f1e1e9 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100svh}
+main{width:min(100%,760px);margin:auto;padding:22px 16px 34px}.top{text-align:center;padding:8px 0 14px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}.top h1{font-family:Georgia,serif;font-size:clamp(27px,6vw,38px);font-weight:500;margin:7px 0}.top p{margin:0;color:var(--muted);font-size:13px}
+.stage{height:min(62svh,540px);min-height:360px;position:relative;border:1px solid #ead8e2;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#fff 0,#f9edf3 48%,#ead7e2 100%);box-shadow:0 18px 50px #6d40501a}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}.stage:after{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:25px;border-radius:50%;background:#98758b24;filter:blur(13px);pointer-events:none}
+.hint{position:absolute;top:14px;left:14px;right:14px;text-align:center;color:#876d7e;font-size:12px;pointer-events:none}.loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;background:#fbf3f7eF;color:#745b6c;font-size:13px;padding:24px}.loading[hidden]{display:none}.spinner{width:28px;height:28px;border:2px solid #e8cbd9;border-top-color:#b96e91;border-radius:50%;margin:auto;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.panel{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:22px;background:#ffffffc9}.panel h2{font-size:15px;margin:0 0 12px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.actions button,.upload{border:1px solid #e5ceda;background:#fff7fa;color:#755365;border-radius:14px;padding:12px 8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.actions button.active{background:#a95e83;color:white;border-color:#a95e83}.upload{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;background:#fff}.upload input{display:none}.note{font-size:11px;line-height:1.8;color:var(--muted);margin:10px 2px 0}.status{font-size:12px;color:#816778;margin-top:10px;min-height:20px}.credit{font-size:10px;text-align:center;color:#a38b99;margin-top:16px}
+@media(max-width:430px){main{padding:16px 12px 26px}.stage{min-height:340px;height:58svh;border-radius:22px}.panel{padding:13px}.actions button{font-size:12px;padding:11px 4px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.js"}}
+</script>
+</head>
+<body>
+<main>
+<header class="top"><div class="eyebrow">RAHILATI · 3D CHARACTER LAB</div><h1>أميرة القصر</h1><p>اختبار الشخصية الحقيقية قبل نقلها إلى بوابة القصر</p></header>
+<section class="stage" id="stage" aria-label="مساحة عرض الأميرة ثلاثية الأبعاد">
+<div class="hint">اسحبي لتدوير الشخصية بعد تحميلها</div>
+<div class="loading" id="loading"><div class="spinner"></div><strong>مساحة الأميرة جاهزة</strong><span>اختاري ملف شخصية VRM لعرضها وتحريكها</span></div>
+</section>
+<section class="panel">
+<h2>حركات الأميرة</h2>
+<div class="actions">
+<button class="active" data-motion="idle">وقفة ملكية</button>
+<button data-motion="wave">ترحيب</button>
+<button data-motion="dance">احتفال</button>
+</div>
+<label class="upload">اختاري ملف الأميرة ثلاثي الأبعاد (.vrm)<input id="modelFile" type="file" accept=".vrm,model/gltf-binary,application/octet-stream"></label>
+<div class="status" id="status">لم يتم تحميل شخصية بعد.</div>
+<p class="note">هذه صفحة اختبار منفصلة؛ لا تغيّر موقعك الأساسي. بعد اعتماد نموذج مناسب ندمجه في بوابة القصر ونربط مظهره بمستوى العضوة ومكافآتها.</p>
+</section>
+<div class="credit">3D viewer powered by Three.js and @pixiv/three-vrm</div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
+const stage=document.getElementById('stage'), loading=document.getElementById('loading'), status=document.getElementById('status');
+const scene=new THREE.Scene(); scene.background=null;
+const camera=new THREE.PerspectiveCamera(30,1,.1,100); camera.position.set(0,1.35,4.6);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.setClearColor(0x000000,0); stage.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0xc6a9ba,2.0));
+const key=new THREE.DirectionalLight(0xfff4e8,2.1);key.position.set(-2,4,4);scene.add(key);
+const fill=new THREE.DirectionalLight(0xe7c4dc,1.1);fill.position.set(3,2,-2);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.0,48),new THREE.MeshBasicMaterial({color:0xd9b6c8,transparent:true,opacity:.20}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;scene.add(floor);
+let vrm=null,motion='idle',clock=new THREE.Clock(),drag=false,lastX=0,rot=0,baseBones={},currentUrl=null;
+const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
+function setStatus(s){status.textContent=s}
+function bone(name){return vrm?.humanoid?.getNormalizedBoneNode(name)||null}
+function resetPose(){for(const [name,q] of Object.entries(baseBones)){const b=bone(name);if(b)b.quaternion.copy(q)}}
+function setMotion(m){motion=m;document.querySelectorAll('[data-motion]').forEach(b=>b.classList.toggle('active',b.dataset.motion===m));}
+document.querySelectorAll('[data-motion]').forEach(b=>b.addEventListener('click',()=>setMotion(b.dataset.motion)));
+document.getElementById('modelFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(file);
+ loading.hidden=false;loading.innerHTML='<div class="spinner"></div><strong>نحمّل الأميرة…</strong><span>قد يستغرق ذلك لحظات</span>';setStatus('جارٍ تحميل الشخصية ثلاثية الأبعاد…');
+ try{
+  const gltf=await loader.loadAsync(currentUrl);const next=gltf.userData.vrm;
+  if(!next)throw new Error('الملف لا يحتوي على شخصية VRM صالحة');
+  if(vrm){scene.remove(vrm.scene);VRMUtils.deepDispose(vrm.scene)}
+  vrm=next;VRMUtils.removeUnnecessaryVertices(vrm.scene);VRMUtils.removeUnnecessaryJoints(vrm.scene);
+  vrm.scene.traverse(o=>o.frustumCulled=false);
+  scene.add(vrm.scene);
+  const box=new THREE.Box3().setFromObject(vrm.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+  vrm.scene.position.x-=center.x;vrm.scene.position.z-=center.z;vrm.scene.position.y-=box.min.y;
+  const height=Math.max(size.y,1.4);camera.position.set(0,height*.58,height*2.8);camera.lookAt(0,height*.48,0);
+  baseBones={};['leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','head','hips','spine'].forEach(n=>{const b=bone(n);if(b)baseBones[n]=b.quaternion.clone()});
+  setMotion('idle');loading.hidden=true;setStatus('تم تحميل الأميرة بنجاح. جرّبي الترحيب والاحتفال واسحبي لتدويرها.');
+ }catch(err){console.error(err);loading.hidden=false;loading.innerHTML='<strong>تعذّر فتح هذا الملف</strong><span>تأكدي أنه ملف VRM سليم ثم جرّبي مرة أخرى.</span>';setStatus('لم ينجح تحميل النموذج: '+(err?.message||'خطأ غير معروف'))}
+});
+stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag||!vrm)return;rot+=(e.clientX-lastX)*.008;lastX=e.clientX;vrm.scene.rotation.y=rot});
+stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(vrm){resetPose();const left=bone('leftUpperArm'),fore=bone('leftLowerArm'),right=bone('rightUpperArm'),head=bone('head'),hips=bone('hips'),spine=bone('spine');
+  if(motion==='idle'){if(spine)spine.rotation.x+=Math.sin(t*1.7)*.018;if(head)head.rotation.z+=Math.sin(t*.8)*.025;if(left)left.rotation.z+=.035;if(right)right.rotation.z-=.035}
+  if(motion==='wave'){if(left){left.rotation.z-=1.05+Math.sin(t*5)*.08;left.rotation.x+=.12}if(fore)fore.rotation.x+=Math.sin(t*5)*.28;if(head)head.rotation.z+=.06}
+  if(motion==='dance'){if(hips)hips.rotation.y+=Math.sin(t*4)*.20;if(left)left.rotation.z-=.55+Math.sin(t*4)*.28;if(right)right.rotation.z+=.55+Math.sin(t*4+.8)*.28;if(head)head.rotation.z+=Math.sin(t*4)*.12}
+  const blink=vrm.expressionManager;if(blink){const v=(Math.sin(t*1.7)>0.994)?1:0;try{blink.setValue('blink',v)}catch{}}
+  vrm.update(dt);
+ }
+ renderer.render(scene,camera);
+}animate();
+</script>
+</body></html>
