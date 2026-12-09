@@ -614,6 +614,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 
 .study-mission-room{padding:18px 0;color:#68485b}.study-mission-welcome{text-align:center;padding:22px 18px;border:1px solid #ecd8e2;border-radius:22px;background:linear-gradient(135deg,#fff8fb,#fffdf7)}.study-mission-welcome>span{font-size:11px;color:#b28a54;letter-spacing:1px}.study-mission-welcome h3{font-family:Georgia,serif;font-size:27px;margin:7px 0;color:#80566e}.study-mission-welcome p{font-size:12px;color:#967c8b;margin:0}.study-mission-progress{margin:16px 0;padding:16px 18px;border-radius:17px;background:#fff;border:1px solid #f0e1e8}.study-mission-progress>div:first-child{display:flex;justify-content:space-between;font-size:12px;color:#80566e}.study-mission-progress strong{color:#b17b9a}.study-progress-track{height:8px;background:#f5e8ef;border-radius:20px;margin-top:11px;overflow:hidden}.study-progress-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#d79dbb,#c6a36b);transition:width .25s}.study-task-list{display:grid;gap:10px}.study-task{display:flex;align-items:center;gap:13px;padding:14px 15px;border:1px solid #efdfE7;border-radius:16px;background:#fff;cursor:pointer;box-shadow:0 5px 14px #80516c0a}.study-task input{width:19px;height:19px;accent-color:#bd86a4;flex:none}.study-task span{display:grid;gap:4px;flex:1}.study-task b{font-size:13px;color:#755168}.study-task small{font-size:11px;color:#9a8492}.study-task em{font-style:normal;color:#c5a36f;font:12px Georgia,serif}.study-task:has(input:checked){background:#fff8fb;border-color:#d9b5c8}.study-task:has(input:checked) b{text-decoration:line-through;color:#a58b9a}.study-mission-cheer{text-align:center;margin-top:15px;padding:15px;border-radius:16px;background:#fbf3f7;color:#986d86;font-size:12px;line-height:1.8}
 
+.queen-chat-latest{margin:14px 0}.queen-chat-turn{display:grid;gap:9px}.queen-chat-user,.queen-chat-princess{padding:12px 15px;border-radius:16px;max-width:94%;box-shadow:0 4px 14px #80516c0a}.queen-chat-user{margin-right:auto;background:#f8edf3;border:1px solid #eedce6}.queen-chat-princess{margin-left:auto;background:linear-gradient(135deg,#fffaf1,#fff);border:1px solid #ead9bd}.queen-chat-turn small{display:block;font-size:10px;color:#a77b98;font-weight:800;margin-bottom:5px}.queen-chat-turn p{font-size:13px;line-height:1.85;color:#705469;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.queen-chat-archive{margin:10px 0 15px;border:1px solid #eadce4;border-radius:14px;background:#fffafc;overflow:hidden}.queen-chat-archive summary{padding:12px 14px;color:#9b718a;font-size:11px;font-weight:800;cursor:pointer;list-style:none}.queen-chat-archive summary:after{content:'＋';float:left}.queen-chat-archive[open] summary:after{content:'－'}.queen-chat-history{padding:0 12px 12px;max-height:220px;overflow:auto}.queen-chat-line{padding:11px;margin-top:8px;border-radius:12px;background:#fff5f9;color:#80677a;font-size:11px;line-height:1.9;overflow-wrap:anywhere}.queen-chat-empty{margin:0;padding:12px;text-align:center;color:#a58a9a;font-size:11px}
 /* Rose Palace — sequential palace journey */
 .room.single-game-member #singleGamePanel>.adventure-world,
 .room.single-game-member #singleGamePanel>.single-missions-view,
@@ -1284,7 +1285,8 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
         <section class="queen-companion-chat" id="queenCompanionChat" aria-label="حديثك مع أميرتك">
           <div class="queen-chat-heading"><span class="queen-chat-avatar" id="queenChatAvatar"></span><div><b id="queenChatPrincessName">أميرتك</b><small>رفيقتك التي تسمعك وترافق رحلتك</small></div><span class="queen-chat-live">معكِ الآن</span></div>
           <div class="queen-chat-bubble" id="queenChatQuestion">مرحبًا يا صديقتي! ما الشيء الذي تتمنين أن يتغير في حياتك خلال هذه الرحلة؟</div>
-          <div class="queen-chat-history" id="queenChatHistory" aria-live="polite"></div>
+          <div class="queen-chat-latest" id="queenChatLatest" aria-live="polite"></div>
+          <details class="queen-chat-archive"><summary>سجل محادثاتنا السابقة</summary><div class="queen-chat-history" id="queenChatHistory"></div></details>
           <label class="queen-chat-label" for="queenChatAnswer">إجابتكِ</label>
           <textarea id="queenChatAnswer" rows="2" placeholder="اكتبي لي براحتك… أنا أسمعك"></textarea>
           <button type="button" id="queenChatSend" class="queen-chat-send">أرسلي إجابتكِ لأميرتك</button>
@@ -2647,7 +2649,12 @@ prayerTimes();
   $q('queenChatPrincessName').textContent=chosen.name;
   const idx=(Number(q.questionIndex)||0)%questions.length;
   $q('queenChatQuestion').textContent=questions[idx];
-  $q('queenChatHistory').innerHTML=q.history.slice(-4).map(item=>'<div class="queen-chat-line"><b>أنتِ:</b> '+escapeHtml(item.answer)+'<br><b>'+escapeHtml(chosen.name)+':</b> '+escapeHtml(item.reply)+'</div>').join('');
+  function renderChat(){
+   const latest=q.history[q.history.length-1];
+   $q('queenChatLatest').innerHTML=latest?'<div class="queen-chat-turn"><div class="queen-chat-user"><small>أنتِ</small><p>'+escapeHtml(latest.answer)+'</p></div><div class="queen-chat-princess"><small>'+escapeHtml(chosen.name)+'</small><p>'+escapeHtml(latest.reply)+'</p></div></div>':'<p class="queen-chat-empty">ابدئي الحديث… أميرتك تسمعكِ هنا 💗</p>';
+   $q('queenChatHistory').innerHTML=q.history.slice(0,-1).map(item=>'<div class="queen-chat-line"><b>أنتِ:</b> '+escapeHtml(item.answer)+'<br><b>'+escapeHtml(chosen.name)+':</b> '+escapeHtml(item.reply)+'</div>').join('')||'<p class="queen-chat-empty">لا توجد محادثات سابقة بعد.</p>';
+  }
+  renderChat();
   function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   $q('queenChatSend').onclick=()=>{
    const answer=$q('queenChatAnswer').value.trim();if(!answer){$q('queenChatAnswer').focus();return;}
@@ -2693,7 +2700,7 @@ prayerTimes();
    q.history.push({answer,reply,date});q.questionIndex=(idx+1)%questions.length;
    if(q.lastChatDate!==date&&q.startedAt){q.lastChatDate=date;}
    save();$q('queenChatAnswer').value='';
-   $q('queenChatHistory').innerHTML=q.history.slice(-4).map(item=>'<div class="queen-chat-line"><b>أنتِ:</b> '+escapeHtml(item.answer)+'<br><b>'+escapeHtml(chosen.name)+':</b> '+escapeHtml(item.reply)+'</div>').join('');
+   renderChat();
    $q('queenChatQuestion').textContent=questions[q.questionIndex];
    $q('queenChatFoot').textContent='سمعتك أميرتك وردّت عليكِ. تقدرين تكمّلين الحديث متى ما أحببتِ.';
   };
