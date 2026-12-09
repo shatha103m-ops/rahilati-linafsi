@@ -2273,8 +2273,8 @@ prayerTimes();
   },650);
  }
  $('castleEnter').addEventListener('click',revealPrincessGuides);
- // Every visit starts at the palace; the four guides appear only after entering it.
- selectScreen.hidden=true;gate.hidden=false;lobby.hidden=true;
+ // Show the princess choices immediately after the private code. The gate is hidden by the current palace styling and caused the blank pink screen.
+ selectScreen.hidden=false;gate.hidden=true;lobby.hidden=true;
  root.querySelectorAll('[data-princess]').forEach(btn=>btn.addEventListener('click',()=>{
   if(!btn.classList.contains('revealed')){
    root.querySelectorAll('[data-princess]').forEach(x=>{x.classList.remove('revealed','selected');});
