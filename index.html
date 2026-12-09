@@ -928,6 +928,70 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 @media(max-width:420px){.royal-meal-grid{grid-template-columns:1fr}.wellbeing-royal-cover{margin-left:-13px;margin-right:-13px}}
 
 .royal-daily-history{margin-top:12px;padding:11px 12px;border-radius:14px;background:#fffafd;border:1px solid #eee0e8;color:#8b6c83;font-size:11px}.royal-daily-history>b{display:block;margin-bottom:7px;color:#906b86}.royal-history-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid #f3e9ef;font-size:10px;color:#8c7789}.royal-daily-history p{margin:4px 0;line-height:1.8}
+
+/* Cinematic royal palace lobby */
+#princessCastleWorld .castle-palace-lobby{padding-bottom:16px}
+#princessCastleWorld .castle-top{padding:8px 7px 14px}
+#princessCastleWorld .castle-top strong{font-size:25px;letter-spacing:.2px}
+#princessCastleWorld .castle-change-princess{border:1px solid #d6bd91!important;background:linear-gradient(145deg,#fffaf0,#ead6ad)!important;color:#755632!important;box-shadow:0 5px 14px #60442b24!important;border-radius:22px!important}
+#princessCastleWorld .royal-progress{margin:0 2px 14px;padding:12px 17px;background:linear-gradient(120deg,#fffdf7,#f8e9d4)!important;border-color:#dfc99e!important}
+#princessCastleWorld .royal-scene{position:relative;isolation:isolate;min-height:650px;overflow:hidden;border-radius:27px;border:1px solid #d8bd91;box-shadow:0 24px 48px #34233b38,inset 0 0 0 5px #fff9,inset 0 0 0 7px #c9a76e;background-image:linear-gradient(180deg,#30233a16 0%,#34233a08 32%,#2a1c3424 72%,#21182c99 100%),url('https://img.goodfon.ru/wallpaper/nbig/a/be/enchanted-castle-ancient-gloomy-fairytale-zamok-skazochnyi-1.webp');background-size:cover;background-position:center 48%;padding:22px 14px 18px}
+#princessCastleWorld .royal-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,#fff4d51c 0%,transparent 42%),linear-gradient(90deg,#20172b22,transparent 22% 78%,#20172b22)}
+#princessCastleWorld .royal-scene-atmosphere{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 24%,#ffe6b51b 48%,transparent 65%);mix-blend-mode:screen;animation:royalLightSweep 9s ease-in-out infinite}
+@keyframes royalLightSweep{0%,100%{transform:translateX(-30%);opacity:.35}50%{transform:translateX(30%);opacity:.8}}
+#princessCastleWorld .royal-scene-title{position:relative;z-index:4;text-align:center;margin:0 auto 12px;color:#fff8e9;text-shadow:0 2px 12px #2b1a30,0 1px 3px #2b1a30}
+#princessCastleWorld .royal-scene-title span{display:block;font-size:10px;letter-spacing:3px;color:#f3dfb9}
+#princessCastleWorld .royal-scene-title strong{display:block;margin-top:5px;font-family:Georgia,serif;font-size:clamp(23px,4vw,34px);font-weight:600}
+#princessCastleWorld .royal-window-rail{position:absolute;z-index:5;top:21%;bottom:14%;width:22%;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+#princessCastleWorld .royal-window-left{left:3%}
+#princessCastleWorld .royal-window-right{right:3%}
+#princessCastleWorld .royal-window{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;flex:1;min-height:0;overflow:hidden;padding:8px 4px 11px;border:2px solid #e7cf9e;border-radius:48% 48% 12px 12px/27% 27% 12px 12px;background:linear-gradient(180deg,#fff5df33,#34233d99);box-shadow:0 0 0 3px #4a314b88,0 0 18px #ffdfaa55,inset 0 0 0 2px #fff8,inset 0 0 22px #fce5ba66;color:#fff8ed;text-align:center;cursor:pointer;transition:transform .25s,box-shadow .25s}
+#princessCastleWorld .royal-window:before{content:"";position:absolute;inset:7px 6px 6px;border:1px solid #f8e7c5aa;border-radius:inherit;z-index:3;pointer-events:none}
+#princessCastleWorld .royal-window:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(115deg,#fff8 0%,transparent 23% 67%,#ffe3b622 100%);pointer-events:none}
+#princessCastleWorld .royal-window:active{transform:scale(.96);box-shadow:0 0 0 3px #4a314b88,0 0 28px #ffe2a8}
+#princessCastleWorld .royal-window-photo{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;filter:saturate(.88) brightness(.82);transition:transform .5s,filter .5s}
+#princessCastleWorld .royal-window:hover .royal-window-photo{transform:scale(1.1);filter:saturate(1.08) brightness(1)}
+#princessCastleWorld .window-beauty{background-image:url('https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80')}
+#princessCastleWorld .window-library{background-image:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=500&q=80')}
+#princessCastleWorld .window-health{background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=80')}
+#princessCastleWorld .window-study{background-image:url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=80')}
+#princessCastleWorld .window-faith{background-image:url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=500&q=80')}
+#princessCastleWorld .window-challenge{background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80')}
+#princessCastleWorld .royal-window-glow{position:absolute;inset:0;background:linear-gradient(0deg,#241a30d9 0%,#241a3022 62%,#fff3 100%);z-index:1}
+#princessCastleWorld .royal-window b,#princessCastleWorld .royal-window small{position:relative;z-index:4;text-shadow:0 2px 7px #201425}
+#princessCastleWorld .royal-window b{font-size:clamp(10px,1.2vw,14px);line-height:1.4}
+#princessCastleWorld .royal-window small{font-size:9px;color:#f8e8cc;margin-top:3px}
+#princessCastleWorld .royal-queen-stage{position:absolute;z-index:4;left:50%;bottom:7%;transform:translateX(-50%);width:39%;height:64%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+#princessCastleWorld .royal-queen-stage:before{content:"";position:absolute;bottom:0;width:96%;height:20%;border-radius:50%;background:radial-gradient(ellipse,#ffe3a9b0 0%,#f5d69c45 45%,transparent 72%);filter:blur(8px)}
+#princessCastleWorld .royal-queen-light{position:absolute;inset:0 0 9%;background:radial-gradient(ellipse at 50% 48%,#fff0d55c 0%,#f6d8a31a 42%,transparent 70%);filter:blur(12px)}
+#princessCastleWorld .royal-queen-stage img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 15px 16px #201425a8);animation:royalQueenArrival 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes royalQueenArrival{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+#princessCastleWorld .royal-queen-plaque{position:absolute;z-index:5;bottom:0;left:50%;transform:translate(-50%,55%);width:130%;max-width:250px;padding:8px 12px;border:1px solid #e7cc97;border-radius:5px 5px 15px 15px;background:linear-gradient(145deg,#fff8e9,#d8bd8a);box-shadow:0 7px 18px #24182b55;text-align:center;color:#67482e}
+#princessCastleWorld .royal-queen-plaque b{display:block;font-family:Georgia,serif;font-size:14px}
+#princessCastleWorld .royal-queen-plaque span{display:block;font-size:9px;line-height:1.5;margin-top:3px;color:#765c48}
+#princessCastleWorld .royal-scene-ground{position:absolute;z-index:3;bottom:0;left:0;right:0;height:12%;pointer-events:none;background:linear-gradient(0deg,#241b30b8,#241b3000)}
+#princessCastleWorld .royal-scene-instruction{position:absolute;z-index:6;bottom:12px;left:0;right:0;text-align:center;color:#fff4dc;font-size:10px;text-shadow:0 2px 8px #211629}
+#princessCastleWorld .castle-daily-note{margin-top:15px;padding:15px 17px;background:linear-gradient(120deg,#fffaf0,#f8ead8);border-color:#e1c99f;color:#74583d}
+#princessCastleWorld .castle-daily-note b{font-family:Georgia,serif;font-size:17px;color:#8c6840}
+#princessCastleWorld .castle-daily-note p{line-height:1.9;color:#866b54}
+@media(max-width:700px){
+ #princessCastleWorld .royal-scene{min-height:650px;padding:19px 8px 16px;background-position:50% center}
+ #princessCastleWorld .royal-window-rail{top:22%;bottom:15%;width:24%;gap:10px}
+ #princessCastleWorld .royal-window-left{left:2%}#princessCastleWorld .royal-window-right{right:2%}
+ #princessCastleWorld .royal-window{padding:7px 2px 9px;border-width:1.5px}
+ #princessCastleWorld .royal-window b{font-size:10px}
+ #princessCastleWorld .royal-window small{font-size:8px}
+ #princessCastleWorld .royal-queen-stage{width:43%;height:53%;bottom:11%}
+ #princessCastleWorld .royal-scene-title{margin-bottom:6px}
+ #princessCastleWorld .royal-queen-plaque{width:155%;bottom:-1px;padding:7px 8px}
+ #princessCastleWorld .royal-scene-instruction{font-size:9px;bottom:8px}
+}
+@media(max-width:370px){
+ #princessCastleWorld .royal-scene{min-height:620px}
+ #princessCastleWorld .royal-window-rail{width:25%}
+ #princessCastleWorld .royal-queen-stage{width:42%;height:49%}
+ #princessCastleWorld .royal-window b{font-size:9px}
+}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -1054,25 +1118,27 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
         <div><span class="castle-kicker">يا هلا بصاحبة القصر</span><strong>قصر الورد</strong></div>
         <div class="castle-top-actions"><div class="castle-wallet"><span>ورودك</span><b id="castlePoints">٠</b></div><button type="button" class="castle-change-princess" id="castleChangeFromLobby">تغيير أميرتي</button></div>
       </header>
-      <div class="castle-lobby-banner">
-        <div class="castle-welcome-copy"><span class="castle-kicker">أخيرًا وصلتي!</span><h2>هذا قصرنا الجميل</h2><p>تعالي نعيش يومًا مليئًا بالأشياء الحلوة…</p>
-          <div class="castle-friend-note"><b id="castlePrincessName">أميرتك</b><span id="castlePrincessMessage">أنا هنا معكِ، نكتشف القصر سوا!</span></div>
-        </div>
-        <div class="castle-princess-hero"><img id="castlePrincessPhoto" alt="أميرتك المختارة" src=""></div>
-      </div>
-      <section class="castle-progress">
-        <div><span>مستواكِ الحالي</span><b id="castleLevel">بداية الحكاية</b></div>
+      <section class="castle-progress royal-progress">
+        <div><span>مستواكِ في المملكة</span><b id="castleLevel">بداية الحكاية</b></div>
         <div class="castle-progress-track"><i id="castleProgressBar"></i></div>
         <small id="castleProgressText">اجمعي أول ورودك لفتح ألقاب جديدة</small>
       </section>
-      <div class="castle-section-title"><span>جولاتنا داخل القصر</span><small>اختاري المكان اللي ودك نزوره</small></div>
-      <div class="castle-areas">
-        <button class="castle-area beauty" data-castle-room="beauty"><span class="castle-area-icon">✿</span><span><b>جناح الجمال</b><small>عناية وأسرار لطيفة</small></span><i>‹</i></button>
-        <button class="castle-area library" data-castle-room="library"><span class="castle-area-icon">✧</span><span><b>المكتبة الملكية</b><small>اكتشافات ومعلومات ممتعة</small></span><i>‹</i></button>
-        <button class="castle-area health" data-castle-room="health"><span class="castle-area-icon">♡</span><span><b>حديقة الصحة</b><small>حركة ونوم وغذاء</small></span><i>‹</i></button>
-        <button class="castle-area study" data-castle-room="study"><span class="castle-area-icon">✎</span><span><b>قاعة التفوق</b><small>أفكار للدراسة والتركيز</small></span><i>‹</i></button>
-        <button class="castle-area faith" data-castle-room="faith"><span class="castle-area-icon">☾</span><span><b>جناح الطمأنينة</b><small>ورد وأذكار وراحة قلب</small></span><i>‹</i></button>
-        <button class="castle-area challenge" data-castle-room="challenge"><span class="castle-area-icon">☆</span><span><b>ساحة التحديات</b><small>لعب ومهام ومكافآت</small></span><i>‹</i></button>
+      <div class="royal-scene" aria-label="قصر الأميرة ونوافذ الأجنحة الملكية">
+        <div class="royal-scene-atmosphere"></div>
+        <div class="royal-scene-title"><span>مملكتك الخاصة</span><strong>أهلًا بكِ في قصر الورد</strong></div>
+        <div class="royal-window-rail royal-window-left">
+          <button class="royal-window" data-castle-room="beauty" aria-label="افتحي جناح الجمال"><span class="royal-window-photo window-beauty"></span><span class="royal-window-glow"></span><b>جناح الجمال</b><small>عناية وأناقة</small></button>
+          <button class="royal-window" data-castle-room="library" aria-label="افتحي المكتبة الملكية"><span class="royal-window-photo window-library"></span><span class="royal-window-glow"></span><b>المكتبة الملكية</b><small>معرفة واكتشاف</small></button>
+          <button class="royal-window" data-castle-room="health" aria-label="افتحي حديقة الصحة"><span class="royal-window-photo window-health"></span><span class="royal-window-glow"></span><b>حديقة الصحة</b><small>عافية وتوازن</small></button>
+        </div>
+        <div class="royal-window-rail royal-window-right">
+          <button class="royal-window" data-castle-room="study" aria-label="افتحي قاعة التفوق"><span class="royal-window-photo window-study"></span><span class="royal-window-glow"></span><b>قاعة التفوق</b><small>تعلم وإنجاز</small></button>
+          <button class="royal-window" data-castle-room="faith" aria-label="افتحي جناح الطمأنينة"><span class="royal-window-photo window-faith"></span><span class="royal-window-glow"></span><b>جناح الطمأنينة</b><small>سكينة وروح</small></button>
+          <button class="royal-window" data-castle-room="challenge" aria-label="افتحي ساحة التحديات"><span class="royal-window-photo window-challenge"></span><span class="royal-window-glow"></span><b>ساحة التحديات</b><small>لعب ومكافآت</small></button>
+        </div>
+        <div class="royal-queen-stage"><div class="royal-queen-light"></div><img id="castlePrincessPhoto" alt="الملكة التي اخترتِها" src=""><div class="royal-queen-plaque"><b id="castlePrincessName">أميرتك</b><span id="castlePrincessMessage">أنا هنا معكِ، نكتشف القصر سوا!</span></div></div>
+        <div class="royal-scene-ground"></div>
+        <div class="royal-scene-instruction">اختاري نافذة من نوافذ القصر لفتح جناحها</div>
       </div>
       <div class="castle-daily-note"><b>رسالة اليوم</b><p id="castleDailyQuote">كل يوم فرصة لتكتشفي شيئًا جميلًا في نفسك.</p></div>
     </div>
