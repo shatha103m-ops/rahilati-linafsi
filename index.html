@@ -1140,6 +1140,9 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .castle-growth-note{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #efd5e3;border-radius:18px;background:#fff4f8;color:#a46e8c;font-size:11px;white-space:nowrap}
 @media(max-width:650px){.single-princess-grid{grid-template-columns:minmax(0,1fr);max-width:320px}.single-princess-grid .princess-choice-photo{height:330px}}
 
+
+/* Pia live 3D companion layer */
+.pg-stage{isolation:isolate}.pg-pia-view{position:absolute;inset:0;z-index:3;width:100%;height:100%;touch-action:pan-y}.pg-pia-view canvas{display:block;width:100%;height:100%;touch-action:pan-y}.pg-stage.pia-ready #pgAvatar{opacity:0;pointer-events:none}.pg-stage.pia-ready .pg-pia-view{background:transparent}
 </style><style id="royal-level-style">
 .royal-level-hub{margin:0 0 24px;padding:22px;border:1px solid #f0d5e2;border-radius:27px;background:linear-gradient(145deg,#fffafd,#f9e8f0);box-shadow:0 15px 38px #b77c9820;color:#67475d}
 .rl-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.rl-top small,.rl-progress-line small,.rl-section-title small{color:#a17d92;font-size:12px}.rl-top h2{margin:0;font-size:27px;color:#88536f}.rl-top p{margin:2px 0;color:#9c7b90;font-size:13px}.rl-level{width:65px;height:65px;border-radius:22px;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#edc4d6,#d998b6);color:white;box-shadow:0 7px 18px #d48baa40}.rl-level small{color:white!important;font-weight:700}.rl-level b{font-size:24px;line-height:1.1}.rl-progress-line{margin:18px 0}.rl-progress-line>div:first-child{display:flex;align-items:baseline;gap:4px;font-size:19px;color:#9b6382}.rl-progress-line>div:first-child span{font-size:13px;color:#b38da2}.rl-track{height:10px;background:#f1dce7;border-radius:20px;overflow:hidden;margin:8px 0}.rl-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f1b3cb,#bd7e9e);border-radius:20px;transition:width .35s}.rl-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 10px}.rl-section-title h3,.rl-extra h3{margin:0;color:#87546e;font-size:18px}.rl-tasks{display:grid;gap:9px}.rl-task{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:13px;border:1px solid #f1dce7;border-radius:17px;background:#fff}.rl-task b{display:block;color:#76536a;font-size:14px}.rl-task small{display:block;color:#aa8c9f;font-size:12px}.rl-task strong{grid-column:2;grid-row:1;color:#b66d91;font-size:14px}.rl-task button{grid-column:1/-1;width:100%;border:0;border-radius:12px;padding:9px;background:linear-gradient(120deg,#e9a6c1,#cb82a3);color:white;font-weight:700}.rl-task button:disabled{background:#f1e5eb;color:#a78d9d}.rl-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}.rl-nav button{border:1px solid #efd9e5;border-radius:15px;background:#fff;padding:12px 5px;color:#87566f}.rl-nav b,.rl-nav small{display:block}.rl-nav b{font-size:12px}.rl-nav small{font-size:9px;color:#b18da1}.rl-extra{border-radius:17px;padding:14px;background:#fff4f8;text-align:center}.rl-extra p{margin:5px 0;color:#a26887;font-weight:700}.rl-extra small{color:#a98b9e;font-size:12px}.pg-hero{margin-top:24px}@media(max-width:520px){.royal-level-hub{padding:16px}.rl-nav{grid-template-columns:repeat(2,1fr)}.rl-section-title{display:block}.rl-section-title small{display:block}}
@@ -1149,7 +1152,8 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .pg-avatar .pg-blink{pointer-events:none}
 @keyframes pg-companion-float{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-.45deg)}55%{transform:translateY(-2px) rotate(.35deg)}78%{transform:translateY(-4px) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.pg-avatar{animation:none}}
-</style></head>
+</style><script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://esm.sh/@pixiv/three-vrm@3.4.2?external=three"}}</script>
+</head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
  <div class="panel" style="width:min(100%,390px);padding:28px 22px;text-align:center;background:linear-gradient(145deg,#fffafd,#f8e8f1);border:1px solid #efd5e2;border-radius:26px;box-shadow:0 18px 55px #3b243522">
@@ -2520,7 +2524,7 @@ prayerTimes();
     <header class="pg-hero"><span class="eyebrow">THE ROYAL ATELIER</span><h2>مرسم الأميرات الملكي</h2><p>أميرتكِ تنتظر لمستكِ. اختاري تسريحتها وفستانها ومكياجها، وواصلي الإنجاز لتفتحي قطعًا جديدة في خزانتها.</p></header>
     <div class="pg-stats"><div class="pg-stat"><b id="pgPoints">0</b><span>نقاطكِ الملكية</span></div><div class="pg-stat"><b id="pgLevel">1</b><span>مستوى الأميرة</span></div><div class="pg-stat"><b id="pgUnlocked">1</b><span>قطع مفتوحة</span></div></div>
     <div class="pg-layout">
-     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
+     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><div class="pg-pia-view" id="pgPiaView" aria-label="بيا، شخصية الأميرة ثلاثية الأبعاد"></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
      <div class="pg-side">
       <section class="pg-panel"><h3>خزانة الأميرة</h3><div class="pg-tabs"><button class="pg-tab active" data-pg-tab="hair" type="button">الشعر</button><button class="pg-tab" data-pg-tab="dress" type="button">الفساتين</button><button class="pg-tab" data-pg-tab="accessory" type="button">الإكسسوارات</button><button class="pg-tab" data-pg-tab="makeup" type="button">المكياج</button></div><div class="pg-items" id="pgItems"></div><p class="pg-note">القطع المقفلة تُفتح بالنقاط. اختاري القطعة المفتوحة لتجربتها فورًا على الشخصية.</p></section>
       <section class="pg-panel"><h3>مهام اليوم</h3><div class="pg-tasks" id="pgTasks"></div><div class="pg-progress"><i id="pgTaskBar" style="width:0%"></i></div><p class="pg-note" id="pgTaskProgress">أنجزي المهام لتحصلي على نقاط وتفتحي مقتنيات جديدة.</p></section>
@@ -2849,6 +2853,41 @@ prayerTimes();
  
  $('castleDailyQuote').textContent=(princesses[state.princess]||princesses.rose).advice;
  save();
+})();
+</script>
+
+
+<script type="module">
+(async()=>{
+ const host=document.getElementById('pgPiaView'); if(!host)return;
+ try{
+  const THREE=await import('three');
+  const [{GLTFLoader},{VRMLoaderPlugin}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,1.35,4.2);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0,0);host.appendChild(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,2.1));
+  const key=new THREE.DirectionalLight(0xfff1e7,2);key.position.set(-2,4,4);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
+  const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
+  const response=await fetch('https://raw.githubusercontent.com/shatha103m-ops/rahilati-linafsi/main/assets/Pia-Broadside-1475.vrm');
+  if(!response.ok)throw new Error('تعذر الوصول إلى ملف بيا');
+  const buffer=await response.arrayBuffer();
+  const gltf=await loader.parseAsync(buffer,'');const vrm=gltf.userData.vrm;
+  if(!vrm)throw new Error('ملف الشخصية ليس VRM صالحًا');
+  vrm.scene.traverse(o=>o.frustumCulled=false);scene.add(vrm.scene);
+  const bounds=new THREE.Box3().setFromObject(vrm.scene),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+  vrm.scene.position.set(-center.x,-bounds.min.y,-center.z);
+  const h=Math.max(size.y,1.4);camera.position.set(0,h*.57,h*2.85);camera.lookAt(0,h*.47,0);
+  const stage=host.closest('.pg-stage');stage?.classList.add('pia-ready');
+  let dragging=false,lastX=0,rotation=0;host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;host.setPointerCapture(e.pointerId)});
+  host.addEventListener('pointermove',e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.008;lastX=e.clientX;vrm.scene.rotation.y=rotation});
+  host.addEventListener('pointerup',()=>dragging=false);host.addEventListener('pointercancel',()=>dragging=false);
+  const clock=new THREE.Clock();function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
+  function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;const head=vrm.humanoid?.getNormalizedBoneNode('head');if(head)head.rotation.z=Math.sin(t*.8)*.025;vrm.update(dt);renderer.render(scene,camera)}frame();
+  const look=document.getElementById('pgLookName');if(look)look.textContent='بيا · أميرة القصر ثلاثية الأبعاد';
+ }catch(error){console.warn('Pia 3D viewer fallback:',error);host.remove()}
 })();
 </script>
 
