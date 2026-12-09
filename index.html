@@ -2962,7 +2962,7 @@ prayerTimes();
    const key=new THREE.DirectionalLight(0xfff1e7,2);key.position.set(-2,4,4);scene.add(key);
    const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
    const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
-   const response=await fetch('https://raw.githubusercontent.com/shatha103m-ops/rahilati-linafsi/main/assets/Pia-Broadside-1475.vrm');
+   const response=await fetch(new URL('./assets/Pia-Broadside-1475.vrm',document.baseURI).href,{cache:'force-cache'});
    if(!response.ok)throw new Error('تعذر الوصول إلى ملف بيا');
    const gltf=await loader.parseAsync(await response.arrayBuffer(),'');const vrm=gltf.userData.vrm;
    if(!vrm)throw new Error('ملف الشخصية ليس VRM صالحًا');
