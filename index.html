@@ -2931,51 +2931,60 @@ prayerTimes();
   },650);
  }
  $('castleEnter').addEventListener('click',revealPrincessGuides);
- // Show the princess choices immediately after the private code. The gate is hidden by the current palace styling and caused the blank pink screen.
- selectScreen.hidden=false;gate.hidden=true;lobby.hidden=true;
- root.querySelectorAll('[data-princess]').forEach(btn=>btn.addEventListener('click',()=>{
-  state.princess='rose';save();
-  btn.classList.add('selected');
-  enterPalace();
- }));
- 
- $('castleDailyQuote').textContent=(princesses[state.princess]||princesses.rose).advice;
+ // افتحي واجهة اللعبة مباشرة بعد دخول مسار غير المتزوجة؛ لا تعرضي شاشة اختيار أميرات أو المتجر القديم.
+ selectScreen.hidden=true;gate.hidden=true;lobby.hidden=true;
+ state.princess='rose';
  save();
+ openRoom('challenge');
+ $('castleDailyQuote').textContent=(princesses[state.princess]||princesses.rose).advice;
 })();
 </script>
 
 
 <script type="module">
 (async()=>{
- const host=document.getElementById('pgPiaView'); if(!host)return;
- try{
-  const THREE=await import('three');
-  const [{GLTFLoader},{VRMLoaderPlugin}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,1.35,4.2);
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0,0);host.appendChild(renderer.domElement);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,2.1));
-  const key=new THREE.DirectionalLight(0xfff1e7,2);key.position.set(-2,4,4);scene.add(key);
-  const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
-  const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
-  const response=await fetch('https://raw.githubusercontent.com/shatha103m-ops/rahilati-linafsi/main/assets/Pia-Broadside-1475.vrm');
-  if(!response.ok)throw new Error('تعذر الوصول إلى ملف بيا');
-  const buffer=await response.arrayBuffer();
-  const gltf=await loader.parseAsync(buffer,'');const vrm=gltf.userData.vrm;
-  if(!vrm)throw new Error('ملف الشخصية ليس VRM صالحًا');
-  vrm.scene.traverse(o=>o.frustumCulled=false);scene.add(vrm.scene);
-  const bounds=new THREE.Box3().setFromObject(vrm.scene),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-  vrm.scene.position.set(-center.x,-bounds.min.y,-center.z);
-  const h=Math.max(size.y,1.4);camera.position.set(0,h*.57,h*2.85);camera.lookAt(0,h*.47,0);
-  const stage=host.closest('.pg-stage');stage?.classList.add('pia-ready');
-  let dragging=false,lastX=0,rotation=0;host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;host.setPointerCapture(e.pointerId)});
-  host.addEventListener('pointermove',e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.008;lastX=e.clientX;vrm.scene.rotation.y=rotation});
-  host.addEventListener('pointerup',()=>dragging=false);host.addEventListener('pointercancel',()=>dragging=false);
-  const clock=new THREE.Clock();function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
-  function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;const head=vrm.humanoid?.getNormalizedBoneNode('head');if(head)head.rotation.z=Math.sin(t*.8)*.025;vrm.update(dt);renderer.render(scene,camera)}frame();
-  const look=document.getElementById('pgLookName');if(look)look.textContent='بيا · أميرة القصر ثلاثية الأبعاد';
- }catch(error){console.warn('Pia 3D viewer fallback:',error);host.remove()}
+ const mount=async(host)=>{
+  if(!host||host.dataset.piaMounted==='1')return;
+  host.dataset.piaMounted='1';
+  try{
+   const THREE=await import('three');
+   const [{GLTFLoader},{VRMLoaderPlugin}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
+   const scene=new THREE.Scene();
+   const camera=new THREE.PerspectiveCamera(30,1,.1,100);
+   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0,0);host.appendChild(renderer.domElement);
+   scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,2.1));
+   const key=new THREE.DirectionalLight(0xfff1e7,2);key.position.set(-2,4,4);scene.add(key);
+   const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
+   const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
+   const response=await fetch('https://raw.githubusercontent.com/shatha103m-ops/rahilati-linafsi/main/assets/Pia-Broadside-1475.vrm');
+   if(!response.ok)throw new Error('تعذر الوصول إلى ملف بيا');
+   const gltf=await loader.parseAsync(await response.arrayBuffer(),'');const vrm=gltf.userData.vrm;
+   if(!vrm)throw new Error('ملف الشخصية ليس VRM صالحًا');
+   vrm.scene.traverse(o=>o.frustumCulled=false);scene.add(vrm.scene);
+   const bounds=new THREE.Box3().setFromObject(vrm.scene),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+   vrm.scene.position.set(-center.x,-bounds.min.y,-center.z);
+   const h=Math.max(size.y,1.4);camera.position.set(0,h*.57,h*2.85);camera.lookAt(0,h*.47,0);
+   const stage=host.closest('.pg-stage');stage?.classList.add('pia-ready');
+   let dragging=false,lastX=0,rotation=0;
+   host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;host.setPointerCapture(e.pointerId)});
+   host.addEventListener('pointermove',e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.008;lastX=e.clientX;vrm.scene.rotation.y=rotation});
+   host.addEventListener('pointerup',()=>dragging=false);host.addEventListener('pointercancel',()=>dragging=false);
+   const clock=new THREE.Clock();
+   function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+   new ResizeObserver(resize).observe(host);resize();
+   function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;const head=vrm.humanoid?.getNormalizedBoneNode('head');if(head)head.rotation.z=Math.sin(t*.8)*.025;vrm.update(dt);renderer.render(scene,camera)}
+   frame();
+   const look=document.getElementById('pgLookName');if(look)look.textContent='بيا · أميرة القصر ثلاثية الأبعاد';
+  }catch(error){console.warn('Pia 3D viewer fallback:',error);host.dataset.piaMounted='';host.remove()}
+ };
+ const existing=document.getElementById('pgPiaView');
+ if(existing)await mount(existing);
+ const observer=new MutationObserver(()=>{
+  const host=document.getElementById('pgPiaView');
+  if(host&&!host.dataset.piaMounted){observer.disconnect();mount(host)}
+ });
+ observer.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 
