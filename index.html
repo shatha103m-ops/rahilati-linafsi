@@ -1153,6 +1153,12 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 </style><style id="royal-level-style">
 .royal-level-hub{margin:0 0 24px;padding:22px;border:1px solid #f0d5e2;border-radius:27px;background:linear-gradient(145deg,#fffafd,#f9e8f0);box-shadow:0 15px 38px #b77c9820;color:#67475d}
 .rl-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.rl-top small,.rl-progress-line small,.rl-section-title small{color:#a17d92;font-size:12px}.rl-top h2{margin:0;font-size:27px;color:#88536f}.rl-top p{margin:2px 0;color:#9c7b90;font-size:13px}.rl-level{width:65px;height:65px;border-radius:22px;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#edc4d6,#d998b6);color:white;box-shadow:0 7px 18px #d48baa40}.rl-level small{color:white!important;font-weight:700}.rl-level b{font-size:24px;line-height:1.1}.rl-progress-line{margin:18px 0}.rl-progress-line>div:first-child{display:flex;align-items:baseline;gap:4px;font-size:19px;color:#9b6382}.rl-progress-line>div:first-child span{font-size:13px;color:#b38da2}.rl-track{height:10px;background:#f1dce7;border-radius:20px;overflow:hidden;margin:8px 0}.rl-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f1b3cb,#bd7e9e);border-radius:20px;transition:width .35s}.rl-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 10px}.rl-section-title h3,.rl-extra h3{margin:0;color:#87546e;font-size:18px}.rl-tasks{display:grid;gap:9px}.rl-task{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:13px;border:1px solid #f1dce7;border-radius:17px;background:#fff}.rl-task b{display:block;color:#76536a;font-size:14px}.rl-task small{display:block;color:#aa8c9f;font-size:12px}.rl-task strong{grid-column:2;grid-row:1;color:#b66d91;font-size:14px}.rl-task button{grid-column:1/-1;width:100%;border:0;border-radius:12px;padding:9px;background:linear-gradient(120deg,#e9a6c1,#cb82a3);color:white;font-weight:700}.rl-task button:disabled{background:#f1e5eb;color:#a78d9d}.rl-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}.rl-nav button{border:1px solid #efd9e5;border-radius:15px;background:#fff;padding:12px 5px;color:#87566f}.rl-nav b,.rl-nav small{display:block}.rl-nav b{font-size:12px}.rl-nav small{font-size:9px;color:#b18da1}.rl-extra{border-radius:17px;padding:14px;background:#fff4f8;text-align:center}.rl-extra p{margin:5px 0;color:#a26887;font-weight:700}.rl-extra small{color:#a98b9e;font-size:12px}.pg-hero{margin-top:24px}@media(max-width:520px){.royal-level-hub{padding:16px}.rl-nav{grid-template-columns:repeat(2,1fr)}.rl-section-title{display:block}.rl-section-title small{display:block}}
+
+/* Living anime companion: gentle breathing, sway and natural blinking */
+.pg-avatar{transform-origin:50% 88%;animation:pg-companion-float 3.8s ease-in-out infinite}
+.pg-avatar .pg-blink{pointer-events:none}
+@keyframes pg-companion-float{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-.45deg)}55%{transform:translateY(-2px) rotate(.35deg)}78%{transform:translateY(-4px) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.pg-avatar{animation:none}}
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -1325,7 +1331,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
           <button class="palace-door palace-door-study" data-castle-room="study"><span class="palace-door-shade"></span><b>قاعة التفوق</b><small>تعلم وإنجاز</small><i>افتحي الجناح ←</i></button>
           <button class="palace-door palace-door-faith" data-castle-room="faith"><span class="palace-door-shade"></span><b>جناح الطمأنينة</b><small>سكينة وروح</small><i>افتحي الجناح ←</i></button>
           <button class="palace-door palace-door-library" data-castle-room="library"><span class="palace-door-shade"></span><b>المكتبة الملكية</b><small>معرفة واكتشاف</small><i>افتحي الجناح ←</i></button>
-          <button class="palace-door palace-door-challenge" data-castle-room="challenge"><span class="palace-door-shade"></span><b>مهرجان القصر</b><small>مغامرات وجوائز</small><i>ادخلي المهرجان ←</i></button>
+          <button class="palace-door palace-door-challenge" data-castle-room="challenge"><span class="palace-door-shade"></span><b>مملكة أميرتي</b><small>شخصيتكِ، إطلالتكِ، وتطوركِ</small><i>ادخلي مملكتكِ ←</i></button>
         </div>
       </section>
     </div>
@@ -2506,7 +2512,7 @@ prayerTimes();
     <button class="castle-library-cat" data-library-cat="faith"><b>العبادة والطمأنينة</b><small>القرآن والأذكار والعادات</small></button>
     <button class="castle-library-cat" data-library-cat="ideas"><b>أفكار وخلطات آمنة</b><small>أفكار منزلية ونصائح عملية</small></button>
    </div><div id="castleLibraryArticle"></div>`},
-  challenge:{title:'مهرجان القصر',sub:'صممي أميرتك، أنجزي مهامك، وافتحي عالمًا جديدًا من الإطلالات',image:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85',html:`
+  challenge:{title:'مملكة أميرتي',sub:'شخصية أنمي تتحرك معكِ، وتتغير إطلالتها كلما تطورتِ',image:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85',html:`
    <div class="princess-game">
     <section class="royal-level-hub">
      <div class="rl-top"><div><small>مملكتي الخاصة</small><h2>أميرتي</h2><p>أنتِ مميزة دائمًا… واصلي تألقك.</p></div><div class="rl-level"><small>LV.</small><b id="rlLevel">1</b></div></div>
@@ -2639,8 +2645,8 @@ prayerTimes();
   };
   const tabs=[...room.querySelectorAll('[data-pg-tab]')];let active='hair';
   const tasks=[{id:'dhuhr',title:'أدي صلاة الظهر',desc:'في وقتها',points:10},{id:'quran',title:'اقرئي القرآن',desc:'صفحة واحدة',points:10},{id:'study30',title:'ذاكري درسك',desc:'30 دقيقة',points:15}];
-  state.festivalDressup=state.festivalDressup||{day:'',done:[],claimed:[],looksSaved:0};
-  const fd=state.festivalDressup;fd.done=Array.isArray(fd.done)?fd.done:[];fd.claimed=Array.isArray(fd.claimed)?fd.claimed:[];if(fd.day!==today){fd.day=today;fd.done=[];fd.claimed=[];}
+  state.princessDailyTasks=state.princessDailyTasks||state.festivalDressup||{day:'',done:[],claimed:[],looksSaved:0};
+  const fd=state.princessDailyTasks;fd.done=Array.isArray(fd.done)?fd.done:[];fd.claimed=Array.isArray(fd.claimed)?fd.claimed:[];if(fd.day!==today){fd.day=today;fd.done=[];fd.claimed=[];}
   const $p=id=>room.querySelector('#'+id);
   const unlockedCount=()=>Object.values(catalog).flat().filter(x=>state.points>=x.cost).length;
   const level=()=>1+Math.floor(state.points/50);
@@ -2677,7 +2683,7 @@ prayerTimes();
     <ellipse cx="180" cy="174" rx="59" ry="76" fill="url(#pgSkin)" stroke="#d99f96" stroke-width="2"/>
     <path d="M121 166 Q112 106 148 91 Q182 72 215 94 Q248 112 239 167 Q227 142 211 137 Q180 153 143 135Z" fill="url(#pgHair)"/>
     <path d="M145 176 Q158 164 170 176 M190 176 Q202 164 215 176" fill="none" stroke="#513a4c" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="157" cy="183" rx="7" ry="10" fill="#49384d"/><ellipse cx="203" cy="183" rx="7" ry="10" fill="#49384d"/><circle cx="159" cy="180" r="2.5" fill="#fff"/><circle cx="205" cy="180" r="2.5" fill="#fff"/>
+    <ellipse cx="157" cy="183" rx="7" ry="10" fill="#49384d"/><ellipse cx="203" cy="183" rx="7" ry="10" fill="#49384d"/><circle cx="159" cy="180" r="2.5" fill="#fff"/><circle cx="205" cy="180" r="2.5" fill="#fff"/><g class="pg-blink"><path d="M147 183 Q157 194 167 183 Q157 189 147 183Z M193 183 Q203 194 213 183 Q203 189 193 183Z" fill="#68465a"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.46;0.49;0.53;1" dur="4.6s" repeatCount="indefinite"/></g>
     <path d="M179 188 Q175 201 181 202" fill="none" stroke="#c58d86" stroke-width="2" stroke-linecap="round"/>
     <path d="M169 215 Q180 223 191 215 Q181 232 169 215Z" fill="${lips}"/>
     <ellipse cx="142" cy="207" rx="12" ry="6" fill="${blush}" opacity=".35"/><ellipse cx="218" cy="207" rx="12" ry="6" fill="${blush}" opacity=".35"/>
