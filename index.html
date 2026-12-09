@@ -1153,7 +1153,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
   <h2>أهلًا بكِ في رحلتك</h2>
   <p>مساحتك الخاصة… وكل وحدة لها حسابها وخصوصيتها</p>
   <div id="authNameWrap" class="field hidden"><label for="authName">اسمك</label><input id="authName" type="text" autocomplete="name" placeholder="اكتبي اسمك"></div>
-  <div id="authMotherWrap" class="field hidden"><label for="authMother">أي وصف أقرب لحياتك حاليًا؟</label><select id="authMother"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option></select><small class="hint">بنرتّب لكِ المساحة والمحتوى بما يناسب حياتك 🤍</small></div>
+  <div id="authMotherWrap" class="field hidden"><label for="authMother">أي وصف أقرب لحياتك حاليًا؟</label><select id="authMother"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">حياتي الخاصة (بدون أطفال)</option><option value="single">غير متزوجة</option></select><small class="hint">بنرتّب لكِ المساحة والمحتوى بما يناسب حياتك 🤍</small></div>
   <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
   <div class="field"><label for="authPassword">كلمة المرور</label><div class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل"><button id="togglePassword" class="password-eye" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">👁</button></div></div>
   <button id="authSubmit" class="btn" type="button">دخول إلى مساحتي</button>
@@ -2163,7 +2163,7 @@ prayerTimes();
    ? rawPath
    : (meta.is_mother===true?'married_mother':meta.is_mother===false?'single':'');
   const isMother=path==='married_mother';
-  const isMarried=path==='married_mother'||path==='married_no_kids';
+  const isMarried=path==='married_no_kids';
   const isSingle=path==='single';
   $('singleGamePanel').classList.toggle('hidden',!isSingle);
   $('singleComingSoon').classList.add('hidden');
@@ -2175,12 +2175,12 @@ prayerTimes();
   const familyDoor=document.querySelector('[data-open="family"]');
   // غير المتزوجة ترى باب «نفسي» فقط؛ باب البيت لا يظهر لها إطلاقًا.
   if(familyDoor)familyDoor.style.display=isSingle?'none':'';
-  $('familyDoorTitle').textContent=isMother?'بيتي وعائلتي':isMarried?'حياتي الزوجية':'حياتي الخاصة';
-  $('familyDoorSubtitle').textContent=isMother?'زوجي، أطفالي، بيتي، ووقتي لنفسي':isMarried?'أنا وزوجي، بيتنا، تفاصيلنا واهتماماتي':'مساحتي، أهدافي، صداقاتي، واهتمامي بنفسي';
-  $('familyRoomKicker').textContent=isMother?'حياة الأم والعائلة':isMarried?'حياتي الزوجية':'حياتي الخاصة';
-  $('familyRoomTitle').textContent=isMother?'🤍 بيتي وعائلتي':isMarried?'🤍 أنا وزوجي':'🤍 مساحتي وحياتي';
-  $('familyRoomIntro').textContent=isMother?'مساحة تجمع تفاصيل البيت والأطفال والزوج، وتترك لكِ مكانًا لنفسك أيضًا.':isMarried?'مساحة لحياتكما معًا: مواعيدكما، حواراتكما، أهدافكما المشتركة، وبيت تصنعانه بطريقتكما.':'مساحة تخصك أنتِ: روتينك، أهدافك، تعلمك، صداقاتك، ووقت تستمتعين فيه بحياتك.';
-  $('familyPathFeature').innerHTML=isMother?'<div class="family-path-feature-head"><span>✦ يومكِ كما تحبين</span><h3>عائلتكِ… وأنتِ أيضًا</h3><p>نرتّب تفاصيل البيت والأطفال، ونترك مساحة للزوج ولراحتك الشخصية.</p></div><div class="family-path-feature-grid"><article><b>بيتنا</b><small>تنظيم خفيف ووجبات ومهام موزعة.</small></article><article><b>أطفالي</b><small>تعلم ولعب وذكريات صغيرة.</small></article><article><b>أنا وزوجي</b><small>تواصل ووقت مشترك وسط زحمة اليوم.</small></article><article><b>وقتي أنا</b><small>عناية وراحة وشيء أحبّه.</small></article></div>':isMarried?'<div class="family-path-feature-head"><span>✦ فصلنا المشترك</span><h3>أنا وزوجي… وحياتنا التي نبنيها</h3><p>هذا المسار مو قائمة تنظيف فقط؛ مساحة لعلاقتكما وبيتكم وأحلامكم، مع وقت خاص لكِ.</p></div><div class="family-path-feature-grid"><article><b>موعدنا</b><small>فكرة موعد بسيط يتجدد كل أسبوع.</small></article><article><b>حديثنا</b><small>سؤال حميم أو جلسة بلا هواتف.</small></article><article><b>خطتنا</b><small>هدف مشترك وميزانية وأحلام قريبة.</small></article><article><b>أنا أيضًا</b><small>عنايتي وهواياتي وصداقاتي وراحتي.</small></article></div>':'';
+  $('familyDoorTitle').textContent=isMother?'بيتي وعائلتي':isMarried?'حياتي ومساحتي':'حياتي الخاصة';
+  $('familyDoorSubtitle').textContent=isMother?'زوجي، أطفالي، بيتي، ووقتي لنفسي':isMarried?'بيتي، روتيني، اهتماماتي، ووقتي لنفسي':'مساحتي، أهدافي، صداقاتي، واهتمامي بنفسي';
+  $('familyRoomKicker').textContent=isMother?'حياة الأم والعائلة':isMarried?'حياتي ومساحتي':'حياتي الخاصة';
+  $('familyRoomTitle').textContent=isMother?'🤍 بيتي وعائلتي':isMarried?'🤍 حياتي ومساحتي':'🤍 مساحتي وحياتي';
+  $('familyRoomIntro').textContent=isMother?'مساحة تجمع تفاصيل البيت والأطفال والزوج، وتترك لكِ مكانًا لنفسك أيضًا.':isMarried?'مساحة تخصك أنتِ: بيتك أو مساحتك، روتينك، اهتماماتك، أهدافك، ووقت تستمتعين فيه بحياتك.':'مساحة تخصك أنتِ: روتينك، أهدافك، تعلمك، صداقاتك، ووقت تستمتعين فيه بحياتك.';
+  $('familyPathFeature').innerHTML=isMother?'<div class="family-path-feature-head"><span>✦ يومكِ كما تحبين</span><h3>عائلتكِ… وأنتِ أيضًا</h3><p>نرتّب تفاصيل البيت والأطفال، ونترك مساحة للزوج ولراحتك الشخصية.</p></div><div class="family-path-feature-grid"><article><b>بيتنا</b><small>تنظيم خفيف ووجبات ومهام موزعة.</small></article><article><b>أطفالي</b><small>تعلم ولعب وذكريات صغيرة.</small></article><article><b>أنا وزوجي</b><small>تواصل ووقت مشترك وسط زحمة اليوم.</small></article><article><b>وقتي أنا</b><small>عناية وراحة وشيء أحبّه.</small></article></div>':isMarried?'<div class="family-path-feature-head"><span>✦ مساحتك الخاصة</span><h3>حياتك… على طريقتك</h3><p>مساحة مرنة تناسب ظروفك واختياراتك، دون افتراضات عن حالتك الاجتماعية.</p></div><div class="family-path-feature-grid"><article><b>مساحتي</b><small>ترتيب المكان واللمسات التي تحبينها.</small></article><article><b>روتيني</b><small>عادات يومية خفيفة تناسب وقتك.</small></article><article><b>أهدافي</b><small>تعلم وهوايات وخطوات نحو أحلامك.</small></article><article><b>وقتي أنا</b><small>راحة واهتمام بالنفس وأشياء تسعدك.</small></article></div>':'';
   $('selfPathTitle').textContent=isSingle?'🌷 مساحتي وحكايتي':'🌷 باب لنفسي';$('selfPathIntro').textContent=isSingle?'عالمك الخاص: تطورك، اختياراتك، أهدافك، صداقاتك، ومتعتك بالحياة.':'اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.';
   $('kidsPanel').classList.toggle('hidden',!isMother);
   $('kidsStat').classList.toggle('hidden',!isMother);
@@ -2196,9 +2196,9 @@ prayerTimes();
 
   $('toggleFamilySections').querySelector('b').textContent=isMother?'أبواب بيتي وعيالي':'أبواب بيتي وتنظيم يومي';
   $('toggleFamilySections').querySelector('small').textContent=isMother?'مهام البيت والوجبات والعيال وتنظيم يومكم':'مهام البيت والوجبات والملاحظات وتنظيم يومك';
-  $('familyLibraryIntro').textContent=isMother?'تنظيم البيت والطبخ وتربية الأطفال، مع أفكار تخفف عنك ضغط اليوم 🤍':isMarried?'أفكار لبيت مشترك، تقسيم المسؤوليات، لمسات تجدد علاقتكما، ووقت لكِ 🤍':'تنظيم مساحتك وروتينك وميزانيتك وأفكار تجعل بيتك يعبر عنك 🤍';
-  $('familyLibraryDoorText').textContent=isMother?'للبيت والأطفال والوجبات وتفاصيل العائلة':isMarried?'للبيت المشترك والعلاقة والروتين واللحظات الجميلة':'للمساحة الشخصية والروتين والميزانية والاهتمامات';
-  $('familyLibraryCount').textContent=isMother?'مساحة العائلة · البيت والأطفال ووقتك الخاص':isMarried?'مساحة الحياة الزوجية · أنا وزوجي وبيتنا':'مساحتك الخاصة · بيتك وأهدافك وروتينك';
+  $('familyLibraryIntro').textContent=isMother?'تنظيم البيت والطبخ وتربية الأطفال، مع أفكار تخفف عنك ضغط اليوم 🤍':isMarried?'أفكار لتنظيم مساحتك وروتينك وميزانيتك، وهوايات وتجارب تضيف لحياتك 🤍':'تنظيم مساحتك وروتينك وميزانيتك وأفكار تجعل بيتك يعبر عنك 🤍';
+  $('familyLibraryDoorText').textContent=isMother?'للبيت والأطفال والوجبات وتفاصيل العائلة':isMarried?'للمساحة الشخصية والروتين والاهتمامات والميزانية':'للمساحة الشخصية والروتين والميزانية والاهتمامات';
+  $('familyLibraryCount').textContent=isMother?'مساحة العائلة · البيت والأطفال ووقتك الخاص':isMarried?'مساحتك الخاصة · بيتك وأهدافك وروتينك':'مساحتك الخاصة · بيتك وأهدافك وروتينك';
   if($('memberLifePath'))$('memberLifePath').value=path;
   if($('homeLifePath'))$('homeLifePath').value=path;
   if($('homeLifePathPanel'))$('homeLifePathPanel').classList.toggle('hidden',!user);
