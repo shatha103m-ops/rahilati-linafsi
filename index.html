@@ -2487,7 +2487,7 @@ prayerTimes();
    start.disabled=n>=60||doneToday;
   }
   start.onclick=()=>{
-   if(!q.startedAt){q.startedAt=date;save();}
+   if(!q.startedAt){q.startedAt=date;save();render();$q('queenChatFoot').textContent='بدأت رحلتك! اختاري خطوة صغيرة اليوم، ثم اضغطي «سجّلي إنجاز اليوم» بعد إتمامها. 💗';return;}
    if(q.completedDays.length>=60||q.completedDays.includes(date)){render();return;}
    q.completedDays.push(date);save();render();
    $q('queenChatFoot').textContent='يا بطلة! سجلنا يومك في تحدي الستين يومًا. عودي غدًا لخطوة جديدة 💗';
