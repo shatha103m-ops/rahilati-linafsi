@@ -1014,6 +1014,33 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .festival-result{margin-top:12px;padding:12px;border-radius:13px;background:#fff2f8;color:#946b87;font-size:12px;line-height:1.9}
 .festival-weekly>span{font-size:10px;letter-spacing:1.5px;color:#b08a68}.festival-claim{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:linear-gradient(110deg,#ad83a4,#805d82);color:white;font:inherit;font-weight:800;cursor:pointer}.festival-claim:disabled{background:#cbbbc9;cursor:default}
 @media(max-width:650px){.festival-intro h3{font-size:21px}.festival-game,.festival-weekly,.festival-rewards{padding:15px}.festival-option{font-size:12px}}
+
+/* 60-day queen journey and real princess companion conversation */
+.queen-journey-card,.queen-companion-chat{position:relative;z-index:5;width:min(94%,520px);margin:15px auto 0;padding:15px 17px;border:1px solid #e8c995;border-radius:20px;background:linear-gradient(145deg,#fffdf8f5,#fff0f6f5);box-shadow:0 10px 28px #76516a25;text-align:right;color:#79516b;backdrop-filter:blur(8px)}
+.queen-journey-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#ad8751;font-size:11px}
+.queen-journey-top b{font-size:16px;color:#81536e}
+.queen-journey-card>p{margin:5px 0 10px;color:#997d91;font-size:12px}
+.queen-journey-progress{height:9px;border-radius:20px;background:#f1dce7;overflow:hidden}
+.queen-journey-progress i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#e8b8cb,#c69a5d);transition:width .35s}
+.queen-journey-meta{display:flex;justify-content:space-between;gap:8px;margin:7px 0 10px;font-size:11px;color:#a07b91}
+.queen-journey-meta strong{color:#98617f}
+.queen-journey-start,.queen-chat-send{width:100%;border:0;border-radius:13px;padding:10px 13px;background:linear-gradient(120deg,#c99a5d,#e0bd83);color:white;font-weight:700;font-size:13px;box-shadow:0 5px 13px #b68b5530}
+.queen-journey-start:disabled{opacity:.7;cursor:default}
+.queen-companion-chat{margin-top:11px;border-color:#e8d4e2;background:linear-gradient(145deg,#fffafd,#f9eaf2)}
+.queen-chat-heading{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.queen-chat-avatar{width:43px;height:49px;flex:0 0 43px;border-radius:50% 50% 13px 13px;background-size:cover;background-position:center 25%;border:2px solid #e5c9a0}
+.queen-chat-heading b,.queen-chat-heading small{display:block}.queen-chat-heading b{font-size:14px;color:#87546f}.queen-chat-heading small{font-size:10px;color:#a78b9e}
+.queen-chat-live{margin-right:auto;padding:4px 8px;border-radius:20px;background:#e7f3e8;color:#64886b;font-size:10px;white-space:nowrap}
+.queen-chat-bubble{padding:12px 14px;border-radius:16px 16px 4px 16px;background:#fff;color:#805b74;border:1px solid #f0dce8;font-size:13px;line-height:1.9}
+.queen-chat-history{display:grid;gap:7px;margin-top:9px}
+.queen-chat-line{padding:9px 11px;border-radius:12px;background:#fff7fb;color:#987b90;font-size:11px;line-height:1.9;overflow-wrap:anywhere}
+.queen-chat-line b{color:#86546f}
+.queen-chat-label{display:block;margin:10px 0 5px;color:#986783;font-size:11px}
+.queen-companion-chat textarea{min-height:64px;border-color:#edd9e5;background:#fff;font-size:14px}
+.queen-chat-send{margin-top:8px;background:linear-gradient(120deg,#d99ab6,#b47e9e)}
+.queen-chat-foot{display:block;margin-top:8px;color:#a68a9d;font-size:10px;text-align:center}
+@media(max-width:560px){.queen-journey-card,.queen-companion-chat{width:96%;padding:13px}.queen-journey-top b{font-size:14px}.queen-chat-live{font-size:9px}}
+
 </style></head>
 <body>
 <div id="singlePinGate" class="wellbeing-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="singlePinTitle" style="z-index:1300;place-items:center;padding:22px">
@@ -1158,7 +1185,23 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
           <button class="royal-window" data-castle-room="faith" aria-label="افتحي جناح الطمأنينة"><span class="royal-window-photo window-faith"></span><span class="royal-window-glow"></span><b>جناح الطمأنينة</b><small>سكينة وروح</small></button>
           <button class="royal-window" data-castle-room="challenge" aria-label="افتحي مهرجان القصر"><span class="royal-window-photo window-challenge"></span><span class="royal-window-glow"></span><b>مهرجان القصر</b><small>مغامرات وجوائز</small></button>
         </div>
-        <div class="royal-queen-stage"><div class="royal-queen-light"></div><img id="castlePrincessPhoto" alt="الملكة التي اخترتِها" src=""><div class="royal-queen-plaque"><b id="castlePrincessName">أميرتك</b><span id="castlePrincessMessage">أنا هنا معكِ، نكتشف القصر سوا!</span></div></div>
+        <div class="royal-queen-stage"><div class="royal-queen-light"></div><img id="castlePrincessPhoto" alt="الملكة التي اخترتِها" src=""><div class="royal-queen-plaque"><b id="castlePrincessName">أميرتك</b><span id="castlePrincessMessage">أنا هنا معكِ، نكتشف القصر سوا!</span></div>
+        <section class="queen-journey-card" id="queenJourneyCard" aria-label="تحدي ستين يومًا">
+          <div class="queen-journey-top"><span>رحلة التتويج</span><b>60 يومًا لتصبحي ملكة القصر</b></div>
+          <p>كل يوم خطوة صغيرة تقرّبك من النسخة التي تحبينها من نفسك.</p>
+          <div class="queen-journey-progress"><i id="queenJourneyBar"></i></div>
+          <div class="queen-journey-meta"><strong id="queenJourneyCount">٠ / ٦٠ يوم</strong><span id="queenJourneyStatus">ابدئي رحلتك متى أحببتِ</span></div>
+          <button type="button" id="queenJourneyStart" class="queen-journey-start">ابدئي تحدي الملكة ✨</button>
+        </section>
+        <section class="queen-companion-chat" id="queenCompanionChat" aria-label="حديثك مع أميرتك">
+          <div class="queen-chat-heading"><span class="queen-chat-avatar" id="queenChatAvatar"></span><div><b id="queenChatPrincessName">أميرتك</b><small>رفيقتك التي تسمعك وترافق رحلتك</small></div><span class="queen-chat-live">معكِ الآن</span></div>
+          <div class="queen-chat-bubble" id="queenChatQuestion">مرحبًا يا صديقتي! ما الشيء الذي تتمنين أن يتغير في حياتك خلال هذه الرحلة؟</div>
+          <div class="queen-chat-history" id="queenChatHistory" aria-live="polite"></div>
+          <label class="queen-chat-label" for="queenChatAnswer">إجابتكِ</label>
+          <textarea id="queenChatAnswer" rows="2" placeholder="اكتبي لي براحتك… أنا أسمعك"></textarea>
+          <button type="button" id="queenChatSend" class="queen-chat-send">أرسلي إجابتكِ لأميرتك</button>
+          <small class="queen-chat-foot" id="queenChatFoot">إجابتك تبقى في حسابك على هذا الجهاز، وأميرتك ترد عليكِ برسالة مناسبة.</small>
+        </section></div>
         <div class="royal-scene-ground"></div>
         <div class="royal-scene-instruction">اختاري نافذة من نوافذ القصر لفتح جناحها</div>
       </div>
@@ -2267,7 +2310,7 @@ prayerTimes();
  const key=()=> 'rahilati_castle_v1_'+userKey();
  const load=()=>{try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return {}}};
  let state=load();
- const defaults=()=>({points:0,days:{},badges:[],quizDay:'',weeklyDone:false,weeklyAwarded:false,redeemed:[],princess:''});
+ const defaults=()=>({points:0,days:{},badges:[],quizDay:'',weeklyDone:false,weeklyAwarded:false,redeemed:[],princess:'',queenJourney:{startedAt:'',completedDays:[],lastChatDate:'',questionIndex:0,history:[]}});
  state={...defaults(),...state,days:state.days||{},badges:state.badges||[],redeemed:state.redeemed||[]};
  const arabic=n=>Number(n||0).toLocaleString('ar-SA');
  const today=dayKey();
@@ -2421,6 +2464,59 @@ prayerTimes();
   lavender:{name:'أميرة البنفسج',image:'https://images.stockcake.com/public/3/6/8/368d09d5-eaf1-4f02-a299-6593fbd90fb5_medium/lavender-dream-princess-stockcake.jpg',hello:'تعالي نحلم ونتعلم ونكتشف القصر معًا.',advice:'أفكارك تستحق التجربة، حتى لو بدأت صغيرة.'}
  };
  const selectScreen=$('princessSelectScreen');
+
+ function bindQueenJourney(chosen){
+  state.queenJourney=state.queenJourney||{startedAt:'',completedDays:[],lastChatDate:'',questionIndex:0,history:[]};
+  const q=state.queenJourney;q.completedDays=Array.isArray(q.completedDays)?q.completedDays:[];q.history=Array.isArray(q.history)?q.history:[];
+  const date=today,questions=[
+   'ما أكثر شيء تتمنين أن يتحسن في حياتك خلال الستين يومًا؟',
+   'ما صفة جميلة فيكِ تتمنين أن تقوى أكثر؟',
+   'ما الشيء الذي يشغل بالك هذه الأيام، وكيف أقدر أساندك؟',
+   'لو خصصتِ نصف ساعة لنفسك اليوم، كيف تحبين تقضينها؟',
+   'ما حلم صغير تتمنين أن تبدئي أول خطوة نحوه؟',
+   'متى تشعرين أنكِ فخورة بنفسك؟ احكي لي عن موقف.'
+  ];
+  const $q=id=>document.getElementById(id), total=q.completedDays.length, started=!!q.startedAt, doneToday=q.completedDays.includes(date);
+  const start=$q('queenJourneyStart');
+  function render(){
+   const n=Math.min(60,q.completedDays.length),pct=Math.round(n/60*100);
+   $q('queenJourneyCount').textContent=arabic(n)+' / ٦٠ يوم';
+   $q('queenJourneyBar').style.width=pct+'%';
+   $q('queenJourneyStatus').textContent=n>=60?'تُوّجتِ ملكة القصر! 👑':started?'باقي '+arabic(60-n)+' يومًا على التتويج':'ابدئي رحلتك متى أحببتِ';
+   start.textContent=n>=60?'أكملتِ رحلة الملكة 👑':!started?'ابدئي تحدي الملكة ✨':doneToday?'أنجزتِ خطوة اليوم ✓':'سجّلي إنجاز اليوم';
+   start.disabled=n>=60||doneToday;
+  }
+  start.onclick=()=>{
+   if(!q.startedAt){q.startedAt=date;save();}
+   if(q.completedDays.length>=60||q.completedDays.includes(date)){render();return;}
+   q.completedDays.push(date);save();render();
+   $q('queenChatFoot').textContent='يا بطلة! سجلنا يومك في تحدي الستين يومًا. عودي غدًا لخطوة جديدة 💗';
+  };
+  $q('queenChatAvatar').style.backgroundImage='url("'+chosen.image+'")';
+  $q('queenChatPrincessName').textContent=chosen.name;
+  const idx=(Number(q.questionIndex)||0)%questions.length;
+  $q('queenChatQuestion').textContent=questions[idx];
+  $q('queenChatHistory').innerHTML=q.history.slice(-4).map(item=>'<div class="queen-chat-line"><b>أنتِ:</b> '+escapeHtml(item.answer)+'<br><b>'+escapeHtml(chosen.name)+':</b> '+escapeHtml(item.reply)+'</div>').join('');
+  function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  $q('queenChatSend').onclick=()=>{
+   const answer=$q('queenChatAnswer').value.trim();if(!answer){$q('queenChatAnswer').focus();return;}
+   const lower=answer.toLowerCase();let reply='أحببت صراحتكِ. شكرًا لأنك شاركتِني هذا الكلام. خلينا نحوله لخطوة صغيرة تقدرين تبدئين بها اليوم، وأنا معكِ بدون أحكام.';
+   if(/خايف|خوف|قلق|متوتر|متوترة|أخاف/.test(lower))reply='أفهمك يا صديقتي. مو لازم يختفي الخوف كله عشان تبدئين؛ نختار خطوة صغيرة وآمنة، ونمشي على راحتك.';
+   else if(/مدرس|دراس|اختبار|جامعة|تعلم/.test(lower))reply='خلينا نقسمه بدل ما يكبر في بالك: اختاري جزءًا واحدًا وابدئي بعشر دقائق فقط. وبعدها قولي لي كيف كان شعورك.';
+   else if(/صديق|صديقت|ناس|علاق|أهلي|أمي|أبوي/.test(lower))reply='العلاقات أحيانًا تحتاج كلامًا واضحًا وحدودًا لطيفة. مشاعرك مهمة، وخذي وقتك لتفهمي ما تحتاجينه قبل أي قرار.';
+   else if(/حلم|أبغى|أريد|أتمنى|نفسي/.test(lower))reply='حلمك يستحق فرصة. ما أصغر خطوة ممكنة تقربك منه هذا الأسبوع؟ لا نحتاج ننجز كل شيء مرة واحدة.';
+   else if(/تعب|مرهق|ضغط|طفشان|حزين|زعلان/.test(lower))reply='يبدو أن الأيام ثقيلة عليكِ. خذي نفسًا، واسمحي لنفسك بالراحة؛ الراحة مو فشل، وبإمكاننا نبدأ من جديد بهدوء.';
+   else if(/سعيد|مبسوط|فرح|نجحت|أنجزت/.test(lower))reply='يا سلام! خلينا نحتفل بهذا الشعور ونحفظه. وش أكثر تفصيلة خلتك سعيدة اليوم؟';
+   q.history.push({answer,reply,date});q.questionIndex=(idx+1)%questions.length;
+   if(q.lastChatDate!==date&&q.startedAt){q.lastChatDate=date;}
+   save();$q('queenChatAnswer').value='';
+   $q('queenChatHistory').innerHTML=q.history.slice(-4).map(item=>'<div class="queen-chat-line"><b>أنتِ:</b> '+escapeHtml(item.answer)+'<br><b>'+escapeHtml(chosen.name)+':</b> '+escapeHtml(item.reply)+'</div>').join('');
+   $q('queenChatQuestion').textContent=questions[q.questionIndex];
+   $q('queenChatFoot').textContent='سمعتك أميرتك وردّت عليكِ. تقدرين تكمّلين الحديث متى ما أحببتِ.';
+  };
+  render();
+ }
+
  function enterPalace(){
   const chosen=princesses[state.princess]||princesses.rose;
   selectScreen.hidden=true;gate.hidden=true;lobby.hidden=false;
@@ -2428,6 +2524,7 @@ prayerTimes();
   $('castlePrincessMessage').textContent=chosen.hello;
   $('castlePrincessPhoto').src=chosen.image;
   $('castleDailyQuote').textContent=chosen.advice;
+  bindQueenJourney(chosen);
   lobby.scrollIntoView({behavior:'smooth',block:'start'});
  }
  function revealPrincessGuides(){
