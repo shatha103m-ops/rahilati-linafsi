@@ -2612,7 +2612,7 @@ prayerTimes();
   const tabs=[...room.querySelectorAll('[data-pg-tab]')];let active='hair';
   const tasks=[{id:'care',title:'طقس العناية',desc:'أكملي مهمة عناية في جناح الجمال',points:10},{id:'study',title:'خطوة نحو التفوق',desc:'أنجزي مهمة في قاعة التفوق',points:10},{id:'faith',title:'لحظة طمأنينة',desc:'أكملي وردكِ أو أذكاركِ اليوم',points:10},{id:'creative',title:'لمستكِ الإبداعية',desc:'اختاري إطلالة جديدة واحفظيها',points:10}];
   state.festivalDressup=state.festivalDressup||{day:'',done:[],claimed:[],looksSaved:0};
-  const fd=state.festivalDressup;if(fd.day!==today){fd.day=today;fd.done=[];}
+  const fd=state.festivalDressup;fd.done=Array.isArray(fd.done)?fd.done:[];fd.claimed=Array.isArray(fd.claimed)?fd.claimed:[];if(fd.day!==today){fd.day=today;fd.done=[];fd.claimed=[];}
   const $p=id=>room.querySelector('#'+id);
   const unlockedCount=()=>Object.values(catalog).flat().filter(x=>state.points>=x.cost).length;
   const level=()=>1+Math.floor(state.points/50);
