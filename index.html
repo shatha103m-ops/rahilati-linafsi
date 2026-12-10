@@ -1243,10 +1243,11 @@ body:has(.room.active) #homeBackButton{display:flex}
  .room.active .pg-side .pg-panel{width:100%}
 }
 
-/* Keep the mirror fallback visible only when Alya's 3D model fails to load. */
-.room.active .princess-game #pgAvatar{display:block!important;opacity:1!important;position:relative;z-index:2;width:min(88%,350px);height:auto;max-height:490px;}
-.room.active .princess-game .pg-stage.pia-ready #pgAvatar{display:none!important;opacity:0!important;visibility:hidden!important;}
-.room.active .princess-game .pg-pia-view:not([data-alya-mounted]){display:none!important;}
+/* Show real VRM model canvases; retain the illustrated fallback only until load succeeds. */
+.room.active .princess-game #pgAvatar{position:relative;z-index:2;width:min(88%,350px);height:auto;max-height:490px;}
+.room.active .princess-game .pg-stage.pia-ready #pgAvatar{display:none!important;}
+.room.active .princess-game .pg-character-view{display:block;}
+.room.active .princess-game .pg-character-view[hidden]{display:none!important;}
 </style>
 
 </head>
