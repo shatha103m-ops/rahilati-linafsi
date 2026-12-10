@@ -1156,7 +1156,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 @keyframes pg-companion-float{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-.45deg)}55%{transform:translateY(-2px) rotate(.35deg)}78%{transform:translateY(-4px) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.pg-avatar{animation:none}}
 </style><script type="importmap">
-{"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://esm.sh/@pixiv/three-vrm@3.4.2?external=three"}}
+{"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://esm.sh/@pixiv/three-vrm@3.4.2?external=three&deps=three@0.170.0"}}
 </script>
 
 <style id="unmarried-palace-game-skin">
@@ -2998,7 +2998,8 @@ prayerTimes();
    const fill=new THREE.DirectionalLight(0xe9c5dc,0.55);fill.position.set(3,2,-2);scene.add(fill);
    const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
    const assetUrl=new URL(specs[key].file,document.baseURI).href;
-   const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name,90000);
+   console.info('Loading VRM model',key,assetUrl);
+   const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name,45000);
    const vrm=gltf.userData.vrm;
    if(!vrm)throw new Error('الملف الذي وصل لا يحتوي على شخصية VRM صالحة');
    scene.add(vrm.scene);
