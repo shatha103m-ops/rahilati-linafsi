@@ -1156,7 +1156,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 @keyframes pg-companion-float{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-.45deg)}55%{transform:translateY(-2px) rotate(.35deg)}78%{transform:translateY(-4px) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.pg-avatar{animation:none}}
 </style><script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.1/lib/three-vrm.module.min.js"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.min.js"}}
 </script>
 
 <style id="unmarried-palace-game-skin">
@@ -2990,10 +2990,12 @@ prayerTimes();
    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
    renderer.outputColorSpace=THREE.SRGBColorSpace;
+   renderer.toneMapping=THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure=1.0;
    renderer.setClearColor(0x000000,0);
-   scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,2.1));
-   const keyLight=new THREE.DirectionalLight(0xfff1e7,2);keyLight.position.set(-2,4,4);scene.add(keyLight);
-   const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
+   scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,0.9));
+   const keyLight=new THREE.DirectionalLight(0xfff1e7,1.15);keyLight.position.set(-2,4,4);scene.add(keyLight);
+   const fill=new THREE.DirectionalLight(0xe9c5dc,0.55);fill.position.set(3,2,-2);scene.add(fill);
    const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
    const assetUrl=new URL(specs[key].file,document.baseURI).href;
    const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name,90000);
