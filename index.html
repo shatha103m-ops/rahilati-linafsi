@@ -2968,9 +2968,8 @@ prayerTimes();
    const keyLight=new THREE.DirectionalLight(0xfff1e7,2);keyLight.position.set(-2,4,4);scene.add(keyLight);
    const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
    const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
-   const response=await fetch(new URL(specs[key].file,document.baseURI).href,{cache:'force-cache'});
-   if(!response.ok)throw new Error('تعذر تحميل ملف '+specs[key].name);
-   const gltf=await loader.parseAsync(await response.arrayBuffer(),'');const vrm=gltf.userData.vrm;
+   const assetUrl=new URL(specs[key].file,document.baseURI).href;
+   const gltf=await loader.loadAsync(assetUrl);const vrm=gltf.userData.vrm;
    if(!vrm)throw new Error('ملف '+specs[key].name+' ليس شخصية VRM صالحة');
    vrm.scene.traverse(o=>o.frustumCulled=false);scene.add(vrm.scene);
    const bounds=new THREE.Box3().setFromObject(vrm.scene),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
@@ -2986,7 +2985,7 @@ prayerTimes();
    const frame=()=>{requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;const head=vrm.humanoid?.getNormalizedBoneNode('head');if(head)head.rotation.z=Math.sin(t*.8)*.025;vrm.update(dt);renderer.render(scene,camera)};frame();
    host.closest('.pg-stage')?.classList.add('pia-ready');
    host.dataset.mounted='1';host.dataset.ready='1';
-  }catch(error){console.error(specs[key].name+' 3D:',error);host.dataset.mounted='';host.innerHTML='<div class="pg-character-error">تعذر تحميل '+specs[key].name+' الآن. أعيدي فتح المرسم مع اتصال بالإنترنت.</div>'}
+  }catch(error){console.error(specs[key].name+' 3D:',error);host.dataset.mounted='';const detail=String(error?.message||error||'خطأ غير معروف');host.innerHTML='<div class="pg-character-error">تعذر تحميل '+specs[key].name+'<br><small>'+detail.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))+'</small></div>'}
  };
  const bind=()=>{
   const stage=document.querySelector('.pg-stage');
