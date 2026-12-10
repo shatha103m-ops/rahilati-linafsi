@@ -2970,9 +2970,10 @@ prayerTimes();
  ]);
  const loadEngine=()=>{
   if(!enginePromise) enginePromise=(async()=>{
-   THREE=await timedImport(import('https://esm.sh/three@0.170.0'),'محرك العرض');
-   const gltf=await timedImport(import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'),'عارض الشخصية');
-   const vrm=await timedImport(import('https://esm.sh/@pixiv/three-vrm@3.4.2?deps=three@0.170.0'),'معالج شخصيات VRM');
+   // استخدمي نفس نسخ Three.js وVRM المعرّفة في importmap لتجنّب نسختين منفصلتين من Three.js.
+   THREE=await timedImport(import('three'),'محرك العرض');
+   const gltf=await timedImport(import('three/addons/loaders/GLTFLoader.js'),'عارض الشخصية');
+   const vrm=await timedImport(import('@pixiv/three-vrm'),'معالج شخصيات VRM');
    GLTFLoader=gltf.GLTFLoader;
    window.__RahilatiVRMPlugin=vrm.VRMLoaderPlugin;
   })();
