@@ -2963,7 +2963,7 @@ prayerTimes();
   pia:{id:'pgPiaView',file:'./assets/Pia-Broadside-1475.vrm',name:'بيا'},
   alya:{id:'pgAlyaView',file:'./assets/Alya-Broadside-473.vrm',name:'أيلا'}
  };
- let THREE,GLTFLoader,VRMLoaderPlugin,VRMUtils,enginePromise;
+ let THREE,GLTFLoader,enginePromise;
  const timedImport=(promise,label,timeoutMs=20000)=>Promise.race([
   promise,
   new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تحميل '+label+'؛ تحققي من اتصال الإنترنت')),timeoutMs))
@@ -2971,11 +2971,8 @@ prayerTimes();
  const loadEngine=()=>{
   if(!enginePromise) enginePromise=(async()=>{
    THREE=await timedImport(import('three'),'محرك العرض');
-   const [gltf,vrm]=await Promise.all([
-    timedImport(import('three/addons/loaders/GLTFLoader.js'),'عارض الشخصية'),
-    timedImport(import('@pixiv/three-vrm'),'دعم ملفات VRM')
-   ]);
-   GLTFLoader=gltf.GLTFLoader;VRMLoaderPlugin=vrm.VRMLoaderPlugin;VRMUtils=vrm.VRMUtils;
+   const gltf=await timedImport(import('three/addons/loaders/GLTFLoader.js'),'عارض الشخصية');
+   GLTFLoader=gltf.GLTFLoader;
   })();
   return enginePromise;
  };
@@ -2996,26 +2993,25 @@ prayerTimes();
    scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,0.9));
    const keyLight=new THREE.DirectionalLight(0xfff1e7,1.15);keyLight.position.set(-2,4,4);scene.add(keyLight);
    const fill=new THREE.DirectionalLight(0xe9c5dc,0.55);fill.position.set(3,2,-2);scene.add(fill);
-   const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
+   const loader=new GLTFLoader();
    const assetUrl=new URL(specs[key].file,document.baseURI).href;
    console.info('Loading VRM model',key,assetUrl);
    const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name,45000);
-   const vrm=gltf.userData.vrm;
-   if(!vrm)throw new Error('الملف الذي وصل لا يحتوي على شخصية VRM صالحة');
-   scene.add(vrm.scene);
-   if(VRMUtils){VRMUtils.removeUnnecessaryVertices(vrm.scene);VRMUtils.removeUnnecessaryJoints(vrm.scene);}
-   vrm.scene.traverse(o=>o.frustumCulled=false);
-   const bounds=new THREE.Box3().setFromObject(vrm.scene);
+   const model=gltf.scene;
+   if(!model)throw new Error('ملف الأميرة لا يحتوي على مجسم قابل للعرض');
+   scene.add(model);
+   model.traverse(o=>{o.frustumCulled=false;if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.needsUpdate=true;}if(m.color&&m.color.getHex()===0xffffff)m.color.set(0xffffff);});}});
+   const bounds=new THREE.Box3().setFromObject(model);
    const size=bounds.getSize(new THREE.Vector3());
    const center=bounds.getCenter(new THREE.Vector3());
-   vrm.scene.position.set(-center.x,-bounds.min.y,-center.z);
+   model.position.set(-center.x,-bounds.min.y,-center.z);
    const modelHeight=Math.max(size.y,1.4);
    camera.position.set(0,modelHeight*.57,modelHeight*2.85);
    camera.lookAt(0,modelHeight*.47,0);
    host.replaceChildren(renderer.domElement);
    let dragging=false,lastX=0,rotation=0;
    host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;host.setPointerCapture(e.pointerId)});
-   host.addEventListener('pointermove',e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.008;lastX=e.clientX;vrm.scene.rotation.y=rotation});
+   host.addEventListener('pointermove',e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.008;lastX=e.clientX;model.rotation.y=rotation});
    host.addEventListener('pointerup',()=>dragging=false);
    host.addEventListener('pointercancel',()=>dragging=false);
    const resize=()=>{
@@ -3029,10 +3025,7 @@ prayerTimes();
    const frame=()=>{
     if(!host.isConnected)return;
     requestAnimationFrame(frame);
-    const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-    const head=vrm.humanoid?.getNormalizedBoneNode('head');
-    if(head)head.rotation.z=Math.sin(t*.8)*.025;
-    vrm.update(dt);resize();renderer.render(scene,camera);
+    clock.getDelta();resize();renderer.render(scene,camera);
    };
    host.dataset.loading='';host.dataset.ready='1';
    host.closest('.pg-stage')?.classList.add('pia-ready');
