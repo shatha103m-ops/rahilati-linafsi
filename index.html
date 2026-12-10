@@ -1156,7 +1156,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 @keyframes pg-companion-float{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-.45deg)}55%{transform:translateY(-2px) rotate(.35deg)}78%{transform:translateY(-4px) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.pg-avatar{animation:none}}
 </style><script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.0/lib/three-vrm.module.min.js"}}
+{"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://esm.sh/@pixiv/three-vrm@3.4.2?external=three"}}
 </script>
 
 <style id="unmarried-palace-game-skin">
@@ -1245,16 +1245,16 @@ body:has(.room.active) #homeBackButton{display:flex}
  .room.active .pg-side .pg-panel{width:100%}
 }
 
-/* Show real VRM model canvases; retain the illustrated fallback only until load succeeds. */
-.room.active .princess-game #pgAvatar{position:relative;z-index:2;width:min(88%,350px);height:auto;max-height:490px;}
-.room.active .princess-game .pg-stage.pia-ready #pgAvatar{display:none!important;}
+/* The princess stage never substitutes the illustrated avatar for Pia or Ayla. */
+.room.active .princess-game .pg-stage #pgAvatar{display:none!important;visibility:hidden!important;}
 .room.active .princess-game .pg-character-view{display:block;}
 .room.active .princess-game .pg-character-view[hidden]{display:none!important;}
-/* Keep the illustrated princess visible until the real 3D model has loaded successfully. */
-.room.active .princess-game .pg-stage:not(.pia-ready) #pgAvatar{display:block!important;opacity:1!important;}
-.room.active .princess-game .pg-stage .pg-pia-view{visibility:hidden;}
-.room.active .princess-game .pg-stage .pg-pia-view[data-ready="1"]{visibility:visible;}
-.room.active .princess-game .pg-stage.pia-ready #pgAvatar{display:none!important;opacity:0!important;}\n</style>
+.room.active .princess-game .pg-stage .pg-pia-view{visibility:visible!important;}
+.room.active .princess-game .pg-stage .pg-pia-view canvas{display:block;width:100%;height:100%;}
+.pg-character-loading,.pg-character-error{position:absolute;inset:0;z-index:6;display:grid;place-content:center;gap:10px;padding:24px;text-align:center;color:#805b72;background:linear-gradient(145deg,#fff9fc,#f4e2ed);font-size:14px;line-height:1.8}
+.pg-character-error small{display:block;max-width:290px;overflow-wrap:anywhere;color:#9a6378;font-size:11px;direction:ltr}
+.pg-character-error button{margin:6px auto 0;padding:9px 18px;border:1px solid #d9b4c8;border-radius:20px;background:#fff;color:#80536d;font:inherit;font-weight:700;}
+</style>
 
 </head>
 <body>
@@ -2959,39 +2959,87 @@ prayerTimes();
 
 <script type="module">
 (async()=>{
- const specs={pia:{id:'pgPiaView',file:'./assets/Pia-Broadside-1475.vrm',name:'بيا'},alya:{id:'pgAlyaView',file:'./assets/Alya-Broadside-473.vrm',name:'أيلا'}};
- let THREE,GLTFLoader,VRMLoaderPlugin,ready=false;
- const loadEngine=async()=>{if(ready)return;THREE=await import('three');[{GLTFLoader},{VRMLoaderPlugin}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);ready=true};
+ const specs={
+  pia:{id:'pgPiaView',file:'./assets/Pia-Broadside-1475.vrm',name:'بيا'},
+  alya:{id:'pgAlyaView',file:'./assets/Alya-Broadside-473.vrm',name:'أيلا'}
+ };
+ let THREE,GLTFLoader,VRMLoaderPlugin,VRMUtils,enginePromise;
+ const timedImport=(promise,label)=>Promise.race([
+  promise,
+  new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تحميل '+label+'؛ تحققي من اتصال الإنترنت')),20000))
+ ]);
+ const loadEngine=()=>{
+  if(!enginePromise) enginePromise=(async()=>{
+   THREE=await timedImport(import('three'),'محرك العرض');
+   const [gltf,vrm]=await Promise.all([
+    timedImport(import('three/addons/loaders/GLTFLoader.js'),'عارض الشخصية'),
+    timedImport(import('@pixiv/three-vrm'),'دعم ملفات VRM')
+   ]);
+   GLTFLoader=gltf.GLTFLoader;VRMLoaderPlugin=vrm.VRMLoaderPlugin;VRMUtils=vrm.VRMUtils;
+  })();
+  return enginePromise;
+ };
  const mount=async(key,host)=>{
-  if(!host||host.dataset.mounted==='1')return;
-  host.dataset.mounted='1';
+  if(!host||host.dataset.loading==='1'||host.dataset.ready==='1')return;
+  host.dataset.loading='1';
+  host.innerHTML='<div class="pg-character-loading"><strong>نجهّز الأميرة '+specs[key].name+'</strong><span>جارٍ تحميل الشخصية الحقيقية…</span></div>';
   try{
    await loadEngine();
-   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(30,1,.1,100);
+   const scene=new THREE.Scene();
+   const camera=new THREE.PerspectiveCamera(30,1,.1,100);
    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0,0);host.appendChild(renderer.domElement);
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+   renderer.outputColorSpace=THREE.SRGBColorSpace;
+   renderer.setClearColor(0x000000,0);
    scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,2.1));
    const keyLight=new THREE.DirectionalLight(0xfff1e7,2);keyLight.position.set(-2,4,4);scene.add(keyLight);
    const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
-   const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
+   const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
    const assetUrl=new URL(specs[key].file,document.baseURI).href;
-   const gltf=await loader.loadAsync(assetUrl);const vrm=gltf.userData.vrm;
-   if(!vrm)throw new Error('ملف '+specs[key].name+' ليس شخصية VRM صالحة');
-   vrm.scene.traverse(o=>o.frustumCulled=false);scene.add(vrm.scene);
-   const bounds=new THREE.Box3().setFromObject(vrm.scene),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+   const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name);
+   const vrm=gltf.userData.vrm;
+   if(!vrm)throw new Error('الملف الذي وصل لا يحتوي على شخصية VRM صالحة');
+   if(VRMUtils){VRMUtils.removeUnnecessaryVertices(vrm.scene);VRMUtils.removeUnnecessaryJoints(vrm.scene);}
+   vrm.scene.traverse(o=>o.frustumCulled=false);
+   const bounds=new THREE.Box3().setFromObject(vrm.scene);
+   const size=bounds.getSize(new THREE.Vector3());
+   const center=bounds.getCenter(new THREE.Vector3());
    vrm.scene.position.set(-center.x,-bounds.min.y,-center.z);
-   const h=Math.max(size.y,1.4);camera.position.set(0,h*.57,h*2.85);camera.lookAt(0,h*.47,0);
+   const modelHeight=Math.max(size.y,1.4);
+   camera.position.set(0,modelHeight*.57,modelHeight*2.85);
+   camera.lookAt(0,modelHeight*.47,0);
+   host.replaceChildren(renderer.domElement);
    let dragging=false,lastX=0,rotation=0;
    host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;host.setPointerCapture(e.pointerId)});
    host.addEventListener('pointermove',e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.008;lastX=e.clientX;vrm.scene.rotation.y=rotation});
-   host.addEventListener('pointerup',()=>dragging=false);host.addEventListener('pointercancel',()=>dragging=false);
+   host.addEventListener('pointerup',()=>dragging=false);
+   host.addEventListener('pointercancel',()=>dragging=false);
+   const resize=()=>{
+    const w=host.clientWidth,h=host.clientHeight;
+    if(!w||!h)return;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+   };
+   if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);
+   window.addEventListener('resize',resize);resize();
    const clock=new THREE.Clock();
-   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
-   new ResizeObserver(resize).observe(host);resize();
-   const frame=()=>{requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;const head=vrm.humanoid?.getNormalizedBoneNode('head');if(head)head.rotation.z=Math.sin(t*.8)*.025;vrm.update(dt);renderer.render(scene,camera)};frame();
+   const frame=()=>{
+    if(!host.isConnected)return;
+    requestAnimationFrame(frame);
+    const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+    const head=vrm.humanoid?.getNormalizedBoneNode('head');
+    if(head)head.rotation.z=Math.sin(t*.8)*.025;
+    vrm.update(dt);resize();renderer.render(scene,camera);
+   };
+   host.dataset.loading='';host.dataset.ready='1';
    host.closest('.pg-stage')?.classList.add('pia-ready');
-   host.dataset.mounted='1';host.dataset.ready='1';
-  }catch(error){console.error(specs[key].name+' 3D:',error);host.dataset.mounted='';const detail=String(error?.message||error||'خطأ غير معروف');host.innerHTML='<div class="pg-character-error">تعذر تحميل '+specs[key].name+'<br><small>'+detail.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))+'</small></div>'}
+   frame();
+  }catch(error){
+   console.error('Princess model '+key,error);
+   host.dataset.loading='';host.dataset.ready='';
+   const detail=String(error?.message||error||'خطأ غير معروف');
+   host.innerHTML='<div class="pg-character-error"><strong>تعذّر تحميل '+specs[key].name+'</strong><small>'+detail.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))+'</small><button type="button">إعادة المحاولة</button></div>';
+   host.querySelector('button')?.addEventListener('click',()=>mount(key,host),{once:true});
+  }
  };
  const bind=()=>{
   const stage=document.querySelector('.pg-stage');
@@ -2999,19 +3047,19 @@ prayerTimes();
   const buttons=stage.querySelectorAll('[data-pg-character]');
   if(!buttons.length)return;
   stage.dataset.switchBound='1';
-  const show=async key=>{
-   for(const [k,spec] of Object.entries(specs)){const el=document.getElementById(spec.id);if(el)el.hidden=k!==key}
+  const show=key=>{
+   for(const [k,spec] of Object.entries(specs)){const el=document.getElementById(spec.id);if(el)el.hidden=k!==key;}
    buttons.forEach(b=>b.classList.toggle('active',b.dataset.pgCharacter===key));
    const host=document.getElementById(specs[key].id);
-   const label=document.getElementById('pgLookName');if(label)label.textContent=specs[key].name+' · أميرة القصر ثلاثية الأبعاد';
-   await mount(key,host);
+   const label=document.getElementById('pgLookName');
+   if(label)label.textContent=specs[key].name+' · أميرة القصر';
+   mount(key,host);
   };
   buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.pgCharacter)));
   show('pia');
  };
  bind();
- const observer=new MutationObserver(()=>bind());
- observer.observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 
