@@ -2972,7 +2972,7 @@ prayerTimes();
   if(!enginePromise) enginePromise=(async()=>{
    THREE=await timedImport(import('https://esm.sh/three@0.170.0'),'محرك العرض');
    const gltf=await timedImport(import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'),'عارض الشخصية');
-   const vrm=await timedImport(import('https://esm.sh/@pixiv/three-vrm@3.4.2?external=three'),'معالج شخصيات VRM');
+   const vrm=await timedImport(import('https://esm.sh/@pixiv/three-vrm@3.4.2?deps=three@0.170.0'),'معالج شخصيات VRM');
    GLTFLoader=gltf.GLTFLoader;
    window.__RahilatiVRMPlugin=vrm.VRMLoaderPlugin;
   })();
