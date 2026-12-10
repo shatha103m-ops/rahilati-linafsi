@@ -2970,9 +2970,11 @@ prayerTimes();
  ]);
  const loadEngine=()=>{
   if(!enginePromise) enginePromise=(async()=>{
-   THREE=await timedImport(import('three'),'محرك العرض');
-   const gltf=await timedImport(import('three/addons/loaders/GLTFLoader.js'),'عارض الشخصية');
+   THREE=await timedImport(import('https://esm.sh/three@0.170.0'),'محرك العرض');
+   const gltf=await timedImport(import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'),'عارض الشخصية');
+   const vrm=await timedImport(import('https://esm.sh/@pixiv/three-vrm@3.4.2?external=three'),'معالج شخصيات VRM');
    GLTFLoader=gltf.GLTFLoader;
+   window.__RahilatiVRMPlugin=vrm.VRMLoaderPlugin;
   })();
   return enginePromise;
  };
@@ -2994,10 +2996,12 @@ prayerTimes();
    const keyLight=new THREE.DirectionalLight(0xfff1e7,1.15);keyLight.position.set(-2,4,4);scene.add(keyLight);
    const fill=new THREE.DirectionalLight(0xe9c5dc,0.55);fill.position.set(3,2,-2);scene.add(fill);
    const loader=new GLTFLoader();
+   loader.register(parser=>new window.__RahilatiVRMPlugin(parser));
    const assetUrl=new URL(specs[key].file,document.baseURI).href;
    console.info('Loading VRM model',key,assetUrl);
    const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name,45000);
-   const model=gltf.scene;
+   const vrmModel=gltf.userData&&gltf.userData.vrm;
+   const model=vrmModel?.scene||gltf.scene;
    if(!model)throw new Error('ملف الأميرة لا يحتوي على مجسم قابل للعرض');
    scene.add(model);
    model.traverse(o=>{o.frustumCulled=false;if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.needsUpdate=true;}if(m.color&&m.color.getHex()===0xffffff)m.color.set(0xffffff);});}});
