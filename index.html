@@ -2964,9 +2964,9 @@ prayerTimes();
   alya:{id:'pgAlyaView',file:'./assets/Alya-Broadside-473.vrm',name:'أيلا'}
  };
  let THREE,GLTFLoader,VRMLoaderPlugin,VRMUtils,enginePromise;
- const timedImport=(promise,label)=>Promise.race([
+ const timedImport=(promise,label,timeoutMs=20000)=>Promise.race([
   promise,
-  new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تحميل '+label+'؛ تحققي من اتصال الإنترنت')),20000))
+  new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تحميل '+label+'؛ تحققي من اتصال الإنترنت')),timeoutMs))
  ]);
  const loadEngine=()=>{
   if(!enginePromise) enginePromise=(async()=>{
@@ -2996,7 +2996,7 @@ prayerTimes();
    const fill=new THREE.DirectionalLight(0xe9c5dc,1.15);fill.position.set(3,2,-2);scene.add(fill);
    const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
    const assetUrl=new URL(specs[key].file,document.baseURI).href;
-   const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name);
+   const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name,90000);
    const vrm=gltf.userData.vrm;
    if(!vrm)throw new Error('الملف الذي وصل لا يحتوي على شخصية VRM صالحة');
    scene.add(vrm.scene);
