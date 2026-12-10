@@ -3040,7 +3040,9 @@ prayerTimes();
    console.error('Princess model '+key,error);
    host.dataset.loading='';host.dataset.ready='';
    const detail=String(error?.message||error||'خطأ غير معروف');
-   host.innerHTML='<div class="pg-character-error"><strong>تعذّر تحميل '+specs[key].name+'</strong><small>'+detail.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))+'</small><button type="button">إعادة المحاولة</button></div>';
+   const trace=String(error?.stack||'');
+   const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+   host.innerHTML='<div class="pg-character-error"><strong>تعذّر تحميل '+specs[key].name+'</strong><small>'+esc(detail)+'</small><details><summary>تفاصيل فنية للمشكلة</summary><pre style="white-space:pre-wrap;direction:ltr;text-align:left;max-height:120px;overflow:auto;font-size:10px">'+esc(trace)+'</pre></details><button type="button">إعادة المحاولة</button></div>';
    host.querySelector('button')?.addEventListener('click',()=>mount(key,host),{once:true});
   }
  };
