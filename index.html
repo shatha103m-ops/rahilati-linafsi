@@ -1355,6 +1355,44 @@ body:has(.room.active) #homeBackButton{display:flex}
 <div class="roomhead"><h2 id="selfPathTitle">🌷 مساحتي الخاصة</h2><p id="selfPathIntro">حياة تخصك أنتِ؛ أهدافك واهتماماتك ووقتك الجميل.</p></div>
 
 <div class="single-game hidden" id="singleGamePanel">
+<section id="worldMapExperience" class="world-map-experience" aria-label="عالمك التفاعلي">
+ <header class="world-map-header">
+  <div><span class="world-kicker">YOUR OWN WORLD</span><h2>عالمك يبدأ بخطوة</h2><p>كل إنجاز صغير يضيف شيئًا جميلًا إلى عالمك.</p></div>
+  <div class="world-wallet"><span>نقاطك</span><b id="worldPoints">٠</b><small>وردة</small></div>
+ </header>
+ <section class="world-level-panel">
+  <div class="world-level-top"><span>رحلتك تتفتح بهدوء</span><b id="worldLevel">المستوى الأول · بداية جميلة</b></div>
+  <div class="world-progress-track"><i id="worldProgressBar"></i></div>
+  <small id="worldProgressText">ابدئي بمهمة واحدة لتزهر أول خطوة.</small>
+ </section>
+ <div class="world-map-scene">
+  <div class="world-map-art" role="img" aria-label="خريطة مرسومة لقصر وحديقة ومكتبة وواحة"></div>
+  <div class="world-map-caption"><span>خريطتك الخاصة</span><b>اختاري وجهتك</b></div>
+  <button class="world-place world-place-garden" type="button" data-world-open="garden"><span class="world-place-icon">✿</span><b>حديقة الإنجاز</b><small>ازرعي عاداتك الجميلة</small></button>
+  <button class="world-place world-place-library" type="button" data-world-open="library"><span class="world-place-icon">✧</span><b>مكتبة المعرفة</b><small>كل يوم تتعلمين شيئًا</small></button>
+  <button class="world-place world-place-beauty" type="button" data-world-open="beauty"><span class="world-place-icon">❀</span><b>جناح العناية</b><small>وقت صغير لكِ</small></button>
+  <button class="world-place world-place-health" type="button" data-world-open="health"><span class="world-place-icon">♡</span><b>واحة الصحة</b><small>اهتمي بعافيتك</small></button>
+  <div class="world-map-sign">عالمكِ يكبر بإنجازاتك</div>
+ </div>
+ <section class="world-daily-panel">
+  <div class="world-daily-heading"><div><span>خطوات اليوم</span><h3>ماذا تحبين أن تنجزي؟</h3></div><span class="world-today" id="worldToday"></span></div>
+  <div class="world-quick-missions">
+   <button type="button" data-world-open="garden"><span>01</span><b>أنجزي شيئًا صغيرًا</b><small>حديقة الإنجاز</small></button>
+   <button type="button" data-world-open="library"><span>02</span><b>غذّي روحك ومعرفتك</b><small>مكتبة المعرفة</small></button>
+   <button type="button" data-world-open="health"><span>03</span><b>امنحي نفسك عناية</b><small>واحة الصحة</small></button>
+  </div>
+  <p class="world-gentle-note">لا تحتاجين يومًا مثاليًا؛ خطوة واحدة تكفي لتبدأ الحكاية.</p>
+ </section>
+ <div class="world-map-footer"><span>رحلتي لنفسي</span><span>عالم خاص بكِ، ينمو على مهل</span></div>
+ <div class="world-place-overlay" id="worldPlaceOverlay" hidden>
+  <section class="world-place-window" role="dialog" aria-modal="true" aria-labelledby="worldModalTitle">
+   <button type="button" class="world-modal-close" id="worldModalClose" aria-label="إغلاق">×</button>
+   <span class="world-modal-kicker">مساحة من عالمك</span><h3 id="worldModalTitle">حديقة الإنجاز</h3><p id="worldModalIntro">كل خطوة صغيرة تستحق أن تُحتفى بها.</p>
+   <div id="worldModalTasks" class="world-modal-tasks"></div>
+   <div class="world-modal-bottom"><span id="worldModalProgress">٠ من ٣ مهام</span><b id="worldModalReward">٠ وردة مكتسبة</b></div>
+  </section>
+ </div>
+</section>
 
   <section id="princessCastleWorld" class="castle-world" aria-label="أميرة الجمال والمعرفة والإنجاز">
     <div class="princess-select-screen single-princess-screen" id="princessSelectScreen">
@@ -3018,4 +3056,123 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
 })();
 </script>
 
+<style id="world-map-experience-style">
+#self.single-game-member #singleGamePanel{display:block!important;max-width:1120px!important;margin:0 auto!important;padding:14px 12px 38px!important;background:transparent!important}
+#self.single-game-member #singleGamePanel>:not(#worldMapExperience){display:none!important}
+#worldMapExperience{display:block!important;position:relative;max-width:1080px;margin:0 auto;color:#674b61;font-family:inherit}
+.world-map-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 8px 17px}
+.world-kicker{font-size:10px;letter-spacing:2px;color:#b27e9a;font-weight:700}
+.world-map-header h2{margin:3px 0;color:#79536e;font-size:clamp(25px,5vw,36px);line-height:1.4}
+.world-map-header p{margin:0;color:#9c8295;font-size:13px}
+.world-wallet{min-width:92px;padding:10px 15px;text-align:center;border:1px solid #ebcddd;border-radius:19px;background:linear-gradient(145deg,#fff,#fff0f6);box-shadow:0 7px 20px #a66d8815}
+.world-wallet span,.world-wallet small{display:block;color:#a17b93;font-size:10px}
+.world-wallet b{display:block;color:#b56f92;font-size:25px;line-height:1.2}
+.world-level-panel{padding:13px 17px;margin-bottom:15px;border:1px solid #edd8e4;border-radius:18px;background:#fffafcf2;box-shadow:0 6px 18px #a66d880c}
+.world-level-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#9c7c91}
+.world-level-top b{color:#94627f}
+.world-progress-track{height:8px;margin:9px 0 5px;border-radius:20px;background:#f4e2eb;overflow:hidden}
+.world-progress-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#e9b0c8,#ad7b9c);transition:width .3s}
+.world-level-panel>small{font-size:10px;color:#a78b9d}
+.world-map-scene{height:clamp(390px,58vw,590px);position:relative;overflow:hidden;border:5px solid #fff;border-radius:27px;background:#f5e6ec;box-shadow:0 17px 40px #78536b22;isolation:isolate}
+.world-map-art{position:absolute;inset:0;background:url('./assets/world-map.svg') center 53%/cover no-repeat;z-index:-1}
+.world-map-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff5 0%,transparent 22%,transparent 72%,#fff3 100%);pointer-events:none;z-index:-1}
+.world-map-caption{position:absolute;top:15px;left:50%;transform:translateX(-50%);display:grid;gap:1px;text-align:center;padding:7px 19px;border:1px solid #fff;border-radius:16px;background:#fffaf0df;box-shadow:0 4px 14px #6d53601a;white-space:nowrap}
+.world-map-caption span{font-size:9px;color:#a47d93}.world-map-caption b{font-size:15px;color:#79536e}
+.world-place{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:122px;padding:9px 12px;border:1px solid #fff;border-radius:17px;background:#fffaf0eF;color:#79536e;box-shadow:0 7px 18px #654b5d26;backdrop-filter:blur(7px);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.world-place:active{transform:scale(.96)}
+.world-place:hover{transform:translateY(-3px);box-shadow:0 10px 22px #654b5d35}
+.world-place-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:2px;border-radius:12px;background:#f7e0e9;color:#b36f91;font-size:23px}
+.world-place b{font-size:12px}.world-place small{font-size:9px;color:#a48698;white-space:nowrap}
+.world-place-garden{left:5%;top:44%}.world-place-library{right:5%;top:40%}.world-place-beauty{left:8%;bottom:7%}.world-place-health{right:8%;bottom:7%}
+.world-place-library .world-place-icon{background:#e9e2ef;color:#92749c}
+.world-place-beauty .world-place-icon{background:#f9e4e6;color:#c17f91}
+.world-place-health .world-place-icon{background:#e3edeb;color:#729b96}
+.world-map-sign{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);padding:7px 13px;border:1px solid #fff;border-radius:20px;background:#fff8f1d9;color:#88677c;font-size:10px;white-space:nowrap;box-shadow:0 4px 12px #6d53601a}
+.world-daily-panel{margin:17px 0 0;padding:18px;border:1px solid #efdce6;border-radius:23px;background:linear-gradient(145deg,#fffdfd,#fff4f8);box-shadow:0 9px 24px #a66d8810}
+.world-daily-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.world-daily-heading>div>span{font-size:10px;color:#b17b99}.world-daily-heading h3{margin:1px 0;color:#80556f;font-size:19px}
+.world-today{font-size:10px;color:#a78b9d}
+.world-quick-missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.world-quick-missions button{display:grid;gap:3px;text-align:right;padding:12px;border:1px solid #f0dce7;border-radius:15px;background:#fff;color:#80556f;cursor:pointer}
+.world-quick-missions button>span{color:#c58ba6;font-size:10px;letter-spacing:1px}.world-quick-missions b{font-size:12px}.world-quick-missions small{font-size:10px;color:#a58b9b}
+.world-gentle-note{margin:13px 0 0;padding:9px 12px;border-radius:13px;background:#fff9fc;color:#a17d94;text-align:center;font-size:11px}
+.world-map-footer{display:flex;justify-content:space-between;padding:13px 5px 0;color:#ad91a3;font-size:10px}
+.world-place-overlay[hidden]{display:none!important}
+.world-place-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:#3426368c;backdrop-filter:blur(7px)}
+.world-place-window{position:relative;width:min(100%,470px);max-height:85vh;overflow:auto;padding:27px 20px 18px;border:1px solid #f1d8e5;border-radius:25px;background:linear-gradient(155deg,#fffdfd,#fff0f6);box-shadow:0 25px 75px #2f20344a}
+.world-modal-close{position:absolute;top:10px;left:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f5e3ed;color:#95657f;font-size:25px}
+.world-modal-kicker{font-size:10px;color:#b27e9a}.world-place-window h3{margin:4px 0;color:#865a76;font-size:24px}.world-place-window>p{margin:0 0 15px;color:#9e8295;font-size:12px}
+.world-modal-tasks{display:grid;gap:8px}
+.world-modal-task{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #f0dce7;border-radius:14px;background:#fff;color:#76556c}
+.world-modal-task input{width:19px;height:19px;flex:0 0 19px;accent-color:#c27e9e}
+.world-modal-task span{flex:1;font-size:12px}.world-modal-task small{font-size:10px;color:#b27b98;white-space:nowrap}
+.world-modal-task.is-done{background:#fbf0f5;border-color:#e7c8d9}.world-modal-task.is-done span{text-decoration:line-through;color:#aa92a2}
+.world-modal-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #f0dce7;color:#9c7c91;font-size:11px}.world-modal-bottom b{color:#b56f92}
+@media(max-width:620px){
+ #self.single-game-member #singleGamePanel{padding:8px 5px 28px!important}
+ .world-map-header{padding:10px 5px 13px}
+ .world-map-header p{font-size:11px}
+ .world-wallet{min-width:78px;padding:8px 10px}
+ .world-map-scene{height:570px;border-radius:21px;background:#f1e3e9}
+ .world-map-art{background-position:center center;background-size:auto 100%}
+ .world-place{min-width:112px;padding:8px 9px}
+ .world-place-garden{left:3%;top:42%}.world-place-library{right:3%;top:39%}
+ .world-place-beauty{left:3%;bottom:6%}.world-place-health{right:3%;bottom:6%}
+ .world-map-sign{bottom:23%;font-size:9px}
+ .world-quick-missions{grid-template-columns:1fr}
+ .world-quick-missions button{grid-template-columns:30px 1fr;align-items:center}
+ .world-quick-missions button>span{grid-row:span 2}
+ .world-quick-missions small{grid-column:2}
+ .world-daily-panel{padding:14px}
+ .world-map-footer{font-size:9px}
+}
+</style>
+<script id="world-map-experience-script">
+(()=> {
+ const root=document.getElementById('worldMapExperience');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const key='rahilati_world_map_v1';
+ const places={
+  garden:{title:'حديقة الإنجاز',intro:'ازرعي عادات صغيرة، وشاهدي أثرها يكبر.',tasks:[['garden_goal','اختاري هدفًا صغيرًا لليوم'],['garden_order','رتّبي مساحة بسيطة حولك'],['garden_note','اكتبي شيئًا تفخرين بإنجازه']]},
+  library:{title:'مكتبة المعرفة',intro:'مساحة هادئة لروحك وعقلك.',tasks:[['library_read','اقرئي صفحة من كتاب أو القرآن'],['library_learn','تعلّمي شيئًا جديدًا لمدة 15 دقيقة'],['library_reflect','اكتبي معلومة جميلة تعلمتِها']]},
+  beauty:{title:'جناح العناية',intro:'اهتمي بنفسك بلطف، من غير ضغط أو مثالية.',tasks:[['beauty_skin','امنحي بشرتك عناية لطيفة'],['beauty_hair','اهتمي بشعرك بالطريقة التي تحبينها'],['beauty_pause','خذي عشر دقائق لنفسك']]},
+  health:{title:'واحة الصحة',intro:'خطوات بسيطة تدعم عافيتك كل يوم.',tasks:[['health_water','اشربي كوب ماء إضافيًا'],['health_move','تحرّكي أو امشي قليلًا حسب راحتك'],['health_rest','امنحي جسمك استراحة كافية']]}
+ };
+ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){return {}}};
+ let state=read();state.days=state.days||{};
+ const today=todayKey();state.days[today]=state.days[today]||[];
+ const $=id=>root.querySelector('#'+id);
+ const ar=n=>Number(n||0).toLocaleString('ar-SA');
+ const allDone=()=>Object.values(state.days).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
+ const dayDone=()=>state.days[today].length;
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){};render()};
+ function render(){
+  const points=allDone()*10,level=Math.floor(points/100)+1,progress=points%100;
+  $('worldPoints').textContent=ar(points);$('worldLevel').textContent='المستوى '+ar(level)+' · '+(level===1?'بداية جميلة':level<4?'خطوات مزهرة':'عالم يتألق');
+  $('worldProgressBar').style.width=progress+'%';$('worldProgressText').textContent=progress?('أنجزتِ '+ar(progress)+' من ١٠٠ نقطة للمستوى التالي.'):'كل ١٠٠ نقطة تفتح لكِ مستوى جديدًا.';
+  $('worldToday').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+ }
+ function openPlace(id){
+  const p=places[id];if(!p)return;
+  $('worldModalTitle').textContent=p.title;$('worldModalIntro').textContent=p.intro;
+  $('worldModalTasks').innerHTML=p.tasks.map(([task,label])=>'<label class="world-modal-task '+(state.days[today].includes(task)?'is-done':'')+'"><input type="checkbox" data-world-check="'+task+'" '+(state.days[today].includes(task)?'checked':'')+'><span>'+label+'</span><small>+١٠ وردات</small></label>').join('');
+  $('worldPlaceOverlay').hidden=false;updateModal();
+ }
+ function updateModal(){
+  const done=$('worldModalTasks').querySelectorAll('input:checked').length,total=$('worldModalTasks').querySelectorAll('input').length;
+  $('worldModalProgress').textContent=ar(done)+' من '+ar(total)+' مهام';$('worldModalReward').textContent=ar(done*10)+' وردة مكتسبة';
+ }
+ root.addEventListener('click',e=>{
+  const open=e.target.closest('[data-world-open]');if(open){openPlace(open.dataset.worldOpen);return}
+  if(e.target.closest('#worldModalClose')||e.target.id==='worldPlaceOverlay'){$('worldPlaceOverlay').hidden=true}
+ });
+ root.addEventListener('change',e=>{
+  const box=e.target.closest('[data-world-check]');if(!box)return;
+  const id=box.dataset.worldCheck,arr=state.days[today],at=arr.indexOf(id);
+  if(box.checked&&at<0)arr.push(id);if(!box.checked&&at>=0)arr.splice(at,1);
+  save();const label=box.closest('.world-modal-task');if(label)label.classList.toggle('is-done',box.checked);updateModal();
+ });
+ render();
+})();
+</script>
 </body></html>
