@@ -1355,46 +1355,46 @@ body:has(.room.active) #homeBackButton{display:flex}
 <div class="roomhead"><h2 id="selfPathTitle">🌷 مساحتي الخاصة</h2><p id="selfPathIntro">حياة تخصك أنتِ؛ أهدافك واهتماماتك ووقتك الجميل.</p></div>
 
 <div class="single-game hidden" id="singleGamePanel">
-<section id="worldMapExperience" class="world-map-experience" aria-label="عالمك التفاعلي">
+<section id="worldMapExperience" class="world-map-experience" aria-label="قصر رحلتي لنفسي">
  <header class="world-map-header">
-  <div><span class="world-kicker">YOUR OWN WORLD</span><h2>عالمك يبدأ بخطوة</h2><p>كل إنجاز صغير يضيف شيئًا جميلًا إلى عالمك.</p></div>
-  <div class="world-wallet"><span>نقاطك</span><b id="worldPoints">٠</b><small>وردة</small></div>
+  <div><span class="world-kicker">YOUR PRIVATE PALACE</span><h2>قصر رحلتي لنفسي</h2><p>كل يوم يحمل لكِ بداية جديدة وفرصة أجمل.</p></div>
+  <div class="world-wallet"><span>ورودك</span><b id="worldPoints">٠</b><small>وردة</small></div>
  </header>
  <section class="world-level-panel">
-  <div class="world-level-top"><span>رحلتك تتفتح بهدوء</span><b id="worldLevel">المستوى الأول · بداية جميلة</b></div>
+  <div class="world-level-top"><span>رحلتكِ نحو نسختك الأجمل</span><b id="worldLevel">المستوى الأول</b></div>
   <div class="world-progress-track"><i id="worldProgressBar"></i></div>
-  <small id="worldProgressText">ابدئي بمهمة واحدة لتزهر أول خطوة.</small>
+  <small id="worldProgressText">كل خطوة منكِ تستحق الاحتفاء.</small>
  </section>
- <div class="world-map-scene">
-  <div class="world-map-art" role="img" aria-label="خريطة مرسومة لقصر وحديقة ومكتبة وواحة"></div>
-  <div class="world-map-caption"><span>خريطتك الخاصة</span><b>اختاري وجهتك</b></div>
-  <button class="world-place world-place-garden" type="button" data-world-open="garden"><span class="world-place-icon">✿</span><b>حديقة الإنجاز</b><small>ازرعي عاداتك الجميلة</small></button>
-  <button class="world-place world-place-library" type="button" data-world-open="library"><span class="world-place-icon">✧</span><b>مكتبة المعرفة</b><small>كل يوم تتعلمين شيئًا</small></button>
-  <button class="world-place world-place-beauty" type="button" data-world-open="beauty"><span class="world-place-icon">❀</span><b>جناح العناية</b><small>وقت صغير لكِ</small></button>
-  <button class="world-place world-place-health" type="button" data-world-open="health"><span class="world-place-icon">♡</span><b>واحة الصحة</b><small>اهتمي بعافيتك</small></button>
-  <div class="world-map-sign">عالمكِ يكبر بإنجازاتك</div>
+ <div class="palace-hero">
+  <div class="palace-hero-photo" role="img" aria-label="قصر تاريخي تحيط به حديقة ورود"></div>
+  <div class="palace-hero-shade"></div>
+  <div class="palace-hero-copy"><span>أهلًا بكِ في عالمك</span><h3>هنا تبدأ حكايتكِ</h3><p>قصر صغير لأحلامكِ وعنايتكِ ونموّكِ.</p><span class="palace-open-label">استكشفي أجنحة القصر من الأسفل</span></div>
  </div>
- <section class="world-daily-panel">
-  <div class="world-daily-heading"><div><span>خطوات اليوم</span><h3>ماذا تحبين أن تنجزي؟</h3></div><span class="world-today" id="worldToday"></span></div>
-  <div class="world-quick-missions">
-   <button type="button" data-world-open="garden"><span>01</span><b>أنجزي شيئًا صغيرًا</b><small>حديقة الإنجاز</small></button>
-   <button type="button" data-world-open="library"><span>02</span><b>غذّي روحك ومعرفتك</b><small>مكتبة المعرفة</small></button>
-   <button type="button" data-world-open="health"><span>03</span><b>امنحي نفسك عناية</b><small>واحة الصحة</small></button>
+ <section class="palace-wings">
+  <div class="palace-section-title"><span>اكتشفي القصر</span><h3>أجنحتكِ اليومية</h3><small>تتجدد المهام مع كل يوم جديد</small></div>
+  <div class="palace-wing-grid">
+   <button class="palace-wing garden-wing" data-world-open="garden"><span class="wing-art">✿</span><b>حديقة الإنجاز</b><small>أهدافكِ وخطواتكِ الصغيرة</small><em>افتحي الحديقة ←</em></button>
+   <button class="palace-wing library-wing" data-world-open="library"><span class="wing-art">✧</span><b>مكتبة المعرفة</b><small>فكرة وسؤال يوسّعان أفقكِ</small><em>ادخلي المكتبة ←</em></button>
+   <button class="palace-wing beauty-wing" data-world-open="beauty"><span class="wing-art">❀</span><b>جناح العناية</b><small>طقوس لطيفة لكِ وحدكِ</small><em>افتحي الجناح ←</em></button>
+   <button class="palace-wing health-wing" data-world-open="health"><span class="wing-art">♡</span><b>واحة الصحة</b><small>عادات تدعم عافيتكِ</small><em>اذهبي للواحة ←</em></button>
   </div>
-  <p class="world-gentle-note">لا تحتاجين يومًا مثاليًا؛ خطوة واحدة تكفي لتبدأ الحكاية.</p>
  </section>
- <div class="world-map-footer"><span>رحلتي لنفسي</span><span>عالم خاص بكِ، ينمو على مهل</span></div>
+ <section class="becoming-section">
+  <div class="becoming-heading"><span>BE YOUR BEST SELF</span><h3>نسختي الأجمل</h3><p>تحديات مختلفة عن أجنحة القصر؛ تبني حضوركِ وثقتكِ وشخصيتكِ.</p><small id="becomingDate"></small></div>
+  <div id="becomingMissions" class="becoming-missions"></div>
+  <div class="becoming-quote">الجمال ليس شكلًا فقط؛ هو الطريقة التي تعاملين بها نفسكِ وتبنين بها حياتكِ.</div>
+ </section>
+ <div class="world-map-footer"><span>رحلتي لنفسي</span><span>قصر ينمو معكِ يومًا بعد يوم</span></div>
  <div class="world-place-overlay" id="worldPlaceOverlay" hidden>
   <section class="world-place-window" role="dialog" aria-modal="true" aria-labelledby="worldModalTitle">
    <button type="button" class="world-modal-close" id="worldModalClose" aria-label="إغلاق">×</button>
-   <span class="world-modal-kicker">مساحة من عالمك</span><h3 id="worldModalTitle">حديقة الإنجاز</h3><p id="worldModalIntro">كل خطوة صغيرة تستحق أن تُحتفى بها.</p>
+   <span class="world-modal-kicker" id="worldModalKicker">مهمات اليوم</span><h3 id="worldModalTitle">حديقة الإنجاز</h3><p id="worldModalIntro"></p>
    <div id="worldModalTasks" class="world-modal-tasks"></div>
    <div class="world-modal-bottom"><span id="worldModalProgress">٠ من ٣ مهام</span><b id="worldModalReward">٠ وردة مكتسبة</b></div>
   </section>
  </div>
 </section>
-
-  <section id="princessCastleWorld" class="castle-world" aria-label="أميرة الجمال والمعرفة والإنجاز">
+<section id="princessCastleWorld" class="castle-world" aria-label="أميرة الجمال والمعرفة والإنجاز">
     <div class="princess-select-screen single-princess-screen" id="princessSelectScreen">
       <span class="castle-kicker">رفيقتكِ في كل مرحلة</span>
       <h2>أميرتكِ تكبر معكِ</h2>
@@ -3126,52 +3126,117 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
  .world-daily-panel{padding:14px}
  .world-map-footer{font-size:9px}
 }
+
+/* Palace world refresh: photographic hero, daily rotating missions, and a separate self-growth track */
+#worldMapExperience{max-width:1080px;margin:0 auto;color:#684d62}
+#self.single-game-member #singleGamePanel{display:block!important;max-width:1120px!important;margin:0 auto!important;padding:12px!important;background:transparent!important}
+#self.single-game-member #singleGamePanel>:not(#worldMapExperience){display:none!important}
+.world-map-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 5px 16px}
+.world-kicker{font-size:10px;letter-spacing:2px;color:#b27e9a;font-weight:700}
+.world-map-header h2{font-size:clamp(25px,5vw,36px);margin:3px 0;color:#79536e}
+.world-map-header p{margin:0;color:#9c8295;font-size:13px}
+.world-wallet{min-width:86px;padding:9px 14px;text-align:center;border:1px solid #ebcddd;border-radius:18px;background:#fff7fb;box-shadow:0 7px 20px #a66d8815}
+.world-wallet span,.world-wallet small{display:block;color:#a17b93;font-size:10px}.world-wallet b{display:block;color:#b56f92;font-size:24px}
+.world-level-panel{padding:13px 17px;margin-bottom:16px;border:1px solid #edd8e4;border-radius:18px;background:#fffafcf2}
+.world-level-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#9c7c91}.world-level-top b{color:#94627f}
+.world-progress-track{height:8px;margin:9px 0 5px;border-radius:20px;background:#f4e2eb;overflow:hidden}.world-progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#e9b0c8,#ad7b9c);transition:width .3s}
+.world-level-panel>small{font-size:10px;color:#a78b9d}
+.palace-hero{height:clamp(260px,43vw,440px);position:relative;overflow:hidden;border:5px solid #fff;border-radius:27px;box-shadow:0 18px 42px #78536b28;background:#e8d8df}
+.palace-hero-photo{position:absolute;inset:0;background-image:url('https://sandragehmair.com/assets/blog-hochzeitslocations-hero-1rdT-vNZ.jpg');background-size:cover;background-position:center 53%;transform:scale(1.01)}
+.palace-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#382838a8 0%,#4933426b 42%,#49334208 100%),linear-gradient(0deg,#35263848,transparent 50%)}
+.palace-hero-copy{position:absolute;inset:auto 7% 9% auto;max-width:440px;color:white;text-shadow:0 2px 12px #34263860}
+.palace-hero-copy>span:first-child{font-size:12px;color:#fff0f5}.palace-hero-copy h3{font-size:clamp(27px,5vw,43px);line-height:1.35;margin:4px 0}.palace-hero-copy p{font-size:13px;margin:0 0 15px;color:#fff8}
+.palace-open-label{display:inline-block;padding:8px 14px;border:1px solid #ffffff9c;border-radius:22px;background:#fff2;color:white;font-size:11px;backdrop-filter:blur(5px)}
+.palace-wings{margin:23px 0 0}.palace-section-title{text-align:center;margin:0 0 13px}.palace-section-title>span,.becoming-heading>span{font-size:10px;letter-spacing:2px;color:#bd83a1}.palace-section-title h3,.becoming-heading h3{font-size:23px;color:#80556f;margin:2px 0}.palace-section-title small{font-size:11px;color:#a78b9d}
+.palace-wing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.palace-wing{display:flex;flex-direction:column;align-items:flex-start;text-align:right;min-width:0;padding:14px 13px;border:1px solid #efdce6;border-radius:19px;background:linear-gradient(155deg,#fff,#fff3f8);box-shadow:0 8px 23px #a66d8810;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.palace-wing:active{transform:scale(.98)}.palace-wing:hover{transform:translateY(-3px);box-shadow:0 12px 25px #a66d881b}
+.wing-art{display:grid;place-items:center;width:44px;height:44px;margin-bottom:9px;border-radius:15px;background:#f7e0e9;color:#b36f91;font-size:25px}
+.palace-wing b{font-size:14px;color:#80556f}.palace-wing small{font-size:10px;color:#a48698;line-height:1.7;min-height:34px}.palace-wing em{font-style:normal;font-size:10px;color:#b77b98;margin-top:9px}
+.library-wing .wing-art{background:#eee6f2;color:#92749c}.beauty-wing .wing-art{background:#f9e4e6;color:#c17f91}.health-wing .wing-art{background:#e3edeb;color:#729b96}
+.becoming-section{margin:24px 0 0;padding:20px;border:1px solid #edd9e5;border-radius:24px;background:linear-gradient(145deg,#fffafd,#fceef5);box-shadow:0 10px 26px #a66d8810}
+.becoming-heading{text-align:center}.becoming-heading h3{font-size:26px}.becoming-heading p{margin:4px auto 5px;max-width:520px;font-size:12px;color:#9b8093}.becoming-heading small{font-size:10px;color:#b38aa3}
+.becoming-missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.becoming-card{padding:13px;border:1px solid #f0dce7;border-radius:17px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.becoming-card>span{font-size:10px;color:#c18aa5}.becoming-card b{font-size:13px;color:#80556f}.becoming-card p{font-size:11px;color:#9b8796;margin:0;line-height:1.7;flex:1}
+.becoming-card button{border:0;border-radius:12px;padding:8px 10px;background:#f6e5ee;color:#a56d8c;font-size:11px;cursor:pointer}
+.becoming-card.done{background:#fff8fb;border-color:#dfc2d4}.becoming-card.done button{background:#ead8e5;color:#795a78}
+.becoming-quote{text-align:center;margin:14px 0 0;padding:10px;border-radius:14px;background:#fff9fc;color:#a17d94;font-size:11px}
+.world-map-footer{display:flex;justify-content:space-between;padding:14px 5px 0;color:#ad91a3;font-size:10px}
+.world-place-overlay[hidden]{display:none!important}.world-place-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:#3426368c;backdrop-filter:blur(7px)}
+.world-place-window{position:relative;width:min(100%,470px);max-height:85vh;overflow:auto;padding:27px 20px 18px;border:1px solid #f1d8e5;border-radius:25px;background:linear-gradient(155deg,#fffdfd,#fff0f6);box-shadow:0 25px 75px #2f20344a}
+.world-modal-close{position:absolute;top:10px;left:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f5e3ed;color:#95657f;font-size:25px}
+.world-modal-kicker{font-size:10px;color:#b27e9a}.world-place-window h3{margin:4px 0;color:#865a76;font-size:24px}.world-place-window>p{margin:0 0 15px;color:#9e8295;font-size:12px}
+.world-modal-tasks{display:grid;gap:8px}.world-modal-task{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #f0dce7;border-radius:14px;background:#fff;color:#76556c}
+.world-modal-task input{width:19px;height:19px;flex:0 0 19px;accent-color:#c27e9e}.world-modal-task span{flex:1;font-size:12px}.world-modal-task small{font-size:10px;color:#b27b98;white-space:nowrap}
+.world-modal-task.is-done{background:#fbf0f5;border-color:#e7c8d9}.world-modal-task.is-done span{text-decoration:line-through;color:#aa92a2}
+.world-modal-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #f0dce7;color:#9c7c91;font-size:11px}.world-modal-bottom b{color:#b56f92}
+@media(max-width:700px){#self.single-game-member #singleGamePanel{padding:7px 5px 28px!important}.palace-hero{height:330px;border-radius:21px}.palace-hero-photo{background-position:54% center}.palace-hero-shade{background:linear-gradient(0deg,#382838a8 0%,#49334224 70%)}.palace-hero-copy{inset:auto 6% 7%;max-width:90%}.palace-wing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.palace-wing{padding:12px}.becoming-section{padding:15px}.becoming-missions{grid-template-columns:1fr}.becoming-card{display:grid;grid-template-columns:25px 1fr;align-items:center}.becoming-card>span{grid-row:span 2}.becoming-card p,.becoming-card button{grid-column:2}.becoming-card p{min-height:0}.world-map-header{padding:8px 4px 12px}.world-map-header p{font-size:11px}}
 </style>
 <script id="world-map-experience-script">
 (()=> {
  const root=document.getElementById('worldMapExperience');if(!root||root.dataset.ready)return;root.dataset.ready='1';
- const key='rahilati_world_map_v1';
- const places={
-  garden:{title:'حديقة الإنجاز',intro:'ازرعي عادات صغيرة، وشاهدي أثرها يكبر.',tasks:[['garden_goal','اختاري هدفًا صغيرًا لليوم'],['garden_order','رتّبي مساحة بسيطة حولك'],['garden_note','اكتبي شيئًا تفخرين بإنجازه']]},
-  library:{title:'مكتبة المعرفة',intro:'مساحة هادئة لروحك وعقلك.',tasks:[['library_read','اقرئي صفحة من كتاب أو القرآن'],['library_learn','تعلّمي شيئًا جديدًا لمدة 15 دقيقة'],['library_reflect','اكتبي معلومة جميلة تعلمتِها']]},
-  beauty:{title:'جناح العناية',intro:'اهتمي بنفسك بلطف، من غير ضغط أو مثالية.',tasks:[['beauty_skin','امنحي بشرتك عناية لطيفة'],['beauty_hair','اهتمي بشعرك بالطريقة التي تحبينها'],['beauty_pause','خذي عشر دقائق لنفسك']]},
-  health:{title:'واحة الصحة',intro:'خطوات بسيطة تدعم عافيتك كل يوم.',tasks:[['health_water','اشربي كوب ماء إضافيًا'],['health_move','تحرّكي أو امشي قليلًا حسب راحتك'],['health_rest','امنحي جسمك استراحة كافية']]}
+ const key='rahilati_palace_daily_v2';
+ const dailySets={
+  garden:[
+   [['garden1','اختاري هدفًا واحدًا تريدين إنهاءه اليوم'],['garden2','أنجزي مهمة مؤجلة منذ فترة'],['garden3','رتّبي زاوية صغيرة واجعليها أجمل']],
+   [['garden4','اكتبي ثلاثة أشياء نجحتِ فيها هذا الأسبوع'],['garden5','تخلّصي من شيء لم تعودي تحتاجينه'],['garden6','ابدئي خطوة من حلم تؤجلينه']],
+   [['garden7','أنهي أمرًا صغيرًا قبل تصفح هاتفك'],['garden8','خططي لأهم ثلاث أولويات'],['garden9','امنحي وقتك لشيء يقربك من هدفك']]
+  ],
+  library:[
+   [['library1','اقرئي عشر صفحات من كتاب تحبينه'],['library2','تعلّمي خمس كلمات جديدة'],['library3','شاهدي درسًا قصيرًا واكتبي فائدته']],
+   [['library4','ابحثي عن موضوع أثار فضولك'],['library5','اكتبي ملخصًا من أربعة أسطر لما تعلمتِه'],['library6','جرّبي لغزًا أو سؤالًا ينشّط تفكيرك']],
+   [['library7','استمعي لمحتوى معرفي لمدة 15 دقيقة'],['library8','تعلمي مهارة رقمية صغيرة'],['library9','شاركي معلومة مفيدة مع شخص تحبينه']]
+  ],
+  beauty:[
+   [['beauty1','اعملي روتين بشرة هادئًا صباحًا ومساءً'],['beauty2','دلّلي شعرك بقناع أو ترطيب مناسب'],['beauty3','اختاري إطلالة مرتبة حتى لو كنتِ في المنزل']],
+   [['beauty4','رتّبي أدوات العناية وتخلّصي من المنتهي'],['beauty5','اهتمي بترطيب جسمك بعد الاستحمام'],['beauty6','خصصي عشر دقائق لتدليك واسترخاء لطيف']],
+   [['beauty7','جرّبي تسريحة بسيطة تحبينها'],['beauty8','جهزي ملابس الغد بعناية'],['beauty9','امنحي يديك وقدميك عناية منزلية']]
+  ],
+  health:[
+   [['health1','وزّعي شرب الماء على ساعات اليوم'],['health2','امشي أو تحركي حركة مريحة لجسمك'],['health3','اختاري وجبة متوازنة ومشبعة']],
+   [['health4','خذي استراحة تمدد لطيفة خلال يومك'],['health5','اجعلي وجبتك القادمة بهدوء ومن دون استعجال'],['health6','قدّمي موعد نومك قليلًا إن استطعتِ']],
+   [['health7','اخرجي للهواء أو ضوء الشمس بضع دقائق'],['health8','ابتعدي عن الشاشة أثناء وجبة واحدة'],['health9','اختاري حركة خفيفة تناسب راحتك']]
+  ]
  };
+ const becomingSets=[
+  [['self1','الثقة','قفي أمام المرآة واذكري ثلاث صفات تحبينها في نفسك.'],['self2','الحضور','تدرّبي على قول رأيك بجملة واضحة ولطيفة.'],['self3','الاستقلال','أنجزي أمرًا اليوم بنفسك دون انتظار تشجيع أحد.']],
+  [['self4','الذوق','نسّقي طقمًا من ملابسك وصوريه للاحتفاظ بالفكرة.'],['self5','الحدود','اكتبي شيئًا واحدًا لن تعودي تقبلينه على حساب راحتك.'],['self6','التواصل','بادري برسالة لطيفة لشخص يضيف لحياتك.']],
+  [['self7','المال','راجعي مصروفاتك واكتشفي شيئًا يمكن تنظيمه.'],['self8','الشخصية','اقرئي عن شخصية ملهمة واكتبي صفة تتمنين اكتسابها.'],['self9','الشجاعة','افعلي خطوة صغيرة كنتِ تؤجلينها خوفًا من البداية.']],
+  [['self10','العناية بالذات','احجزي لنفسك موعدًا قصيرًا في جدولك لا يلغى.'],['self11','التعبير','اكتبي صفحة تعبّرين فيها عن أفكارك بلا رقابة.'],['self12','الطموح','اختاري هدفًا للشهر واكتبي أول خطوة قابلة للتنفيذ.']]
+ ];
+ const intros={garden:'حديقتكِ لا تزهر بالتكرار؛ اختاري إنجازات اليوم واحتفلي بها.',library:'كل يوم فكرة جديدة توسّع معرفتك وتوقظ فضولك.',beauty:'طقوس عناية متجددة، لأن الاهتمام بنفسك متعة وليس واجبًا.',health:'اختيارات بسيطة وواقعية تدعم صحتك دون ضغط أو مثالية.'};
+ const titles={garden:'حديقة الإنجاز',library:'مكتبة المعرفة',beauty:'جناح العناية',health:'واحة الصحة'};
  const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){return {}}};
- let state=read();state.days=state.days||{};
- const today=todayKey();state.days[today]=state.days[today]||[];
- const $=id=>root.querySelector('#'+id);
- const ar=n=>Number(n||0).toLocaleString('ar-SA');
- const allDone=()=>Object.values(state.days).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
- const dayDone=()=>state.days[today].length;
- const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){};render()};
+ let state=read();state.days=state.days||{};const today=todayKey();state.days[today]=state.days[today]||[];
+ const $=id=>root.querySelector('#'+id),ar=n=>Number(n||0).toLocaleString('ar-SA');
+ const dayNumber=()=>Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(new Date().getFullYear(),0,1))/86400000);
+ const rotation=dayNumber()%3,becoming=becomingSets[dayNumber()%becomingSets.length];
+ const currentTasks=id=>dailySets[id][rotation];
+ const totalDone=()=>Object.values(state.days).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
+ const isDone=id=>(state.days[today]||[]).includes(id);
+ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}render()}
  function render(){
-  const points=allDone()*10,level=Math.floor(points/100)+1,progress=points%100;
-  $('worldPoints').textContent=ar(points);$('worldLevel').textContent='المستوى '+ar(level)+' · '+(level===1?'بداية جميلة':level<4?'خطوات مزهرة':'عالم يتألق');
-  $('worldProgressBar').style.width=progress+'%';$('worldProgressText').textContent=progress?('أنجزتِ '+ar(progress)+' من ١٠٠ نقطة للمستوى التالي.'):'كل ١٠٠ نقطة تفتح لكِ مستوى جديدًا.';
-  $('worldToday').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+  const points=totalDone()*10,level=Math.floor(points/100)+1,progress=points%100;
+  $('worldPoints').textContent=ar(points);$('worldLevel').textContent='المستوى '+ar(level)+' · '+(level<3?'بداية مشرقة':level<6?'خطوات واثقة':'تألّق مستمر');
+  $('worldProgressBar').style.width=progress+'%';$('worldProgressText').textContent=progress?('بقي '+ar(100-progress)+' وردة للمستوى التالي.'):'كل ١٠٠ وردة تفتح لكِ مستوى جديدًا.';
+  $('becomingDate').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+  $('becomingMissions').innerHTML=becoming.map(([id,name,desc])=>'<article class="becoming-card '+(isDone(id)?'done':'')+'"><span>✦</span><div><b>'+name+'</b><p>'+desc+'</p></div><button type="button" data-becoming="'+id+'">'+(isDone(id)?'تم الإنجاز ✓':'أنجزت التحدي')+' · +١٥ وردة</button></article>').join('');
  }
  function openPlace(id){
-  const p=places[id];if(!p)return;
-  $('worldModalTitle').textContent=p.title;$('worldModalIntro').textContent=p.intro;
-  $('worldModalTasks').innerHTML=p.tasks.map(([task,label])=>'<label class="world-modal-task '+(state.days[today].includes(task)?'is-done':'')+'"><input type="checkbox" data-world-check="'+task+'" '+(state.days[today].includes(task)?'checked':'')+'><span>'+label+'</span><small>+١٠ وردات</small></label>').join('');
+  const tasks=currentTasks(id);$('worldModalKicker').textContent='مهام جديدة لهذا اليوم';
+  $('worldModalTitle').textContent=titles[id];$('worldModalIntro').textContent=intros[id];
+  $('worldModalTasks').innerHTML=tasks.map(([task,label])=>'<label class="world-modal-task '+(isDone(task)?'is-done':'')+'"><input type="checkbox" data-world-check="'+task+'" '+(isDone(task)?'checked':'')+'><span>'+label+'</span><small>+١٠ وردات</small></label>').join('');
   $('worldPlaceOverlay').hidden=false;updateModal();
  }
- function updateModal(){
-  const done=$('worldModalTasks').querySelectorAll('input:checked').length,total=$('worldModalTasks').querySelectorAll('input').length;
-  $('worldModalProgress').textContent=ar(done)+' من '+ar(total)+' مهام';$('worldModalReward').textContent=ar(done*10)+' وردة مكتسبة';
- }
+ function updateModal(){const done=$('worldModalTasks').querySelectorAll('input:checked').length,total=$('worldModalTasks').querySelectorAll('input').length;$('worldModalProgress').textContent=ar(done)+' من '+ar(total)+' مهام';$('worldModalReward').textContent=ar(done*10)+' وردة مكتسبة'}
  root.addEventListener('click',e=>{
   const open=e.target.closest('[data-world-open]');if(open){openPlace(open.dataset.worldOpen);return}
-  if(e.target.closest('#worldModalClose')||e.target.id==='worldPlaceOverlay'){$('worldPlaceOverlay').hidden=true}
+  const mission=e.target.closest('[data-becoming]');if(mission){const id=mission.dataset.becoming,arr=state.days[today],i=arr.indexOf(id);if(i<0)arr.push(id);else arr.splice(i,1);save();return}
+  if(e.target.closest('#worldModalClose')||e.target.id==='worldPlaceOverlay')$('worldPlaceOverlay').hidden=true;
  });
- root.addEventListener('change',e=>{
-  const box=e.target.closest('[data-world-check]');if(!box)return;
-  const id=box.dataset.worldCheck,arr=state.days[today],at=arr.indexOf(id);
-  if(box.checked&&at<0)arr.push(id);if(!box.checked&&at>=0)arr.splice(at,1);
-  save();const label=box.closest('.world-modal-task');if(label)label.classList.toggle('is-done',box.checked);updateModal();
- });
+ root.addEventListener('change',e=>{const box=e.target.closest('[data-world-check]');if(!box)return;const id=box.dataset.worldCheck,arr=state.days[today],i=arr.indexOf(id);if(box.checked&&i<0)arr.push(id);if(!box.checked&&i>=0)arr.splice(i,1);save();openPlace(Object.keys(dailySets).find(k=>currentTasks(k).some(t=>t[0]===id)));});
  render();
 })();
 </script>
