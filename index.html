@@ -2628,7 +2628,8 @@ prayerTimes();
     <header class="pg-hero"><span class="eyebrow">THE ROYAL ATELIER</span><h2>مرسم الأميرات الملكي</h2><p>أميرتكِ تنتظر لمستكِ. اختاري تسريحتها وفستانها ومكياجها، وواصلي الإنجاز لتفتحي قطعًا جديدة في خزانتها.</p></header>
     <div class="pg-stats"><div class="pg-stat"><b id="pgPoints">0</b><span>نقاطكِ الملكية</span></div><div class="pg-stat"><b id="pgLevel">1</b><span>مستوى الأميرة</span></div><div class="pg-stat"><b id="pgUnlocked">1</b><span>قطع مفتوحة</span></div></div>
     <div class="pg-layout">
-     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><div class="pg-character-switch" role="group" aria-label="اختيار الأميرة"><button type="button" class="active" data-pg-character="pia">بيا</button><button type="button" data-pg-character="alya">أيلا</button></div><div class="pg-pia-view pg-character-view active" id="pgPiaView" aria-label="بيا، شخصية الأميرة ثلاثية الأبعاد"></div><div class="pg-pia-view pg-character-view" id="pgAlyaView" aria-label="أيلا، شخصية الأميرة ثلاثية الأبعاد" hidden></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
+     <section class="pg-stage-card"><div class="pg-stage-head"><span>المرآة الملكية</span><span id="pgLookName">إطلالتكِ الحالية</span></div><div class="pg-stage"><div class="pg-mirror"></div><div class="pg-character-switch" role="group" aria-label="اختيار الأميرة"><button type="button" class="active" data-pg-character="pia">بيا</button><button type="button" data-pg-character="alya">أيلا</button></div><div class="pg-pia-view pg-character-view active" id="pgPiaView" aria-label="بيا، شخصية الأميرة ثلاثية الأبعاد"></div><div class="pg-pia-view pg-character-view" id="pgAlyaView" aria-label="أيلا، شخصية الأميرة ثلاثية الأبعاد" hidden></div><svg id="pgAvatar" class="pg-avatar" viewBox="0 0 360 620" role="img" aria-label="أميرة أنمي كاملة قابلة لتغيير الشعر والملابس والمكياج" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="pgAlyaAvatar" class="pg-avatar pg-avatar-alya" viewBox="0 0 360 620" role="img" aria-label="أيلا، أميرة أنمي قابلة لتغيير الإطلالة" xmlns="http://www.w3.org/2000/svg" hidden></svg><span class="pg-floor-label">ROYAL ATELIER</span></div><div class="pg-panel" style="border:0;border-radius:0;box-shadow:none"><div class="pg-actions"><button class="pg-action secondary" id="pgReset" type="button">إعادة الإطلالة</button><button class="pg-action" id="pgSaveLook" type="button">حفظ إطلالتي</button></div><div class="pg-message" id="pgLookMessage" aria-live="polite">اختاري قطعة من الخزانة لتتغير على أميرتكِ مباشرة.</div></div></section>
      <div class="pg-side">
       <section class="pg-panel"><h3>خزانة الأميرة</h3><div class="pg-tabs"><button class="pg-tab active" data-pg-tab="hair" type="button">الشعر</button><button class="pg-tab" data-pg-tab="dress" type="button">الفساتين</button><button class="pg-tab" data-pg-tab="accessory" type="button">الإكسسوارات</button><button class="pg-tab" data-pg-tab="makeup" type="button">المكياج</button></div><div class="pg-items" id="pgItems"></div><p class="pg-note">القطع المقفلة تُفتح بالنقاط. اختاري القطعة المفتوحة لتجربتها فورًا على الشخصية.</p></section>
       <section class="pg-panel"><h3>مهام اليوم</h3><div class="pg-tasks" id="pgTasks"></div><div class="pg-progress"><i id="pgTaskBar" style="width:0%"></i></div><p class="pg-note" id="pgTaskProgress">أنجزي المهام لتحصلي على نقاط وتفتحي مقتنيات جديدة.</p></section>
@@ -2957,113 +2958,51 @@ prayerTimes();
 </script>
 
 
-<script type="module">
-(async()=>{
- const specs={
-  pia:{id:'pgPiaView',file:'./assets/Pia-Broadside-1475.vrm',name:'بيا'},
-  alya:{id:'pgAlyaView',file:'./assets/Alya-Broadside-473.vrm',name:'أيلا'}
- };
- let THREE,GLTFLoader,enginePromise;
- const timedImport=(promise,label,timeoutMs=20000)=>Promise.race([
-  promise,
-  new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تحميل '+label+'؛ تحققي من اتصال الإنترنت')),timeoutMs))
- ]);
- const loadEngine=()=>{
-  if(!enginePromise) enginePromise=(async()=>{
-   // استخدمي نفس نسخ Three.js وVRM المعرّفة في importmap لتجنّب نسختين منفصلتين من Three.js.
-   THREE=await timedImport(import('three'),'محرك العرض');
-   const gltf=await timedImport(import('three/addons/loaders/GLTFLoader.js'),'عارض الشخصية');
-   const vrm=await timedImport(import('@pixiv/three-vrm'),'معالج شخصيات VRM');
-   GLTFLoader=gltf.GLTFLoader;
-   window.__RahilatiVRMPlugin=vrm.VRMLoaderPlugin;
-  })();
-  return enginePromise;
- };
- const mount=async(key,host)=>{
-  if(!host||host.dataset.loading==='1'||host.dataset.ready==='1')return;
-  host.dataset.loading='1';
-  host.innerHTML='<div class="pg-character-loading"><strong>نجهّز الأميرة '+specs[key].name+'</strong><span>جارٍ تحميل الشخصية الحقيقية…</span></div>';
-  try{
-   await loadEngine();
-   const scene=new THREE.Scene();
-   const camera=new THREE.PerspectiveCamera(30,1,.1,100);
-   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-   renderer.outputColorSpace=THREE.SRGBColorSpace;
-   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-   renderer.toneMappingExposure=1.0;
-   renderer.setClearColor(0x000000,0);
-   scene.add(new THREE.HemisphereLight(0xffffff,0xc7a6ba,0.9));
-   const keyLight=new THREE.DirectionalLight(0xfff1e7,1.15);keyLight.position.set(-2,4,4);scene.add(keyLight);
-   const fill=new THREE.DirectionalLight(0xe9c5dc,0.55);fill.position.set(3,2,-2);scene.add(fill);
-   const loader=new GLTFLoader();
-   loader.register(parser=>new window.__RahilatiVRMPlugin(parser));
-   const assetUrl=new URL(specs[key].file,document.baseURI).href;
-   console.info('Loading VRM model',key,assetUrl);
-   const gltf=await timedImport(loader.loadAsync(assetUrl),'ملف '+specs[key].name,45000);
-   const vrmModel=gltf.userData&&gltf.userData.vrm;
-   const model=vrmModel?.scene||gltf.scene;
-   if(!model)throw new Error('ملف الأميرة لا يحتوي على مجسم قابل للعرض');
-   scene.add(model);
-   model.traverse(o=>{o.frustumCulled=false;if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.needsUpdate=true;}if(m.color&&m.color.getHex()===0xffffff)m.color.set(0xffffff);});}});
-   const bounds=new THREE.Box3().setFromObject(model);
-   const size=bounds.getSize(new THREE.Vector3());
-   const center=bounds.getCenter(new THREE.Vector3());
-   model.position.set(-center.x,-bounds.min.y,-center.z);
-   const modelHeight=Math.max(size.y,1.4);
-   camera.position.set(0,modelHeight*.57,modelHeight*2.85);
-   camera.lookAt(0,modelHeight*.47,0);
-   host.replaceChildren(renderer.domElement);
-   let dragging=false,lastX=0,rotation=0;
-   host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;host.setPointerCapture(e.pointerId)});
-   host.addEventListener('pointermove',e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.008;lastX=e.clientX;model.rotation.y=rotation});
-   host.addEventListener('pointerup',()=>dragging=false);
-   host.addEventListener('pointercancel',()=>dragging=false);
-   const resize=()=>{
-    const w=host.clientWidth,h=host.clientHeight;
-    if(!w||!h)return;
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-   };
-   if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);
-   window.addEventListener('resize',resize);resize();
-   const clock=new THREE.Clock();
-   const frame=()=>{
-    if(!host.isConnected)return;
-    requestAnimationFrame(frame);
-    clock.getDelta();resize();renderer.render(scene,camera);
-   };
-   host.dataset.loading='';host.dataset.ready='1';
-   host.closest('.pg-stage')?.classList.add('pia-ready');
-   frame();
-  }catch(error){
-   console.error('Princess model '+key,error);
-   host.dataset.loading='';host.dataset.ready='';
-   const detail=String(error?.message||error||'خطأ غير معروف');
-   const trace=String(error?.stack||'');
-   const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-   host.innerHTML='<div class="pg-character-error"><strong>تعذّر تحميل '+specs[key].name+'</strong><small>'+esc(detail)+'</small><details><summary>تفاصيل فنية للمشكلة</summary><pre style="white-space:pre-wrap;direction:ltr;text-align:left;max-height:120px;overflow:auto;font-size:10px">'+esc(trace)+'</pre></details><button type="button">إعادة المحاولة</button></div>';
-   host.querySelector('button')?.addEventListener('click',()=>mount(key,host),{once:true});
-  }
- };
- const bind=()=>{
+<!-- تم إيقاف مشغل VRM المعطّل؛ الشخصيتان تعملان الآن برسوم SVG محلية دون تحميل مكتبات 3D. -->
+
+
+<style id="stable-princess-fallback">
+/* Stable local anime characters: no VRM, WebGL, or remote 3D dependencies */
+html body .room.active .princess-game .pg-stage #pgAvatar,
+html body .room.active .princess-game .pg-stage #pgAlyaAvatar{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative;z-index:4;width:min(90%,390px);height:auto;max-height:470px;
+ filter:drop-shadow(0 9px 8px #684c6020);
+}
+html body .room.active .princess-game .pg-stage #pgAlyaAvatar{filter:hue-rotate(28deg) saturate(1.08) drop-shadow(0 9px 8px #684c6020)}
+html body .room.active .princess-game .pg-stage .pg-character-view{display:none!important}
+html body .room.active .princess-game .pg-stage #pgAlyaAvatar[hidden]{display:none!important}
+html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!important}
+</style>
+<script>
+(()=> {
+ const init=()=>{
   const stage=document.querySelector('.pg-stage');
-  if(!stage||stage.dataset.switchBound==='1')return;
+  const pia=document.getElementById('pgAvatar');
+  const alya=document.getElementById('pgAlyaAvatar');
+  if(!stage||!pia||!alya)return false;
+  const copy=()=>{if(pia.innerHTML.trim())alya.innerHTML=pia.innerHTML;};
+  copy();
+  if(!pia.dataset.alyaMirror){
+   new MutationObserver(copy).observe(pia,{childList:true,subtree:true,characterData:true});
+   pia.dataset.alyaMirror='1';
+  }
   const buttons=stage.querySelectorAll('[data-pg-character]');
-  if(!buttons.length)return;
-  stage.dataset.switchBound='1';
-  const show=key=>{
-   for(const [k,spec] of Object.entries(specs)){const el=document.getElementById(spec.id);if(el)el.hidden=k!==key;}
+  const show=(key)=>{
+   const isAlya=key==='alya';
+   pia.hidden=isAlya;alya.hidden=!isAlya;
    buttons.forEach(b=>b.classList.toggle('active',b.dataset.pgCharacter===key));
-   const host=document.getElementById(specs[key].id);
    const label=document.getElementById('pgLookName');
-   if(label)label.textContent=specs[key].name+' · أميرة القصر';
-   mount(key,host);
+   if(label)label.textContent=(isAlya?'أيلا':'بيا')+' · أميرة القصر';
   };
-  buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.pgCharacter)));
+  buttons.forEach(b=>{if(!b.dataset.stableBound){b.addEventListener('click',()=>show(b.dataset.pgCharacter));b.dataset.stableBound='1';}});
   show('pia');
+  return true;
  };
- bind();
- new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});
+ if(!init()){
+  const observer=new MutationObserver(()=>{if(init())observer.disconnect();});
+  observer.observe(document.body,{childList:true,subtree:true});
+ }
 })();
 </script>
 
