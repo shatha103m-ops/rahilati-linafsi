@@ -1727,8 +1727,8 @@ body:has(.room.active) #homeBackButton{display:flex}
   <div class="self-library-page-title"><span>🌷</span><div><h3>رحلة عنايتي… أزهر لنفسي</h3><p>موعدك مع نفسك: جمال، صحة، راحة، وثقة تكبر كل يوم.</p></div></div>
   <section class="care-hero">
    <div class="care-hero-flower">🌸</div><span class="care-eyebrow">نسخة أجمل… تبدأ من اليوم</span>
-   <h2>أبي أدخل رمضان وأنا مهتمة بنفسي 🤍</h2>
-   <p>مو عشان أصير مثالية؛ عشان أكون أحنّ على جسمي، أرتب صحتي، وأعطي نفسي نصيبها من الاهتمام.</p>
+   <h2>٦٠ يومًا من العناية… لأدخل رمضان بنسخة أزهر 🤍</h2>
+   <p>أربع مهام بسيطة كل يوم: لبشرتكِ، وشعركِ، وجسمكِ، ولنفسكِ. مهام تتجدد يوميًا وتُحفظ إنجازاتكِ لتبني عادات تستمر معكِ.</p>
    <div class="care-pill-row"><span>✨ بشرتي وشعري</span><span>🥗 صحتي وغذائي</span><span>🩷 راحتي وثقتي</span></div>
   </section>
   <section class="care-progress-card">
@@ -1782,7 +1782,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 <button type="button" class="panel worship-door" id="openWorship"><span class="worship-icon">🕌</span><span><b>اروِي روحك</b><small>بالصلاة يطمئن القلب، وبالقرآن تزهر الروح</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
 <button type="button" class="panel worship-door wellbeing-door" id="openWellbeing"><span class="worship-icon">🌷</span><span><b>دلّلي عافيتك</b><small>أكلك، وجباتك، وزنك، وخطواتك اليومية</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
 
-<button type="button" class="panel worship-door wellbeing-door" id="openSelfCare"><span class="worship-icon">🪞</span><span><b>اهتمامي بنفسي</b><small>مساحة لمشاعري، ودلالي، ووقتي الخاص</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
+<button type="button" class="panel worship-door wellbeing-door" id="openSelfCare"><span class="worship-icon">🪞</span><span><b>اهتمامي بنفسي</b><small>رحلة ٦٠ يومًا لبشرتكِ وشعركِ وصحتكِ وثقتكِ</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
 </div><div>
 
 
@@ -2065,7 +2065,7 @@ $('saveCycle').addEventListener('click',()=>{const start=$('periodStart').value,
 const selfCareChecks=['selfEnjoyed','selfcare','selfTime','selfMoved','selfKindness','selfLearned'];
 const selfCareChallenges=['حطي كريمك المفضل وسوي عناية بسيطة لبشرتك أو شعرك 🧴'];
 function renderSelfCare(){selfCareChecks.forEach(id=>$(id).checked=!!self[id]);$('kindness').value=self.kindness||'';$('selfJoyNote').value=self.selfJoyNote||'';$('mood').value=self.mood||'';$('selfCareChallenge').textContent=selfCareChallenges[0];$('selfCareMotivation').textContent=self.kindness?'كل مرة تختارين فيها نفسك، حتى لو بعناية بسيطة، أنتِ تبنين عادة حب واهتمام تستاهلينها. فخورة فيكِ 🤍':'مو لازم تسوين شيء كبير عشان يكون يومك مهم. عشر دقائق لكِ تعتبر إنجازًا، وأنتِ تستحقين هذا الوقت كل يوم 🌷'}
-$('openSelfCare').addEventListener('click',()=>{renderSelfCare();$('selfCareWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
+$('openSelfCare').addEventListener('click',()=>{$('selfLibraryWindow').classList.remove('hidden');$('selfLibrary').querySelectorAll('[data-self-library-page]').forEach(p=>p.classList.add('hidden'));$('selfLibrary').querySelector('.self-library-grid').classList.add('hidden');$('selfLibrary').querySelector('.self-library-cover').classList.add('hidden');$('selfLibrary').querySelector('.self-library-note').classList.add('hidden');$('selfLibrary').querySelector('[data-self-library-page="care"]').classList.remove('hidden');$('selfLibrary').scrollIntoView({behavior:'instant',block:'start'});document.body.style.overflow='hidden'});
 function closeSelfCare(){$('selfCareWindow').classList.add('hidden');document.body.style.overflow=''}
 $('closeSelfCare').addEventListener('click',closeSelfCare);
 $('selfCareWindow').addEventListener('click',e=>{if(e.target===$('selfCareWindow'))closeSelfCare()});
@@ -2303,7 +2303,7 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  };
  const todayKey=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
  const dateFromKey=k=>new Date(k+'T00:00:00');
- const state=()=>{all.selfCareJourney=all.selfCareJourney||{days:{}};all.selfCareJourney.days=all.selfCareJourney.days||{};if(!all.selfCareJourney.startDate)all.selfCareJourney.startDate=todayKey();return all.selfCareJourney};
+ const state=()=>{all.selfCareJourney=all.selfCareJourney||{days:{}};all.selfCareJourney.days=all.selfCareJourney.days||{};if(all.selfCareJourney.journeyVersion!==2){all.selfCareJourney.startDate=todayKey();all.selfCareJourney.journeyVersion=2;}if(!all.selfCareJourney.startDate)all.selfCareJourney.startDate=todayKey();return all.selfCareJourney};
  const st=state(),today=todayKey(),start=dateFromKey(st.startDate);
  const elapsed=Math.max(0,Math.floor((dateFromKey(today)-start)/86400000));
  const dayNo=Math.min(60,elapsed+1),finished=elapsed>=60,theme=themes[dayNo-1];
