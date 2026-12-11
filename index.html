@@ -3299,7 +3299,32 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
   reader.readAsDataURL(file);
  });
  el('saveOutfit').addEventListener('click',()=>{
-  try{const old=JSON.parse(localStorage.getItem(outfitKey)||'{}');const photo=outfitImage||((old.day===day)?old.photo:'');const note=el('outfitNote').value.trim();if(!photo&&!note){el('outfitSavedStatus').textContent='اختاري صورة أو اكتبي كيف أسعدتِ نفسكِ أولًا.';return;}localStorage.setItem(outfitKey,JSON.stringify({day,photo,note}));el('outfitSavedStatus').textContent='حُفظت لحظتكِ الجميلة على هذا الجهاز.';el('selfKindnessPraise').hidden=false;outfitImage='';}
+  try{
+   const old=JSON.parse(localStorage.getItem(outfitKey)||'{}');
+   const photo=outfitImage||((old.day===day)?old.photo:'');
+   const note=el('outfitNote').value.trim();
+   if(!photo&&!note){el('outfitSavedStatus').textContent='اختاري صورة أو اكتبي كيف أسعدتِ نفسكِ أولًا.';return;}
+   localStorage.setItem(outfitKey,JSON.stringify({day,photo,note}));
+   el('outfitSavedStatus').textContent='حُفظت لحظتكِ الجميلة على هذا الجهاز.';
+   const praises=[
+    'يا كفو عليكِ! خصصتِ لنفسك لحظة تستحقينها، وهذا اهتمام جميل.',
+    'أحسنتِ! كل مرة تختارين فيها نفسك ولو قليلًا، أنتِ تتقدمين.',
+    'فخورة فيكِ! لا تنتظرين مناسبة عشان تدللين نفسك، أنتِ تستحقين دائمًا.',
+    'يا سلام على هالاهتمام! لحظتك اليوم دليل إنك ما نسيتي نفسك.',
+    'رائعة! استمري تصنعين لنفسك لحظات صغيرة تفرح قلبك.',
+    'هذا هو الدلال الحقيقي: تعطين نفسك وقتًا واهتمامًا بمحبة.',
+    'كفو! خطوة بسيطة لنفسك اليوم، لكنها تعني الكثير.',
+    'تستاهلين كل لحظة حلوة. واصلي الاهتمام بنفسك بدون تأنيب أو ضغط.'
+   ];
+   const praiseEl=el('selfKindnessPraise');
+   const choices=praises.filter(message=>message!==praiseEl.textContent);
+   praiseEl.textContent=choices[Math.floor(Math.random()*choices.length)];
+   praiseEl.hidden=false;
+   outfitImage='';
+   photoInput.value='';
+   el('outfitPreview').removeAttribute('src');
+   el('outfitPreview').hidden=true;
+  }
   catch(e){el('outfitSavedStatus').textContent='تعذّر الحفظ؛ قد تكون مساحة التخزين ممتلئة.';}
  });
  root.addEventListener('click',e=>{
