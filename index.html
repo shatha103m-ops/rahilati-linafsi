@@ -3175,87 +3175,103 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
 </style>
 <script id="world-map-experience-script">
 (()=> {
- const root=document.getElementById('worldMapExperience');if(!root||root.dataset.ready)return;root.dataset.ready='1';
- const key='rahilati_palace_daily_v2';
+ const root=document.getElementById('worldMapExperience');
+ if(!root||root.dataset.ready==='1')return;
+ root.dataset.ready='1';
+ const storageKey='rahilati_palace_daily_v3';
  const dailySets={
   garden:[
-   [['garden1','اختاري هدفًا واحدًا تريدين إنهاءه اليوم'],['garden2','أنجزي مهمة مؤجلة منذ فترة'],['garden3','رتّبي زاوية صغيرة واجعليها أجمل']],
-   [['garden4','اكتبي ثلاثة أشياء نجحتِ فيها هذا الأسبوع'],['garden5','تخلّصي من شيء لم تعودي تحتاجينه'],['garden6','ابدئي خطوة من حلم تؤجلينه']],
-   [['garden7','أنهي أمرًا صغيرًا قبل تصفح هاتفك'],['garden8','خططي لأهم ثلاث أولويات'],['garden9','امنحي وقتك لشيء يقربك من هدفك']],
-   [['garden10','اختاري مهمة تحتاج تركيزًا وأنجزي أول جزء منها'],['garden11','حدّثي قائمة أهدافك واحذفي ما لم يعد مهمًا'],['garden12','خصصي نصف ساعة لهدف شخصي']],
-   [['garden13','رتّبي ملفات هاتفك أو صورك'],['garden14','أنجزي وعدًا قطعتيه لنفسك'],['garden15','اكتبي خطوة عملية للأسبوع القادم']],
-   [['garden16','ابدئي يومك بأهم إنجاز قبل الانشغال'],['garden17','نظّمي مكانًا تستخدمينه يوميًا'],['garden18','احتفلي بإنجاز صغير ودوّنيه']],
-   [['garden19','اختاري عادة واحدة وابدئي تطبيقها اليوم']]
+   [['g1','اختاري هدفًا واحدًا تريدين إنهاءه اليوم'],['g2','أنجزي مهمة مؤجلة منذ فترة'],['g3','رتّبي زاوية صغيرة واجعليها أجمل']],
+   [['g4','اكتبي ثلاثة أشياء نجحتِ فيها هذا الأسبوع'],['g5','تخلّصي من شيء لم تعودي تحتاجينه'],['g6','ابدئي خطوة من حلم تؤجلينه']],
+   [['g7','أنهي أمرًا صغيرًا قبل تصفح هاتفك'],['g8','خططي لأهم ثلاث أولويات'],['g9','امنحي وقتك لشيء يقربك من هدفك']],
+   [['g10','اختاري مهمة تحتاج تركيزًا وأنجزي أول جزء منها'],['g11','حدّثي قائمة أهدافك'],['g12','خصصي نصف ساعة لهدف شخصي']],
+   [['g13','رتّبي ملفات هاتفك أو صورك'],['g14','أنجزي وعدًا قطعتيه لنفسك'],['g15','اكتبي خطوة عملية للأسبوع القادم']],
+   [['g16','ابدئي يومك بأهم إنجاز قبل الانشغال'],['g17','نظّمي مكانًا تستخدمينه يوميًا'],['g18','احتفلي بإنجاز صغير ودوّنيه']],
+   [['g19','اختاري عادة واحدة وابدئي تطبيقها اليوم'],['g20','أنهي مهمة بسيطة قبل نهاية اليوم'],['g21','اكتبي إنجازًا تفخرين به']]
   ],
   library:[
-   [['library1','اقرئي عشر صفحات من كتاب تحبينه'],['library2','تعلّمي خمس كلمات جديدة'],['library3','شاهدي درسًا قصيرًا واكتبي فائدته']],
-   [['library4','ابحثي عن موضوع أثار فضولك'],['library5','اكتبي ملخصًا من أربعة أسطر لما تعلمتِه'],['library6','جرّبي لغزًا أو سؤالًا ينشّط تفكيرك']],
-   [['library7','استمعي لمحتوى معرفي لمدة 15 دقيقة'],['library8','تعلمي مهارة رقمية صغيرة'],['library9','شاركي معلومة مفيدة مع شخص تحبينه']],
-   [['library10','اقرئي مقالًا في مجال جديد عليكِ'],['library11','تعلمي اختصارًا أو أداة تسهّل عملك'],['library12','اكتبي سؤالًا وابحثي عن إجابته من مصدر موثوق']],
-   [['library13','استمعي إلى قصة أو سيرة ملهمة'],['library14','تدرّبي على مهارة لغوية عشر دقائق'],['library15','اكتبي خمس نقاط تعلمتِها مؤخرًا']],
-   [['library16','اكتشفي معلومة عن بلد أو ثقافة جديدة'],['library17','حلّي لغزًا منطقيًا'],['library18','اقرئي عن موضوع يساعدك في حياتك العملية']],
-   [['library19','اختاري كلمة جديدة واستخدميها في جملة']]
+   [['l1','اقرئي عشر صفحات من كتاب تحبينه'],['l2','تعلّمي خمس كلمات جديدة'],['l3','شاهدي درسًا قصيرًا واكتبي فائدته']],
+   [['l4','ابحثي عن موضوع أثار فضولك'],['l5','اكتبي ملخصًا مما تعلمتِه'],['l6','جرّبي لغزًا ينشّط تفكيرك']],
+   [['l7','استمعي لمحتوى معرفي 15 دقيقة'],['l8','تعلمي مهارة رقمية صغيرة'],['l9','شاركي معلومة مفيدة']],
+   [['l10','اقرئي مقالًا في مجال جديد'],['l11','تعلمي أداة تسهّل عملك'],['l12','اكتبي سؤالًا وابحثي عن إجابته']],
+   [['l13','استمعي إلى قصة أو سيرة ملهمة'],['l14','تدرّبي على مهارة لغوية'],['l15','اكتبي خمس نقاط تعلمتِها']],
+   [['l16','اكتشفي معلومة عن ثقافة جديدة'],['l17','حلّي لغزًا منطقيًا'],['l18','اقرئي عن موضوع يفيد حياتك']],
+   [['l19','اختاري كلمة جديدة واستخدميها في جملة'],['l20','تعلّمي معلومة وشاركيها'],['l21','اكتبي فكرة ألهمتك اليوم']]
   ],
   beauty:[
-   [['beauty1','اعملي روتين بشرة هادئًا صباحًا ومساءً'],['beauty2','دلّلي شعرك بقناع أو ترطيب مناسب'],['beauty3','اختاري إطلالة مرتبة حتى لو كنتِ في المنزل']],
-   [['beauty4','رتّبي أدوات العناية وتخلّصي من المنتهي'],['beauty5','اهتمي بترطيب جسمك بعد الاستحمام'],['beauty6','خصصي عشر دقائق لتدليك واسترخاء لطيف']],
-   [['beauty7','جرّبي تسريحة بسيطة تحبينها'],['beauty8','جهزي ملابس الغد بعناية'],['beauty9','امنحي يديك وقدميك عناية منزلية']],
-   [['beauty10','اختاري عطرًا أو رائحة تحبينها واجعليها لمستك'],['beauty11','رتّبي حقيبة العناية الشخصية'],['beauty12','جرّبي تنسيق إكسسوار مع إطلالتك']],
-   [['beauty13','خصصي وقتًا لترطيب شعرك أو فروة رأسك'],['beauty14','نظّفي فرش وأدوات التجميل'],['beauty15','اختاري لونًا يبهجك في ملابسك']],
-   [['beauty16','اهتمي بأظافرك بطريقة بسيطة'],['beauty17','جهزي ركنًا صغيرًا للعناية بنفسك'],['beauty18','اختاري إطلالة تشعرك بالراحة والثقة']],
-   [['beauty19','خذي وقتًا هادئًا لروتينك المفضل']]
+   [['b1','اعملي روتين بشرة لطيفًا'],['b2','دلّلي شعرك بترطيب مناسب'],['b3','اختاري إطلالة مرتبة تحبينها']],
+   [['b4','رتّبي أدوات العناية'],['b5','رطّبي جسمك بعد الاستحمام'],['b6','خصصي عشر دقائق للاسترخاء']],
+   [['b7','جرّبي تسريحة بسيطة'],['b8','جهزي ملابس الغد'],['b9','امنحي يديك عناية منزلية']],
+   [['b10','اختاري عطرك المفضل'],['b11','رتّبي حقيبة العناية'],['b12','نسّقي إكسسوارًا مع إطلالتك']],
+   [['b13','اهتمي بترطيب شعرك'],['b14','نظّفي فرش وأدوات التجميل'],['b15','اختاري لونًا يبهجك']],
+   [['b16','اهتمي بأظافرك'],['b17','جهزي ركنًا صغيرًا للعناية'],['b18','اختاري إطلالة تشعرك بالثقة']],
+   [['b19','خذي وقتًا لروتينك المفضل'],['b20','جرّبي لمسة تجميل بسيطة'],['b21','دلّلي نفسك بعناية تحبينها']]
   ],
   health:[
-   [['health1','وزّعي شرب الماء على ساعات اليوم'],['health2','امشي أو تحركي حركة مريحة لجسمك'],['health3','اختاري وجبة متوازنة ومشبعة']],
-   [['health4','خذي استراحة تمدد لطيفة خلال يومك'],['health5','اجعلي وجبتك القادمة بهدوء ومن دون استعجال'],['health6','قدّمي موعد نومك قليلًا إن استطعتِ']],
-   [['health7','اخرجي للهواء أو ضوء الشمس بضع دقائق'],['health8','ابتعدي عن الشاشة أثناء وجبة واحدة'],['health9','اختاري حركة خفيفة تناسب راحتك']]
-  ],
-   [['health10','تناولي فاكهة أو خضارًا ضمن وجبات اليوم'],['health11','خففي الجلوس المتواصل بفواصل حركة'],['health12','اختاري وقتًا هادئًا للنوم الليلة']],
-   [['health13','جهزي وجبة أو سناكًا مغذيًا مسبقًا'],['health14','مارسي تنفسًا هادئًا لدقيقتين'],['health15','راقبي إشارات الجوع والشبع بلطف']],
-   [['health16','اخرجي في نزهة قصيرة تناسب طاقتك'],['health17','خذي استراحة من الهاتف قبل النوم'],['health18','اختاري وجبة منزلية متنوعة']],
-   [['health19','ابدئي صباحك بكوب ماء وفطور يناسبك']]
+   [['h1','وزّعي شرب الماء على ساعات اليوم'],['h2','تحركي حركة مريحة لجسمك'],['h3','اختاري وجبة متوازنة ومشبعة']],
+   [['h4','خذي استراحة تمدد لطيفة'],['h5','تناولي وجبتك بهدوء'],['h6','قدّمي موعد نومك قليلًا إن استطعتِ']],
+   [['h7','اخرجي للهواء أو ضوء الشمس'],['h8','ابتعدي عن الشاشة أثناء وجبة'],['h9','اختاري حركة خفيفة تناسبك']],
+   [['h10','أضيفي فاكهة أو خضارًا لوجبتك'],['h11','خففي الجلوس بفواصل حركة'],['h12','اختاري وقتًا هادئًا للنوم']],
+   [['h13','جهزي سناكًا مغذيًا'],['h14','مارسي تنفسًا هادئًا لدقيقتين'],['h15','انتبهي لإشارات الجوع والشبع']],
+   [['h16','اخرجي في نزهة قصيرة تناسب طاقتك'],['h17','ابتعدي عن الهاتف قبل النوم'],['h18','اختاري وجبة منزلية متنوعة']],
+   [['h19','ابدئي صباحك بكوب ماء وفطور'],['h20','امنحي عينيك استراحة من الشاشة'],['h21','اختاري نشاطًا ينعش مزاجك']]
+  ]
  };
  const becomingSets=[
-  [['self1','الثقة','قفي أمام المرآة واذكري ثلاث صفات تحبينها في نفسك.'],['self2','الحضور','تدرّبي على قول رأيك بجملة واضحة ولطيفة.'],['self3','الاستقلال','أنجزي أمرًا اليوم بنفسك دون انتظار تشجيع أحد.']],
-  [['self4','الذوق','نسّقي طقمًا من ملابسك وصوريه للاحتفاظ بالفكرة.'],['self5','الحدود','اكتبي شيئًا واحدًا لن تعودي تقبلينه على حساب راحتك.'],['self6','التواصل','بادري برسالة لطيفة لشخص يضيف لحياتك.']],
-  [['self7','المال','راجعي مصروفاتك واكتشفي شيئًا يمكن تنظيمه.'],['self8','الشخصية','اقرئي عن شخصية ملهمة واكتبي صفة تتمنين اكتسابها.'],['self9','الشجاعة','افعلي خطوة صغيرة كنتِ تؤجلينها خوفًا من البداية.']],
-  [['self10','العناية بالذات','احجزي لنفسك موعدًا قصيرًا في جدولك لا يلغى.'],['self11','التعبير','اكتبي صفحة تعبّرين فيها عن أفكارك بلا رقابة.'],['self12','الطموح','اختاري هدفًا للشهر واكتبي أول خطوة قابلة للتنفيذ.']]
-  [['self13','الهدوء','اختاري أمرًا واحدًا يسرق طاقتك وقللي حضوره اليوم.'],['self14','الاهتمام','افعلي شيئًا لطيفًا لنفسك دون انتظار مناسبة.'],['self15','التنظيم','رتّبي أسبوعك بموعد واحد مهم لكِ.']],
-  [['self16','الهوية','اكتبي ما الذي يميزك بعيدًا عن أدوارك ومسؤولياتك.'],['self17','الجرأة','اطلبي ما تحتاجينه بوضوح واحترام.'],['self18','المعرفة المالية','تعرفي على مفهوم مالي جديد واكتبي معناه.']],
-  [['self19','الامتنان','اكتبي شيئًا تقدّرينه في حياتك وشيئًا تريدين تغييره.'],['self20','الحدود','تدرّبي على رفض طلب لا يناسب وقتك أو طاقتك.'],['self21','الإنجاز','أنهي خطوة صغيرة كنتِ تؤجلينها لنفسك.']]
+  [['s1','الثقة','قفي أمام المرآة واذكري ثلاث صفات تحبينها في نفسك.'],['s2','الحضور','تدرّبي على قول رأيك بجملة واضحة ولطيفة.'],['s3','الاستقلال','أنجزي أمرًا اليوم بنفسك.']],
+  [['s4','الذوق','نسّقي طقمًا من ملابسك واحتفظي بالفكرة.'],['s5','الحدود','اكتبي شيئًا لن تقبليه بعد اليوم على حساب راحتك.'],['s6','التواصل','بادري برسالة لطيفة لشخص يضيف لحياتك.']],
+  [['s7','المال','راجعي مصروفاتك واختاري شيئًا لتنظيمه.'],['s8','الشخصية','اقرئي عن شخصية ملهمة.'],['s9','الشجاعة','افعلي خطوة صغيرة كنتِ تؤجلينها.']],
+  [['s10','العناية بالذات','احجزي لنفسك موعدًا قصيرًا في جدولك.'],['s11','التعبير','اكتبي صفحة تعبّرين فيها عن أفكارك.'],['s12','الطموح','اختاري هدفًا للشهر واكتبي أول خطوة.']],
+  [['s13','الهدوء','قللي اليوم أمرًا يسرق طاقتك.'],['s14','الاهتمام','افعلي شيئًا لطيفًا لنفسك دون مناسبة.'],['s15','التنظيم','رتّبي أسبوعك بموعد واحد مهم لكِ.']],
+  [['s16','الهوية','اكتبي ما الذي يميزك بعيدًا عن أدوارك.'],['s17','الجرأة','اطلبي ما تحتاجينه بوضوح واحترام.'],['s18','المعرفة المالية','تعرّفي على مفهوم مالي جديد.']],
+  [['s19','الامتنان','اكتبي شيئًا تقدّرينه وشيئًا تريدين تغييره.'],['s20','الحدود','تدرّبي على رفض طلب لا يناسب طاقتك.'],['s21','الإنجاز','أنهي خطوة صغيرة كنتِ تؤجلينها لنفسك.']]
  ];
- const intros={garden:'حديقتكِ لا تزهر بالتكرار؛ اختاري إنجازات اليوم واحتفلي بها.',library:'كل يوم فكرة جديدة توسّع معرفتك وتوقظ فضولك.',beauty:'طقوس عناية متجددة، لأن الاهتمام بنفسك متعة وليس واجبًا.',health:'اختيارات بسيطة وواقعية تدعم صحتك دون ضغط أو مثالية.'};
  const titles={garden:'حديقة الإنجاز',library:'مكتبة المعرفة',beauty:'جناح العناية',health:'واحة الصحة'};
- const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
- const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){return {}}};
- let state=read();state.days=state.days||{};const today=todayKey();state.days[today]=state.days[today]||[];
- const $=id=>root.querySelector('#'+id),ar=n=>Number(n||0).toLocaleString('ar-SA');
- const dayNumber=()=>Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(new Date().getFullYear(),0,1))/86400000);
- const rotation=dayNumber()%dailySets.garden.length,becoming=becomingSets[dayNumber()%becomingSets.length];
- const currentTasks=id=>dailySets[id][rotation];
- const totalDone=()=>Object.values(state.days).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
- const isDone=id=>(state.days[today]||[]).includes(id);
- function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}render()}
+ const intros={garden:'خطوات صغيرة تصنع فرقًا كبيرًا؛ اختاري ما يناسب يومك.',library:'كل يوم فكرة جديدة توسّع معرفتك وتوقظ فضولك.',beauty:'طقوس عناية متجددة؛ لأن الاهتمام بنفسك متعة.',health:'اختيارات بسيطة وواقعية تدعم عافيتك دون ضغط.'};
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const dayIndex=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/86400000)%7};
+ const ar=n=>Number(n||0).toLocaleString('ar-SA');
+ let state={days:{}};
+ try{state=JSON.parse(localStorage.getItem(storageKey)||'{"days":{}}')||state}catch(e){}
+ if(!state.days)state.days={};
+ const day=today();if(!Array.isArray(state.days[day]))state.days[day]=[];
+ const done=id=>(state.days[day]||[]).includes(id);
+ const total=()=>Object.values(state.days).reduce((sum,items)=>sum+(Array.isArray(items)?items.length:0),0);
+ const el=id=>root.querySelector('#'+id);
+ const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){}render()};
  function render(){
-  const points=totalDone()*10,level=Math.floor(points/100)+1,progress=points%100;
-  $('worldPoints').textContent=ar(points);$('worldLevel').textContent='المستوى '+ar(level)+' · '+(level<3?'بداية مشرقة':level<6?'خطوات واثقة':'تألّق مستمر');
-  $('worldProgressBar').style.width=progress+'%';$('worldProgressText').textContent=progress?('بقي '+ar(100-progress)+' وردة للمستوى التالي.'):'كل ١٠٠ وردة تفتح لكِ مستوى جديدًا.';
-  $('becomingDate').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
-  $('becomingMissions').innerHTML=becoming.map(([id,name,desc])=>'<article class="becoming-card '+(isDone(id)?'done':'')+'"><span>✦</span><div><b>'+name+'</b><p>'+desc+'</p></div><button type="button" data-becoming="'+id+'">'+(isDone(id)?'تم الإنجاز ✓':'أنجزت التحدي')+' · +١٥ وردة</button></article>').join('');
+  const points=total()*10,level=Math.floor(points/100)+1,progress=points%100;
+  el('worldPoints').textContent=ar(points);
+  el('worldLevel').textContent='المستوى '+ar(level)+' · '+(level<3?'بداية مشرقة':level<6?'خطوات واثقة':'تألّق مستمر');
+  el('worldProgressBar').style.width=progress+'%';
+  el('worldProgressText').textContent=progress?'بقي '+ar(100-progress)+' وردة للمستوى التالي.':'كل ١٠٠ وردة تفتح لكِ مستوى جديدًا.';
+  el('becomingDate').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+  el('becomingMissions').innerHTML=becomingSets[dayIndex()].map(([id,name,desc])=>'<article class="becoming-card '+(done(id)?'done':'')+'"><span>✦</span><div><b>'+name+'</b><p>'+desc+'</p></div><button type="button" data-becoming="'+id+'">'+(done(id)?'تم الإنجاز ✓':'أنجزت التحدي')+' · +١٥ وردة</button></article>').join('');
+ }
+ function updateModal(){
+  const inputs=el('worldModalTasks').querySelectorAll('input');
+  const count=el('worldModalTasks').querySelectorAll('input:checked').length;
+  el('worldModalProgress').textContent=ar(count)+' من '+ar(inputs.length)+' مهام';
+  el('worldModalReward').textContent=ar(count*10)+' وردة مكتسبة';
  }
  function openPlace(id){
-  const tasks=currentTasks(id);$('worldModalKicker').textContent='مهام جديدة لهذا اليوم';
-  $('worldModalTitle').textContent=titles[id];$('worldModalIntro').textContent=intros[id];
-  $('worldModalTasks').innerHTML=tasks.map(([task,label])=>'<label class="world-modal-task '+(isDone(task)?'is-done':'')+'"><input type="checkbox" data-world-check="'+task+'" '+(isDone(task)?'checked':'')+'><span>'+label+'</span><small>+١٠ وردات</small></label>').join('');
-  $('worldPlaceOverlay').hidden=false;updateModal();
+  const tasks=dailySets[id][dayIndex()];
+  el('worldModalKicker').textContent='مهام جديدة لهذا اليوم';
+  el('worldModalTitle').textContent=titles[id];el('worldModalIntro').textContent=intros[id];
+  el('worldModalTasks').innerHTML=tasks.map(([task,label])=>'<label class="world-modal-task '+(done(task)?'is-done':'')+'"><input type="checkbox" data-world-check="'+task+'" '+(done(task)?'checked':'')+'><span>'+label+'</span><small>+١٠ وردات</small></label>').join('');
+  el('worldPlaceOverlay').hidden=false;updateModal();
  }
- function updateModal(){const done=$('worldModalTasks').querySelectorAll('input:checked').length,total=$('worldModalTasks').querySelectorAll('input').length;$('worldModalProgress').textContent=ar(done)+' من '+ar(total)+' مهام';$('worldModalReward').textContent=ar(done*10)+' وردة مكتسبة'}
  root.addEventListener('click',e=>{
   const open=e.target.closest('[data-world-open]');if(open){openPlace(open.dataset.worldOpen);return}
-  const mission=e.target.closest('[data-becoming]');if(mission){const id=mission.dataset.becoming,arr=state.days[today],i=arr.indexOf(id);if(i<0)arr.push(id);else arr.splice(i,1);save();return}
-  if(e.target.closest('#worldModalClose')||e.target.id==='worldPlaceOverlay')$('worldPlaceOverlay').hidden=true;
+  const mission=e.target.closest('[data-becoming]');if(mission){const id=mission.dataset.becoming,arr=state.days[day],i=arr.indexOf(id);if(i<0)arr.push(id);else arr.splice(i,1);save();return}
+  if(e.target.closest('#worldModalClose')||e.target.id==='worldPlaceOverlay')el('worldPlaceOverlay').hidden=true;
  });
- root.addEventListener('change',e=>{const box=e.target.closest('[data-world-check]');if(!box)return;const id=box.dataset.worldCheck,arr=state.days[today],i=arr.indexOf(id);if(box.checked&&i<0)arr.push(id);if(!box.checked&&i>=0)arr.splice(i,1);save();openPlace(Object.keys(dailySets).find(k=>currentTasks(k).some(t=>t[0]===id)));});
+ root.addEventListener('change',e=>{
+  const box=e.target.closest('[data-world-check]');if(!box)return;
+  const id=box.dataset.worldCheck,arr=state.days[day],i=arr.indexOf(id);
+  if(box.checked&&i<0)arr.push(id);if(!box.checked&&i>=0)arr.splice(i,1);
+  save();const category=Object.keys(dailySets).find(k=>dailySets[k][dayIndex()].some(t=>t[0]===id));if(category)openPlace(category);
+ });
  render();
 })();
 </script>
