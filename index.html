@@ -2046,8 +2046,8 @@ $('singleStoreModal')?.addEventListener('click',e=>{if(e.target.id==='singleStor
 });
  
 function enter(id){
- // جميع العضوات يدخلن إلى مساحة «نفسي» مباشرة؛ لا بوابة منفصلة لمسار غير المتزوجة.
- $('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){if(window.memberLifePath==='single'){$('singleGamePanel').classList.remove('hidden');$('singleComingSoon').classList.add('hidden');}try{renderSelf()}catch(e){console.error('Self dashboard render failed:',e)}if(window.memberLifePath==='single'){try{renderSingleGame()}catch(e){console.error('Princess game render failed:',e)}}}else renderFamily()
+ // باب «نفسي» موحّد لكل العضوات؛ لا تظهر لعبة الأميرات أو واجهة بديلة حسب الحالة الاجتماعية.
+ $('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){ $('singleGamePanel').classList.add('hidden');$('singleComingSoon').classList.add('hidden');try{renderSelf()}catch(e){console.error('Self dashboard render failed:',e)}}else renderFamily()
 }
 function unlockSinglePath(){
  const value=$('singlePinInput').value.trim();
@@ -2358,6 +2358,7 @@ prayerTimes();
   // غير المتزوجة تحصل على تجربة «نفسي» نفسها، دون باب البيت أو أقسام العائلة.
   const isSingle=path==='single';
   const isMarried=path==='married_no_kids'||isSingle;
+  // جميع العضوات يستخدمن محتوى «نفسي» نفسه؛ مسار غير المتزوجة لا يفتح لعبة مستقلة.
   $('singleGamePanel').classList.add('hidden');
   $('singleComingSoon').classList.add('hidden');
   $('self').classList.remove('single-game-member');
@@ -2375,7 +2376,7 @@ prayerTimes();
   $('familyRoomTitle').textContent=isMother?'🤍 بيتي وعائلتي':isMarried?'🤍 حياتي ومساحتي':'🤍 مساحتي وحياتي';
   $('familyRoomIntro').textContent=isMother?'مساحة تجمع تفاصيل البيت والأطفال والزوج، وتترك لكِ مكانًا لنفسك أيضًا.':isMarried?'مساحة تخصك أنتِ: بيتك أو مساحتك، روتينك، اهتماماتك، أهدافك، ووقت تستمتعين فيه بحياتك.':'مساحة تخصك أنتِ: روتينك، أهدافك، تعلمك، صداقاتك، ووقت تستمتعين فيه بحياتك.';
   $('familyPathFeature').innerHTML=isMother?'<div class="family-path-feature-head"><span>✦ يومكِ كما تحبين</span><h3>عائلتكِ… وأنتِ أيضًا</h3><p>نرتّب تفاصيل البيت والأطفال، ونترك مساحة للزوج ولراحتك الشخصية.</p></div><div class="family-path-feature-grid"><article><b>بيتنا</b><small>تنظيم خفيف ووجبات ومهام موزعة.</small></article><article><b>أطفالي</b><small>تعلم ولعب وذكريات صغيرة.</small></article><article><b>أنا وزوجي</b><small>تواصل ووقت مشترك وسط زحمة اليوم.</small></article><article><b>وقتي أنا</b><small>عناية وراحة وشيء أحبّه.</small></article></div>':isMarried?'<div class="family-path-feature-head"><span>✦ مساحتك الخاصة</span><h3>حياتك… على طريقتك</h3><p>مساحة مرنة تناسب ظروفك واختياراتك، دون افتراضات عن حالتك الاجتماعية.</p></div><div class="family-path-feature-grid"><article><b>مساحتي</b><small>ترتيب المكان واللمسات التي تحبينها.</small></article><article><b>روتيني</b><small>عادات يومية خفيفة تناسب وقتك.</small></article><article><b>أهدافي</b><small>تعلم وهوايات وخطوات نحو أحلامك.</small></article><article><b>وقتي أنا</b><small>راحة واهتمام بالنفس وأشياء تسعدك.</small></article></div>':'';
-  $('selfPathTitle').textContent=isSingle?'🌷 مساحتي وحكايتي':'🌷 باب لنفسي';$('selfPathIntro').textContent=isSingle?'عالمك الخاص: تطورك، اختياراتك، أهدافك، صداقاتك، ومتعتك بالحياة.':'اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.';
+  $('selfPathTitle').textContent='🌷 باب لنفسي';$('selfPathIntro').textContent='اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.';
   $('kidsPanel').classList.toggle('hidden',!isMother);
   $('kidsStat').classList.toggle('hidden',!isMother);
 
