@@ -3295,11 +3295,26 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
  }
  let outfitImage='';
  const photoInput=el('outfitPhoto');
+ const restorePhotoPosition=()=>{try{const y=sessionStorage.getItem('rahilati_photo_scroll');if(y!==null){sessionStorage.removeItem('rahilati_photo_scroll');requestAnimationFrame(()=>window.scrollTo(0,Number(y)||0));}}catch(e){}};
+ restorePhotoPosition();
+ window.addEventListener('pageshow',restorePhotoPosition);
+ const rememberPhotoPosition=()=>{try{sessionStorage.setItem('rahilati_photo_scroll',String(window.scrollY||0));}catch(e){}};
+ const photoLabel=root.querySelector('label[for="outfitPhoto"]');
+ if(photoLabel)photoLabel.addEventListener('click',rememberPhotoPosition);
+ photoInput.addEventListener('click',rememberPhotoPosition);
  photoInput.addEventListener('change',()=>{
   const file=photoInput.files&&photoInput.files[0];if(!file)return;
   if(!file.type.startsWith('image/')){el('outfitSavedStatus').textContent='اختاري ملف صورة.';return;}
   const reader=new FileReader();
-  reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,1000/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);outfitImage=canvas.toDataURL('image/jpeg',0.78);el('outfitPreview').src=outfitImage;el('outfitPreview').hidden=false;};img.src=reader.result;};
+  reader.onload=()=>{const img=new Image();img.onload=()=>{
+   const scale=Math.min(1,720/Math.max(img.width,img.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   const ctx=canvas.getContext('2d');if(!ctx){el('outfitSavedStatus').textContent='تعذّر تجهيز الصورة؛ جرّبي صورة أخرى.';return;}
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);outfitImage=canvas.toDataURL('image/jpeg',0.62);
+   el('outfitPreview').src=outfitImage;el('outfitPreview').hidden=false;
+   try{const previous=JSON.parse(localStorage.getItem(outfitKey)||'{}');localStorage.setItem(outfitKey,JSON.stringify({day,photo:outfitImage,note:previous.day===day?(previous.note||el('outfitNote').value):el('outfitNote').value}));el('outfitSavedStatus').textContent='حُفظت الصورة تلقائيًا، ويمكنكِ إضافة كلماتكِ ثم الضغط على حفظ.';}catch(e){el('outfitSavedStatus').textContent='ظهرت الصورة، لكن تعذّر حفظها تلقائيًا. اضغطي زر الحفظ.';}
+  };img.onerror=()=>{el('outfitSavedStatus').textContent='تعذّر فتح الصورة؛ اختاري صورة أخرى.';};img.src=reader.result;};
+  reader.onerror=()=>{el('outfitSavedStatus').textContent='تعذّرت قراءة الصورة؛ حاولي مرة أخرى.';};
   reader.readAsDataURL(file);
  });
  el('saveOutfit').addEventListener('click',()=>{
