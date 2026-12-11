@@ -2047,7 +2047,7 @@ $('singleStoreModal')?.addEventListener('click',e=>{if(e.target.id==='singleStor
  
 function enter(id){
  // باب «نفسي» موحّد لكل العضوات؛ لا تظهر لعبة الأميرات أو واجهة بديلة حسب الحالة الاجتماعية.
- $('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){ $('singleGamePanel').classList.add('hidden');$('singleComingSoon').classList.add('hidden');try{renderSelf()}catch(e){console.error('Self dashboard render failed:',e)}}else renderFamily()
+ $('home').classList.add('hidden');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='self'){ $('singleGamePanel').classList.add('hidden');$('singleGamePanel').style.setProperty('display','none','important');$('singleComingSoon').classList.add('hidden');$('singleComingSoon').style.setProperty('display','none','important');try{renderSelf()}catch(e){console.error('Self dashboard render failed:',e)}}else renderFamily()
 }
 function unlockSinglePath(){
  const value=$('singlePinInput').value.trim();
@@ -2360,7 +2360,9 @@ prayerTimes();
   const isMarried=path==='married_no_kids'||isSingle;
   // جميع العضوات يستخدمن محتوى «نفسي» نفسه؛ مسار غير المتزوجة لا يفتح لعبة مستقلة.
   $('singleGamePanel').classList.add('hidden');
+  $('singleGamePanel').style.setProperty('display','none','important');
   $('singleComingSoon').classList.add('hidden');
+  $('singleComingSoon').style.setProperty('display','none','important');
   $('self').classList.remove('single-game-member');
   $('self').classList.remove('single-locked');
   window.memberLifePath=path;
