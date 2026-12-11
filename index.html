@@ -2750,6 +2750,12 @@ prayerTimes();
   const unlockedCount=()=>Object.values(catalog).flat().filter(x=>state.points>=x.cost).length;
   const level=()=>1+Math.floor(state.points/50);
   function renderAvatar(){
+   const avatar=$p('pgAvatar');
+   if(avatar){avatar.innerHTML='<image href="./assets/princess-pia.svg?v=1" x="0" y="0" width="360" height="620" preserveAspectRatio="xMidYMid meet"/>';avatar.setAttribute('aria-label','بيا، أميرة الورد');}
+   const alya=$p('pgAlyaAvatar');
+   if(alya)alya.innerHTML='<image href="./assets/princess-pia.svg?v=1" x="0" y="0" width="360" height="620" preserveAspectRatio="xMidYMid meet"/>';
+   return;
+
    const h=catalog.hair.find(x=>x.id===look.hair)||catalog.hair[0],d=catalog.dress.find(x=>x.id===look.dress)||catalog.dress[0],a=catalog.accessory.find(x=>x.id===look.accessory)||catalog.accessory[0],m=catalog.makeup.find(x=>x.id===look.makeup)||catalog.makeup[0];
    const hairBack={1:'M112 190 Q72 82 132 54 Q180 4 237 54 Q292 91 248 206 L252 342 Q225 370 211 315 L145 315 Q128 365 103 340Z',2:'M112 180 Q73 75 135 50 Q190 8 239 55 Q291 91 250 195 L270 320 Q250 380 235 320 L224 190Z',3:'M112 182 Q74 75 134 52 Q190 8 240 54 Q288 91 250 190 L242 240 L118 240Z',4:'M110 185 Q72 70 132 48 Q190 2 241 52 Q295 90 252 196 L286 390 Q260 435 238 330 L116 335 Q94 425 72 385Z',5:'M110 185 Q72 70 132 48 Q190 2 241 52 Q295 90 252 196 L270 350 Q240 400 226 320 L126 320 Q105 400 78 350Z'};
    const hairFront={1:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 110 208 99 Q175 131 133 112Z',2:'M112 132 Q111 52 180 48 Q250 50 248 137 Q224 105 205 96 Q168 133 132 111Z',3:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 106 206 95 Q169 125 132 111Z',4:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 106 206 95 Q169 125 132 111Z',5:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 106 206 95 Q169 125 132 111Z'};
