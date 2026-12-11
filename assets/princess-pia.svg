@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 760" role="img" aria-labelledby="title desc">
+<title id="title">بيا، أميرة الورد</title><desc id="desc">شخصية أميرة أنمي مرسومة بأسلوب ملكي، شعر كستنائي طويل وفستان وردي وتاج ذهبي.</desc>
+<defs>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#6c354c"/><stop offset=".55" stop-color="#a95d70"/><stop offset="1" stop-color="#4b263e"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffe8d9"/><stop offset="1" stop-color="#eab8a8"/></linearGradient>
+ <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#fff0f5"/><stop offset=".45" stop-color="#e8a9c5"/><stop offset="1" stop-color="#b96991"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#fff0b5"/><stop offset=".5" stop-color="#c69a4e"/><stop offset="1" stop-color="#f8dfa0"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#fff9fc"/><stop offset="1" stop-color="#f3dce8"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-20%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="210" cy="714" rx="112" ry="17" fill="#81516e" opacity=".18" filter="url(#shadow)"/>
+<!-- long hair silhouette -->
+<path d="M112 255Q73 112 157 70Q220 24 284 76Q354 128 311 286L337 570Q321 641 283 575L270 376L145 380L126 583Q84 647 69 570Z" fill="url(#hair)" stroke="#54283f" stroke-width="5"/>
+<!-- body and arms -->
+<path d="M169 346L156 430Q125 445 111 510L89 620Q88 642 107 645Q126 645 134 621L176 502L244 502L286 621Q294 645 313 645Q332 642 329 620L307 510Q294 445 264 430L251 346Z" fill="url(#skin)" stroke="#d79e91" stroke-width="3"/>
+<!-- neck -->
+<path d="M174 295L171 365Q210 397 249 365L245 295Z" fill="url(#skin)"/>
+<!-- skirt -->
+<path d="M164 382Q210 360 256 382Q289 458 356 683Q210 733 64 683Q130 458 164 382Z" fill="url(#dress)" stroke="#b86b91" stroke-width="5"/>
+<path d="M163 401Q210 427 257 401M210 414L210 699M143 446Q210 483 277 446" fill="none" stroke="#fff7fb" stroke-width="7" opacity=".7"/>
+<path d="M83 666Q210 713 337 666" fill="none" stroke="#fff8fb" stroke-width="5" opacity=".9"/>
+<!-- bodice -->
+<path d="M166 356Q210 386 254 356L276 457Q210 488 144 457Z" fill="#f5c9da" stroke="#b86b91" stroke-width="4"/>
+<path d="M174 366Q210 405 246 366" fill="none" stroke="#fff8fb" stroke-width="8"/>
+<path d="M210 401L219 419L210 437L201 419Z" fill="#fff2bf" stroke="#c49a56" stroke-width="2"/>
+<!-- face -->
+<ellipse cx="210" cy="220" rx="82" ry="105" fill="url(#skin)" stroke="#d99f91" stroke-width="3"/>
+<!-- side locks -->
+<path d="M129 190Q105 262 134 368Q155 390 164 340L151 218ZM291 190Q315 262 286 368Q265 390 256 340L269 218Z" fill="url(#hair)"/>
+<!-- bangs -->
+<path d="M128 202Q111 91 205 91Q302 85 292 205Q271 172 246 156Q221 192 183 169Q158 193 128 202Z" fill="url(#hair)" stroke="#54283f" stroke-width="4"/>
+<path d="M142 155Q178 108 211 124Q244 140 273 116" fill="none" stroke="#d38b9c" stroke-width="7" opacity=".55"/>
+<!-- eyes -->
+<path d="M151 225Q176 199 198 225Q176 250 151 225ZM222 225Q244 199 269 225Q244 250 222 225Z" fill="#fff"/>
+<ellipse cx="177" cy="225" rx="10" ry="15" fill="#79506b"/><ellipse cx="244" cy="225" rx="10" ry="15" fill="#79506b"/>
+<ellipse cx="179" cy="222" rx="4" ry="7" fill="#fff"/><ellipse cx="246" cy="222" rx="4" ry="7" fill="#fff"/>
+<path d="M148 215Q175 195 200 216M220 216Q246 195 272 215" fill="none" stroke="#56364d" stroke-width="6" stroke-linecap="round"/>
+<path d="M208 235Q201 254 211 257" fill="none" stroke="#cf938a" stroke-width="3" stroke-linecap="round"/>
+<path d="M192 278Q210 291 228 278Q210 304 192 278Z" fill="#bd607e"/>
+<ellipse cx="151" cy="260" rx="17" ry="9" fill="#e78eaa" opacity=".35"/><ellipse cx="269" cy="260" rx="17" ry="9" fill="#e78eaa" opacity=".35"/>
+<!-- crown -->
+<path d="M155 111L165 62L191 91L210 40L230 91L256 62L265 111Z" fill="url(#gold)" stroke="#a77937" stroke-width="4"/>
+<path d="M163 109Q210 126 257 109" fill="none" stroke="#fff0b7" stroke-width="6"/>
+<circle cx="210" cy="75" r="9" fill="#e68aa9" stroke="#fff1d1" stroke-width="3"/>
+<circle cx="166" cy="99" r="6" fill="#fff2c6"/><circle cx="254" cy="99" r="6" fill="#fff2c6"/>
+<!-- flower jewel and earrings -->
+<g fill="#f8d8e6" stroke="#bd7899" stroke-width="2"><circle cx="210" cy="448" r="10"/><circle cx="199" cy="448" r="6"/><circle cx="221" cy="448" r="6"/><circle cx="210" cy="437" r="6"/></g>
+<path d="M130 248Q120 267 135 278M290 248Q300 267 285 278" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<circle cx="134" cy="281" r="6" fill="#f6d58d"/><circle cx="286" cy="281" r="6" fill="#f6d58d"/>
+</svg>
