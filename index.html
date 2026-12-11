@@ -3248,7 +3248,7 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
  const outfitKey='rahilati_outfit_note_v1';
  const becomingSets=[
   [['s1','الثقة','قفي أمام المرآة واذكري ثلاث صفات تحبينها في نفسك.'],['s2','الحضور','تدرّبي على قول رأيك بجملة واضحة ولطيفة.'],['s3','الاستقلال','أنجزي أمرًا اليوم بنفسك.']],
-  [['s4','الذوق','نسّقي طقمًا من ملابسك واحتفظي بالفكرة.'],['s5','الحدود','اكتبي شيئًا لن تقبليه بعد اليوم على حساب راحتك.'],['s6','التواصل','بادري برسالة لطيفة لشخص يضيف لحياتك.']],
+  [['s4','الثقة بالنفس','اكتبي 3 صفات جميلة تحبينها في شخصيتكِ، ولا تسمحي لنفسكِ بنسيانها.'],['s5','الحدود','اكتبي شيئًا لن تقبليه بعد اليوم على حساب راحتك.'],['s6','التواصل','بادري برسالة لطيفة لشخص يضيف لحياتك.']],
   [['s7','المال','راجعي مصروفاتك واختاري شيئًا لتنظيمه.'],['s8','الشخصية','اقرئي عن شخصية ملهمة.'],['s9','الشجاعة','افعلي خطوة صغيرة كنتِ تؤجلينها.']],
   [['s10','العناية بالذات','احجزي لنفسك موعدًا قصيرًا في جدولك.'],['s11','التعبير','اكتبي صفحة تعبّرين فيها عن أفكارك.'],['s12','الطموح','اختاري هدفًا للشهر واكتبي أول خطوة.']],
   [['s13','الهدوء','قللي اليوم أمرًا يسرق طاقتك.'],['s14','الاهتمام','افعلي شيئًا لطيفًا لنفسك دون مناسبة.'],['s15','التنظيم','رتّبي أسبوعك بموعد واحد مهم لكِ.']],
@@ -3275,7 +3275,7 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
   el('worldProgressBar').style.width=progress+'%';
   el('worldProgressText').textContent=progress?'بقي '+ar(100-progress)+' وردة للمستوى التالي.':'كل ١٠٠ وردة تفتح لكِ مستوى جديدًا.';
   el('becomingDate').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
-  let becomingNotes={};try{becomingNotes=JSON.parse(localStorage.getItem('rahilati_becoming_notes_v1')||'{}')||{};}catch(e){}
+  let becomingNotes={};try{becomingNotes=JSON.parse(localStorage.getItem('rahilati_becoming_notes_v1')||'{}')||{};Object.keys(becomingNotes).forEach(k=>{if(!k.startsWith(day+'_'))delete becomingNotes[k];});localStorage.setItem('rahilati_becoming_notes_v1',JSON.stringify(becomingNotes));}catch(e){}
   const escapeNote=value=>String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   el('becomingMissions').innerHTML=becomingSets[dayIndex()].map(([id,name,desc])=>'<article class="becoming-card '+(done(id)?'done':'')+'"><span>✦</span><div><b>'+name+'</b><p>'+desc+'</p></div><textarea class="becoming-note" rows="2" data-becoming-note="'+id+'" placeholder="اكتبي هنا…">'+escapeNote(becomingNotes[day+'_'+id])+'</textarea><button type="button" data-becoming="'+id+'">'+(done(id)?'تم الإنجاز ✓':'أنجزت التحدي')+' · +١٥ وردة</button></article>').join('');
   try{const saved=JSON.parse(localStorage.getItem(outfitKey)||'{}');if(saved.day===day){el('outfitNote').value=saved.note||'';if(saved.photo){el('outfitPreview').src=saved.photo;el('outfitPreview').hidden=false;}el('outfitSavedStatus').textContent=saved.photo?'هذه لحظتكِ الجميلة المحفوظة لهذا اليوم.':'';if(saved.photo||saved.note)el('selfKindnessPraise').hidden=false;}}catch(e){}
