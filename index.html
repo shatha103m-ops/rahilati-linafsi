@@ -2750,12 +2750,6 @@ prayerTimes();
   const unlockedCount=()=>Object.values(catalog).flat().filter(x=>state.points>=x.cost).length;
   const level=()=>1+Math.floor(state.points/50);
   function renderAvatar(){
-   const avatar=$p('pgAvatar');
-   if(avatar){avatar.innerHTML='<image href="./assets/princess-pia.svg?v=1" x="0" y="0" width="360" height="620" preserveAspectRatio="xMidYMid meet"/>';avatar.setAttribute('aria-label','بيا، أميرة الورد');}
-   const alya=$p('pgAlyaAvatar');
-   if(alya)alya.innerHTML='<image href="./assets/princess-pia.svg?v=1" x="0" y="0" width="360" height="620" preserveAspectRatio="xMidYMid meet"/>';
-   return;
-
    const h=catalog.hair.find(x=>x.id===look.hair)||catalog.hair[0],d=catalog.dress.find(x=>x.id===look.dress)||catalog.dress[0],a=catalog.accessory.find(x=>x.id===look.accessory)||catalog.accessory[0],m=catalog.makeup.find(x=>x.id===look.makeup)||catalog.makeup[0];
    const hairBack={1:'M112 190 Q72 82 132 54 Q180 4 237 54 Q292 91 248 206 L252 342 Q225 370 211 315 L145 315 Q128 365 103 340Z',2:'M112 180 Q73 75 135 50 Q190 8 239 55 Q291 91 250 195 L270 320 Q250 380 235 320 L224 190Z',3:'M112 182 Q74 75 134 52 Q190 8 240 54 Q288 91 250 190 L242 240 L118 240Z',4:'M110 185 Q72 70 132 48 Q190 2 241 52 Q295 90 252 196 L286 390 Q260 435 238 330 L116 335 Q94 425 72 385Z',5:'M110 185 Q72 70 132 48 Q190 2 241 52 Q295 90 252 196 L270 350 Q240 400 226 320 L126 320 Q105 400 78 350Z'};
    const hairFront={1:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 110 208 99 Q175 131 133 112Z',2:'M112 132 Q111 52 180 48 Q250 50 248 137 Q224 105 205 96 Q168 133 132 111Z',3:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 106 206 95 Q169 125 132 111Z',4:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 106 206 95 Q169 125 132 111Z',5:'M112 132 Q111 52 180 48 Q250 50 248 137 Q225 106 206 95 Q169 125 132 111Z'};
@@ -2799,6 +2793,11 @@ prayerTimes();
     <path d="M140 290 Q180 312 220 290" fill="none" stroke="${d.accent}" stroke-width="3"/>
     <path d="M90 510 Q180 545 270 510" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
    `;
+   const alya=$p('pgAlyaAvatar');
+   if(alya){
+    alya.innerHTML=$p('pgAvatar').innerHTML;
+    alya.setAttribute('aria-label','أيلا، أميرة القصر');
+   }
   }
   function renderItems(){
    const items=catalog[active];$p('pgItems').innerHTML=items.map(x=>{const open=state.points>=x.cost,selected=look[active]===x.id;return '<button type="button" class="pg-item '+(selected?'selected':'')+'" data-pg-item="'+x.id+'" '+(!open?'disabled':'')+'><b>'+x.name+'</b><small>'+(x.cost?'تكلفتها '+arabic(x.cost)+' نقطة':'متاحة')+'</small>'+(open?'':'<span class="lock">تُفتح عند '+arabic(x.cost)+' نقطة</span>')+'</button>'}).join('');
@@ -2980,6 +2979,19 @@ html body .room.active .princess-game .pg-stage .pg-character-view{display:none!
 html body .room.active .princess-game .pg-stage #pgAlyaAvatar[hidden]{display:none!important}
 html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!important}
 </style>
+<style id="princess-2d-final">
+/* Render local SVG portraits only; disable any leftover 3D layers. */
+.pg-stage .pg-pia-view{display:none!important}
+.pg-stage #pgAvatar,.pg-stage #pgAlyaAvatar{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;inset:auto!important;z-index:5!important;
+ width:min(90%,390px)!important;height:auto!important;max-height:470px!important;
+ filter:drop-shadow(0 9px 8px #684c6020);
+}
+.pg-stage #pgAlyaAvatar{filter:hue-rotate(34deg) saturate(1.12) drop-shadow(0 9px 8px #684c6020)}
+.pg-stage #pgAvatar[hidden],.pg-stage #pgAlyaAvatar[hidden]{display:none!important}
+.pg-stage.pia-ready #pgAvatar{display:block!important}
+</style>
 <script>
 (()=> {
  const init=()=>{
@@ -2987,12 +2999,6 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
   const pia=document.getElementById('pgAvatar');
   const alya=document.getElementById('pgAlyaAvatar');
   if(!stage||!pia||!alya)return false;
-  const copy=()=>{if(pia.innerHTML.trim())alya.innerHTML=pia.innerHTML;};
-  copy();
-  if(!pia.dataset.alyaMirror){
-   new MutationObserver(copy).observe(pia,{childList:true,subtree:true,characterData:true});
-   pia.dataset.alyaMirror='1';
-  }
   const buttons=stage.querySelectorAll('[data-pg-character]');
   const show=(key)=>{
    const isAlya=key==='alya';
@@ -3001,8 +3007,8 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
    const label=document.getElementById('pgLookName');
    if(label)label.textContent=(isAlya?'أيلا':'بيا')+' · أميرة القصر';
   };
-  buttons.forEach(b=>{if(!b.dataset.stableBound){b.addEventListener('click',()=>show(b.dataset.pgCharacter));b.dataset.stableBound='1';}});
-  show('pia');
+  buttons.forEach(b=>{if(!b.dataset.finalBound){b.addEventListener('click',()=>show(b.dataset.pgCharacter));b.dataset.finalBound='1';}});
+  if(!stage.dataset.finalCharacterReady){show('pia');stage.dataset.finalCharacterReady='1';}
   return true;
  };
  if(!init()){
