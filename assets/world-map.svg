@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8dfe9"/><stop offset=".58" stop-color="#fff0e7"/><stop offset="1" stop-color="#e8dce9"/></linearGradient>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#d7c9d8"/><stop offset="1" stop-color="#a9b9a1"/></linearGradient>
+ <linearGradient id="path" x2="0" y2="1"><stop stop-color="#f8e8dc"/><stop offset="1" stop-color="#e7d4c9"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#c889a5"/><stop offset="1" stop-color="#966b8d"/></linearGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff9f1"/><stop offset="1" stop-color="#e8d3d5"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#c9dce0"/><stop offset="1" stop-color="#91b7bd"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
+ <pattern id="flowers" width="54" height="48" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="4" fill="#f8e8f1"/><circle cx="34" cy="30" r="3" fill="#f2c9d8"/><circle cx="45" cy="9" r="2.5" fill="#fff5df"/></pattern>
+</defs>
+<rect width="1400" height="900" fill="url(#sky)"/>
+<circle cx="1090" cy="150" r="74" fill="#fff8e9" opacity=".72"/>
+<g fill="#fff9f7" opacity=".65"><ellipse cx="220" cy="155" rx="100" ry="25"/><ellipse cx="280" cy="143" rx="65" ry="32"/><ellipse cx="760" cy="110" rx="90" ry="20"/><ellipse cx="820" cy="100" rx="55" ry="27"/></g>
+<path d="M0 440 Q170 300 330 410 T680 390 T1040 400 T1400 350 V900 H0Z" fill="#cbb8cc" opacity=".56"/>
+<path d="M0 510 Q190 390 390 500 T760 465 T1110 470 T1400 430 V900 H0Z" fill="#a9b9a1" opacity=".7"/>
+<path d="M0 590 Q220 485 420 570 T830 535 T1200 555 T1400 510 V900 H0Z" fill="url(#land)"/>
+<path d="M-40 900 Q220 720 450 770 Q660 810 760 660 Q860 500 1040 555 Q1190 605 1440 430 L1440 900Z" fill="url(#path)" opacity=".94"/>
+<path d="M-20 900 Q230 745 450 790 Q660 825 780 670 Q900 520 1050 575 Q1210 630 1420 450" fill="none" stroke="#fff7ef" stroke-width="9" opacity=".8"/>
+<path d="M-20 900 Q230 745 450 790 Q660 825 780 670 Q900 520 1050 575 Q1210 630 1420 450" fill="none" stroke="#c9aaad" stroke-width="2" stroke-dasharray="7 17" opacity=".45"/>
+<!-- central rose palace -->
+<ellipse cx="700" cy="575" rx="245" ry="48" fill="#5f5362" opacity=".18" filter="url(#shadow)"/>
+<g stroke="#c49a9d" stroke-width="5" stroke-linejoin="round">
+ <path d="M520 570 V355 L590 300 L660 355 V570Z" fill="url(#wall)"/>
+ <path d="M640 570 V290 L700 220 L760 290 V570Z" fill="url(#wall)"/>
+ <path d="M740 570 V355 L810 300 L880 355 V570Z" fill="url(#wall)"/>
+ <path d="M500 365 L590 285 L680 365Z M620 300 L700 205 L780 300Z M720 365 L810 285 L900 365Z" fill="url(#roof)"/>
+ <path d="M680 230 L700 178 L720 230" fill="none" stroke="#d6b77a" stroke-width="7"/>
+ <path d="M688 178 Q700 151 712 178" fill="#d9b878" stroke="#b58c55" stroke-width="4"/>
+ <path d="M560 430 Q590 390 620 430 V500 H560Z M680 390 Q700 360 720 390 V500 H680Z M780 430 Q810 390 840 430 V500 H780Z" fill="#b7c9ca"/>
+ <path d="M678 500 Q700 455 722 500 V570 H678Z" fill="#a97991"/>
+ <path d="M535 570 V535 Q590 495 645 535 V570 M755 570 V535 Q810 495 865 535 V570" fill="#e9cfd4"/>
+</g>
+<g fill="#fff2f5" stroke="#c89bad" stroke-width="3"><circle cx="700" cy="325" r="22"/><path d="M700 309 V341 M684 325 H716"/></g>
+<!-- left flower garden gazebo -->
+<ellipse cx="275" cy="640" rx="170" ry="35" fill="#5f5362" opacity=".15" filter="url(#shadow)"/>
+<g stroke="#c59a9f" stroke-width="4" stroke-linejoin="round">
+ <path d="M165 610 V485 H385 V610Z" fill="#fff7ef"/>
+ <path d="M145 490 L275 405 L405 490Z" fill="#c889a5"/>
+ <path d="M235 610 V530 Q275 485 315 530 V610Z" fill="#d7e3df"/>
+ <path d="M185 500 V610 M365 500 V610" stroke="#d7b6bc" stroke-width="7"/>
+</g>
+<g fill="#e5a8bd"><circle cx="120" cy="625" r="18"/><circle cx="145" cy="648" r="13"/><circle cx="410" cy="630" r="18"/><circle cx="435" cy="650" r="13"/><circle cx="95" cy="670" r="12"/></g>
+<g fill="#f9e9ef"><circle cx="120" cy="625" r="7"/><circle cx="410" cy="630" r="7"/></g>
+<!-- right library -->
+<ellipse cx="1125" cy="625" rx="155" ry="32" fill="#5f5362" opacity=".15" filter="url(#shadow)"/>
+<g stroke="#b99b9b" stroke-width="4" stroke-linejoin="round">
+ <path d="M1015 620 V475 H1245 V620Z" fill="url(#wall)"/>
+ <path d="M995 480 L1130 390 L1265 480Z" fill="#a77e98"/>
+ <path d="M1060 620 V515 Q1130 455 1200 515 V620Z" fill="#c7d8d5"/>
+ <path d="M1080 535 H1180 M1080 560 H1180 M1080 585 H1180" stroke="#b28b91" stroke-width="5"/>
+ <path d="M1130 395 V360" stroke="#d4b77e" stroke-width="6"/>
+</g>
+<!-- wellness pavilion -->
+<g stroke="#c59a9f" stroke-width="4" stroke-linejoin="round">
+ <path d="M90 820 V740 H275 V820Z" fill="#fff8f1"/>
+ <path d="M72 744 L182 675 L293 744Z" fill="#d8a6b8"/>
+ <path d="M145 820 V770 Q182 735 219 770 V820Z" fill="#c7d9d7"/>
+</g>
+<!-- pond -->
+<ellipse cx="960" cy="765" rx="140" ry="45" fill="url(#water)" stroke="#f8f0e8" stroke-width="8"/>
+<ellipse cx="960" cy="765" rx="93" ry="20" fill="none" stroke="#edf8f4" stroke-width="4" opacity=".8"/>
+<path d="M960 752 Q940 722 960 704 Q980 722 960 752Z" fill="#fff7ee" stroke="#cba6b5" stroke-width="3"/>
+<!-- trees -->
+<g>
+ <g fill="#819b83"><circle cx="55" cy="480" r="55"/><circle cx="95" cy="455" r="44"/><circle cx="35" cy="435" r="38"/></g><path d="M62 480 V590" stroke="#8d7469" stroke-width="15"/>
+ <g fill="#879e87"><circle cx="1330" cy="470" r="58"/><circle cx="1288" cy="438" r="42"/><circle cx="1362" cy="420" r="39"/></g><path d="M1330 475 V590" stroke="#8d7469" stroke-width="15"/>
+ <g fill="#8da58b"><circle cx="470" cy="500" r="36"/><circle cx="495" cy="480" r="30"/><circle cx="450" cy="475" r="28"/></g><path d="M470 500 V575" stroke="#8d7469" stroke-width="10"/>
+ <g fill="#8da58b"><circle cx="900" cy="470" r="40"/><circle cx="930" cy="450" r="31"/><circle cx="875" cy="445" r="28"/></g><path d="M900 480 V555" stroke="#8d7469" stroke-width="10"/>
+</g>
+<rect width="1400" height="900" fill="url(#flowers)" opacity=".18"/>
+<g fill="#fff" opacity=".6"><circle cx="330" cy="250" r="4"/><circle cx="1010" cy="320" r="5"/><circle cx="1190" cy="245" r="3"/><circle cx="550" cy="180" r="3"/><circle cx="850" cy="250" r="4"/></g>
+</svg>
