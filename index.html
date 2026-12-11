@@ -2329,10 +2329,10 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  const dayNo=Math.min(60,elapsed+1),finished=elapsed>=60,theme=themes[dayNo-1];
  const dayState=()=>st.days[today]||{tasks:[]};
  const dailyTasks=[
-  ['skin','🫧 البشرة',missions.skin[(dayNo-1)%15]],
-  ['hair','🎀 الشعر',missions.hair[(dayNo*3-3)%15]],
-  ['body','🌿 الجسم والصحة',missions.body[(dayNo*7-7)%15]],
-  ['self','✨ نفسي',missions.self[(dayNo*11-11)%15]]
+  ['skin','البشرة',missions.skin[(dayNo-1)%15]],
+  ['hair','الشعر',missions.hair[(dayNo*3-3)%15]],
+  ['body','الجسم والصحة',missions.body[(dayNo*7-7)%15]],
+  ['self','اهتمامي بنفسي',missions.self[(dayNo*11-11)%15]]
  ];
  // Tie each task to the day's unique focus so all 60 daily sets are distinct.
  root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+' — '+theme+'</small></span></label>').join('');
