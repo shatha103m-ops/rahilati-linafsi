@@ -2314,8 +2314,8 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   ['body','🌿 الجسم والصحة',missions.body[(dayNo*7-7)%15]],
   ['self','✨ نفسي',missions.self[(dayNo*11-11)%15]]
  ];
- // Keep four tasks visible only; daily focus gives each day its own distinct plan.
- root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
+ // Tie each task to the day's unique focus so all 60 daily sets are distinct.
+ root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+' — '+theme+'</small></span></label>').join('');
  $('careDayNumber').textContent=finished?'اكتملت رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
  $('careDayFocus').textContent=finished?'وصلتِ إلى نهاية رحلتك… احتفظي بالعادات التي أحببتِها.':'تركيز اليوم: '+theme;
  $('careWeekTitle')?.remove();
