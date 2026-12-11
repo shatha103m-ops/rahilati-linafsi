@@ -1799,6 +1799,8 @@ body:has(.room.active) #homeBackButton{display:flex}
     <p class="worship-subtitle">بالصلاة يطمئن القلب، وبالقرآن تزهر الروح</p>
     <section class="panel"><h3>🕌 فروضي</h3><div class="prayers" id="prayers"></div><p class="hint" id="ptime">مواقيت الصلاة</p></section>
     <section class="panel"><h3>📖 ورد القرآن</h3><p class="hint">كل آية تقرئينها نور لقلبك</p><div class="field"><label>كم صفحة قرأتِ اليوم؟</label><input id="pages" type="number" min="0" inputmode="numeric" placeholder="عدد الصفحات"></div><div class="bar"><i id="qbar"></i></div></section>
+    <section class="panel"><h3>🤲 دعائي اليوم</h3><p class="hint">اكتبي دعاءً من قلبك، أو أمنية تتمنينها، وارجعي له كلما أحببتِ.</p><div class="field"><label for="dailyDua">دعاؤكِ</label><textarea id="dailyDua" rows="4" placeholder="اللهم قرّبني إليك، وأعنّي على ذكرك وشكرك وحسن عبادتك…"></textarea></div><p class="hint" id="duaSaved" aria-live="polite">يُحفظ دعاؤك تلقائيًا في مساحتك.</p></section>
+    <section class="panel" style="background:linear-gradient(135deg,#fff7fb,#f7eff8);border:1px solid #ead9eb"><h3>🌿 نفحات إيمانية</h3><p id="faithTip" style="font-size:14px;line-height:2;color:#765d70;margin:5px 0 8px"></p><p id="faithEncouragement" style="font-size:13px;line-height:1.9;color:#946b88;margin:0"></p></section>
     <p class="worship-footer">قليلٌ دائم، خيرٌ من كثيرٍ منقطع 🌷</p><button type="button" class="return-nav overlay-return" data-close-overlay="worshipWindow">← رجوع إلى باب لنفسي</button>
   </div>
 </div>
@@ -2077,12 +2079,30 @@ $('closeWellbeing').addEventListener('click',closeWellbeing);
 $('wellbeingWindow').addEventListener('click',e=>{if(e.target===$('wellbeingWindow'))closeWellbeing()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wellbeingWindow').classList.contains('hidden'))closeWellbeing()});
 
-$('openWorship').addEventListener('click',()=>{$('worshipWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
+$('openWorship').addEventListener('click',()=>{renderSelf();renderFaithEncouragement();$('worshipWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
 function closeWorship(){$('worshipWindow').classList.add('hidden');document.body.style.overflow=''}
 $('closeWorship').addEventListener('click',closeWorship);
 $('worshipWindow').addEventListener('click',e=>{if(e.target===$('worshipWindow'))closeWorship()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('worshipWindow').classList.contains('hidden'))closeWorship()});
 const prayerNames=['الفجر','الظهر','العصر','المغرب','العشاء'];
+const faithTips=[
+['ابدئي بالقليل الدائم','لا تنتظري يومًا مثاليًا؛ ركعتان بخشوع أو صفحات قليلة مع الاستمرار خير من حماس ينقطع.'],
+['اجعلي الصلاة موعد راحة','حين يدخل وقت الصلاة، اتركي ما بيدك قليلًا واذهبي إلى لقاء يطمئن قلبك.'],
+['اربطي الذكر بأوقاتك','رددي أذكارًا يسيرة في طريقك أو أثناء أعمال البيت؛ دقائق صغيرة تملأ يومك خيرًا.'],
+['افتحي المصحف ولو قليلًا','اجعلي لك وردًا تستطيعين المحافظة عليه، ولو صفحة واحدة، وتأملي معنى آية لامست قلبك.'],
+['إذا فاتك يوم فعودي','لا تجعلي التقصير سببًا للابتعاد. استغفري وابدئي من جديد، فباب التوبة والرجوع مفتوح.'],
+['الدعاء عبادة وقرب','تحدثي إلى الله بما في قلبك، وكرري الدعاء في أوقات الإجابة، مع حسن الظن به.'],
+['هيئي مكانًا للصلاة','زاوية مرتبة وسجادة جاهزة قد تساعدك على المبادرة والطمأنينة.'],
+['استعيني بالله على الثبات','قولي: يا مقلب القلوب ثبت قلبي على دينك، واسأليه العون كل يوم.']
+];
+function renderFaithEncouragement(){
+ const index=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1).getTime())/86400000)%faithTips.length;
+ const item=faithTips[index];
+ $('faithTip').textContent=item[0]+': '+item[1];
+ $('faithEncouragement').textContent='تذكّري: لستِ مطالبة بالكمال، فقط عودي إلى الله كلما ابتعدتِ، وخذي خطوة صغيرة اليوم.';
+ $('dailyDua').value=self.dailyDua||'';
+ $('dailyDua').oninput=()=>{self.dailyDua=$('dailyDua').value;saveAll();$('duaSaved').textContent='حُفظ دعاؤكِ 🤍';};
+}
 function selfScore(){return Math.round(([Object.values(self.prayers).filter(Boolean).length/5,self.pages>=2?1:0,Math.min(1,self.steps/8000),self.water/8,self.exercise?1:0,self.selfcare?1:0].reduce((a,b)=>a+b,0)/6)*100)}
 function challengeDayComplete(x){return Object.values(x.prayers||{}).filter(Boolean).length>=5&&Number(x.pages||0)>=2&&Number(x.steps||0)>=8000&&Number(x.water||0)>=8&&!!x.exercise&&!!x.selfcare}
 function renderChallenge(){let start=new Date(challengeStart+'T00:00:00'),now=new Date(today+'T00:00:00'),day=Math.max(1,Math.min(60,Math.floor((now-start)/86400000)+1)),done=Object.entries(all.dailySelf||{}).filter(([date,x])=>date>=challengeStart&&date<=today&&challengeDayComplete(x)).length;done=Math.min(60,done);let hasStarted=Object.values(self.prayers||{}).some(Boolean)||Number(self.pages||0)>0||Number(self.water||0)>0||Number(self.steps||0)>0||!!self.exercise||!!self.stretch||!!self.selfcare||!!self.weight||Object.values(self.meals||{}).some(v=>String(v||'').trim());$('challengeDay').textContent='اليوم '+day+' من ٦٠';$('challengeDone').textContent=done.toLocaleString('ar-SA');$('challengeLeft').textContent=Math.max(0,60-done).toLocaleString('ar-SA');$('challengeBar').style.width=(done/60*100)+'%';$('challengeNudge').textContent=challengeDayComplete(self)?'👏 اليوم وفيتِ بوعدك لنفسك. هذا هو الالتزام اللي يبني الفرق! 🤍':!hasStarted?'وينك عن نفسك اليوم؟ لا تخلّين يومًا كاملًا يمر وأنتِ مأجلة صحتك وراحتك. قومي الآن، حتى خطوة واحدة أحسن من ولا شيء. 🌷': 'بدأتِ، فلا توقفين بالنص! لا تنتظرين الحماس؛ كمّلي اللي تقدرين عليه اليوم، لأنك وعدتِ نفسك بالتغيير. 💪';$('challengeMessage').textContent=challengeDayComplete(self)?'يا سلام، اكتملت عاداتك اليوم. فخورة فيكِ 🤍':'باقي لكِ خطوات اليوم… كل عادة تنجزينها تقرّبك من هدفك.'}
