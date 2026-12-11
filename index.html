@@ -3184,6 +3184,8 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
 .becoming-missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .becoming-card{padding:13px;border:1px solid #f0dce7;border-radius:17px;background:#fff;display:flex;flex-direction:column;gap:6px}
 .becoming-card>span{font-size:10px;color:#c18aa5}.becoming-card b{font-size:13px;color:#80556f}.becoming-card p{font-size:11px;color:#9b8796;margin:0;line-height:1.7;flex:1}
+.becoming-card .becoming-note{width:100%;min-height:62px;padding:9px 10px;border:1px solid #efdce6;border-radius:11px;background:#fffafd;color:#76556c;font:inherit;font-size:11px;line-height:1.7;resize:vertical;box-sizing:border-box}
+.becoming-card .becoming-note:focus{outline:none;border-color:#d9a6bf;box-shadow:0 0 0 3px #d9a6bf20}
 .becoming-card button{border:0;border-radius:12px;padding:8px 10px;background:#f6e5ee;color:#a56d8c;font-size:11px;cursor:pointer}
 .becoming-card.done{background:#fff8fb;border-color:#dfc2d4}.becoming-card.done button{background:#ead8e5;color:#795a78}
 .outfit-journal{margin:16px 0;padding:17px;border:1px solid #ead4e0;border-radius:20px;background:#fffafc;display:grid;gap:10px}.outfit-journal h4{margin:0;color:#80556f;font-size:17px}.outfit-journal p{margin:0;color:#9b8796;font-size:12px}.outfit-upload-label{display:inline-flex;justify-content:center;padding:12px;border:1px dashed #c99ab2;border-radius:13px;color:#9a6682;background:#fff;font-size:12px}.outfit-journal input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.outfit-journal img{width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:#f7edf2}.outfit-journal textarea{width:100%;box-sizing:border-box;border:1px solid #ead4e0;border-radius:13px;padding:12px;font:inherit;font-size:12px;resize:vertical}.outfit-journal button{border:0;border-radius:13px;padding:12px;background:#9e6e88;color:white;font:inherit}.outfit-journal small{color:#8a6a7d;font-size:11px}
@@ -3273,7 +3275,9 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
   el('worldProgressBar').style.width=progress+'%';
   el('worldProgressText').textContent=progress?'بقي '+ar(100-progress)+' وردة للمستوى التالي.':'كل ١٠٠ وردة تفتح لكِ مستوى جديدًا.';
   el('becomingDate').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
-  el('becomingMissions').innerHTML=becomingSets[dayIndex()].map(([id,name,desc])=>'<article class="becoming-card '+(done(id)?'done':'')+'"><span>✦</span><div><b>'+name+'</b><p>'+desc+'</p></div><button type="button" data-becoming="'+id+'">'+(done(id)?'تم الإنجاز ✓':'أنجزت التحدي')+' · +١٥ وردة</button></article>').join('');
+  let becomingNotes={};try{becomingNotes=JSON.parse(localStorage.getItem('rahilati_becoming_notes_v1')||'{}')||{};}catch(e){}
+  const escapeNote=value=>String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  el('becomingMissions').innerHTML=becomingSets[dayIndex()].map(([id,name,desc])=>'<article class="becoming-card '+(done(id)?'done':'')+'"><span>✦</span><div><b>'+name+'</b><p>'+desc+'</p></div><textarea class="becoming-note" rows="2" data-becoming-note="'+id+'" placeholder="اكتبي هنا…">'+escapeNote(becomingNotes[day+'_'+id])+'</textarea><button type="button" data-becoming="'+id+'">'+(done(id)?'تم الإنجاز ✓':'أنجزت التحدي')+' · +١٥ وردة</button></article>').join('');
   try{const saved=JSON.parse(localStorage.getItem(outfitKey)||'{}');if(saved.day===day){el('outfitNote').value=saved.note||'';if(saved.photo){el('outfitPreview').src=saved.photo;el('outfitPreview').hidden=false;}el('outfitSavedStatus').textContent=saved.photo?'هذه لحظتكِ الجميلة المحفوظة لهذا اليوم.':'';if(saved.photo||saved.note)el('selfKindnessPraise').hidden=false;}}catch(e){}
  }
  function updateModal(){
@@ -3326,6 +3330,10 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
    el('outfitPreview').hidden=true;
   }
   catch(e){el('outfitSavedStatus').textContent='تعذّر الحفظ؛ قد تكون مساحة التخزين ممتلئة.';}
+ });
+ root.addEventListener('input',e=>{
+  const note=e.target.closest('[data-becoming-note]');if(!note)return;
+  try{const notes=JSON.parse(localStorage.getItem('rahilati_becoming_notes_v1')||'{}')||{};notes[day+'_'+note.dataset.becomingNote]=note.value;localStorage.setItem('rahilati_becoming_notes_v1',JSON.stringify(notes));}catch(err){}
  });
  root.addEventListener('click',e=>{
   const open=e.target.closest('[data-world-open]');if(open){openPlace(open.dataset.worldOpen);return}
