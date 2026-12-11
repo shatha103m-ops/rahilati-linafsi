@@ -1396,14 +1396,15 @@ body:has(.room.active) #homeBackButton{display:flex}
  <section class="becoming-section">
   <div class="becoming-heading"><span>BE YOUR BEST SELF</span><h3>نسختي الأجمل</h3><p>تحديات مختلفة عن أجنحة القصر؛ تبني حضوركِ وثقتكِ وشخصيتكِ.</p><small id="becomingDate"></small></div>
   <div id="becomingMissions" class="becoming-missions"></div>
-  <section class="outfit-journal" aria-label="مذكرات تنسيق الملابس">
-   <h4>إطلالتي اليوم</h4>
-   <p>صوّري تنسيقكِ واحتفظي بفكرتكِ وتعليقكِ عليه.</p>
-   <label class="outfit-upload-label" for="outfitPhoto">اختاري صورة من ألبوم الصور</label>
+  <section class="outfit-journal self-kindness-journal" aria-label="لحظات أسعدت بها نفسك">
+   <h4>دلّلي روحك اليوم</h4>
+   <p>صوّري شيئًا فعلتِه اليوم من أجل نفسكِ… لحظة راحة، قهوة تحبينها، عناية، نزهة، قراءة أو أي شيء أدخل السرور إلى قلبكِ.</p>
+   <label class="outfit-upload-label" for="outfitPhoto">اختاري صورة من ألبومكِ</label>
    <input id="outfitPhoto" type="file" accept="image/*">
-   <img id="outfitPreview" alt="معاينة تنسيق الملابس" hidden>
-   <textarea id="outfitNote" rows="3" placeholder="ما الذي أعجبكِ في هذا التنسيق؟ وما الذي تودين تغييره؟"></textarea>
-   <button type="button" id="saveOutfit">حفظ تنسيقي</button>
+   <img id="outfitPreview" alt="لحظة جميلة خصصتِها لنفسكِ" hidden>
+   <textarea id="outfitNote" rows="3" placeholder="كيف أسعدتِ نفسكِ اليوم؟ احكي لنا عن لحظتكِ الجميلة…"></textarea>
+   <div class="self-kindness-praise" id="selfKindnessPraise" hidden>أنتِ كفو! أحسنتِ لأنكِ خصصتِ وقتًا لنفسكِ اليوم. تستحقين هذه اللحظات الجميلة، واصلي الاهتمام بقلبكِ وروحكِ.</div>
+   <button type="button" id="saveOutfit">احفظي لحظتي الجميلة</button>
    <small id="outfitSavedStatus" aria-live="polite"></small>
   </section>
   <div class="becoming-quote">الجمال ليس شكلًا فقط؛ هو الطريقة التي تعاملين بها نفسكِ وتبنين بها حياتكِ.</div>
@@ -3273,7 +3274,7 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
   el('worldProgressText').textContent=progress?'بقي '+ar(100-progress)+' وردة للمستوى التالي.':'كل ١٠٠ وردة تفتح لكِ مستوى جديدًا.';
   el('becomingDate').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
   el('becomingMissions').innerHTML=becomingSets[dayIndex()].map(([id,name,desc])=>'<article class="becoming-card '+(done(id)?'done':'')+'"><span>✦</span><div><b>'+name+'</b><p>'+desc+'</p></div><button type="button" data-becoming="'+id+'">'+(done(id)?'تم الإنجاز ✓':'أنجزت التحدي')+' · +١٥ وردة</button></article>').join('');
-  try{const saved=JSON.parse(localStorage.getItem(outfitKey)||'{}');if(saved.day===day){el('outfitNote').value=saved.note||'';if(saved.photo){el('outfitPreview').src=saved.photo;el('outfitPreview').hidden=false;}el('outfitSavedStatus').textContent=saved.photo?'تم حفظ تنسيقكِ لهذا اليوم.':'';}}catch(e){}
+  try{const saved=JSON.parse(localStorage.getItem(outfitKey)||'{}');if(saved.day===day){el('outfitNote').value=saved.note||'';if(saved.photo){el('outfitPreview').src=saved.photo;el('outfitPreview').hidden=false;}el('outfitSavedStatus').textContent=saved.photo?'هذه لحظتكِ الجميلة المحفوظة لهذا اليوم.':'';if(saved.photo||saved.note)el('selfKindnessPraise').hidden=false;}}catch(e){}
  }
  function updateModal(){
   const inputs=el('worldModalTasks').querySelectorAll('input');
@@ -3298,7 +3299,7 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
   reader.readAsDataURL(file);
  });
  el('saveOutfit').addEventListener('click',()=>{
-  try{const old=JSON.parse(localStorage.getItem(outfitKey)||'{}');const photo=outfitImage||((old.day===day)?old.photo:'');const note=el('outfitNote').value.trim();if(!photo&&!note){el('outfitSavedStatus').textContent='اختاري صورة أو اكتبي تعليقًا أولًا.';return;}localStorage.setItem(outfitKey,JSON.stringify({day,photo,note}));el('outfitSavedStatus').textContent='حُفظ تنسيقكِ وتعليقكِ على هذا الجهاز.';outfitImage='';}
+  try{const old=JSON.parse(localStorage.getItem(outfitKey)||'{}');const photo=outfitImage||((old.day===day)?old.photo:'');const note=el('outfitNote').value.trim();if(!photo&&!note){el('outfitSavedStatus').textContent='اختاري صورة أو اكتبي كيف أسعدتِ نفسكِ أولًا.';return;}localStorage.setItem(outfitKey,JSON.stringify({day,photo,note}));el('outfitSavedStatus').textContent='حُفظت لحظتكِ الجميلة على هذا الجهاز.';el('selfKindnessPraise').hidden=false;outfitImage='';}
   catch(e){el('outfitSavedStatus').textContent='تعذّر الحفظ؛ قد تكون مساحة التخزين ممتلئة.';}
  });
  root.addEventListener('click',e=>{
