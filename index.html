@@ -3281,6 +3281,17 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
 .world-modal-task.is-done{background:#fbf0f5;border-color:#e7c8d9}.world-modal-task.is-done span{text-decoration:line-through;color:#aa92a2}
 .world-modal-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #f0dce7;color:#9c7c91;font-size:11px}.world-modal-bottom b{color:#b56f92}
 @media(max-width:700px){#self.single-game-member #singleGamePanel{padding:7px 5px 28px!important}.palace-hero{height:330px;border-radius:21px}.palace-hero-photo{background-position:54% center}.palace-hero-shade{background:linear-gradient(0deg,#382838a8 0%,#49334224 70%)}.palace-hero-copy{inset:auto 6% 7%;max-width:90%}.palace-wing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.palace-wing{padding:12px}.becoming-section{padding:15px}.becoming-missions{grid-template-columns:1fr}.becoming-card{display:grid;grid-template-columns:25px 1fr;align-items:center}.becoming-card>span{grid-row:span 2}.becoming-card p,.becoming-card button{grid-column:2}.becoming-card p{min-height:0}.world-map-header{padding:8px 4px 12px}.world-map-header p{font-size:11px}}
+
+/* Compact expandable health sections */
+#wellbeingWindow .health-fold{margin:10px 0;padding:12px 14px}
+#wellbeingWindow .health-fold>.royal-section-title{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;min-height:42px;position:relative;padding-left:34px}
+#wellbeingWindow .health-fold>.royal-section-title:after{content:"＋";position:absolute;left:5px;top:50%;transform:translateY(-50%);font-size:19px;color:#a66f8d;font-weight:400}
+#wellbeingWindow .health-fold.is-open>.royal-section-title:after{content:"−"}
+#wellbeingWindow .health-fold>.royal-section-title h3{margin:0}
+#wellbeingWindow .health-fold>.royal-section-title p{margin:3px 0 0;font-size:11px}
+#wellbeingWindow .health-fold-body{padding-top:12px}
+#wellbeingWindow .wellbeing-royal-cover{padding:17px 16px}
+#wellbeingWindow .wellbeing-royal-cover p{margin:5px 0;font-size:12px}
 </style>
 <script id="world-map-experience-script">
 (()=> {
@@ -3443,6 +3454,42 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
   save();const category=Object.keys(dailySets).find(k=>dailySets[k][dayIndex()].some(t=>t[0]===id));if(category)openPlace(category);
  });
  render();
+})();
+
+/* Turn the long health page into four compact expandable sections */
+(function(){
+ function compactWellbeing(){
+  const root=document.getElementById('wellbeingWindow');
+  if(!root || root.dataset.compactReady==='1') return;
+  root.dataset.compactReady='1';
+  root.querySelectorAll('.royal-health-panel').forEach((panel,index)=>{
+   const heading=panel.querySelector('.royal-section-title');
+   if(!heading) return;
+   const body=document.createElement('div');
+   body.className='health-fold-body';
+   body.id='healthFoldBody'+index;
+   while(heading.nextSibling) body.appendChild(heading.nextSibling);
+   panel.appendChild(body);
+   panel.classList.add('health-fold');
+   heading.setAttribute('role','button');
+   heading.setAttribute('tabindex','0');
+   heading.setAttribute('aria-expanded','false');
+   heading.setAttribute('aria-controls',body.id);
+   body.hidden=true;
+   const toggle=()=>{
+    const open=body.hidden;
+    body.hidden=!open;
+    panel.classList.toggle('is-open',open);
+    heading.setAttribute('aria-expanded',String(open));
+   };
+   heading.addEventListener('click',toggle);
+   heading.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
+   });
+  });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',compactWellbeing);
+ else compactWellbeing();
 })();
 </script>
 </body></html>
