@@ -2356,8 +2356,9 @@ prayerTimes();
    ? rawPath
    : (meta.is_mother===true?'married_mother':meta.is_mother===false?'single':'');
   const isMother=path==='married_mother';
-  const isMarried=path==='married_no_kids';
-  const isSingle=path==='single';
+  // مسار غير المتزوجة يستخدم نفس تجربة «حياتي ومساحتي» مثل المتزوجة بدون أطفال.
+  const isMarried=path==='married_no_kids'||path==='single';
+  const isSingle=false;
   $('singleGamePanel').classList.toggle('hidden',!isSingle);
   $('singleComingSoon').classList.add('hidden');
   $('self').classList.toggle('single-game-member',isSingle);
