@@ -3833,7 +3833,7 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
 <script id="small-palace-girls-label-fix">
 (()=> {
  const replaceVisibleLabel=()=>{
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement&&node.parentElement.closest('script,style,noscript')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(node=>{if(node.nodeValue&&/ميرو|Miro/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/ميرو|Miro/gi,'صغيرات القصر');});
   document.querySelectorAll('option,[aria-label],[title],[placeholder]').forEach(el=>{
