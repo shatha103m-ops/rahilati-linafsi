@@ -1208,7 +1208,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 .daily-flow-softnote{text-align:center;font-size:11px;color:#958792;margin:13px 0 8px}
 #homeDoors{display:none!important}.family-path-feature{display:none!important}
 @media(max-width:600px){.daily-flow-panel{padding:17px 13px;margin:5px auto 18px}.daily-flow-heading h3{font-size:21px}.daily-flow-step{padding:12px 10px;gap:9px}.daily-flow-copy small{font-size:10px}}
-</style><style id="royal-level-style">
+ .fem-writing{margin:15px 0;padding:14px;border:1px solid #ead7e1;border-radius:17px;background:#fffafd;text-align:right}.fem-writing label{display:block;font-weight:700;color:#875d76;font-size:14px}.fem-writing p{margin:5px 0 9px;color:#987f90;font-size:12px;line-height:1.8}.fem-writing textarea{display:block;width:100%;min-height:105px;resize:vertical;padding:12px;border:1px solid #e8d6e0;border-radius:12px;background:#fff;color:#604b5b;font:inherit;font-size:13px;line-height:1.8;box-sizing:border-box}.fem-writing small{display:block;margin-top:7px;color:#a58b9b;font-size:10px}</style><style id="royal-level-style">
 .royal-level-hub{margin:0 0 24px;padding:22px;border:1px solid #f0d5e2;border-radius:27px;background:linear-gradient(145deg,#fffafd,#f9e8f0);box-shadow:0 15px 38px #b77c9820;color:#67475d}
 .rl-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.rl-top small,.rl-progress-line small,.rl-section-title small{color:#a17d92;font-size:12px}.rl-top h2{margin:0;font-size:27px;color:#88536f}.rl-top p{margin:2px 0;color:#9c7b90;font-size:13px}.rl-level{width:65px;height:65px;border-radius:22px;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#edc4d6,#d998b6);color:white;box-shadow:0 7px 18px #d48baa40}.rl-level small{color:white!important;font-weight:700}.rl-level b{font-size:24px;line-height:1.1}.rl-progress-line{margin:18px 0}.rl-progress-line>div:first-child{display:flex;align-items:baseline;gap:4px;font-size:19px;color:#9b6382}.rl-progress-line>div:first-child span{font-size:13px;color:#b38da2}.rl-track{height:10px;background:#f1dce7;border-radius:20px;overflow:hidden;margin:8px 0}.rl-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f1b3cb,#bd7e9e);border-radius:20px;transition:width .35s}.rl-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 10px}.rl-section-title h3,.rl-extra h3{margin:0;color:#87546e;font-size:18px}.rl-tasks{display:grid;gap:9px}.rl-task{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:13px;border:1px solid #f1dce7;border-radius:17px;background:#fff}.rl-task b{display:block;color:#76536a;font-size:14px}.rl-task small{display:block;color:#aa8c9f;font-size:12px}.rl-task strong{grid-column:2;grid-row:1;color:#b66d91;font-size:14px}.rl-task button{grid-column:1/-1;width:100%;border:0;border-radius:12px;padding:9px;background:linear-gradient(120deg,#e9a6c1,#cb82a3);color:white;font-weight:700}.rl-task button:disabled{background:#f1e5eb;color:#a78d9d}.rl-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}.rl-nav button{border:1px solid #efd9e5;border-radius:15px;background:#fff;padding:12px 5px;color:#87566f}.rl-nav b,.rl-nav small{display:block}.rl-nav b{font-size:12px}.rl-nav small{font-size:9px;color:#b18da1}.rl-extra{border-radius:17px;padding:14px;background:#fff4f8;text-align:center}.rl-extra p{margin:5px 0;color:#a26887;font-weight:700}.rl-extra small{color:#a98b9e;font-size:12px}.pg-hero{margin-top:24px}@media(max-width:520px){.royal-level-hub{padding:16px}.rl-nav{grid-template-columns:repeat(2,1fr)}.rl-section-title{display:block}.rl-section-title small{display:block}}
 
@@ -2051,6 +2051,7 @@ body:has(.room.active) #homeBackButton{display:flex}
   <section class="fem-today">
    <div class="fem-kicker">درس رحلتك اليوم</div><h3 id="femLessonTitle">قيمتك لا تحتاج إلى إثبات</h3>
    <p id="femLessonText"></p><div class="fem-practice"><b>تطبيق اليوم</b><p id="femLessonTask"></p></div>
+   <div class="fem-writing"><label for="femDailyNote">مساحتي أكتب فيها</label><p>اكتبي شعورك، إجابتك، أو أي فكرة خطرت لك بعد الدرس. ملاحظتك تُحفظ تلقائيًا لهذا اليوم.</p><textarea id="femDailyNote" rows="4" placeholder="اليوم اكتشفت عن نفسي أن…"></textarea><small id="femNoteSaved" aria-live="polite">ملاحظتك خاصة ومحفوظة على هذا الجهاز.</small></div>
    <button type="button" class="fem-complete" id="femComplete">أنهيت درس اليوم ←</button>
    <p class="fem-complete-note" id="femCompleteNote">خذي وقتك، لا يوجد سباق ولا اختبار.</p>
   </section>
@@ -4487,9 +4488,9 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
   ['توازني بين العطاء ونفسك','العطاء أجمل حين لا يتحول إلى استنزاف دائم أو إلغاء لاحتياجاتك.','راجعي التزامًا واحدًا: هل يحتاج إعادة توزيع أو طلب مساعدة؟'],
   ['راجعي رحلتك بفخر','التغيير ليس أن تصبحي مثالية؛ بل أن تفهمي نفسك وتختاري ما ينفعك بوعي.','اكتبي ثلاث تغييرات لاحظتِها، وخطوة واحدة تريدين الاستمرار عليها.']
  ];
- let state={day:1,done:[]};
+ let state={day:1,done:[],notes:{}};
  const key='rahilati_femininity_60_v1';
- try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isInteger(saved.day))state={day:Math.min(61,Math.max(1,saved.day)),done:Array.isArray(saved.done)?saved.done:[]}}catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isInteger(saved.day))state={day:Math.min(61,Math.max(1,saved.day)),done:Array.isArray(saved.done)?saved.done:[],notes:saved.notes&&typeof saved.notes==='object'?saved.notes:{}}}catch(e){}
  const $=id=>document.getElementById(id);
  function render(){
   const count=state.done.length,day=Math.min(60,state.day),item=lessons[day-1];
@@ -4500,6 +4501,7 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
   $('femLessonTitle').textContent=item?item[0]:'رحلتك اكتملت';
   $('femLessonText').textContent=item?item[1]:'أصبحت لديكِ ٦٠ فكرة وتطبيقًا يمكنك العودة إليها متى شئتِ.';
   $('femLessonTask').textContent=item?item[2]:'اختاري عادة واحدة من الرحلة وواصليها.';
+  $('femDailyNote').value=state.notes[day]||'';
   const completed=state.done.includes(day);
   $('femComplete').disabled=completed||day>60;
   $('femComplete').textContent=completed?'أنجزتِ درس اليوم ✓':day>60?'اكتملت الرحلة':'أنهيت درس اليوم ←';
@@ -4511,6 +4513,7 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
  close.addEventListener('click',closeModal);
  root.addEventListener('click',e=>{if(e.target===root)closeModal()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.classList.contains('hidden'))closeModal()});
+ $('femDailyNote').addEventListener('input',e=>{state.notes[state.day]=e.target.value;save();$('femNoteSaved').textContent='تم حفظ ملاحظتك تلقائيًا لهذا اليوم.'});
  $('femComplete').addEventListener('click',()=>{const day=state.day;if(day>60||state.done.includes(day))return;state.done.push(day);state.day=Math.min(61,day+1);save();render()});
  render();
 })();
