@@ -2116,7 +2116,20 @@ $('pages').oninput=e=>{self.pages=+e.target.value||0;saveAll();$('qbar').style.w
 self.meals=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.meals||{});$('breakfastFood').value=self.meals.breakfast;$('lunchFood').value=self.meals.lunch;$('dinnerFood').value=self.meals.dinner;$('snackFood').value=self.meals.snack;function mealFeedback(value,key){
  const raw=String(value||'').trim(),t=raw.toLowerCase();
  const has=words=>words.some(w=>t.includes(w));
- const make=(icon,title,note,coach,color='#8b7890',bg='#f8f3f7')=>({icon,title,note:'<b>قراءة وجبتك:</b> '+note,coach:'<b>كوتشك يقترح:</b> '+coach,color,bg});
+ const make=(icon,title,note,coach,color='#8b7890',bg='#f8f3f7')=>{
+ const key='rahilati_meal_feedback_rotation_v1';
+ let history={};try{history=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+ const variants=[
+  ['خلينا نقرأها بهدوء: ','ومن ناحية الخطوة القادمة: '],
+  ['من وصفك، اللي يظهر لي: ','والاقتراح العملي لكِ: '],
+  ['الشيء الأبرز في وجبتك: ','ولو بنختار تحسينًا بسيطًا: '],
+  ['ملاحظتي على اختيارك: ','للمرة القادمة، فكّري في: ']
+ ];
+ const previous=Number(history[title]);let pick=Math.floor(Math.random()*variants.length);
+ if(Number.isInteger(previous)){const choices=variants.map((_,i)=>i).filter(i=>i!==previous);pick=choices[Math.floor(Math.random()*choices.length)]}
+ history[title]=pick;try{localStorage.setItem(key,JSON.stringify(history))}catch(e){}
+ return {icon,title,note:'<b>قراءة وجبتك:</b> '+variants[pick][0]+note,coach:'<b>كوتشك يقترح:</b> '+variants[pick][1]+coach,color,bg};
+};
  if(!t)return{icon:'📝',title:'بانتظار وجبتك',note:'اكتبي اسم الوجبة أو مكوناتها براحتك.',coach:'ما يحتاج وزن أو مقادير دقيقة؛ وصف بسيط يكفي 🤍',color:'#8b7890',bg:'#f8f3f7'};
  // تقييمات خاصة للأطعمة المركبة والمواقف التي تحتاج قراءة أدق
  if(key==='breakfast'&&has(['توست','خبز','صامولي','عيش'])&&!has(['بيض','دجاج','تونة','جبن','لبنة','فول','لبن','زبادي'])){
@@ -2193,14 +2206,41 @@ function renderSavedMeals(){
 }
 function renderAICoachSummary(){
  const box=$('aiCoachResult');if(!box)return;
- const allText=Object.values(self.meals||{}).join(' ').toLowerCase();
- const hadSlip=['خبص','خربط','لخبط','حلويات كثير','أكلت كثير','زيادة','ما التزمت','ما قدرت ألتزم'].some(w=>allText.includes(w))||['خبص','خربط','لخبط','أكلت كثير','ما التزمت'].some(w=>String(self.mealResetNote||'').includes(w));
- const messages=hadSlip
-  ?['يا حبيبتي، لا تخلين يوم واحد يسرق منك فرحة الرحلة كلها. بكرة صفحة جديدة، وأنتِ قدّها. لا لوم ولا حرمان… نكمل بحب، وأنا معك 🤍','حتى لو ما كان اليوم مثل ما تمنّيتي، هذا ما يلغي كل محاولاتك. ارتاحي الليلة، وبكرة نرجع بهدوء. حلمك يستاهل، وأنتِ تستاهلين الرفق 🌷','اسمعيني: ما فشلتي، وما رجعتي للصفر. أنتِ إنسانة تتعلم وتحاول، وبكرة عندك فرصة جديدة. خطوة وراء خطوة، بنوصل بإذن الله 🤍']
-  :['أنا فخورة فيك لأنك اخترتِ تهتمين بنفسك. لا تستعجلين التغيير؛ تخيّلي فرحتك مع كل تحسّن في صحتك وطاقتك وثقتك بنفسك. أنتِ تستاهلين هالشعور، وأنا معك خطوة بخطوة 🤍','يا جميلة، لا تنتظرين يومًا مثاليًا عشان تبدئين تعيشين النسخة اللي تحلمين فيها. كل محاولة منك لها قيمة، وبإذن الله يجي يوم تلاحظين فيه الفرق وتبتسمين لنفسك بفخر 🌸','تذكّري: أنتِ مو في سباق مع أحد. تبنين عادات تحبينها وحياة تهتمين فيها بنفسك. خذيها يوم بيوم، واحتفلي بكل تقدم مهما كان صغيرًا. أنتِ قدّها وأنا معك 🤍','بكرة فرصة جديدة تقرّبك من حلمك. مو لازم تسوين كل شيء، ولا تكونين مثالية؛ بس لا تتخلين عن نفسك. صحتك وراحتك وفرحتك تستاهل منك هالحب 🌷'];
- const dateSeed=today.split('-').join('').split('').reduce((a,n)=>a+Number(n),0);
- const cheer=messages[dateSeed%messages.length];
- box.innerHTML='<div style="margin-top:12px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#fff5fa,#fff);border:1px solid #f0d9e5;color:#70546a"><b style="color:#a65f85;font-size:16px">🤍 أنا معك… خطوة بخطوة</b><p style="font-size:15px;line-height:2.1;margin:12px 0">'+esc(cheer)+'</p><div style="margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1px solid #f5e5ed"><p style="font-size:14px;line-height:2;margin:0;color:#986b87">🌷 وعدنا لبكرة: نبدأ من جديد، نرفق بأنفسنا، وما نستسلم لحلمنا.</p></div></div>';
+ const meals=self.meals||{};
+ const entries=Object.entries(meals).filter(([,v])=>String(v||'').trim());
+ const combined=entries.map(([k,v])=>({key:k,value:String(v).trim()}));
+ const textAll=combined.map(x=>x.value).join(' ').toLowerCase();
+ const has=words=>words.some(w=>textAll.includes(w));
+ const protein=has(['بيض','دجاج','تونة','سمك','سلمون','روبيان','لحم','ديك رومي','زبادي','لبن','لبنة','جبن','فول','عدس','حمص','فاصوليا','حليب']);
+ const plants=has(['سلطة','خضار','خيار','طماطم','جزر','جرجير','بروكلي','كوسا','سبانخ','خس','فلفل','فاكه','تفاح','موز','توت','برتقال']);
+ const carbs=has(['رز','أرز','خبز','توست','بطاطس','بطاطا','شوفان','مكرونة','معكرونة','برغل','كينوا','ذرة','تمر']);
+ const sweet=has(['كيك','حلى','حلويات','شوكولاتة','شوكولاته','دونات','بسكويت','كوكيز','آيس كريم','ايس كريم','كراميل']);
+ const mealNames=combined.map(x=>({breakfast:'الفطور',lunch:'الغداء',dinner:'العشاء',snack:'السناك'}[x.key]+' ('+x.value+')'));
+ let observation='';
+ if(!entries.length) observation='ما سجلتِ وجباتك إلى الآن؛ متى ما كتبتيها أقدر أعطيك قراءة مرتبطة بيومك فعلًا.';
+ else if(protein&&plants&&carbs) observation='ظهر في تسجيلك بروتين ونشويات وخضار أو فاكهة. هذا تنوّع جيد، والأهم تلاحظين الشبع والطاقة بعد الوجبات.';
+ else if(!protein) observation='ما ظهر لي مصدر بروتين واضح في الوجبات المكتوبة. إذا كان فعلًا غير موجود، اختاري مصدرًا تحبينه في وجبة قادمة.';
+ else if(!plants) observation='عندك مصدر بروتين، لكن الخضار أو الفاكهة ما ظهرت في وصف اليوم. إضافة بسيطة منها ترفع التنوع.';
+ else observation='في يومك بعض العناصر المفيدة، لكن وصف الوجبات ما يكفي للحكم على التوازن كاملًا؛ ما راح أفترض مكونات ما كتبتيها.';
+ let next=protein&&plants&&carbs?'حافظي على هذا التنوع، وراقبي كيف تشعرين بعد الوجبات.':!protein?'فكري في إضافة بيض أو لبن أو دجاج أو بقول، حسب ما تحبين.':!plants?'أضيفي خيارًا أو سلطة أو فاكهة إلى وجبة تناسبك.':'اكتبي المكونات الأساسية للوجبة الناقصة حتى تكون الملاحظة أدق.';
+ if(sweet) next='وجود الحلى لا يحتاج عقابًا أو حرمانًا؛ خلي الوجبة التالية عادية ومشبعة، '+next;
+ const key='rahilati_coach_recent_messages_v2';let history=[];
+ try{history=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(history))history=[]}catch(e){}
+ const options=[];
+ if(!entries.length) options.push('ما أبي أعطيك كلامًا عامًا؛ سجّلي وجباتك أولًا ونقرأها سوا.');
+ else {
+  options.push('خليني أركز معك على اللي ظهر في تسجيلك، مو على يوم مثالي متخيّل.');
+  options.push('قراءة اليوم تبدأ من التفاصيل اللي كتبتيها، وكل ملاحظة هنا مبنية عليها.');
+  options.push('ما نحتاج نغيّر كل شيء دفعة واحدة؛ نختار خطوة تناسب واقع يومك.');
+  options.push('أنتِ تجمعين معلومات عن عاداتك، مو درجات نجاح ورسوب. خذي المفيد واتركي اللوم.');
+  options.push('اليوم يعطينا معلومة جديدة عن اختياراتك، وبكرة نقدر نبني عليها بهدوء.');
+ }
+ const available=options.filter(x=>!history.includes(x));
+ const opener=(available.length?available:options)[Math.floor(Math.random()*(available.length||options.length))];
+ history=[opener,...history.filter(x=>x!==opener)].slice(0,5);
+ try{localStorage.setItem(key,JSON.stringify(history))}catch(e){}
+ const detail=entries.length?'<p style="font-size:12px;line-height:1.8;margin:8px 0;color:#8c7185"><b>الوجبات المسجلة:</b> '+esc(mealNames.join('، '))+'</p>':'';
+ box.innerHTML='<div style="margin-top:12px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#fff5fa,#fff);border:1px solid #f0d9e5;color:#70546a"><b style="color:#a65f85;font-size:16px">🤍 قراءة كوتشك ليومك</b><p style="font-size:14px;line-height:2;margin:10px 0">'+esc(opener)+'</p>'+detail+'<div style="padding:12px;border-radius:12px;background:#fff;border:1px solid #f5e5ed"><b style="color:#986b87">ملاحظتي:</b><p style="font-size:13px;line-height:1.9;margin:5px 0">'+esc(observation)+'</p><b style="color:#986b87">خطوة مقترحة:</b><p style="font-size:13px;line-height:1.9;margin:5px 0 0">'+esc(next)+'</p></div></div>';
 }
 renderSavedMeals();$('mealResetNote').value=self.mealResetNote||'';resetFoodFeedback(self.mealResetNote||'');$('mealResetNote').oninput=e=>resetFoodFeedback(e.target.value);$('saveMealReset').onclick=()=>{self.mealResetNote=$('mealResetNote').value.trim();saveAll();resetFoodFeedback(self.mealResetNote);$('foodSaved').textContent='مساحتك محفوظة، وارجعي لها متى ما احتجتي 🤍';};$('saveFood').onclick=()=>{self.meals={breakfast:$('breakfastFood').value.trim(),lunch:$('lunchFood').value.trim(),dinner:$('dinnerFood').value.trim(),snack:$('snackFood').value.trim()};saveAll();renderSavedMeals();$('foodSaved').textContent='انحفظت وجباتك 🤍';};
 $('askFoodCoach').onclick=()=>{
