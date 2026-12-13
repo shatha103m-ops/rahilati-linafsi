@@ -4365,8 +4365,8 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
   const button=event.target.closest('[data-dash-open]');if(!button)return;
   const action=button.dataset.dashOpen;
   if(action==='library'){
-   enter('family');
-   const open=document.getElementById('openFamilyLibrary');
+   enter('self');
+   const open=document.getElementById('openSelfLibrary');
    if(open)open.click();
    return;
   }
