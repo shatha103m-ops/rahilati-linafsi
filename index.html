@@ -4435,4 +4435,17 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(restore,250);});
 })();
 </script>
+
+<style id="care-library-only-view">
+/* Keep the care wing focused on the library; remove the rotating daily routine. */
+#selfLibrary [data-self-library-page="care"] .care-hero,
+#selfLibrary [data-self-library-page="care"] .care-day-rhythm,
+#selfLibrary [data-self-library-page="care"] .care-nudge,
+#selfLibrary [data-self-library-page="care"] .care-reminder-toast,
+#selfLibrary [data-self-library-page="care"] .care-progress-card,
+#selfLibrary [data-self-library-page="care"] .care-section,
+#selfLibrary [data-self-library-page="care"] .care-compact-week,
+#selfLibrary [data-self-library-page="care"] #careDailyPrompt,
+#selfLibrary [data-self-library-page="care"] #careCountdown {display:none!important}
+</style>
 </body></html>
