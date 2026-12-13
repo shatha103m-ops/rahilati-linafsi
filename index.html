@@ -1741,7 +1741,7 @@ body:has(.room.active) #homeBackButton{display:flex}
   <section class="care-hero">
    <div class="care-hero-flower">🌸</div><span class="care-eyebrow">نسخة أجمل… تبدأ من اليوم</span>
    <h2>٦٠ يومًا من العناية… لأدخل رمضان بنسخة أزهر 🤍</h2>
-   <p>أربع مهام بسيطة كل يوم: لبشرتكِ، وشعركِ، وجسمكِ، ولنفسكِ. مهام تتجدد يوميًا وتُحفظ إنجازاتكِ لتبني عادات تستمر معكِ.</p>
+   <p>خطة متدرجة لمدة ٦٠ يومًا: أربع مهام يومية للبشرة والشعر والجسم والثقة بالنفس. كل يوم بداية جديدة، ومهام الأمس لا تتراكم عليكِ.</p>
    <div class="care-pill-row"><span>✨ بشرتي وشعري</span><span>🥗 صحتي وغذائي</span><span>🩷 راحتي وثقتي</span></div>
   </section>
   <section class="care-progress-card">
@@ -1750,7 +1750,7 @@ body:has(.room.active) #homeBackButton{display:flex}
    <p id="careEncouragement">ابدئي بأبسط خطوة… والباقي يجي بالتدريج 🌷</p>
   </section>
   <section class="care-section">
-   <div class="care-section-heading"><span>☀️</span><div><h3>روتين اليوم</h3><p>اختاري اللي تقدرين عليه، مو لازم تكمّلين كل شيء.</p></div></div>
+   <div class="care-section-heading"><span>☀️</span><div><h3>روتين اليوم</h3><p>أربع خطوات مدروسة وخفيفة، تتغير مع تقدمك في الرحلة.</p></div></div>
    <div class="care-journey-day"><b id="careDayNumber">اليوم ١ من ٦٠</b><span id="careDayFocus">خطوة جديدة نحو نسختك الأجمل</span></div>
    <div class="care-check-grid" id="careDailyTasks" aria-live="polite"></div>
   </section>
@@ -1762,7 +1762,7 @@ body:has(.room.active) #homeBackButton{display:flex}
     <label>كيف كان شعوري بعد ما اهتميت بنفسي؟<select id="careMood"><option value="">اختاري شعورك</option><option>خفيفة ومرتاحة 🌷</option><option>فخورة بنفسي ✨</option><option>هادئة ومتصالحة 🤍</option><option>متعبة وأحتاج أرفق بنفسي 🫶</option><option>أحتاج أبدأ من جديد بكرة 🌱</option></select></label>
    </div>
    <button type="button" class="btn care-save" id="saveCareDay">احفظي إنجازي اليوم 🤍</button>
-   <p class="care-save-message" id="careSaveMessage" role="status">إنجازاتك محفوظة في حسابك، وترجع لك كل ما فتحتي مساحتك.</p>
+   <p class="care-save-message" id="careSaveMessage" role="status">عند منتصف الليل تُغلق مهام اليوم وتبدأ صفحة جديدة؛ لا تتراكم المهام ولا يوجد لوم على يوم فات.</p>
   </section>
   <section class="care-section care-reminder">
    <div class="care-reminder-icon">💗</div><h3>تذكّري هذا</h3>
@@ -2551,105 +2551,70 @@ $('openSelfLibrary').addEventListener('click',()=>{$('selfLibraryWindow').classL
 $('openFamilyLibrary').addEventListener('click',()=>{$('familyLibraryWindow').classList.remove('hidden');document.body.style.overflow='hidden'});function closeFamilyLibrary(){$('familyLibraryWindow').classList.add('hidden');document.body.style.overflow=''}$('closeFamilyLibrary').addEventListener('click',closeFamilyLibrary);$('familyLibraryWindow').addEventListener('click',e=>{if(e.target===$('familyLibraryWindow'))closeFamilyLibrary()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('familyLibraryWindow').classList.contains('hidden'))closeFamilyLibrary()});
 $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[data-library-open]'),back=e.target.closest('[data-library-back]');if(open){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.add('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.add('hidden');$('familyLibrary').querySelector('.family-library-note').classList.add('hidden');$('familyLibrary').querySelector('[data-library-page="'+open.dataset.libraryOpen+'"]').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}if(back){$('familyLibrary').querySelectorAll('[data-library-page]').forEach(p=>p.classList.add('hidden'));$('familyLibrary').querySelector('.family-library-grid').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-cover').classList.remove('hidden');$('familyLibrary').querySelector('.family-library-note').classList.remove('hidden');$('familyLibrary').scrollIntoView({behavior:'smooth',block:'start'})}});
 
-// 60-day self-care transformation: four fresh daily missions, saved in the member's synced state.
+// 60-day guided self-care journey: four daily missions, staged progression, fresh reset at midnight.
 (function initSelfCareJourney(){
  const root=document.querySelector('[data-self-library-page="care"]');if(!root)return;
- const themes=[
- 'بداية ناعمة','التعرّف على احتياج بشرتك','ترطيب من الداخل والخارج','العناية الهادئة','ترتيب روتينك','راحة فروة الرأس','لمسة انتعاش','النوم والجمال','اختيار ما يناسبك','الثبات أهم من الكثرة',
- 'تجديد عاداتك','عناية بلا استعجال','تغذية شعرك','نعومة الجسم','حماية بشرتك','تقليل التوتر','الاهتمام بالتفاصيل','تنظيم وقتك','ملاحظة التغيير','أسبوع من الاستمرار',
- 'تقوية العادات','بشرة مرتاحة','شعر أكثر عناية','نشاطك اليومي','الاهتمام بالابتسامة','اختيارات ألطف','روتين صباحي','روتين مسائي','الرفق بجسمك','تقدير تقدمك',
- 'مرحلة جديدة','عناية أعمق بلطف','ترتيب أدواتك','توازن يومك','تدليل شعرك','حماية ونضارة','قوة وثقة','راحة واستعادة','اهتمام منظم','الاستمرارية',
- 'تثبيت الأساس','لمسات الجمال','عادات صحية','عناية متوازنة','وقت خاص لك','تجديد الطاقة','اهتمام بالبشرة','اهتمام بالشعر','حركة وراحة','مراجعة روتينك',
- 'الاقتراب من هدفك','ثقة بإطلالتك','نعومة وعناية','تنظيم النوم','اختيارات ذكية','جمالك الطبيعي','عادات تدوم','استعداد أجمل','مراجعة رحلتك','نسختك التي اخترتِها'
+ const phases=[
+  {name:'مرحلة التأسيس',focus:'نبني أساس العناية اللطيفة ونفهم احتياجك.'},
+  {name:'مرحلة الانتظام',focus:'نثبت الروتين ونختار ما يناسبك فعلًا.'},
+  {name:'مرحلة الثقة',focus:'نهتم بحضورك وحدودك وصورتك عن نفسك.'},
+  {name:'مرحلة التألق',focus:'نراجع ما نفع معك ونحوّله إلى عادات تدوم.'}
  ];
- const missions={
- skin:[
- 'اغسلي وجهك بلطف ثم ضعي مرطبًا يناسب بشرتك.',
- 'استخدمي واقي الشمس عند الخروج نهارًا.',
- 'لاحظي ما يزعج بشرتك وتجنبي تجربة منتجات جديدة اليوم.',
- 'نظفي أدوات المكياج أو إسفنجة الاستخدام بلطف.',
- 'خصصي دقائق لروتين بسيط: تنظيف وترطيب فقط.',
- 'تجنبي فرك الوجه أو العبث بالبثور.',
- 'بدّلي غطاء الوسادة إذا أمكن.',
- 'اهتمي بترطيب الشفاه واليدين.',
- 'اختاري اليوم منتجاتك المعتادة فقط دون خلطات.',
- 'امنحي بشرتك يومًا هادئًا بلا تقشير.',
- 'نظفي الهاتف أو الأشياء التي تلامس وجهك.',
- 'رتبي منتجات العناية وتخلصي من المنتهي الصلاحية.',
- 'احمي بشرتك من الشمس بواقي الشمس والظل.',
- 'راقبي كيف تستجيب بشرتك للروتين اللطيف.',
- 'التزمي بالتنظيف والترطيب دون مبالغة.'
- ],
- hair:[
- 'دلّكي فروة رأسك بأطراف الأصابع برفق لدقيقتين.',
- 'سرّحي شعرك بهدوء وابدئي من الأطراف.',
- 'استخدمي البلسم على أطراف الشعر بعد الغسل.',
- 'ابتعدي اليوم عن الحرارة أو خففي درجتها.',
- 'اختاري تسريحة مريحة لا تشد الشعر.',
- 'نظفي فرشاة الشعر من الشعر العالق.',
- 'لا تمشطي الشعر بعنف وهو مبلل.',
- 'قصّي الأطراف المتقصفة فقط إذا حان موعدها.',
- 'اختاري غطاء وسادة ناعمًا أو اربطي الشعر برفق وقت النوم.',
- 'امنحي شعرك استراحة من المنتجات الثقيلة.',
- 'اغسلي فروة الرأس حسب حاجتها دون إفراط.',
- 'جربي تسريحة مرتبة تحافظ على الشعر من الشد.',
- 'تجنبي ربط الشعر بقوة طوال اليوم.',
- 'اهتمي بترطيب الأطراف بمنتجك المعتاد إن احتاجت.',
- 'لاحظي ما يناسب شعرك واكتبي ملاحظة عنه.'
- ],
- body:[
- 'رطبي جسمك بعد الاستحمام أو غسل اليدين.',
- 'خصصي خمس دقائق لتمدد لطيف يناسب جسمك.',
- 'اشربي الماء على فترات خلال اليوم.',
- 'اختاري وجبة مشبعة ومتوازنة.',
- 'امشي أو تحركي حركة مريحة تناسب قدرتك.',
- 'اهتمي بنظافة الأظافر وترتيبها.',
- 'ارتدي ملابس مريحة ونظيفة تشعرك بالانتعاش.',
- 'خذي استراحة قصيرة من الجلوس.',
- 'رطبي القدمين وامنحيهما عناية بسيطة.',
- 'أضيفي خضارًا أو فاكهة إلى إحدى وجباتك.',
- 'اهتمي بنظافة الأسنان صباحًا ومساءً.',
- 'جهزي ملابس الغد لتبدئي يومك براحة.',
- 'اختاري حركة خفيفة بدل إجهاد نفسك.',
- 'امنحي جسمك وقتًا كافيًا للراحة.',
- 'لاحظي احتياج جسمك اليوم واستجيبي له بلطف.'
- ],
- self:[
- 'اكتبي شيئًا واحدًا تحبينه في نفسك.',
- 'ابتعدي عن المقارنة في مواقع التواصل لبعض الوقت.',
- 'خصصي عشر دقائق لشيء تحبينه.',
- 'نامي في وقت أهدأ قدر المستطاع.',
- 'قولي لنفسك كلمة طيبة بدل النقد.',
- 'رتبي زاوية صغيرة لتكون مكان راحتك.',
- 'أنجزي أمرًا مؤجلًا صغيرًا يريح بالك.',
- 'خذي استراحة هادئة دون هاتف.',
- 'اختاري عطرًا أو إطلالة تحبينها لنفسك.',
- 'اكتبي إنجازًا صغيرًا فعلتِه اليوم.',
- 'اطلبي المساعدة أو ارفضي ما يرهقك بلطف.',
- 'استمعي لشيء يبهجك أثناء ترتيبك.',
- 'خصصي وقتًا للقراءة أو التعلم.',
- 'حضري احتياجًا بسيطًا يسهل عليك الغد.',
- 'احتفلي بالتزامك ولو كانت الخطوة صغيرة.'
- ]
- };
- const todayKey=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+ const skin=[
+  ['اغسلي وجهك بغسول لطيف ثم ضعي المرطب.','استخدمي واقي الشمس صباحًا إذا كنتِ ستخرجين أو تتعرضين للضوء.','راقبي بشرتك: هل تميل للجفاف أم اللمعان؟ اكتبي ملاحظة قصيرة.','نظفي الهاتف والأشياء التي تلامس وجهك.','اتبعي روتين المساء: تنظيف لطيف ثم ترطيب.','رطبي الشفاه وتجنبي العبث بالبثور.','بدّلي غطاء الوسادة إن أمكن وامنحي بشرتك راحة.'],
+  ['ثبتي الغسول والمرطب اللذين ناسبا بشرتك بدل تجربة منتجات كثيرة.','جددي واقي الشمس عند الحاجة خلال النهار.','خصصي عناية لطيفة للشفاه والمنطقة حول الأنف إذا جفت.','نظفي فرش المكياج والأدوات المستخدمة على الوجه.','اجعلي المساء للتنظيف والترطيب فقط دون تقشير.','راجعي مكونات منتج واحد وتحققي أنه مناسب لبشرتك.','لاحظي أي تهيج وتوقفي عن المنتج المسبب له.'],
+  ['التزمي بروتين الصباح البسيط: تنظيف لطيف ومرطب وواقٍ من الشمس.','امنحي بشرتك يومًا هادئًا بلا فرك أو خلطات منزلية.','اغسلي وجهك بعد التعرق بلطف ثم رطبيه.','رتبي منتجاتك واجعلي الأساسيات في متناول يدك.','اتبعي روتين المساء ولا تنامي بالمكياج.','إذا كانت بشرتك تتحمل، راجعي حاجتها لتقشير لطيف غير متكرر؛ لا تضيفي منتجًا جديدًا عند التهيج.','اكتبي أكثر عادة أفادت بشرتك خلال الأسابيع الماضية.'],
+  ['اختاري روتينًا واقعيًا تستطيعين الاستمرار عليه.','احمي بشرتك من الشمس بالواقي والظل عند الخروج.','راجعي صلاحية المنتجات ونظافة أدواتك.','التزمي بالترطيب وابتعدي عن تجربة عدة منتجات معًا.','لاحظي التحسن في الراحة والترطيب لا في المظهر وحده.','امنحي بشرتك يوم راحة من أي خطوة إضافية.','اكتبي روتينك النهائي الذي ترغبين بالاستمرار عليه.']
+ ];
+ const hair=[
+  [
+   'موعد عناية الشعر ١: اغسلي فروة الرأس إذا احتاجت، ودلكيها برفق بأطراف الأصابع.','موعد عناية الشعر ٢: بعد الغسل استخدمي البلسم على الأطراف حسب التعليمات.','موعد عناية الشعر ٣: إذا كان شعرك يحتاج، استخدمي ماسك ترطيب مناسبًا ثم اشطفيه جيدًا.','فكي التشابك من الأطراف للأعلى بمشط مناسب.','اختاري تسريحة مريحة لا تشد الجذور.','نظفي فرشاة الشعر من الشعر العالق.','اتركي شعرك يرتاح من الحرارة والتصفيف اليوم.'],
+  [
+   'جلسة الشعر ١: اغسلي الفروة عند الحاجة وجففي الشعر بلطف دون فرك.','جلسة الشعر ٢: استخدمي بلسمًا أو ماسكًا مناسبًا للأطراف بعد الغسل.','جلسة الشعر ٣: اعتني بالأطراف بمنتج ترطيب خفيف إذا احتاجت.','قللي الحرارة واستخدمي واقيًا حراريًا عند التصفيف الحراري.','اربطي شعرك بربطة ناعمة وتجنبي الشد.','نظفي المشط والفرشاة واتركيهما يجفان.','لاحظي هل فروتك تحتاج غسلًا أكثر أم أقل وعدلي روتينك حسبها.'],
+  [
+   'موعد الشعر ١: اغسلي فروة الرأس حسب حاجتها دون إطالة أو إفراط.','موعد الشعر ٢: خصصي ترطيبًا للأطراف بعد الغسل.','موعد الشعر ٣: ماسك مناسب مرة حسب حاجة الشعر وتعليمات المنتج.','جربي تسريحة مرتبة تحمي الشعر من الاحتكاك والشد.','تجنبي تمشيط الشعر بعنف وهو مبلل.','قصّي الأطراف فقط إذا حان موعد القص وكان فيها تقصف.','دلكي فروة الرأس بلطف لدقيقتين دون أظافر أو شد.'],
+  [
+   'جلسة الشعر ١: اغسلي الفروة إذا احتاجت واستخدمي منتجاتك المعتادة.','جلسة الشعر ٢: بلسم أو ماسك للأطراف وفق حاجة شعرك.','جلسة الشعر ٣: راجعي ترطيب الأطراف واختاري عناية خفيفة مناسبة.','اختاري يومًا بلا حرارة واتركي شعرك يجف بلطف.','نامي وشعرك بتسريحة مريحة غير مشدودة.','رتبي أدواتك وتخلصي من المنتجات المنتهية.','اكتبي روتين الشعر الذي لاحظتِ أنه يناسبك.']
+ ];
+ const body=[
+  [
+   'بعد الاستحمام ضعي مرطبًا على الجسم، ويفضل على بشرة رطبة قليلًا.','اهتمي بنظافة الأسنان صباحًا ومساءً.','رطبي اليدين والقدمين واهتمي بالمناطق الجافة.','اختاري وجبة مشبعة ومتنوعة واشربي الماء خلال اليوم.','تحركي حركة مريحة أو امشي حسب قدرتك.','خذي حمامًا مريحًا وارتدي ملابس نظيفة ومريحة.','موعد العناية الشخصية الأسبوعي: إزالة الشعر بالطريقة التي تفضلينها إن رغبتِ، والعناية الخارجية اللطيفة بالمناطق الحساسة. إذا لديك جلسة ليزر فاتبعي تعليمات المختصة ومواعيد المركز؛ لا يلزم فعل الأمرين معًا.'],
+  [
+   'رطبي الجسم بعد الاستحمام مع التركيز على المناطق الجافة.','اهتمي بترطيب اليدين بعد الغسيل.','خصصي عناية للقدمين: تنظيف وتجفيف جيد ثم مرطب.','أضيفي مصدرًا متنوعًا من الغذاء إلى إحدى وجباتك.','خذي استراحة حركة وتمدد لطيف تناسب جسمك.','اهتمي بنظافة الأظافر وترتيبها دون مبالغة.','موعدك الأسبوعي للعناية الشخصية وإزالة الشعر اختياري حسب رغبتك؛ اكتفي بالعناية الخارجية اللطيفة، والليزر يكون حسب جدول المختصة وتعليماتها.'],
+  [
+   'استخدمي مرطب الجسم بعد الاستحمام ولا تنسي الأكواع والركب.','خصصي وقتًا للعناية باليدين والأظافر.','اهتمي بالقدمين وجففي ما بين الأصابع جيدًا ثم رطبي المناطق الجافة.','حضري وجبة متوازنة تمنحك طاقة وشبعًا.','اختاري حركة لطيفة أو مشيًا يناسب قدرتك.','بدلي ملابس الرياضة أو الملابس الملامسة للجلد بعد التعرق.','تذكير أسبوعي خاص لكِ: رتبي موعد إزالة الشعر إذا رغبتِ، واهتمي بنظافة المنطقة الحساسة من الخارج فقط. جلسة الليزر اختيارية وفق موعدك وتعليمات المركز.'],
+  [
+   'اجعلي ترطيب الجسم عادة بعد الاستحمام.','رطبي اليدين والقدمين قبل النوم.','راجعي احتياجات جسمك: ماء ووجبات منتظمة وراحة كافية.','اهتمي بنظافة الأسنان والعناية الشخصية اليومية.','خصصي دقائق لحركة مريحة أو تمدد لطيف.','اختاري ملابس مريحة واهتمي بتفاصيل إطلالتك لنفسك.','موعد المراجعة الأسبوعية للعناية الشخصية: إزالة الشعر خيارك ووقتك، والليزر فقط إن كان ضمن خطتك وبحسب تعليمات المختصة.']
+ ];
+ const self=[
+  [
+   'اكتبي ثلاث صفات تحبينها في نفسك، حتى لو كانت بسيطة.','خصصي عشر دقائق لشيء تحبينه دون شعور بالذنب.','راقبي حديثك مع نفسك واستبدلي جملة نقد بجملة رحيمة.','رتبي زاوية صغيرة تخصك واجعليها مريحة.','اكتبي شيئًا أنجزتِه اليوم مهما كان صغيرًا.','ابتعدي عن حساب أو محتوى يجعلك تقارنين نفسك بالآخرين.','اختاري شيئًا واحدًا تتطلعين لتعلمه واكتبي أول خطوة.'],
+  [
+   'تدربي على قول «لا يناسبني» بهدوء عندما تحتاجين لذلك.','اختاري إطلالة تشبه ذوقك وتشعرك بالراحة والثقة.','اكتبي موقفًا تصرفتِ فيه بشجاعة أو حكمة.','خصصي ربع ساعة لتعلم مهارة أو قراءة شيء مفيد.','تحدثي اليوم بوضوح وهدوء دون الاعتذار عن رأيك لمجرد إبدائه.','اكتبي حدودًا شخصية مهمة لك وكيف تعبّرين عنها باحترام.','احتفلي بعادة واحدة التزمتِ بها هذا الأسبوع.'],
+  [
+   'ارفعي رأسك وتحدثي بنبرة واضحة عند التعبير عن رأيك.','بادري بخطوة صغيرة كنتِ تؤجلينها خوفًا من رأي الآخرين.','اكتبي هدفًا يخصك أنتِ وخطوة عملية تقربك منه.','خصصي وقتًا لهواية أو نشاط يعزز شعورك بذاتك.','تدربي على رفض طلب لا تستطيعين تحمله بلطف ووضوح.','اكتبي إنجازًا لا يعرفه أحد لكنه مهم بالنسبة لك.','اختاري صفة تريدين تقويتها هذا الأسبوع وضعي لها تصرفًا عمليًا.'],
+  [
+   'راجعي كيف تغير حديثك مع نفسك منذ بداية الرحلة.','اختاري عادة واحدة تحافظين عليها حتى بعد انتهاء الستين يومًا.','اهتمي بمظهرك بالطريقة التي تحبينها أنتِ لا لإرضاء الآخرين.','عبري عن رأيك في موضوع بسيط بثقة واحترام.','خططي لشيء ممتع خاص بك خلال الأسبوع القادم.','اكتبي رسالة قصيرة لنفسك عن القوة التي اكتسبتها.','احتفلي بتقدمك، واختاري ثلاث عادات ستستمر معك بعد الرحلة.']
+ ];
+ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  const dateFromKey=k=>new Date(k+'T00:00:00');
- const state=()=>{all.selfCareJourney=all.selfCareJourney||{days:{}};all.selfCareJourney.days=all.selfCareJourney.days||{};if(all.selfCareJourney.journeyVersion!==2){all.selfCareJourney.startDate=todayKey();all.selfCareJourney.journeyVersion=2;}if(!all.selfCareJourney.startDate)all.selfCareJourney.startDate=todayKey();return all.selfCareJourney};
- const st=state(),today=todayKey(),start=dateFromKey(st.startDate);
- const elapsed=Math.max(0,Math.floor((dateFromKey(today)-start)/86400000));
- const dayNo=Math.min(60,elapsed+1),finished=elapsed>=60,theme=themes[dayNo-1];
+ const state=()=>{all.selfCareJourney=all.selfCareJourney||{days:{}};all.selfCareJourney.days=all.selfCareJourney.days||{};if(!all.selfCareJourney.startDate)all.selfCareJourney.startDate=todayKey();all.selfCareJourney.journeyVersion=3;return all.selfCareJourney};
+ const st=state(),today=todayKey(),startDate=st.startDate;
+ const elapsed=Math.max(0,Math.floor((dateFromKey(today)-dateFromKey(startDate))/86400000));
+ const dayNo=Math.min(60,elapsed+1),finished=elapsed>=60,phase=Math.min(3,Math.floor((dayNo-1)/15)),weekDay=(dayNo-1)%7;
  const dayState=()=>st.days[today]||{tasks:[]};
+ const weeklyBody=body[phase][6];
+ const hairTask=(weekDay===0||weekDay===2||weekDay===4)?hair[phase][weekDay===0?0:weekDay===2?1:2]:hair[phase][weekDay===1?3:weekDay===3?4:weekDay===5?5:6];
  const dailyTasks=[
-  ['skin','البشرة',missions.skin[(dayNo-1)%15]],
-  ['hair','الشعر',missions.hair[(dayNo*3-3)%15]],
-  ['body','الجسم والصحة',missions.body[(dayNo*7-7)%15]],
-  ['self','اهتمامي بنفسي',missions.self[(dayNo*11-11)%15]]
+  ['skin','البشرة',skin[phase][weekDay]],
+  ['hair','الشعر',hairTask],
+  ['body','الجسم والصحة',weekDay===6?weeklyBody:body[phase][weekDay]],
+  ['self','اهتمامي بنفسي',self[phase][weekDay]]
  ];
- // Tie each task to the day's unique focus so all 60 daily sets are distinct.
- root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+' — '+theme+'</small></span></label>').join('');
- $('careDayNumber').textContent=finished?'اكتملت رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
- $('careDayFocus').textContent=finished?'وصلتِ إلى نهاية رحلتك… احتفظي بالعادات التي أحببتِها.':'تركيز اليوم: '+theme;
- $('careWeekTitle')?.remove();
+ const phaseInfo=phases[phase];
+ root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
+ $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
+ $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':phaseInfo.name+' — '+phaseInfo.focus;
  function refresh(){
   const s=dayState(),done=s.tasks||[];
   root.querySelectorAll('[data-care-task]').forEach(x=>x.checked=done.includes(x.dataset.careTask));
@@ -2657,9 +2622,9 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   $('careProgressNumber').textContent=p.toLocaleString('ar-SA')+'٪';
   $('careProgressText').textContent='أنجزتِ '+n.toLocaleString('ar-SA')+' من ٤ مهام اليوم';
   $('careProgressBar').style.width=p+'%';
-  $('careEncouragement').textContent=p===100?'أكملتِ مهام اليوم الأربعة! فخورة باستمرارك.':p>=50?'أحسنتِ، أنتِ تصنعين فرقًا بخطوات صغيرة.':n?'كل مهمة تنجزينها تقرّبك من العناية التي تستحقينها.':'أربع خطوات بسيطة فقط… اختاري وقتك وابدئي.';
+  $('careEncouragement').textContent=p===100?'أكملتِ مهامك الأربع اليوم؛ خطوة جميلة تستحقين تقديرها.':p>=50?'تقدمك واضح، كمّلي بالقدر الذي يناسب يومك.':n?'كل مهمة اخترتِها لنفسك تُحسب لك.':'هذا يوم جديد؛ اختاري مهمة واحدة وابدئي بهدوء.';
   $('careWhatDid').value=s.what||'';$('careNeed').value=s.need||'';$('careMood').value=s.mood||'';
-  if(finished)$('careSaveMessage').textContent='انتهت الأيام الستون. تقدّمي لا يتوقف هنا؛ واصلي ما أصبح عادة جميلة لكِ.';
+  if(finished)$('careSaveMessage').textContent='اكتملت الأيام الستون. احتفظي بالعادات التي ناسبتك وواصليها بإيقاعك.';
  }
  function save(){
   const s=dayState();s.tasks=[...root.querySelectorAll('[data-care-task]:checked')].map(x=>x.dataset.careTask);
@@ -2667,7 +2632,11 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   st.days[today]=s;saveAll();refresh();
  }
  root.addEventListener('change',e=>{if(e.target.matches('[data-care-task]'))save();});
- $('saveCareDay').addEventListener('click',()=>{save();$('careSaveMessage').textContent='انحفظ يومك وإنجازاتك الأربع 🤍 نشوفك بكرة في مهام جديدة.';});
+ $('saveCareDay').addEventListener('click',()=>{save();const n=dayState().tasks.length;$('careSaveMessage').textContent=n===4?'انحفظت مهامك الأربع. فخورة باهتمامك بنفسك.':n?('انحفظت '+n+' من ٤ مهام. والباقي مو دين عليكِ؛ بكرة بداية جديدة.'):'انحفظ يومك كما هو. بكرة صفحة جديدة ومهام جديدة، بدون لوم.';});
+ // Refresh when the local calendar day changes, so unfinished missions never carry over.
+ const msToMidnight=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime()-d.getTime()+300};
+ setTimeout(()=>location.reload(),msToMidnight());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&todayKey()!==today)location.reload()});
  refresh();
 })();
 async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude=16.8894&longitude=42.5511&method=4');let j=await r.json(),t=j.data.timings;$('ptime').textContent='جازان: الفجر '+t.Fajr+' · الظهر '+t.Dhuhr+' · العصر '+t.Asr+' · المغرب '+t.Maghrib+' · العشاء '+t.Isha}catch(e){$('ptime').textContent='مواقيت الصلاة غير متاحة الآن.'}}
