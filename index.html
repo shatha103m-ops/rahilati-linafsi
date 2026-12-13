@@ -2635,7 +2635,7 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
  if(finished){root.querySelector('#careDailyTasks').innerHTML='<p class="care-save-message">أكملتِ الأيام الستين. هذه ليست نهاية العناية بنفسك؛ احتفظي بالعادات التي ناسبتك وواصليها براحتك.</p>';root.querySelector('#saveCareDay').disabled=true;}
  $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
- $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':phaseInfo.name+' — '+phaseInfo.focus;
+ $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':'جدول عناية أسبوعي متنوع يتجدد يوميًا خلال رحلة الستين يومًا.';
  const countdownEl=$('careCountdown'),nudgeText=$('careNudgeText'),nudgeStatus=$('careNudgeStatus'),dailyPrompt=$('careDailyPrompt');
  function updateCountdown(){
   const now=new Date(),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),left=Math.max(0,end-now);
