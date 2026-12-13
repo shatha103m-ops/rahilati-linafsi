@@ -77,6 +77,15 @@ input:focus,textarea:focus{border-color:#bd91ad;box-shadow:0 0 0 3px #bd91ad20}
 .worship-window h2{margin:3px 0;color:#74546e;font-size:27px}
 .worship-subtitle{margin:0 0 18px;color:#9a8193;font-size:13px}
 .worship-window .panel{text-align:right;margin-bottom:12px;background:#fff}
+.dhikr-counter-panel{background:linear-gradient(145deg,#fff8fc,#f7edf5)!important;border:1px solid #ecd9e8}
+.dhikr-counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dhikr-counter{border:1px solid #ead6e5;border-radius:17px;padding:15px 9px;background:#fff;color:#76556f;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;cursor:pointer;min-height:125px;transition:transform .15s,background .15s}
+.dhikr-counter:active{transform:scale(.97);background:#fff2f8}
+.dhikr-counter span{font-size:14px;font-weight:700;line-height:1.7}
+.dhikr-counter strong{font-size:31px;color:#a65f85;font-variant-numeric:tabular-nums}
+.dhikr-counter small{font-size:11px;color:#9b8295}
+@media(max-width:380px){.dhikr-counter-grid{grid-template-columns:1fr}.dhikr-counter{min-height:95px}}
+
 .worship-footer{color:#a17d96;font-size:12px;margin:12px 0 0}
 @media(max-width:650px){.worship-door{padding:14px}.worship-arrow{font-size:11px}.worship-window{padding:22px 13px 17px}}
 
@@ -1870,6 +1879,19 @@ body:has(.room.active) #homeBackButton{display:flex}
     <div class="worship-heading">🤍</div>
     <h2 id="worshipTitle">اروِي روحك</h2>
     <p class="worship-subtitle">بالصلاة يطمئن القلب، وبالقرآن تزهر الروح</p>
+    <section class="panel dhikr-counter-panel">
+      <h3>🤍 عدّاد الذكر</h3>
+      <p class="hint">اضغطي مع كل مرة تذكر، وخلّي لسانك رطبًا بذكر الله.</p>
+      <div class="dhikr-counter-grid">
+        <button type="button" class="dhikr-counter" data-dhikr="istighfar">
+          <span>أستغفر الله</span><strong id="istighfarCount" aria-live="polite">٠</strong><small>اضغطي للتسبيح</small>
+        </button>
+        <button type="button" class="dhikr-counter" data-dhikr="hawqala">
+          <span>لا حول ولا قوة إلا بالله</span><strong id="hawqalaCount" aria-live="polite">٠</strong><small>اضغطي للذكر</small>
+        </button>
+      </div>
+      <p class="hint" id="dhikrCounterNote" style="margin:9px 0 0">عدادك يبدأ من جديد كل يوم، ويُحفظ على هذا الجهاز.</p>
+    </section>
     <section class="panel"><h3>🕌 فروضي</h3><div class="prayers" id="prayers"></div><p class="hint" id="ptime">مواقيت الصلاة</p></section>
     <section class="panel"><h3>📖 ورد القرآن</h3><p class="hint">كل آية تقرئينها نور لقلبك</p><div class="field"><label>كم صفحة قرأتِ اليوم؟</label><input id="pages" type="number" min="0" inputmode="numeric" placeholder="عدد الصفحات"></div><div class="bar"><i id="qbar"></i></div></section>
     <section class="panel"><h3>🤲 دعائي اليوم</h3><p class="hint">اكتبي دعاءً من قلبك، أو أمنية تتمنينها، وارجعي له كلما أحببتِ.</p><div class="field"><label for="dailyDua">دعاؤكِ</label><textarea id="dailyDua" rows="4" placeholder="اللهم قرّبني إليك، وأعنّي على ذكرك وشكرك وحسن عبادتك…"></textarea></div><p class="hint" id="duaSaved" aria-live="polite">يُحفظ دعاؤك تلقائيًا في مساحتك.</p></section>
@@ -2182,6 +2204,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wellbeingWindow
 $('openWorship').addEventListener('click',()=>{$('worshipWindow').classList.remove('hidden');document.body.style.overflow='hidden';try{renderSelf();renderFaithEncouragement()}catch(e){console.error('Worship room render failed:',e);const tip=$('faithTip');if(tip)tip.textContent='المساحة مفتوحة، أعيدي تحميل الصفحة إذا لم تظهر التفاصيل.'}});
 function closeWorship(){$('worshipWindow').classList.add('hidden');document.body.style.overflow=''}
 $('closeWorship').addEventListener('click',closeWorship);
+const dhikrDateKey=()=>new Date().toLocaleDateString('en-CA');
+const dhikrStorageKey='rahilati_dhikr_counts_v1';
+function readDhikrCounts(){
+ try{const saved=JSON.parse(localStorage.getItem(dhikrStorageKey)||'null');if(saved&&saved.date===dhikrDateKey())return {istighfar:Number(saved.istighfar)||0,hawqala:Number(saved.hawqala)||0};}catch(e){}
+ return {istighfar:0,hawqala:0};
+}
+let dhikrCounts=readDhikrCounts();
+function renderDhikrCounts(){
+ const a=$('istighfarCount'),b=$('hawqalaCount');
+ if(a)a.textContent=dhikrCounts.istighfar.toLocaleString('ar');
+ if(b)b.textContent=dhikrCounts.hawqala.toLocaleString('ar');
+}
+$('worshipWindow').addEventListener('click',e=>{
+ const button=e.target.closest('[data-dhikr]');
+ if(!button)return;
+ const key=button.dataset.dhikr;
+ if(!['istighfar','hawqala'].includes(key))return;
+ dhikrCounts[key]++;
+ try{localStorage.setItem(dhikrStorageKey,JSON.stringify({date:dhikrDateKey(),...dhikrCounts}));}catch(e){}
+ renderDhikrCounts();
+});
+renderDhikrCounts();
+
 $('worshipWindow').addEventListener('click',e=>{if(e.target===$('worshipWindow'))closeWorship()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('worshipWindow').classList.contains('hidden'))closeWorship()});
 const prayerNames=['الفجر','الظهر','العصر','المغرب','العشاء'];
