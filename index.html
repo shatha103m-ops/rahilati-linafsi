@@ -2106,7 +2106,7 @@ $('closeWellbeing').addEventListener('click',closeWellbeing);
 $('wellbeingWindow').addEventListener('click',e=>{if(e.target===$('wellbeingWindow'))closeWellbeing()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wellbeingWindow').classList.contains('hidden'))closeWellbeing()});
 
-$('openWorship').addEventListener('click',()=>{renderSelf();renderFaithEncouragement();$('worshipWindow').classList.remove('hidden');document.body.style.overflow='hidden'});
+$('openWorship').addEventListener('click',()=>{$('worshipWindow').classList.remove('hidden');document.body.style.overflow='hidden';try{renderSelf();renderFaithEncouragement()}catch(e){console.error('Worship room render failed:',e);const tip=$('faithTip');if(tip)tip.textContent='المساحة مفتوحة، أعيدي تحميل الصفحة إذا لم تظهر التفاصيل.'}});
 function closeWorship(){$('worshipWindow').classList.add('hidden');document.body.style.overflow=''}
 $('closeWorship').addEventListener('click',closeWorship);
 $('worshipWindow').addEventListener('click',e=>{if(e.target===$('worshipWindow'))closeWorship()});
@@ -3847,4 +3847,39 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  new MutationObserver(replaceVisibleLabel).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
 })();
 </script>
+
+<script id="interaction-recovery-fix">
+(()=>{
+ const byId=id=>document.getElementById(id);
+ document.addEventListener('click',event=>{
+  const target=event.target;
+  const worship=target&&target.closest&&target.closest('#openWorship');
+  if(worship){
+   const panel=byId('worshipWindow');
+   if(panel){panel.classList.remove('hidden');document.body.style.overflow='hidden';}
+  }
+  const wellbeing=target&&target.closest&&target.closest('#openWellbeing');
+  if(wellbeing){
+   const panel=byId('wellbeingWindow');
+   if(panel){panel.classList.remove('hidden');document.body.style.overflow='hidden';}
+  }
+  const calc=target&&target.closest&&target.closest('#calculateCalories');
+  if(calc && typeof calc.onclick!=='function'){
+   event.preventDefault();
+   const height=Number(byId('calHeight')?.value),weight=Number(byId('calWeight')?.value),age=Number(byId('calAge')?.value);
+   const activity=Number(byId('calActivity')?.value),sex=byId('calSex')?.value||'female',result=byId('calorieResult');
+   if(!result)return;
+   if(!(height>=100&&height<=230&&weight>=30&&weight<=300&&age>=18&&age<=100)){
+    result.innerHTML='<p style="margin:0;padding:10px;border-radius:11px;background:#fff;color:#a36f79;font-size:12px">أدخلي العمر والطول والوزن بشكل صحيح. هذه الحاسبة مخصصة للبالغات من 18 سنة فأكثر.</p>';return;
+   }
+   const bmr=10*weight+6.25*height-5*age+(sex==='male'?5:-161);
+   const maintenance=Math.round(bmr*activity),deficit=Math.min(500,Math.round(maintenance*.20));
+   const target=Math.max(sex==='male'?1500:1200,Math.round((maintenance-deficit)/50)*50);
+   result.innerHTML='<div style="padding:15px;border-radius:14px;background:linear-gradient(135deg,#fbe3ef,#fff);text-align:center;border:1px solid #efcddd;margin-bottom:8px"><small style="color:#95627f;font-weight:700">هدفك اليومي المقترح</small><b style="display:block;color:#a34f7e;font-size:30px">'+target.toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة يوميًا</small></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="padding:10px;border-radius:12px;background:#fff;text-align:center"><small>الأيض الأساسي</small><b style="display:block;font-size:19px">'+Math.round(bmr).toLocaleString('ar-SA')+'</b></div><div style="padding:10px;border-radius:12px;background:#fff;text-align:center"><small>المحافظة على الوزن</small><b style="display:block;font-size:19px">'+maintenance.toLocaleString('ar-SA')+'</b></div></div><p style="font-size:12px;line-height:1.8;color:#806b7b">تقدير بمعادلة Mifflin–St Jeor؛ قارني متوسط الوزن خلال 3–4 أسابيع ولا تعتبريه رقمًا دقيقًا أو مناسبًا للحمل والرضاعة أو الحالات الطبية الخاصة.</p>';
+   try{if(typeof saveAll==='function')saveAll()}catch(e){}
+  }
+ },true);
+})();
+</script>
+
 </body></html>
