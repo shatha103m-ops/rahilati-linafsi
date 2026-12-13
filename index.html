@@ -1953,7 +1953,7 @@ const singleGameCatalog={
  study:[['study25','جلسة تركيز أو مذاكرة ٢٥ دقيقة',15],['review','حل واجب أو مراجعة درس',10],['learn','تعلم معلومة أو مهارة جديدة',10],['read','قراءة أو تلخيص صفحات مفيدة',10]],
  life:[['quran','ورد قرآن أو حفظ آية',10],['dhikr','ذكر أو دعاء أو استماع للقرآن',10],['care','عناية بنفسي أو ترتيب مظهري',10],['move','مشي أو حركة تناسبني',10],['joy','سويت شيئًا أسعدني اليوم',5],['room','رتبت مساحتي لعشر دقائق',5]]
 };
-function singleGameState(){all.singleGame=all.singleGame||{days:{}};all.singleGame.days=all.singleGame.days||{};all.singleGame.store=all.singleGame.store||{coins:0,owned:['starter-outfit','hair-waves','room-flower'],equipped:{outfit:'starter-outfit',hair:'hair-waves',accessory:'none',room:'room-flower',pet:'none'}};const st=all.singleGame.store;st.coins=Number(st.coins)||0;st.owned=Array.isArray(st.owned)?st.owned:['starter-outfit','hair-waves','room-flower'];st.equipped=Object.assign({outfit:'starter-outfit',hair:'hair-waves',accessory:'none',room:'room-flower',pet:'none'},st.equipped||{});return all.singleGame}
+function singleGameState(){const gameKey=window.miroMode?'miroGame':'singleGame';all[gameKey]=all[gameKey]||{days:{}};all[gameKey].days=all[gameKey].days||{};all[gameKey].store=all[gameKey].store||{coins:0,owned:['starter-outfit','hair-waves','room-flower'],equipped:{outfit:'starter-outfit',hair:'hair-waves',accessory:'none',room:'room-flower',pet:'none'}};const st=all[gameKey].store;st.coins=Number(st.coins)||0;st.owned=Array.isArray(st.owned)?st.owned:['starter-outfit','hair-waves','room-flower'];st.equipped=Object.assign({outfit:'starter-outfit',hair:'hair-waves',accessory:'none',room:'room-flower',pet:'none'},st.equipped||{});return all.singleGame}
 const singleStoreCatalog=[
  {id:'starter-outfit',type:'outfit',name:'إطلالة البداية',icon:'👗',price:0},
  {id:'pink-dress',type:'outfit',name:'فستان وردي',icon:'👚',price:20},
@@ -2601,6 +2601,47 @@ async function prayerTimes(){try{let r=await fetch('https://api.aladhan.com/v1/t
   }
 })();
 prayerTimes();
+
+/* Miro's independent palace profile */
+(function(){
+ const homeDoors=document.getElementById('homeDoors');
+ const selfRoom=document.getElementById('self');
+ const gamePanel=document.getElementById('singleGamePanel');
+ if(!homeDoors||!selfRoom||!gamePanel)return;
+ const door=document.createElement('button');
+ door.type='button';door.className='door miro-entry-door';
+ door.innerHTML='<div class="symbol">✿</div><b>ميرو</b><span>قصرها ومهامها وإنجازاتها ومساحتها الخاصة</span><i class="enter">ادخلي عالم ميرو ←</i>';
+ homeDoors.appendChild(door);
+ const room=document.createElement('section');
+ room.className='room miro-room';
+ room.id='miroRoom';
+ room.innerHTML='<div class="head"><button type="button" class="back" id="miroBackHome">← الباب الرئيسي</button><span class="hint">عالم ميرو</span></div><div class="miro-health-wrap"><section class="miro-health-card"><div><span class="miro-kicker">MY WELLBEING</span><h2>صحتي</h2><p>نهتم بقوتك وراحتك وعاداتك الجميلة، بدون ضغط أو مقارنة.</p></div><button type="button" id="miroHealthOpen">افتحي سجل صحتي</button></section></div>';
+ document.body.appendChild(room);
+ const style=document.createElement('style');
+ style.textContent='.miro-entry-door{border-color:#e7c6d8!important;background:linear-gradient(145deg,#fff8fb,#f5e5ef)!important}.miro-room{display:none;max-width:1180px;margin:0 auto;padding:14px 12px 35px;background:#fff4f8;border-radius:24px}.miro-room.active{display:block!important}.miro-room.single-game-member>.head{display:flex!important}.miro-room #singleGamePanel{display:block!important;max-width:1180px;margin:0 auto;padding:12px}.miro-health-wrap{max-width:900px;margin:12px auto}.miro-health-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border:1px solid #ecd5e1;border-radius:20px;background:linear-gradient(120deg,#fff,#fff4f8);box-shadow:0 8px 22px #80516c12}.miro-health-card h2{margin:4px 0;color:#8d506f}.miro-health-card p{margin:0;color:#987d8c;font-size:13px}.miro-kicker{font-size:10px;letter-spacing:1.5px;color:#b17b96}.miro-health-card button,.miro-health-modal button{border:0;border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#d9a9c0,#b77b9c);color:white;font-weight:800;cursor:pointer}.miro-health-modal{position:fixed;inset:0;z-index:9999;background:#34223588;display:none;align-items:center;justify-content:center;padding:14px}.miro-health-modal.open{display:flex}.miro-health-sheet{width:min(100%,620px);max-height:90vh;overflow:auto;padding:20px;border-radius:22px;background:#fffafd;color:#76566a}.miro-health-sheet h2{margin:0 0 6px;color:#8d506f}.miro-health-sheet p{font-size:13px;line-height:1.8;color:#92798a}.miro-health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.miro-health-field{display:grid;gap:5px;padding:10px;border:1px solid #efdee7;border-radius:13px;background:#fff}.miro-health-field label{font-size:12px;color:#8a687b}.miro-health-field input,.miro-health-field textarea,.miro-health-field select{width:100%;box-sizing:border-box;border:1px solid #ead8e2;border-radius:9px;padding:9px;background:#fff;font:inherit;color:#76566a}.miro-health-wide{grid-column:1/-1}.miro-health-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:14px}.miro-health-actions .quiet{background:#f2e7ed;color:#805a70}@media(max-width:560px){.miro-health-card{align-items:flex-start;flex-direction:column}.miro-health-grid{grid-template-columns:1fr}}';
+ document.head.appendChild(style);
+ const modal=document.createElement('div');modal.className='miro-health-modal';modal.id='miroHealthModal';
+ modal.innerHTML='<section class="miro-health-sheet" role="dialog" aria-modal="true" aria-label="صحتي"><h2>صحتي اليوم</h2><p>سجّلي عاداتك كما هي؛ لا يوجد هدف سعرات أو هدف نزول وزن. جسمك في مرحلة نمو ويستحق الغذاء الكافي والراحة.</p><div class="miro-health-grid"><div class="miro-health-field miro-health-wide"><label>فطوري</label><textarea id="miroBreakfast" rows="2" placeholder="وش أكلتِ؟"></textarea></div><div class="miro-health-field miro-health-wide"><label>غدائي</label><textarea id="miroLunch" rows="2" placeholder="وش أكلتِ؟"></textarea></div><div class="miro-health-field miro-health-wide"><label>عشائي</label><textarea id="miroDinner" rows="2" placeholder="وش أكلتِ؟"></textarea></div><div class="miro-health-field miro-health-wide"><label>سناك أو وجبة خفيفة</label><textarea id="miroSnack" rows="2" placeholder="وش أكلتِ؟"></textarea></div><div class="miro-health-field"><label>الماء (أكواب)</label><input id="miroWater" type="number" min="0" max="30" inputmode="numeric"></div><div class="miro-health-field"><label>الحركة اليوم</label><select id="miroMove"><option value="">اختاري</option><option>مشي أو لعب</option><option>رياضة أحبها</option><option>حركة خفيفة</option><option>يوم راحة</option></select></div><div class="miro-health-field"><label>النوم</label><select id="miroSleep"><option value="">اختاري</option><option>نمت كفاية</option><option>أحتاج نوم أكثر</option></select></div><div class="miro-health-field"><label>كيف طاقتي؟</label><select id="miroMood"><option value="">اختاري</option><option>ممتازة</option><option>جيدة</option><option>متعبة</option></select></div><div class="miro-health-field miro-health-wide"><label>شيء جميل سويته لصحتي</label><textarea id="miroNote" rows="2" placeholder="مثلاً: أكلت وجبة مشبعة أو لعبت مع صديقاتي"></textarea></div></div><div class="miro-health-actions"><button type="button" class="quiet" id="miroHealthClose">إغلاق</button><button type="button" id="miroHealthSave">حفظ يومي</button></div><p id="miroHealthStatus" aria-live="polite"></p></section>';
+ document.body.appendChild(modal);
+ const ids=['Breakfast','Lunch','Dinner','Snack','Water','Move','Sleep','Mood','Note'];
+ const key='rahilati_miro_health_v1';
+ const day=()=>new Date().toLocaleDateString('en-CA');
+ const fields=()=>ids.map(x=>'miro'+x);
+ function read(){let db={};try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}return db[day()]||{}}
+ function restore(){const d=read();fields().forEach(id=>{const el=document.getElementById(id);if(el)el.value=d[id.replace('miro','').toLowerCase()]||''});}
+ function close(){modal.classList.remove('open')}
+ function open(){restore();modal.classList.add('open')}
+ document.getElementById('miroHealthOpen').addEventListener('click',open);
+ document.getElementById('miroHealthClose').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.getElementById('miroHealthSave').addEventListener('click',()=>{const d={};fields().forEach(id=>d[id.replace('miro','').toLowerCase()]=document.getElementById(id).value);let db={};try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}db[day()]=d;try{localStorage.setItem(key,JSON.stringify(db));document.getElementById('miroHealthStatus').textContent='انحفظ يومك يا ميرو. فخورة باهتمامك بنفسك!';}catch(e){document.getElementById('miroHealthStatus').textContent='تعذّر الحفظ؛ مساحة التخزين ممتلئة.'}});
+ function goBack(){try{window.switchPalaceProfile&&window.switchPalaceProfile('rahilati_palace_daily_v3')}catch(e){}if(gamePanel.parentElement!==selfRoom)selfRoom.appendChild(gamePanel);room.classList.remove('active','single-game-member');gamePanel.classList.add('hidden');gamePanel.style.setProperty('display','none','important');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));document.getElementById('home').classList.remove('hidden');document.getElementById('home').classList.add('show-doors');document.getElementById('miroRoom').classList.remove('active');window.miroMode=false;window.scrollTo(0,0)}
+ document.getElementById('miroBackHome').addEventListener('click',goBack);
+ door.addEventListener('click',()=>{document.getElementById('home').classList.add('hidden');document.getElementById('home').classList.remove('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));room.classList.add('active','single-game-member');window.miroMode=true;gamePanel.classList.remove('hidden');gamePanel.style.removeProperty('display');room.appendChild(gamePanel);try{window.switchPalaceProfile&&window.switchPalaceProfile('rahilati_miro_palace_v1')}catch(e){}try{singleGameState();renderSingleGame()}catch(e){console.error('Miro palace failed to render',e)}window.scrollTo(0,0)});
+ // In Miro's palace, replace the generic health mission popup with her age-appropriate wellbeing log.
+ gamePanel.addEventListener('click',e=>{if(!window.miroMode)return;const b=e.target.closest('[data-world-open="health"]');if(b){e.preventDefault();e.stopImmediatePropagation();open();}},true);
+})();
+
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
@@ -3554,7 +3595,7 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
  const root=document.getElementById('worldMapExperience');
  if(!root||root.dataset.ready==='1')return;
  root.dataset.ready='1';
- const storageKey='rahilati_palace_daily_v3';
+ let storageKey='rahilati_palace_daily_v3';
  const dailySets={
   worship:[
    [['w1','أدّي الصلوات في أوقاتها'],['w2','اقرئي صفحة من القرآن بتدبّر'],['w3','حافظي على أذكار الصباح أو المساء']],
@@ -3611,6 +3652,7 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
  let state={days:{}};
  try{state=JSON.parse(localStorage.getItem(storageKey)||'{"days":{}}')||state}catch(e){}
  if(!state.days)state.days={};
+ window.switchPalaceProfile=function(key){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}storageKey=key;state={days:{}};try{state=JSON.parse(localStorage.getItem(storageKey)||'{"days":{}}')||state}catch(e){}if(!state.days)state.days={};const d=today();if(!Array.isArray(state.days[d]))state.days[d]=[];render();};
  const day=today();if(!Array.isArray(state.days[day]))state.days[day]=[];
  const done=id=>(state.days[day]||[]).includes(id);
  const total=()=>Object.values(state.days).reduce((sum,items)=>sum+(Array.isArray(items)?items.length:0),0);
