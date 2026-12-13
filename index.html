@@ -4376,4 +4376,38 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  });
 })();
 </script>
+<script>
+/* Keep the meals window available if iOS reloads the page while the photo library is open. */
+(function(){
+  const flag='rahilati_restore_meals_after_photo_picker_v1';
+  document.addEventListener('click',function(e){
+    const input=e.target.closest && e.target.closest('input[id^="mealPhoto-"]');
+    if(!input)return;
+    try{sessionStorage.setItem(flag,'1');}catch(err){}
+  },true);
+  document.addEventListener('change',function(e){
+    if(e.target && e.target.matches && e.target.matches('input[id^="mealPhoto-"]')){
+      try{sessionStorage.removeItem(flag);}catch(err){}
+    }
+  },true);
+  function restore(){
+    let pending=false;
+    try{pending=sessionStorage.getItem(flag)==='1';}catch(err){}
+    if(!pending)return;
+    const gate=document.getElementById('authGate');
+    const modal=document.getElementById('wellbeingWindow');
+    if(!modal)return;
+    if(gate && !gate.classList.contains('hidden'))return;
+    modal.classList.remove('hidden');
+    document.body.style.overflow='hidden';
+    const date=document.getElementById('wellbeingDate');
+    if(date)date.textContent='سجل يوم '+new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    try{if(typeof renderSelf==='function')renderSelf();}catch(err){console.error('Meals restore failed:',err);}
+    modal.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  window.addEventListener('pageshow',function(){setTimeout(restore,180);});
+  if(document.readyState==='complete')setTimeout(restore,180);
+  else window.addEventListener('load',function(){setTimeout(restore,180);},{once:true});
+})();
+</script>
 </body></html>
