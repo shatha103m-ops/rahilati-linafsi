@@ -2321,10 +2321,10 @@ $('askFoodCoach').onclick=()=>{
 };['breakfastFood','lunchFood','dinnerFood','snackFood'].forEach(id=>$(id).addEventListener('input',()=>{self.meals={breakfast:$('breakfastFood').value,lunch:$('lunchFood').value,dinner:$('dinnerFood').value,snack:$('snackFood').value};saveAll();renderSavedMeals();$('foodSaved').textContent='يُحفظ تلقائيًا 🤍';}));
 all.calorieProfile=all.calorieProfile||{};
 const cp=all.calorieProfile;
-$('calHeight').value=cp.height||160;
-$('calWeight').value=cp.weight||self.weight||88;
-$('calAge').value=cp.age||33;
-$('calActivity').value=cp.activity||'1.55';
+$('calHeight').value=160;
+$('calWeight').value=88;
+$('calAge').value=33;
+$('calActivity').value='1.55';
 $('calculateCalories').onclick=()=>{
  const height=Number($('calHeight').value),weight=Number($('calWeight').value),age=Number($('calAge').value),activity=Number($('calActivity').value);
  if(!(height>=100&&height<=230&&weight>=30&&weight<=300&&age>=18&&age<=100)){ $('calorieResult').innerHTML='<p style="margin:0;padding:10px;border-radius:11px;background:#fff;color:#a36f79;font-size:12px">تأكدي من إدخال الطول والوزن والعمر بشكل صحيح.</p>';return; }
