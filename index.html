@@ -2164,20 +2164,22 @@ function estimateMealCalories(raw){
   if(grams)return {value:parseNum(grams[1]),unit:'g',explicit:true};
   const ml=before.match(/(\d+(?:[.,]\d+)?)\s*(?:مل|ملل|ml)$/i);
   if(ml)return {value:parseNum(ml[1]),unit:'ml',explicit:true};
-  const fraction=before.match(/(نصف|نص|ربع|ثلث)\s*(كوب|كاس|ملعقه|ملاعق|ملعقه كبيره|ملعقه صغيره|حبه|قطعه|شريحه)?$/);
+  const fraction=before.match(/(نصف|نص|ربع|ثلث)\s*(كوب|كاس|ملعقه|ملاعق|ملعقه كبيره|ملعقه صغيره|حبه|قطعه|شريحه|رغيف|صدر)?$/);
   if(fraction){
    const v=fraction[1]==='ربع'?.25:fraction[1]==='ثلث'?1/3:.5;
    return {value:v,unit:fraction[2]||kind,explicit:true};
   }
-  const unit=before.match(/(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق)$/);
+  const unit=before.match(/(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق|صدر|صدور|رغيف|علبه|كيس|قبضه)$/);
   if(unit)return {value:parseNum(unit[1]),unit:unit[2],explicit:true};
-  const wordUnit=before.match(/(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق)(?:\\s*(كبيره|صغيره))?$|(بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان)$/);
+  const wordUnit=before.match(/(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق)(?:\s*(كبيره|صغيره))?$|(بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان)$/);
   if(wordUnit){
    const phrase=wordUnit[1]||wordUnit[3]||'';
    const v=phrase.startsWith('ملعقتين')||phrase==='ملعقتان'||phrase==='بيضتين'||phrase==='بيضتان'||phrase==='حبتين'||phrase==='حبتان'||phrase==='قطعتين'||phrase==='قطعتان'||phrase==='شريحتين'||phrase==='شريحتان'?2:phrase.startsWith('ثلاث')?3:4;
    const u=/ملعقه/.test(phrase)?'ملعقه':/بيض/.test(phrase)?'بيضات':/حبت/.test(phrase)?'حبات':/قطعت/.test(phrase)?'قطع':'شرائح';
    return {value:v,unit:u,explicit:true};
   }
+  const bareUnit=before.match(/(كوب|كاس|طبق|صحن|حبه|قطعه|شريحه|ساندويتش|علبه|رغيف|صدر|صدور)$/);
+  if(bareUnit)return {value:1,unit:bareUnit[1],explicit:true};
   const bare=before.match(/(\d+(?:[.,]\d+)?)$/);
   if(bare)return {value:parseNum(bare[1]),unit:kind,explicit:true};
   return {value:defaultValue,unit:kind,explicit:false};
