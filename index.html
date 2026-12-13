@@ -4286,7 +4286,7 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
 })();
 </script>
 <style id="daily-dashboard-redesign">
-#homeDoors,.doors#homeDoors,.quote{display:none!important}
+#homeDoors,.doors#homeDoors,#home .quote{display:none!important}
 #dailyFlowPanel{display:block!important;margin:0 auto 20px;max-width:760px}
 .daily-flow-heading{text-align:center;margin:8px 0 18px}
 .daily-flow-heading h3{font-size:25px;margin:4px 0;color:#654f61}
@@ -4328,10 +4328,10 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  }
  function render(){
   const life=window.memberLifePath||window.activeMemberProfile||'married_mother';
-  const hasKids=life==='married_mother'||window.isMotherMember===true;
+  const hasKids=life==='married_mother'||(life!=='single'&&life!=='miro'&&window.isMotherMember===true);\n  const hasHome=life==='married_mother'||life==='married_no_kids'||(life!=='single'&&life!=='miro'&&window.isMotherMember===true);
   const dash=window.__rahilatiDailyDashboard||(window.__rahilatiDailyDashboard={});
   const dateKey=typeof today==='string'?today:new Date().toLocaleDateString('en-CA');
-  const saved=window.__rahilatiDailyDashboardDays||(window.__rahilatiDailyDashboardDays={});
+  const saved=window.__rahilatiDailyDashboardDays||(window.__rahilatiDailyDashboardDays=Object.assign({},all.dailyDashboard||{}));
   const state=saved[dateKey]||(saved[dateKey]={self:[]});
   const selfItems=selfTasks.map((label,index)=>({label,done:!!state.self[index]}));
   const homeItems=(Array.isArray(family?.home)?family.home:[]).map(x=>({label:x[0],done:!!x[1]}));
