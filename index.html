@@ -1229,8 +1229,8 @@ body:has(.room.active) #homeBackButton{display:flex}
 .daily-flow-number{flex:0 0 38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#f5e9ef;color:#a67d94;font-size:12px;font-weight:700}
 .daily-flow-copy{flex:1;min-width:0}.daily-flow-copy b{display:block;font-size:14px}.daily-flow-copy small{display:block;color:#978995;font-size:11px;line-height:1.6}
 .daily-flow-arrow{font-size:11px;color:#a07891;white-space:nowrap}.daily-flow-home .daily-flow-number{background:#edf1e9;color:#788b75}.daily-flow-kids .daily-flow-number{background:#f4eee4;color:#a48b68}
-.daily-flow-softnote{text-align:center;font-size:11px;color:#958792;margin:13px 0 8px}.daily-flow-all{display:block;margin:0 auto;border:0;background:transparent;color:#8d7185;text-decoration:underline;text-underline-offset:4px;font-size:11px;padding:6px 12px}
-#homeDoors{display:none!important}
+.daily-flow-softnote{text-align:center;font-size:11px;color:#958792;margin:13px 0 8px}
+#homeDoors{display:none!important}.family-path-feature{display:none!important}
 @media(max-width:600px){.daily-flow-panel{padding:17px 13px;margin:5px auto 18px}.daily-flow-heading h3{font-size:21px}.daily-flow-step{padding:12px 10px;gap:9px}.daily-flow-copy small{font-size:10px}}
 </style><style id="royal-level-style">
 .royal-level-hub{margin:0 0 24px;padding:22px;border:1px solid #f0d5e2;border-radius:27px;background:linear-gradient(145deg,#fffafd,#f9e8f0);box-shadow:0 15px 38px #b77c9820;color:#67475d}
@@ -1440,7 +1440,7 @@ body:has(.room.active) #homeBackButton{display:flex}
   <button type="button" class="daily-flow-step daily-flow-kids" data-daily-open="kids"><span class="daily-flow-number">03</span><span class="daily-flow-copy"><b>لحظة لأطفالي</b><small>تعليم، احتواء، ووقت جميل معهم</small></span><span class="daily-flow-arrow">ابدئي ←</span></button>
  </div>
  <p class="daily-flow-softnote">مو لازم تكمّلين كل شيء. اختاري خطوة واحدة، والباقي ينتظر.</p>
- <button type="button" id="showAllSpaces" class="daily-flow-all">أستكشف بقية مساحاتي</button>
+ 
 </section>
 <div class="doors" id="homeDoors">
 <button class="door" data-open="self"><div class="symbol">🌷</div><b>باب لنفسي</b><span>صحتي، عبادتي، مشاعري، واهتمامي بنفسي</span><i class="enter">ادخلي مساحتك ←</i></button>
@@ -2282,8 +2282,17 @@ $('singlePinInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlockSing
 $('singlePinCancel').addEventListener('click',()=>$('singlePinGate').classList.add('hidden'));
 function goHome(){$('home').classList.remove('hidden');$('home').classList.add('show-doors');document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.open;enter(target)}));
-$('showAllSpaces').addEventListener('click',()=>{const doors=$('homeDoors');const visible=doors.style.getPropertyValue('display')==='grid';if(visible){doors.style.setProperty('display','none','important');$('showAllSpaces').textContent='أستكشف بقية مساحاتي'}else{doors.style.setProperty('display','grid','important');$('showAllSpaces').textContent='إخفاء الأبواب الإضافية';}});
-document.querySelectorAll('[data-daily-open]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.dailyOpen;if(target==='kids'){enter('family');$('openFamilyLibrary').click();document.querySelector('[data-library-open="kids"]').click();return;}enter(target);}));
+
+document.querySelectorAll('[data-daily-open]').forEach(button=>button.addEventListener('click',()=>{
+ const target=button.dataset.dailyOpen;
+ if(target==='self'){enter('self');return;}
+ enter('family');
+ const more=$('familyMoreSections'),toggle=$('toggleFamilySections');
+ if(more&&more.classList.contains('hidden')){more.classList.remove('hidden');if(toggle)toggle.setAttribute('aria-expanded','true');if($('familyMoreArrow'))$('familyMoreArrow').textContent='إغلاق الأبواب ↑';}
+ const destination=target==='kids'?'kidsPanel':'homeTasks';
+ const node=$(destination);
+ if(node)node.scrollIntoView({behavior:'smooth',block:'center'});
+}));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.closeOverlay;$(id).classList.add('hidden');document.body.style.overflow='';window.scrollTo(0,0)}));
 
 
