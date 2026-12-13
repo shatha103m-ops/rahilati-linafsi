@@ -1341,6 +1341,13 @@ body:has(.room.active) #homeBackButton{display:flex}
  color:#fff!important;
  text-shadow:0 1px 5px #49334a88;
 }
+
+/* Daily lesson first, topic wings beneath it */
+.fem-lesson-image-wrap{margin:14px 0 18px;text-align:center}
+.fem-lesson-image-wrap .fem-scene{min-height:190px;display:flex;align-items:center;justify-content:center;border-radius:22px;background:linear-gradient(135deg,#f5e7ef,#f0e9f3 55%,#f8eee8);border:1px solid #ead8e5;overflow:hidden}
+.fem-lesson-image-wrap .fem-scene svg{width:min(100%,260px);height:190px;filter:drop-shadow(0 8px 12px #98758a20)}
+.fem-image-caption{display:block;margin-top:7px;color:#a18a9c;font-size:11px}
+.fem-section-title{margin-top:26px}
 </style>
 </head>
 <body>
@@ -2054,16 +2061,9 @@ body:has(.room.active) #homeBackButton{display:flex}
   </div>
   <div class="fem-progress"><div class="fem-progress-top"><b id="femDayLabel">درس ١ من ١٦</b><span id="femProgressLabel">٠٪</span></div><div class="fem-progress-track"><i id="femProgressBar"></i></div><small id="femProgressHint">خذي من كل يوم فكرة تنفعكِ في حياتك.</small></div>
   <div class="fem-daily-whisper"><span>رسالة صغيرة لكِ</span><p id="femWelcomeText">ليس عليكِ أن تصبحي شخصًا آخر؛ تعرّفي إلى نفسكِ أكثر، وامنحيها ما تستحق.</p></div>
-  <h3 class="fem-section-title">أي جناح تحتاجينه اليوم؟</h3>
-  <div class="fem-wings fem-four">
-   <button type="button" class="fem-wing" data-wing="قيمتي واستحقاقي"><span class="fem-wing-no">01</span><span class="fem-wing-icon">♡</span><b>قيمتي واستحقاقي</b><small>أفهم نفسي، وأعرف قيمتي، وأتعلم الحدود الصحية.</small><i>اكتشفي هذا الجناح ←</i></button>
-   <button type="button" class="fem-wing" data-wing="أنوثتي ورقيّي"><span class="fem-wing-no">02</span><span class="fem-wing-icon">✧</span><b>أنوثتي ورقيّي</b><small>الهدوء، اللباقة، التعبير، والاتزان في المواقف.</small><i>اكتشفي هذا الجناح ←</i></button>
-   <button type="button" class="fem-wing" data-wing="حياتي واتزاني"><span class="fem-wing-no">03</span><span class="fem-wing-icon">❀</span><b>حياتي واتزاني</b><small>تنظيم وقتي، ترتيب أولوياتي، والخروج من الاستنزاف.</small><i>اكتشفي هذا الجناح ←</i></button>
-   <button type="button" class="fem-wing" data-wing="هواياتي ومساحتي"><span class="fem-wing-no">04</span><span class="fem-wing-icon">✿</span><b>هواياتي ومساحتي</b><small>قراءة، قصص، مشاهدة واعية، وتجارب تسعدني.</small><i>اكتشفي هذا الجناح ←</i></button>
-  </div>
   <section class="fem-today">
    <div class="fem-lesson-topline"><span>دفتر التعلّم الخاص بكِ</span><span class="fem-lesson-spark">✧</span></div>
-   <div class="fem-scene" id="femScene" aria-hidden="true"></div>
+   <div class="fem-lesson-image-wrap"><div class="fem-scene" id="femScene" role="img" aria-label="رسم توضيحي لموضوع الدرس"></div><span class="fem-image-caption">صورة توضيحية ترافق فكرة اليوم</span></div>
    <div class="fem-kicker" id="femCategory">قيمتي واستحقاقي</div>
    <h3 id="femLessonTitle">أين ضاعت نفسي؟</h3>
    <p id="femLessonText"></p>
@@ -2075,6 +2075,13 @@ body:has(.room.active) #homeBackButton{display:flex}
    <button type="button" class="fem-complete" id="femComplete">أنهيت درس اليوم ←</button>
    <p class="fem-complete-note" id="femCompleteNote">لا يوجد سباق ولا اختبار. خذي وقتك.</p>
   </section>
+  <h3 class="fem-section-title">أي جناح تحتاجينه اليوم؟</h3>
+  <div class="fem-wings fem-four">
+   <button type="button" class="fem-wing" data-wing="قيمتي واستحقاقي"><span class="fem-wing-no">01</span><span class="fem-wing-icon">♡</span><b>قيمتي واستحقاقي</b><small>أفهم نفسي، وأعرف قيمتي، وأتعلم الحدود الصحية.</small><i>اكتشفي هذا الجناح ←</i></button>
+   <button type="button" class="fem-wing" data-wing="أنوثتي ورقيّي"><span class="fem-wing-no">02</span><span class="fem-wing-icon">✧</span><b>أنوثتي ورقيّي</b><small>الهدوء، اللباقة، التعبير، والاتزان في المواقف.</small><i>اكتشفي هذا الجناح ←</i></button>
+   <button type="button" class="fem-wing" data-wing="حياتي واتزاني"><span class="fem-wing-no">03</span><span class="fem-wing-icon">❀</span><b>حياتي واتزاني</b><small>تنظيم وقتي، ترتيب أولوياتي، والخروج من الاستنزاف.</small><i>اكتشفي هذا الجناح ←</i></button>
+   <button type="button" class="fem-wing" data-wing="هواياتي ومساحتي"><span class="fem-wing-no">04</span><span class="fem-wing-icon">✿</span><b>هواياتي ومساحتي</b><small>قراءة، قصص، مشاهدة واعية، وتجارب تسعدني.</small><i>اكتشفي هذا الجناح ←</i></button>
+  </div>
   <p class="fem-footer">لا نبحث عن امرأة مثالية؛ نريد امرأة تعرف نفسها، وتحترم احتياجاتها، وتمنح حياتها مساحة للفرح والنمو.</p>
  </div>
 </div>
@@ -4516,16 +4523,29 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
   {category:'هواياتي ومساحتي',title:'اقرئي قصة واسألي نفسك',body:'القصة تمنحك فرصة لرؤية الحياة من زاوية مختلفة. لا يلزم أن تقرئي كتابًا طويلًا؛ قصة قصيرة أو فصل واحد قد يفتح سؤالًا جديدًا في ذهنك.',insight:'القراءة الأدبية قد توسع مفرداتك وتدربك على فهم وجهات نظر وشخصيات مختلفة، لكنها ليست اختبارًا ولا سباقًا لعدد الصفحات.',example:'بعد قراءة قصة، اسألي: ما القرار الذي اتخذته الشخصية؟ ماذا كنت سأفعل مكانها؟ وما الفكرة التي بقيت معي؟',task:'اختاري قصة قصيرة واقرئي منها عشر دقائق، ثم اكتبي فكرة واحدة علقت في ذهنك.'},
   {category:'هواياتي ومساحتي',title:'شاهدي بوعي واستمتعي',body:'مشاهدة فيلم أو مسلسل يمكن أن تكون وقتًا ممتعًا، ويمكن أيضًا أن تفتح بابًا للتأمل في العلاقات والاختيارات والقيم. المهم أن تختاري ما يناسبك وألا يتحول الوقت إلى هروب يسرق راحتك.',insight:'المشاهدة الواعية تعني أن تنتبهي لما يتركه المحتوى فيك، وأن توازني بين الترفيه والنوم والالتزامات، لا أن تحولي كل ترفيه إلى درس.',example:'بعد حلقة أعجبتك، لاحظي شخصية ألهمتك أو موقفًا لم يعجبك، واسألي لماذا.',task:'اختاري عملًا تحبين مشاهدته، وحددي له وقتًا يناسب يومك.'}
  ];
- let state={day:1,done:[],notes:{}};
+ let state={day:1,viewDay:1,startDate:null,done:[],notes:{}};
  const key='rahilati_femininity_lessons_v2';
- try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isInteger(saved.day))state={day:Math.min(lessons.length+1,Math.max(1,saved.day)),done:Array.isArray(saved.done)?saved.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=lessons.length):[],notes:saved.notes&&typeof saved.notes==='object'?saved.notes:{}}}catch(e){}
+ const dateKey=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)||'null');
+  if(saved){
+   const priorDay=Number.isInteger(saved.day)?Math.min(lessons.length,Math.max(1,saved.day)):1;
+   const inferredStart=new Date();inferredStart.setDate(inferredStart.getDate()-(priorDay-1));
+   state={day:priorDay,viewDay:Number.isInteger(saved.viewDay)?saved.viewDay:priorDay,startDate:saved.startDate||dateKey(inferredStart),done:Array.isArray(saved.done)?saved.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=lessons.length):[],notes:saved.notes&&typeof saved.notes==='object'?saved.notes:{}};
+  }
+ }catch(e){}
+ if(!state.startDate)state.startDate=dateKey(new Date());
  const $=id=>document.getElementById(id);
  function render(){
-  const day=Math.min(lessons.length,state.day),item=lessons[day-1],count=state.done.length,percent=Math.round(count/lessons.length*100);
+  const start=new Date(state.startDate+'T00:00:00');
+  const elapsed=Math.max(0,Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-start)/86400000));
+  state.day=Math.min(lessons.length,elapsed+1);
+  state.viewDay=Math.min(state.day,Math.max(1,state.viewDay||state.day));
+  const day=state.viewDay,item=lessons[day-1],count=state.done.length,percent=Math.round(count/lessons.length*100);
   $('femDayLabel').textContent=day>lessons.length?'اكتملت الدروس الأولى':'الدرس '+day.toLocaleString('ar')+' من '+lessons.length.toLocaleString('ar');
   $('femProgressLabel').textContent=percent.toLocaleString('ar')+'٪';
   $('femProgressBar').style.width=percent+'%';
-  $('femProgressHint').textContent=count===lessons.length?'أنهيتِ الدفعة الأولى. سنضيف دروسًا جديدة متخصصة.':'أنجزتِ '+count.toLocaleString('ar')+' دروس؛ خذي كل فكرة على مهل.';
+  $('femProgressHint').textContent='يصل إليكِ درس جديد كل يوم؛ لا استعجال ولا دروس متراكمة.';
   $('femCategory').textContent=item?item.category:'أحسنتِ';
   $('femLessonTitle').textContent=item?item.title:'أكملتِ الدروس الأولى';
   const dayStamp=Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(new Date().getFullYear(),0,0))/86400000);
@@ -4545,8 +4565,8 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
   $('femLessonTask').textContent=item?item.task:'اختاري فكرة واحدة من الدروس وواصلي تطبيقها.';
   $('femDailyNote').value=state.notes[day]||'';
   const completed=state.done.includes(day);
-  $('femComplete').disabled=completed||day>lessons.length;
-  $('femComplete').textContent=completed?'أنجزتِ هذا الدرس ✓':day>lessons.length?'اكتملت الدروس':'أنهيت درس اليوم ←';
+  $('femComplete').disabled=completed;
+  $('femComplete').textContent=completed?'أنجزتِ درس اليوم ✓':'أنهيت درس اليوم ←';
   $('femCompleteNote').textContent=completed?'أحسنتِ. يمكنك العودة إلى ملاحظتك متى احتجتِ.':'لا يلزم الكمال؛ المهم أن تكون الخطوة مناسبة لك.';
   $('femPrev').disabled=day<=1;
   $('femNext').disabled=day>=lessons.length;
@@ -4558,10 +4578,10 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
  root.addEventListener('click',e=>{if(e.target===root)closeModal()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.classList.contains('hidden'))closeModal()});
  $('femDailyNote').addEventListener('input',e=>{state.notes[state.day]=e.target.value;save();$('femNoteSaved').textContent='تم حفظ ملاحظتك تلقائيًا لهذا الدرس.'});
- $('femComplete').addEventListener('click',()=>{const day=state.day;if(day>lessons.length||state.done.includes(day))return;state.done.push(day);state.day=Math.min(lessons.length+1,day+1);save();render()});
- $('femPrev').addEventListener('click',()=>{if(state.day>1){state.day--;save();render()}});
- $('femNext').addEventListener('click',()=>{if(state.day<lessons.length){state.day++;save();render()}});
- document.querySelectorAll('.fem-wing').forEach(el=>el.addEventListener('click',()=>{const first=lessons.findIndex(x=>x.category===el.dataset.wing);if(first>=0){state.day=first+1;save();render();$('femTodayTitleAnchor');$('femLessonTitle').scrollIntoView({behavior:'smooth',block:'center'})}}));
+ $('femComplete').addEventListener('click',()=>{const day=state.day;if(day>lessons.length||state.done.includes(day))return;state.done.push(day);save();render()});
+ $('femPrev').addEventListener('click',()=>{if(state.viewDay>1){state.viewDay--;save();render()}});
+ $('femNext').addEventListener('click',()=>{if(state.viewDay<state.day){state.viewDay++;save();render()}});
+ document.querySelectorAll('.fem-wing').forEach(el=>el.addEventListener('click',()=>{const first=lessons.findIndex(x=>x.category===el.dataset.wing);if(first>=0){const available=lessons.slice(0,state.day).findIndex(x=>x.category===el.dataset.wing);if(available>=0){state.viewDay=available+1;save();render();$('femLessonTitle').scrollIntoView({behavior:'smooth',block:'center'})}}}));
  render();
 })();
 </script>
