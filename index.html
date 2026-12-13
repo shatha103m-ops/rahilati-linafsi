@@ -1757,6 +1757,16 @@ body:has(.room.active) #homeBackButton{display:flex}
    <p>برنامج عناية عملي لمدة ٦٠ يومًا: جدول أسبوعي متوازن للبشرة والشعر والجسم والعناية الشخصية، يتجدد يوميًا دون تكديس.</p>
    <div class="care-pill-row"><span>✨ بشرتي وشعري</span><span>🥗 صحتي وغذائي</span><span>🩷 راحتي وثقتي</span></div>
   </section>
+  <section class="care-day-rhythm">
+   <div class="care-rhythm-heading"><span>☀️</span><div><h3>يومك الحلو… من الصباح إلى الليل</h3><p>تفاصيل صغيرة تخلي يومك أهدأ وأجمل. خذي منها ما يناسبك، مو جدول لازم تكمّلينه كله.</p></div></div>
+   <div class="care-rhythm-grid">
+    <article class="care-rhythm-card"><span>🌤️</span><b>بداية صباحك</b><p id="careRhythmMorning">ابدئي يومك بهدوء، اغسلي وجهك ورطّبي بشرتك، والبسي شيئًا مرتبًا تحبينه.</p></article>
+    <article class="care-rhythm-card"><span>☕</span><b>استراحة الظهيرة</b><p id="careRhythmNoon">خذي لك مشروبًا تحبينه، واجلسي دقائق بعيدًا عن الطلبات والهاتف.</p></article>
+    <article class="care-rhythm-card"><span>🛁</span><b>وقت المساء</b><p id="careRhythmEvening">جددي نشاطك بشاور منعش أو عناية بسيطة بالجسم، ثم رتبي شعرك وملابسك براحة.</p></article>
+    <article class="care-rhythm-card"><span>🌙</span><b>قبل النوم</b><p id="careRhythmNight">نظفي وجهك ورطّبيه، جهزي شيئًا لطيفًا للغد، وامنحي نفسك وقتًا للسكينة والنوم.</p></article>
+   </div>
+   <p class="care-rhythm-note">مو مطلوب منك تكونين بكامل أناقتك كل يوم؛ الفكرة إنك ما تنسين نفسك وسط يومك.</p>
+  </section>
   <section class="care-nudge" aria-live="polite">
    <div><b>موعدك مع نفسك بدأ 🤍</b><p id="careNudgeText">مهام اليوم جاهزة لكِ. افتحيها وابدئي بأول خطوة.</p><div class="care-reminder-row"><span id="careNudgeStatus">أربع مهام صغيرة تصنع فرقًا</span><button type="button" id="careReminderButton">فعّلي تذكير المساء</button></div></div>
    <div class="care-clock"><strong id="careCountdown">--:--:--</strong><small>المتبقي من اليوم</small></div>
@@ -3861,6 +3871,14 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
 .mom-quick-grid button:active{transform:scale(.98)}
 .mom-day-foot{text-align:center;margin:9px 0 2px;color:#a28698;font-size:11px;line-height:1.8}
 @media(max-width:650px){.mom-quick-grid{grid-template-columns:1fr;gap:8px}.mom-quick-grid button{display:grid;grid-template-columns:34px 1fr;column-gap:9px;align-items:center;padding:10px 12px}.mom-quick-grid button>span{grid-row:1/4}.mom-quick-grid button b,.mom-quick-grid button small,.mom-quick-grid button i{grid-column:2}.mom-quick-grid button small{margin-top:-3px}}
+.care-day-rhythm{margin:14px 0 18px;padding:17px;border:1px solid #eddce8;border-radius:20px;background:linear-gradient(145deg,#fffafd,#f8eff5);box-shadow:0 8px 22px #76556f0b}
+.care-rhythm-heading{display:flex;align-items:flex-start;gap:10px;margin-bottom:13px}
+.care-rhythm-heading>span{font-size:25px}.care-rhythm-heading h3{margin:0;color:#76556f;font-size:17px}.care-rhythm-heading p{margin:4px 0 0;color:#9a8294;font-size:12px;line-height:1.8}
+.care-rhythm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.care-rhythm-card{padding:13px;border:1px solid #f0e2eb;border-radius:15px;background:#fff;min-width:0}
+.care-rhythm-card>span{display:block;font-size:21px;margin-bottom:5px}.care-rhythm-card b{color:#805e78;font-size:13px}.care-rhythm-card p{margin:5px 0 0;color:#897789;font-size:12px;line-height:1.9}
+.care-rhythm-note{margin:12px 2px 0;color:#a07892;font-size:11px;line-height:1.8;text-align:center}
+@media(max-width:390px){.care-day-rhythm{padding:13px}.care-rhythm-grid{grid-template-columns:1fr}.care-rhythm-card{display:grid;grid-template-columns:27px 1fr;column-gap:7px;align-items:center}.care-rhythm-card>span{grid-row:1/3;margin:0}.care-rhythm-card p{grid-column:2}}
 </style>
 <script id="world-map-experience-script">
 (()=> {
@@ -4134,6 +4152,22 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
  window.addEventListener('pageshow',tick);
  window.addEventListener('focus',tick);
+})();
+</script>
+<script>
+(()=>{
+ const rhythmDays=[
+  ['ابدئي يومك بهدوء، اغسلي وجهك ورطّبي بشرتك، والبسي شيئًا مرتبًا تحبينه.','خذي لك مشروبًا تحبينه، واجلسي دقائق بعيدًا عن الطلبات والهاتف.','جددي نشاطك بشاور منعش أو عناية بسيطة بالجسم، ثم رتبي شعرك وملابسك براحة.','نظفي وجهك ورطّبيه، جهزي شيئًا لطيفًا للغد، وامنحي نفسك وقتًا للسكينة والنوم.'],
+  ['افتحي النافذة، رتبي سريرك، وابدئي بروتين وجه بسيط وملابس مريحة وأنيقة.','تناولي وجبة تشبعك واجلسي لها بدل الأكل على عجل، ثم خذي استراحة قصيرة.','خصصي عشر دقائق لشعرك أو لجسمك بعد الاستحمام، دون استعجال.','أبعدي الهاتف قليلًا، رطبي يديك وشفتيك، واختاري وقت نوم يريحك.'],
+  ['ابدئي بماء وفطور مناسب، ثم رتبي شعرك واختاري عطرك المفضل.','خذي استراحة قهوة أو شاي في مكان مرتب، حتى لو كانت عشر دقائق فقط.','بدلي ملابسك بعد يومك، وخذي شاورًا أو اغسلي وجهك وانتعشي.','اكتبي شيئًا واحدًا أسعدك اليوم، ثم أكملي روتينك الليلي بهدوء.'],
+  ['لا تبدئي يومك بالمهام فورًا؛ خذي دقائق لنفسك ثم اهتمي ببشرتك ومظهرك.','امشي قليلًا أو تمددي، واشربي الماء وخذي نفسًا بعيدًا عن الضجيج.','دللي قدميك أو يديك بالترطيب، واختاري ملابس بيت نظيفة ومريحة.','نظفي بشرتك بلطف، جهزي احتياجًا واحدًا للغد، ثم استريحي.'],
+  ['اختاري إطلالة بسيطة تحبينها، حتى لو كان يومك كله في البيت.','اجلسي لوجبتك ومشروبك دون استعجال، واجعليها استراحة حقيقية.','رتبي ركنك أو طاولتك خمس دقائق، ثم استمتعي بمساحتك الهادئة.','مشطي شعرك بلطف، رطبي بشرتك، ونامي دون محاولة تعويض كل شيء.'],
+  ['ابدئي بروتينك الأساسي فقط: تنظيف لطيف، ترطيب، وملابس تريحك.','اتركي لنفسك فسحة قصيرة بلا مهام، واستمتعي بشيء تحبينه.','اختاري عناية واحدة تناسب احتياجك اليوم، لا تجمعي عدة خطوات.','اشكري نفسك على ما استطعتِ، وأغلقي يومك براحة لا بقائمة واجبات.'],
+  ['اجعلي الصباح أبطأ قليلًا، رتبي نفسك وخذي فطورك براحة.','تواصلي مع من تحبين أو اقرئي شيئًا ممتعًا مع كوبك المفضل.','خذي حمامًا منعشًا وارتدي ملابس تحبينها، ولو لم يكن هناك موعد.','حضري أجواء نوم هادئة، واتركي أعمال الغد للغد.']
+ ];
+ const ids=['careRhythmMorning','careRhythmNoon','careRhythmEvening','careRhythmNight'];
+ const day=(new Date().getDay()+6)%7;
+ ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=rhythmDays[day][i]});
 })();
 </script>
 </body></html>
