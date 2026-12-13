@@ -2238,9 +2238,23 @@ function estimateMealCalories(raw){
  if(/تونة/.test(text)){add('حصة تونة',130,'تونة');}
  if(/لحم/.test(text)){add('حصة لحم متوسطة',250,'لحم');}
  if(/سلطة|خيار|طماطم|خس/.test(text)){add('خضار/سلطة بسيطة',35,'خضار');}
+ // إضافات الحليب والقهوة والسكر؛ لا نفترض حجم ملعقة السكر إذا لم يُذكر.
+ if(/كوب\\s*(?:من\\s*)?حليب|حليب\\s*كامل/.test(text)){
+  const low=/قليل الدسم|منزوع الدسم/.test(text);
+  add(low?'كوب حليب قليل الدسم':'كوب حليب كامل الدسم',low?105:150,'حليب');
+ }
+ if(/اسبريسو|اسبرسو|espresso|شوت/.test(text)){add('إسبريسو بدون إضافات',3,'اسبريسو');}
+ if(/سكر/.test(text)){
+  const spoon=/ملعقتين|ملعقتان/.test(text)?2:(text.match(/(\\d+)\\s*(?:ملاعق|ملعقة)/)||[])[1];
+  const small=/صغيرة|صغيرتين|صغيره/.test(text),large=/كبيرة|كبيرتين|كبيره/.test(text);
+  if(spoon && small)add('سكر · '+spoon+' ملعقة صغيرة',Number(spoon)*16,'سكر');
+  else if(spoon && large)add('سكر · '+spoon+' ملعقة كبيرة',Number(spoon)*48,'سكر');
+  else if(spoon)add('كمية السكر غير محسومة الحجم',0,'سكر');
+  else add('سكر (الكمية غير محددة)',0,'سكر');
+ }
  const total=items.reduce((a,x)=>a+x.kcal,0);
  const words=text.replace(/[0-9]/g,' ').split(/[\s،,؛+]+/).filter(Boolean);
- const known=['بيض','بيضتين','بيضتان','بيضة','رز','الرز','ارز','الأرز','ملاعق','ملعقة','ملعقتين','دجاج','فراخ','صدر','صدور','كوب','من','لبن','شاي','سكر','محلى','توست','شريحة','شرائح','خبز','صامولي','موز','تفاح','زبادي','روب','تونة','لحم','سلطة','خيار','طماطم','خس','اكلت','اكل','فطور','غداء','عشاء','مع','و','ال'];
+ const known=['بيض','بيضتين','بيضتان','بيضة','رز','الرز','ارز','الأرز','ملاعق','ملعقة','ملعقتين','ملعقتان','دجاج','فراخ','صدر','صدور','كوب','من','لبن','حليب','اسبريسو','اسبرسو','espresso','شوت','شاي','سكر','صغيرة','صغيرتين','كبيرة','كبيرتين','محلى','توست','شريحة','شرائح','خبز','صامولي','موز','تفاح','زبادي','روب','تونة','لحم','سلطة','خيار','طماطم','خس','اكلت','اكل','فطور','غداء','عشاء','مع','و','ال'];
  const uncertain=items.length===0||(/دجاج|فراخ/.test(text)&&! /صدر دجاج|صدور دجاج|\\d+\\s*(?:قطعة|قطع)/.test(text))||words.some(w=>{const clean=w.replace(/^و/,'');return clean.length>2&&!known.includes(clean)&&!Object.keys(numWords).includes(clean)});
  return {total,items,uncertain};
 }
@@ -2307,20 +2321,21 @@ $('askFoodCoach').onclick=()=>{
 };['breakfastFood','lunchFood','dinnerFood','snackFood'].forEach(id=>$(id).addEventListener('input',()=>{self.meals={breakfast:$('breakfastFood').value,lunch:$('lunchFood').value,dinner:$('dinnerFood').value,snack:$('snackFood').value};saveAll();renderSavedMeals();$('foodSaved').textContent='يُحفظ تلقائيًا 🤍';}));
 all.calorieProfile=all.calorieProfile||{};
 const cp=all.calorieProfile;
-$('calHeight').value=cp.height||'';
-$('calWeight').value=cp.weight||self.weight||'';
-$('calAge').value=cp.age||'';
-$('calActivity').value=cp.activity||'1.2';
+$('calHeight').value=cp.height||160;
+$('calWeight').value=cp.weight||self.weight||88;
+$('calAge').value=cp.age||33;
+$('calActivity').value=cp.activity||'1.55';
 $('calculateCalories').onclick=()=>{
  const height=Number($('calHeight').value),weight=Number($('calWeight').value),age=Number($('calAge').value),activity=Number($('calActivity').value);
  if(!(height>=100&&height<=230&&weight>=30&&weight<=300&&age>=18&&age<=100)){ $('calorieResult').innerHTML='<p style="margin:0;padding:10px;border-radius:11px;background:#fff;color:#a36f79;font-size:12px">تأكدي من إدخال الطول والوزن والعمر بشكل صحيح.</p>';return; }
  all.calorieProfile={height,weight,age,activity:String(activity)};
  const bmr=(10*weight)+(6.25*height)-(5*age)-161;
  const maintenance=Math.round(bmr*activity);
- const gentle=Math.max(1200,maintenance-300);
+ const target=Math.max(1400,Math.round((maintenance-500)/50)*50);
  saveAll();
- $('calorieResult').innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="padding:12px;border-radius:12px;background:#fff;text-align:center"><small style="color:#967d91">للمحافظة على الوزن</small><b style="display:block;color:#a65f85;font-size:22px">'+maintenance.toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة تقريبًا يوميًا</small></div><div style="padding:12px;border-radius:12px;background:#fff;text-align:center"><small style="color:#967d91">هدف نزول تدريجي</small><b style="display:block;color:#a65f85;font-size:22px">'+gentle.toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة تقريبًا يوميًا</small></div></div><p style="font-size:12px;line-height:1.8;color:#806b7b;margin:9px 0 0">هذا تقدير أولي لمعدل احتياجك اليومي. لا يلزم الوصول للرقم بدقة كل يوم؛ اهتمي بالشبع والتوازن والاستمرارية.</p>';
+ $('calorieResult').innerHTML='<div style="padding:15px;border-radius:14px;background:linear-gradient(135deg,#fbe3ef,#fff);text-align:center;border:1px solid #efcddd;margin-bottom:8px"><small style="color:#95627f;font-weight:700">هدفك اليومي للنزول التدريجي</small><b style="display:block;color:#a34f7e;font-size:30px">'+target.toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة حرارية يوميًا</small><p style="font-size:11px;color:#896d80;margin:5px 0 0">هذا هو الرقم الذي تستهدفينه في مجموع وجباتك خلال اليوم.</p></div><div style="padding:10px;border-radius:12px;background:#fff;text-align:center"><small style="color:#967d91">احتياج المحافظة على الوزن (للمقارنة فقط)</small><b style="display:block;color:#a65f85;font-size:20px">'+maintenance.toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة تقريبًا يوميًا</small></div><p style="font-size:12px;line-height:1.8;color:#806b7b;margin:9px 0 0">الحساب تقديري بمعادلة للبالغين، ويتأثر بالحركة اليومية وشدة التمرين. راقبي متوسط الوزن 2–3 أسابيع ثم أعيدي التقييم؛ لا تعتبري الرقم قياسًا دقيقًا أو إلزامًا يوميًا.</p>';
 };
+$('calculateCalories').click();
 self.mealPhotos=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.mealPhotos||{});['breakfast','lunch','dinner','snack'].forEach(k=>{const img=$('mealPreview-'+k),input=$('mealPhoto-'+k);if(img&&self.mealPhotos[k]){img.src=self.mealPhotos[k];img.style.display='block'}if(input)input.onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('اختاري صورة بصيغة صورة فقط.');return}if(f.size>3500000){alert('الصورة كبيرة؛ اختاري صورة أصغر من 3.5 ميجابايت.');input.value='';return}const reader=new FileReader();reader.onload=()=>{const source=reader.result;const image=new Image();image.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,1000/Math.max(image.width,image.height));canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);const compressed=canvas.toDataURL('image/jpeg',.68);if(compressed.length>420000){alert('تعذّر ضغط الصورة لحجم مناسب؛ اختاري صورة أصغر.');return}self.mealPhotos[k]=compressed;saveAll();img.src=compressed;img.style.display='block';$('foodSaved').textContent='انحفظت صورة '+({breakfast:'الفطور',lunch:'الغداء',dinner:'العشاء',snack:'السناك'}[k])+' في سجل يومك 🤍';renderSavedMeals()};image.src=source};reader.readAsDataURL(f)}});
 $('steps').value=self.steps||'';$('steps').oninput=e=>{self.steps=+e.target.value||0;saveAll();$('ss').textContent=Number(self.steps).toLocaleString('en-US');$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';$('score').textContent=selfScore()+'%'};
 $('qbar').style.width=Math.min(100,self.pages/2*100)+'%';$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';
