@@ -2636,14 +2636,26 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  if(finished){root.querySelector('#careDailyTasks').innerHTML='<p class="care-save-message">أكملتِ الأيام الستين. هذه ليست نهاية العناية بنفسك؛ احتفظي بالعادات التي ناسبتك وواصليها براحتك.</p>';root.querySelector('#saveCareDay').disabled=true;}
  $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
  $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':'جدول عناية أسبوعي متنوع يتجدد يوميًا خلال رحلة الستين يومًا.';
- const countdownEl=$('careCountdown'),nudgeText=$('careNudgeText'),nudgeStatus=$('careNudgeStatus'),dailyPrompt=$('careDailyPrompt');
+ const countdownEl=root.querySelector('#careCountdown'),nudgeText=root.querySelector('#careNudgeText'),nudgeStatus=root.querySelector('#careNudgeStatus'),dailyPrompt=root.querySelector('#careDailyPrompt');
+ let countdownInterval=null,lastCountdownDate=todayKey();
  function updateCountdown(){
-  const now=new Date(),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),left=Math.max(0,end-now);
-  const hh=String(Math.floor(left/3600000)).padStart(2,'0'),mm=String(Math.floor(left%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(left%60000/1000)).padStart(2,'0');
-  if(countdownEl)countdownEl.textContent=hh+':'+mm+':'+ss;
-  if(todayKey()!==today)location.reload();
+  const now=new Date();
+  const end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0);
+  const left=Math.max(0,end.getTime()-now.getTime());
+  const hh=String(Math.floor(left/3600000)).padStart(2,'0');
+  const mm=String(Math.floor((left%3600000)/60000)).padStart(2,'0');
+  const ss=String(Math.floor((left%60000)/1000)).padStart(2,'0');
+  const el=root.querySelector('#careCountdown');
+  if(el)el.textContent=hh+':'+mm+':'+ss;
+  const currentDate=todayKey();
+  if(currentDate!==lastCountdownDate){lastCountdownDate=currentDate;location.reload();}
  }
- updateCountdown();setInterval(updateCountdown,1000);
+ updateCountdown();
+ if(countdownInterval)clearInterval(countdownInterval);
+ countdownInterval=window.setInterval(updateCountdown,1000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCountdown()});
+ window.addEventListener('pageshow',updateCountdown);
+ window.addEventListener('focus',updateCountdown);
  const reminderButton=$('careReminderButton');
  function planReminder(){
   if(!st.reminderEnabled||!('Notification'in window)||Notification.permission!=='granted')return;
