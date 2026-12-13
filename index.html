@@ -263,7 +263,6 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .self-library-card small{font-size:11px;line-height:1.7;color:#a1879a}
 .self-library-enter{margin-top:2px;font-size:11px;color:#c0789d;font-weight:700}
 .self-library-note{margin:0 16px 16px!important;text-align:center;line-height:1.9}
-.care-library-launch{display:flex;width:100%;flex-direction:column;gap:5px;margin:13px 0 17px;padding:17px;border:1px solid #e9c8d9;border-radius:19px;background:linear-gradient(120deg,#fff0f6,#fffafd);color:#8d5e79;text-align:right;cursor:pointer;box-shadow:0 7px 18px #c981a112}.care-library-launch span{font-size:11px;color:#bd83a0}.care-library-launch b{font-size:16px}.care-library-launch small{font-size:11px;line-height:1.8;color:#987f90}.care-library-launch i{font-size:11px;font-style:normal;color:#b87898;font-weight:700;margin-top:4px}.care-idea-intro{padding:12px 14px;margin:0 0 12px;border-radius:14px;background:#fff3f8;color:#8f6a7e;font-size:12px;line-height:1.9}
 .self-library-page{padding:16px}
 .self-library-page-title{display:flex;align-items:center;gap:12px;margin:5px 0 17px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff0f6,#fffafd)}
 .self-library-page-title>span{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#fff;font-size:25px}
@@ -1199,29 +1198,6 @@ body:has(.room.active) #homeBackButton{display:flex}
 .self-growth-note p{margin:5px 0 0;color:#8c7787;font-size:12px;line-height:1.8}
 @media(max-width:600px){.self-growth-grid{grid-template-columns:1fr}.self-growth-heading h4{font-size:21px}.self-growth-card summary{padding:14px}}
  
-/* Simplified care wing: four clear doors, details on demand */
-[data-self-library-page="care"] .care-hero,
-[data-self-library-page="care"] .care-day-rhythm,
-[data-self-library-page="care"] .care-nudge,
-[data-self-library-page="care"] .care-reminder-toast,
-[data-self-library-page="care"] .care-progress-card,
-[data-self-library-page="care"] .care-section{display:none!important}
-.care-compact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.care-compact-card{min-width:0;border:1px solid #eedbe5;border-radius:20px;background:linear-gradient(150deg,#fff,#fff6fa);overflow:hidden;box-shadow:0 6px 18px #b9789410}
-.care-compact-card summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 10px;gap:6px}
-.care-compact-card summary::-webkit-details-marker{display:none}
-.care-compact-art{width:58px;height:58px;display:grid;place-items:center;border-radius:19px;background:#f8eaf1;color:#a66f8c;font-size:27px}
-.care-hair{background:#f4edf7;color:#9677a2}.care-body{background:#f8eee7;color:#ae846d}.care-details{background:#f9edf0;color:#b17d91}
-.care-compact-card summary b{font-size:15px;color:#875c76}
-.care-compact-card summary small{font-size:11px;color:#a38c9b;line-height:1.6}
-.care-compact-card[open]{border-color:#dcbfd0}
-.care-compact-card>div{padding:0 14px 15px;text-align:center}
-.care-compact-card>div p{font-size:12px;line-height:1.9;color:#806c7b;margin:0 0 10px}
-.care-compact-card>div button{border:1px solid #e8cfdd;border-radius:20px;background:#fff7fb;color:#996b85;padding:8px 13px;font:inherit;font-size:11px;cursor:pointer}
-.care-compact-week{padding:14px 16px;border-radius:17px;background:#f7edf3;border:1px solid #eddae5;margin:12px 0 18px}
-.care-compact-week b{font-size:13px;color:#805a72}.care-compact-week p{font-size:12px;line-height:1.8;color:#917d8b;margin:4px 0 0}
-@media(max-width:420px){.care-compact-grid{gap:9px}.care-compact-card summary{padding:15px 7px}.care-compact-art{width:52px;height:52px}.care-compact-card summary b{font-size:14px}}
-
 /* A calmer daily starting point; original rooms and features remain available */
 .daily-flow-panel{max-width:760px;margin:10px auto 22px;padding:20px 18px;border:1px solid #eadfe3;border-radius:25px;background:linear-gradient(145deg,#fffdfb,#f8f0f2);box-shadow:0 12px 30px #624a5510}
 .daily-flow-heading{text-align:center;margin-bottom:15px}.daily-flow-heading>span{font-size:9px;letter-spacing:2px;color:#b18a9e}.daily-flow-heading h3{font-size:23px;margin:3px 0;color:#594956}.daily-flow-heading p{font-size:12px;color:#8b7d88;margin:0}
