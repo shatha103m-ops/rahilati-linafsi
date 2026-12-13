@@ -1348,7 +1348,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 <div class="welcome"><h2>اختاري بابكِ 🌷</h2><p>مساحتك صارت جاهزة… ادخلي المكان اللي تحتاجينه اليوم.</p></div>
 <section class="panel" id="homeLifePathPanel" style="max-width:650px;margin:0 auto 16px">
  <h3>🌷 اختاري مسارك</h3><p class="muted">عشان تظهر لك الأبواب والمحتوى المناسب لحياتك.</p>
- <div class="field"><select id="homeLifePath"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option></select></div>
+ <div class="field"><select id="homeLifePath"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">متزوجة بدون أطفال</option><option value="single">غير متزوجة</option><option value="miro">ميرو</option></select></div>
  <button type="button" class="btn soft" id="saveHomeLifePath" style="width:100%">حفظ مساري 🤍</button><p class="hint" id="homeLifePathMsg" aria-live="polite"></p>
 </section>
 <button type="button" class="return-nav" id="backToFlower" style="margin:0 auto 15px;display:block">← رجوع إلى الزهرة</button>
@@ -1834,6 +1834,23 @@ body:has(.room.active) #homeBackButton{display:flex}
  <button class="btn" id="calculateCalories" type="button" style="width:100%;margin-top:11px">احسبي احتياجي</button>
  <div id="calorieResult" aria-live="polite" style="margin-top:10px"></div>
  <p style="font-size:11px;color:#9a8194;line-height:1.7;margin:8px 0 0">النتيجة تقديرية وليست وصفة طبية؛ الاحتياج الفعلي يختلف حسب الجسم والحركة والحالة الصحية.</p>
+</div>
+<div id="miroCalorieCalculator" style="display:none;margin-top:16px;padding:16px;border:1px solid #efd5e2;border-radius:17px;background:linear-gradient(145deg,#fff0f6,#fffafd)">
+ <h4 style="margin:0 0 5px;color:#9b6485">حاسبة احتياجي اليومي</h4>
+ <p style="font-size:12px;color:#806b7b;margin:0 0 10px;line-height:1.8">تقدير تقريبي للطاقة التي يحتاجها جسمك للنمو والتعلّم والحركة. الرقم ليس حدًا للأكل ولا هدفًا لتخفيف الوزن.</p>
+ <input id="miroCalAge" type="hidden">
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px">
+  <label style="font-size:12px;color:#896d80">الطول (سم)<input id="miroCalHeight" type="number" min="100" max="220" inputmode="decimal" placeholder="اكتبي الطول" style="margin-top:4px"></label>
+  <label style="font-size:12px;color:#896d80">الوزن (كجم)<input id="miroCalWeight" type="number" min="20" max="150" step="0.1" inputmode="decimal" placeholder="اكتبي الوزن" style="margin-top:4px"></label>
+  <label style="font-size:12px;color:#896d80;grid-column:1/-1">حركتك المعتادة
+   <select id="miroCalActivity" style="width:100%;padding:11px;border:1px solid #f0dce6;border-radius:12px;background:#fff;margin-top:4px;color:#624657;font:inherit">
+    <option value="1">حركة خفيفة جدًا</option><option value="1.16" selected>مشي وحركة خفيفة</option><option value="1.31">نشاط متوسط وتمارين منتظمة</option><option value="1.56">نشاط مرتفع وتدريب مكثف</option>
+   </select>
+  </label>
+ </div>
+ <button class="btn" id="miroCalculateCalories" type="button" style="width:100%;margin-top:11px">احسبي احتياجي اليومي</button>
+ <div id="miroCalorieResult" aria-live="polite" style="margin-top:10px"></div>
+ <p style="font-size:11px;color:#9a8194;line-height:1.7;margin:8px 0 0">هذا تقدير عام للطاقة خلال النمو، وليس وصفة غذائية أو رقمًا يجب الالتزام به حرفيًا. أي خطة لتغيير الوزن تحتاج تقييم مختص أطفال.</p>
 </div><p class="hint" id="foodSaved" style="margin:7px 0 0">اكتبي مكونات وجبتك وكمياتها قدر الإمكان؛ سنقدّر سعرات كل وجبة ومجموع اليوم بشكل منفصل عن احتياج جسمك 🤍</p><div id="savedMeals" style="margin-top:13px"></div><p class="meal-helper">اكتبي الكمية وطريقة التحضير قدر الإمكان. بعد الحفظ ستظهر السعرات وتفصيل الأصناف وملاحظة مختصرة تحت الوجبة.</p><div style="display:none"><input id="photo" type="file" accept="image/*"><img id="preview" alt="صورة الوجبة"></div></section><section class="panel royal-health-panel"><div class="royal-section-title"><span>🏰</span><div><h3>خطواتي وحركتي</h3><p>سجّلي خطواتك وتمرينك وحركتك اليومية</p></div></div><div class="royal-motivation">«كل خطوة تمنحينها لجسمك هي وردة جديدة في حديقتك» 🌷</div><div class="field"><label>عدد خطواتي</label><input id="steps" type="number" min="0" inputmode="numeric" placeholder="مثال: 5000"></div><div class="bar"><i id="sbar"></i></div><div id="stepsHistory" class="royal-daily-history"></div><div class="check"><input id="exercise" type="checkbox"><label for="exercise">أنجزت تمريني</label></div><div class="check"><input id="stretch" type="checkbox"><label for="stretch">تمددت أو تحركت قليلًا</label></div></section><section class="panel royal-health-panel"><div class="royal-section-title"><span>🪷</span><div><h3>شرب الماء</h3><p>تابعي أكواب الماء التي شربتِها خلال اليوم</p></div></div><div class="royal-motivation">«قطرة عناية… وراحة تستحقينها»</div><b id="wc">0 من 8 أكواب</b><div class="cups" id="cups"></div><div class="row"><button class="btn soft" id="minus">− كوب</button><button class="btn" id="plus">+ أضفت كوبًا</button></div><div id="waterHistory" class="royal-daily-history"></div></section><section class="panel royal-health-panel"><div class="royal-section-title"><span>👑</span><div><h3>وزني ومتابعتي</h3><p>سجّلي وزنك الأسبوعي وصورة تقدمك بهدوء</p></div></div><div class="royal-motivation">«أنتِ أجمل من رقم… والميزان مجرد معلومة صغيرة في رحلتك»</div><div class="field"><label>الوزن بالكيلو</label><input id="weight" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="اكتبي وزنك مثل 88.5"><button class="btn" id="saveWeight" type="button" style="display:inline-block;margin-top:8px">حفظ الوزن</button></div><div class="field" style="margin-top:12px"><label for="weightPhoto">📸 صورة هذا الأسبوع</label><p class="hint">اختاري صورة من ألبومك لتوثيق رحلتك مع قياس هذا الأسبوع.</p><input id="weightPhoto" type="file" accept="image/*"><img id="weightPhotoPreview" alt="صورة قياس هذا الأسبوع" hidden style="width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin-top:10px"></div><div id="weightHistory" style="margin-top:12px"></div><p class="hint">الميزان رقم للمتابعة، وليس مقياسًا لقيمتك.</p></section><button type="button" class="return-nav overlay-return" data-close-overlay="wellbeingWindow">← رجوع إلى باب لنفسي</button></div></div>
 </section>
 
@@ -2436,6 +2453,31 @@ $('calculateCalories').onclick=()=>{
  saveAll();
  $('calorieResult').innerHTML='<div style="padding:15px;border-radius:14px;background:linear-gradient(135deg,#fbe3ef,#fff);text-align:center;border:1px solid #efcddd;margin-bottom:8px"><small style="color:#95627f;font-weight:700">هدفك اليومي المقترح لنزول الوزن</small><b style="display:block;color:#a34f7e;font-size:30px">'+target.toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة حرارية يوميًا</small><p style="font-size:11px;color:#896d80;margin:5px 0 0">استهدفي هذا المتوسط اليومي، وليس رقمًا يجب الالتزام به حرفيًا كل يوم.</p></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="padding:10px;border-radius:12px;background:#fff;text-align:center"><small style="color:#967d91">معدل الأيض الأساسي</small><b style="display:block;color:#a65f85;font-size:19px">'+Math.round(bmr).toLocaleString('ar-SA')+'</b><small style="color:#967d91">تقريبي في الراحة</small></div><div style="padding:10px;border-radius:12px;background:#fff;text-align:center"><small style="color:#967d91">المحافظة على الوزن</small><b style="display:block;color:#a65f85;font-size:19px">'+maintenance.toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة تقريبًا يوميًا</small></div></div><p style="font-size:12px;line-height:1.8;color:#806b7b;margin:9px 0 0">الحساب يستخدم معادلة Mifflin–St Jeor وتقدير النشاط؛ لا توجد حاسبة تعطي رقمًا دقيقًا تمامًا. قارني متوسط وزنك خلال 3–4 أسابيع وعدّلي الهدف تدريجيًا. لا تناسب الحاسبة الحمل أو الرضاعة أو من هم دون 18 عامًا أو من لديهم حالة طبية تتطلب خطة خاصة.</p>';
 };
+const MIRO_AGE_YEARS=12+(1/12); // العمر محفوظ للحساب فقط ولا يظهر في واجهة ميرو.
+function renderMiroEnergyCalculator(){
+ const p=all.miroCalorieProfile||{};
+ const age=$('miroCalAge'),height=$('miroCalHeight'),weight=$('miroCalWeight'),activity=$('miroCalActivity');
+ if(!age||!height||!weight||!activity)return;
+ age.value=MIRO_AGE_YEARS;
+ height.value=p.height||'';
+ weight.value=p.weight||'';
+ activity.value=p.activity||'1.16';
+ if(p.result){
+  $('miroCalorieResult').innerHTML='<div style="padding:15px;border-radius:14px;background:linear-gradient(135deg,#fbe3ef,#fff);text-align:center;border:1px solid #efcddd"><small style="color:#95627f;font-weight:700">احتياجك التقريبي للطاقة خلال اليوم</small><b style="display:block;color:#a34f7e;font-size:30px">'+Number(p.result).toLocaleString('ar-SA')+'</b><small style="color:#967d91">سعرة تقريبًا لدعم النمو والنشاط</small><p style="font-size:11px;color:#896d80;margin:7px 0 0">هذا تقدير للطاقة وليس حدًا أعلى أو هدفًا لتخفيف الوزن.</p></div>';
+ }else $('miroCalorieResult').innerHTML='';
+}
+$('miroCalculateCalories').onclick=()=>{
+ const age=MIRO_AGE_YEARS,height=Number($('miroCalHeight').value),weight=Number($('miroCalWeight').value),activity=Number($('miroCalActivity').value);
+ if(!(height>=100&&height<=220&&weight>=20&&weight<=150)){
+  $('miroCalorieResult').innerHTML='<p style="margin:0;padding:10px;border-radius:11px;background:#fff;color:#a36f79;font-size:12px">اكتبي الطول والوزن بشكل صحيح حتى يظهر التقدير.</p>';return;
+ }
+ // DRI EER equation for girls aged 9–18: height is converted to metres.
+ const energy=Math.round(135.3-(30.8*age)+activity*((10*weight)+(934*(height/100)))+25);
+ all.miroCalorieProfile={height,weight,activity:String(activity),result:energy};
+ saveAll();
+ renderMiroEnergyCalculator();
+ $('miroCalorieResult').innerHTML+='<p style="font-size:12px;line-height:1.8;color:#806b7b;margin:9px 0 0">كل يوم تحتاجين طاقة تساعد جسمك يكبر ويقوى. لا تقللي وجباتك للوصول إلى الرقم؛ هو للتوعية فقط، واستشارة أخصائي تغذية أطفال مهمة إذا كان هناك قلق بشأن النمو أو الوزن.</p>';
+};
 self.mealPhotos=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.mealPhotos||{});['breakfast','lunch','dinner','snack'].forEach(k=>{const img=$('mealPreview-'+k),input=$('mealPhoto-'+k);if(img&&self.mealPhotos[k]){img.src=self.mealPhotos[k];img.style.display='block'}if(input)input.onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('اختاري صورة بصيغة صورة فقط.');return}if(f.size>3500000){alert('الصورة كبيرة؛ اختاري صورة أصغر من 3.5 ميجابايت.');input.value='';return}const reader=new FileReader();reader.onload=()=>{const source=reader.result;const image=new Image();image.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,1000/Math.max(image.width,image.height));canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);const compressed=canvas.toDataURL('image/jpeg',.68);if(compressed.length>420000){alert('تعذّر ضغط الصورة لحجم مناسب؛ اختاري صورة أصغر.');return}self.mealPhotos[k]=compressed;saveAll();img.src=compressed;img.style.display='block';$('foodSaved').textContent='انحفظت صورة '+({breakfast:'الفطور',lunch:'الغداء',dinner:'العشاء',snack:'السناك'}[k])+' في سجل يومك 🤍';renderSavedMeals()};image.src=source};reader.readAsDataURL(f)}});
 $('steps').value=self.steps||'';$('steps').oninput=e=>{self.steps=+e.target.value||0;saveAll();$('ss').textContent=Number(self.steps).toLocaleString('en-US');$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';$('score').textContent=selfScore()+'%'};
 $('qbar').style.width=Math.min(100,self.pages/2*100)+'%';$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';
@@ -2694,6 +2736,7 @@ prayerTimes();
   }
   window.activeMemberProfile=next;
   if(typeof renderSelf==='function')try{renderSelf()}catch(e){console.error('Profile refresh failed',e)}
+  if(typeof renderMiroEnergyCalculator==='function')renderMiroEnergyCalculator();
  }
  function applyMembership(user){
   const meta=user?.user_metadata||{};
@@ -2717,6 +2760,7 @@ prayerTimes();
   window.memberLifePath=path;
   switchMemberProfile(path);
   document.body.classList.toggle('miro-profile',isMiro);
+  if(typeof renderMiroEnergyCalculator==='function')renderMiroEnergyCalculator();
   const wellbeingCover=document.querySelector('#wellbeingWindow .wellbeing-royal-cover p');
   const mealHeading=document.querySelector('#wellbeingWindow .royal-section-title h3');
   const mealIntro=document.querySelector('#wellbeingWindow .royal-section-title p');
@@ -3577,6 +3621,8 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
 /* Miro profile: same self-care room, with meal estimates but no adult calorie target */
 body.miro-profile #calorieCalculator{display:none!important}
 body.miro-profile .meal-day-total{display:none!important}
+#miroCalorieCalculator{display:none}
+body.miro-profile #miroCalorieCalculator{display:block!important}
 /* Clear vertical accordion layout for the wellbeing room */
 #wellbeingWindow .wellbeing-window{display:flex;flex-direction:column;gap:12px}
 #wellbeingWindow .wellbeing-window>.royal-health-panel{display:block!important;width:100%;max-width:100%;margin:0!important;box-sizing:border-box}
