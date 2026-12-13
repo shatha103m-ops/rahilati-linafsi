@@ -2899,12 +2899,13 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   ['moisture','ترطيب الجسم اليومي','بعد الشاور وعلى بشرة رطبة قليلًا، وزعي كريمًا أو لوشنًا على الجسم، خصوصًا المناطق الجافة.'],
   ['night','روتين ما قبل النوم','نظفي وجهك بلطف وأعيدي المرطب، ثم رطبي يديك وقدميك. لا تنامي والزيت أو الماسك على الوجه إلا حسب تعليمات المنتج.']
  ];
+ const taskTotal=dailyTasks.length;
 
  $('careDayFocus').textContent='جدول اليوم: خطوات واضحة من الصباح إلى قبل النوم، وتتغير العناية الأساسية كل يوم.';
  root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
  if(finished){root.querySelector('#careDailyTasks').innerHTML='<p class="care-save-message">أكملتِ الأيام الستين. هذه ليست نهاية العناية بنفسك؛ احتفظي بالعادات التي ناسبتك وواصليها براحتك.</p>';root.querySelector('#saveCareDay').disabled=true;}
  $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
- $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':'جدول عناية أسبوعي متنوع يتجدد يوميًا خلال رحلة الستين يومًا.';
+ $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':'مهام اليوم مرتبة لكِ من الصباح إلى قبل النوم.';
  const countdownEl=root.querySelector('#careCountdown'),nudgeText=root.querySelector('#careNudgeText'),nudgeStatus=root.querySelector('#careNudgeStatus'),dailyPrompt=root.querySelector('#careDailyPrompt');
  let countdownInterval=null,lastCountdownDate=todayKey();
  function updateCountdown(){
@@ -2967,13 +2968,13 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  }
  root.addEventListener('change',e=>{if(e.target.matches('[data-care-task]'))save();});
  $('completeCareTasks').addEventListener('click',()=>{
-  const s=dayState();if((s.tasks||[]).length!==4)return;
+  const s=dayState();if((s.tasks||[]).length!==taskTotal)return;
   s.completed=true;st.days[today]=s;saveAll();refresh();
   $('careSaveMessage').textContent='أنجزتِ مهام اليوم واعتمدتِها. فخورة إنك خصصتِ وقتًا لنفسك 🤍';
   $('careDailyPrompt').textContent='أحسنتِ! انتهى موعدك مع نفسك اليوم. بكرة تنتظرك مهام جديدة.';
  });
 
- $('saveCareDay').addEventListener('click',()=>{save();const n=dayState().tasks.length;$('careSaveMessage').textContent=n===taskTotal?'انحفظت مهامك الأربع. فخورة باهتمامك بنفسك.':n?('انحفظت '+n+' من ٤ مهام. والباقي مو دين عليكِ؛ بكرة بداية جديدة.'):'انحفظ يومك كما هو. بكرة صفحة جديدة ومهام جديدة، بدون لوم.';});
+ $('saveCareDay').addEventListener('click',()=>{save();const n=dayState().tasks.length;$('careSaveMessage').textContent=n===taskTotal?'انحفظت مهامك اليومية. فخورة باهتمامك بنفسك.':n?('انحفظت '+n+' من ٤ مهام. والباقي مو دين عليكِ؛ بكرة بداية جديدة.'):'انحفظ يومك كما هو. بكرة صفحة جديدة ومهام جديدة، بدون لوم.';});
  // Refresh when the local calendar day changes, so unfinished missions never carry over.
  const msToMidnight=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime()-d.getTime()+300};
  setTimeout(()=>location.reload(),msToMidnight());
