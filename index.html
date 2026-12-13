@@ -1962,6 +1962,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 <button type="button" class="panel worship-door wellbeing-door" id="openWellbeing"><span class="worship-icon">🌷</span><span><b>دلّلي عافيتك</b><small>أكلك، وجباتك، وزنك، وخطواتك اليومية</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
 
 <button type="button" class="panel worship-door wellbeing-door" id="openSelfCare"><span class="worship-icon">🪞</span><span><b>اهتمامي بنفسي</b><small>رحلة ٦٠ يومًا لبشرتكِ وشعركِ وصحتكِ وثقتكِ</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
+<button type="button" class="panel worship-door femininity-door" id="openFemininity"><span class="worship-icon">✧</span><span><b>أنوثتي</b><small>رحلة ٦٠ يومًا لحب الذات والهدوء والأناقة والثقافة والحضور</small></span><span class="worship-arrow">اكتشفي نفسك ←</span></button>
 <button type="button" class="panel worship-door self-library-door" id="openMenstrual"><span class="worship-icon">🌸</span><span><b>أيامي بلطف</b><small>متابعة دورتي ورفق بجسمي وطاقتي وعبادتي</small></span><span class="worship-arrow">افتحي مساحتي ←</span></button>
 </div><div>
 
@@ -2117,6 +2118,30 @@ body:has(.room.active) #homeBackButton{display:flex}
 <button type="button" class="return-nav" data-home>← العودة إلى الباب الرئيسي</button>
 </section>
 
+
+<div class="fem-overlay hidden" id="femininityWindow" role="dialog" aria-modal="true" aria-labelledby="femTitle">
+ <div class="fem-window">
+  <button type="button" class="worship-close" id="closeFemininity" aria-label="إغلاق">×</button>
+  <div class="fem-cover"><span>YOUR FEMININE JOURNEY</span><h2 id="femTitle">أنوثتي</h2><p>أتعرف على نفسي، وأبني ذوقي وثقتي وحضوري بطريقتي.</p></div>
+  <div class="fem-progress"><div class="fem-progress-top"><b id="femDayLabel">اليوم ١ من ٦٠</b><span id="femProgressLabel">٠٪</span></div><div class="fem-progress-track"><i id="femProgressBar"></i></div><small id="femProgressHint">كل خطوة صغيرة تصنع فرقًا.</small></div>
+  <section class="fem-today">
+   <div class="fem-kicker">درس رحلتك اليوم</div><h3 id="femLessonTitle">قيمتك لا تحتاج إلى إثبات</h3>
+   <p id="femLessonText"></p><div class="fem-practice"><b>تطبيق اليوم</b><p id="femLessonTask"></p></div>
+   <button type="button" class="fem-complete" id="femComplete">أنهيت درس اليوم ←</button>
+   <p class="fem-complete-note" id="femCompleteNote">خذي وقتك، لا يوجد سباق ولا اختبار.</p>
+  </section>
+  <h3 class="fem-section-title">أجنحة أنوثتي الستة</h3>
+  <div class="fem-wings">
+   <article><span>01</span><b>حبّي لذاتي واستحقاقي</b><small>قيمتي، احتياجاتي، وحدودي الصحية.</small></article>
+   <article><span>02</span><b>هدوئي واتزاني</b><small>إدارة الغضب، التمهّل، والتعامل مع المواقف.</small></article>
+   <article><span>03</span><b>أناقتي وذوقي</b><small>الألوان، تنسيق الملابس، والإطلالة المتناسقة.</small></article>
+   <article><span>04</span><b>ثقافتي وحواري</b><small>المعرفة، التعبير، والحديث بثقة ولباقة.</small></article>
+   <article><span>05</span><b>حضوري وشخصيتي</b><small>لغة الجسد، الصوت، الثقة، والتواصل.</small></article>
+   <article><span>06</span><b>أسلوب حياتي</b><small>هواياتي، وقتي الخاص، والذوق في التفاصيل.</small></article>
+  </div>
+  <p class="fem-footer">أنوثتك ليست قالبًا واحدًا؛ كوني لطيفة وقوية، هادئة حين تختارين، وحازمة حين تحتاجين.</p>
+ </div>
+</div>
 </main>
 <script>
 window.$=id=>document.getElementById(id);
@@ -4437,4 +4462,133 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
 #selfLibrary [data-self-library-page="care"] #careCountdown{display:none!important}
 @media(max-width:600px){#selfLibrary [data-self-library-page="care"] .care-check-grid{grid-template-columns:1fr}}
 </style>
+
+<style id="femininity-door-style">
+.femininity-door{background:linear-gradient(115deg,#fff8fc,#f5e7f1)!important;border-color:#e9cddd!important}
+.femininity-door .worship-icon{background:linear-gradient(145deg,#f5d8e8,#e8bfd8)!important;color:#986481;font-size:30px}
+.femininity-door b{color:#8e5e7c!important}
+.femininity-door .worship-arrow{color:#a66f91}
+.fem-overlay{position:fixed;inset:0;z-index:1200;background:#302333a8;backdrop-filter:blur(8px);overflow-y:auto;padding:0}
+.fem-overlay.hidden{display:none!important}
+.fem-window{min-height:100%;width:100%;max-width:820px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 16px calc(35px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#fffafd,#fff0f6);position:relative}
+.fem-window>.worship-close{position:fixed;top:calc(12px + env(safe-area-inset-top));left:max(13px,calc((100vw - 790px)/2));z-index:4}
+.fem-cover{padding:38px 20px 27px;text-align:center;border:1px solid #f0d9e6;border-radius:25px;background:linear-gradient(130deg,#f7e4ef,#fff8fb 55%,#f3e5f0);margin-bottom:15px}
+.fem-cover span,.fem-kicker{font-size:10px;letter-spacing:2px;color:#b0809d}
+.fem-cover h2{font-size:34px;color:#895d7b;margin:5px 0}
+.fem-cover p{font-size:13px;color:#9b7f91;margin:0}
+.fem-progress,.fem-today{background:#fff;border:1px solid #f0dfe9;border-radius:20px;padding:16px;margin:13px 0;box-shadow:0 8px 22px #986d8610}
+.fem-progress-top{display:flex;justify-content:space-between;color:#8c617d;font-size:13px}
+.fem-progress-track{height:7px;background:#f6e8ef;border-radius:20px;overflow:hidden;margin:10px 0 6px}
+.fem-progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#e6a9c6,#ad7caa);border-radius:20px;transition:width .25s}
+.fem-progress small,.fem-complete-note{font-size:11px;color:#a58e9f}
+.fem-today h3{font-size:22px;color:#805a76;margin:5px 0 9px}
+.fem-today>p{font-size:13px;line-height:1.9;color:#786777;margin:0 0 13px}
+.fem-practice{background:#fff4f8;border:1px solid #f3dce8;border-radius:15px;padding:12px}
+.fem-practice b{color:#a26687;font-size:13px}
+.fem-practice p{font-size:13px;line-height:1.8;color:#7f6b7c;margin:4px 0 0}
+.fem-complete{width:100%;border:0;border-radius:14px;padding:12px;margin-top:13px;background:linear-gradient(120deg,#d99bb9,#a77da5);color:white;font-weight:700}
+.fem-complete:disabled{background:#eee2e9;color:#9b8795}
+.fem-section-title{text-align:center;color:#805a76;font-size:19px;margin:23px 0 12px}
+.fem-wings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fem-wings article{background:#fff;border:1px solid #f0dfe9;border-radius:17px;padding:14px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.fem-wings article span{font-size:10px;color:#bd89a6;letter-spacing:1px}
+.fem-wings article b{font-size:13px;color:#805a76}
+.fem-wings article small{font-size:11px;line-height:1.7;color:#9a8797}
+.fem-footer{text-align:center;color:#9b8194;font-size:12px;line-height:1.9;margin:20px 8px 0}
+@media(max-width:420px){.fem-wings{grid-template-columns:1fr}.fem-cover{padding:32px 14px 22px}.fem-today h3{font-size:20px}}
+</style>
+<script id="femininity-60-day-program">
+(()=> {
+ const root=document.getElementById('femininityWindow'),open=document.getElementById('openFemininity'),close=document.getElementById('closeFemininity');
+ if(!root||!open||!close)return;
+ const lessons=[
+  ['قيمتك لا تحتاج إلى إثبات','قيمتك ثابتة، ولا ترتفع بمدح الناس ولا تنقص باختلاف آرائهم. الإنجاز جميل، لكنه ليس شرطًا حتى تستحقي الاحترام.','اكتبي ثلاث صفات تقدّرينها في نفسك بعيدًا عن شكلك أو إنجازاتك.'],
+  ['تحدثي مع نفسك بلطف','لاحظي نبرة حديثك الداخلي. لا تقولي لنفسك كلامًا قاسيًا لا تقبلينه على إنسانة تحبينها.','عندما تخطئين اليوم، استبدلي اللوم بجملة: أتعلم وأحاول من جديد.'],
+  ['احتياجاتك مهمة','الراحة والخصوصية والوقت الشخصي احتياجات إنسانية، وليست أنانية.','اختاري احتياجًا صغيرًا لك اليوم وامنحيه عشر دقائق.'],
+  ['قولي لا باحترام','الحدود الواضحة تحمي وقتك وطاقتك. لا يلزم أن تشرحي كل قرار بالتفصيل.','تدرّبي على جملة: أشكرك، لكن هذا لا يناسبني الآن.'],
+  ['لا تقارني كواليسك بواجهة الآخرين','لكل إنسانة ظروفها وبدايتها وإيقاعها. المقارنة المستمرة تسرق متعة التقدم.','خففي متابعة حساب واحد يثير المقارنة، واكتبي خطوة تخصك.'],
+  ['تقبّلي أنك تتغيرين','من حقك أن تتعلمي وتراجعي رأيك وتبدئي من جديد دون خجل.','اكتبي شيئًا تغيرت نظرتك له للأفضل.'],
+  ['احتفلي بالتقدم الصغير','الاستمرارية تُبنى من خطوات قابلة للتكرار، لا من الكمال.','احتفلي اليوم بشيء بسيط أنجزتِه أو تجاوزتِه.'],
+  ['افهمي مشاعرك قبل الحكم عليها','المشاعر إشارات وليست أوامر. اسألي نفسك ما الذي أحتاجه خلف هذا الشعور؟','سمّي شعورك الآن واكتبي ما قد يكون سببه.'],
+  ['لا تجعلي رضا الجميع مقياسك','الاختلاف لا يعني أنك مخطئة. احترمي الآخرين دون التخلي عن قناعاتك.','اتخذي قرارًا بسيطًا يناسبك دون طلب موافقة الجميع.'],
+  ['اكتبي تعريفك الخاص للأنوثة','لا توجد طريقة واحدة لتكون المرأة أنثوية؛ اختاري صفات تشبه قيمك وشخصيتك.','اكتبي خمس كلمات تصف الأنوثة التي تحبينها لنفسك.'],
+  ['تعرّفي على شرارة غضبك','الغضب غالبًا يسبقُه تعب أو ضغط أو شعور بعدم التقدير. معرفة المحفز تمنحك فرصة للاختيار.','لاحظي موقفًا أزعجك وحددي ما الذي أشعلك فيه.'],
+  ['اصنعي فاصلاً قبل الرد','التوقف القصير يخفف الاندفاع ويمنحك وقتًا لاختيار كلماتك.','جرّبي ثلاث أنفاس بطيئة قبل الرد على موقف مستفز.'],
+  ['عبّري عن انزعاجك بوضوح','استخدمي وصف الموقف وأثره وطلبك بدل الاتهام والتعميم.','قولي: عندما يحدث كذا أشعر بكذا، وأفضّل كذا.'],
+  ['اختاري وقت الحوار','النقاش وقت الإرهاق أو الانفعال غالبًا يزيد التوتر. تأجيله بهدوء ليس هروبًا.','إذا احتجتِ، قولي: أحتاج أهدأ ثم نكمل الحديث.'],
+  ['ليس كل شيء يستحق الرد','تجاهل الاستفزاز العابر أحيانًا يحفظ طاقتك، لكن لا تتجاهلي الأذى المتكرر أو انتهاك الحدود.','اختاري موقفًا صغيرًا لا يستحق استنزاف يومك واتركيه يمر.'],
+  ['هدوء الجسد يساعد العقل','إرخاء الفك والكتفين وإبطاء التنفس قد يساعدك على خفض التوتر.','أرخي كتفيك وفكك وخذي دقيقة تنفس هادئ.'],
+  ['اعتذري دون إهانة نفسك','الاعتذار الصحي يعترف بالفعل ويصلحه، ولا يحوّل الخطأ إلى حكم على شخصيتك كلها.','إذا أخطأتِ، قدمي اعتذارًا محددًا مع خطوة إصلاح.'],
+  ['استمعي قبل أن تجيبي','الإنصات يقلل سوء الفهم ويجعل الحوار أعمق.','في محادثة اليوم، أعيدي معنى كلام الطرف الآخر قبل الرد.'],
+  ['ضعي حدودًا للنقاش المتعب','من حقك إنهاء حديث فيه إهانة أو صراخ والعودة إليه عندما يصبح آمنًا ومحترمًا.','حضّري عبارة: سأكمل الحديث عندما نتكلم باحترام.'],
+  ['الراحة جزء من الاتزان','قلة النوم والضغط والجوع قد تجعل ضبط الانفعال أصعب. اعتني بالأساسيات دون لوم.','اختاري خطوة راحة واحدة: ماء أو وجبة أو استراحة أو نوم أبكر.'],
+  ['ابدئي بخزانة واضحة','معرفة القطع التي تملكينها تجعل التنسيق أسهل وتقلل الشراء العشوائي.','اختاري خمس قطع تحبينها وتناسب يومك.'],
+  ['اكتشفي الألوان التي تحبينها','ابدئي بلونين محايدين ولون مفضل، وجرّبي التناسق أمام المرآة في ضوء طبيعي.','نسّقي إطلالة من لونين متقاربين أو محايدين.'],
+  ['التوازن أهم من كثرة التفاصيل','قطعة بارزة واحدة مع بقية هادئة غالبًا تمنح الإطلالة ترتيبًا.','جرّبي إطلالة بسيطة مع إكسسوار واحد فقط.'],
+  ['اختاري المقاس المريح','الملابس التي تناسب جسمك وتسمح بالحركة تعزز راحتك أكثر من مطاردة مقاس معين.','راجعي قطعة في خزانتك: هل مقاسها مريح فعلًا؟'],
+  ['ابني أساسيات خزانة عملية','قطع أساسية متناسقة تسهّل عليك ارتداء أكثر من إطلالة.','اكتبي ثلاث قطع أساسية تنقص خزانة ملابسك قبل الشراء.'],
+  ['رتبي إطلالتك للمناسبة','مراعاة المكان والوقت ودرجة الرسمية تساعدك تختارين ما يناسبك.','اختاري مسبقًا إطلالة لمشوار قريب وجهزي تفاصيلها.'],
+  ['تعلمي تنسيق الحذاء والحقيبة','لا يشترط تطابق اللون تمامًا؛ يكفي وجود انسجام في الدرجة أو الأسلوب.','جربي حقيبة وحذاء بلونين متناغمين مع ملابسك.'],
+  ['العناية بالملابس من الأناقة','الملابس النظيفة والمكوية والمحفوظة جيدًا تجعل القطع البسيطة تبدو أجمل.','جهزي قطعة واحدة للغد واعتني بها.'],
+  ['العطر لمسة لا تزاحم المكان','اختاري رائحة تناسب ذوقك والمناسبة، واستخدميها باعتدال واحترام لمن حولك.','اختاري عطرك المفضل بكمية خفيفة عند الحاجة.'],
+  ['اصنعي أسلوبك الخاص','استلهمي من الآخرين، لكن اختاري ما يناسب راحتك وذوقك وقيمك.','احفظي وصفًا لإطلالة تشبهك وحددي ما أعجبك فيها.'],
+  ['اسألي سؤالًا يفتح الحوار','الأسئلة المفتوحة تظهر اهتمامك وتمنح الحديث مساحة طبيعية.','اسألي شخصًا سؤالًا لطيفًا يبدأ بـ: ما أكثر شيء أعجبك في…؟'],
+  ['عبّري عن رأيك بهدوء','ابدئي بوجهة نظرك ثم اذكري سببًا أو مثالًا، مع تقبل اختلاف الآخرين.','تحدثي عن رأيك في موضوع بسيط بجملتين واضحتين.'],
+  ['وسّعي معرفتك قليلًا كل يوم','المعرفة تتراكم بالفضول والقراءة والاستماع لمصادر موثوقة ومتنوعة.','اقرئي مقالًا قصيرًا في موضوع جديد واكتبي فكرته الأساسية.'],
+  ['اختاري كلمات دقيقة','الكلمات الواضحة ألطف وأقوى من المبالغة والتعميم.','استبدلي كلمة عامة مثل دائمًا أو أبدًا بوصف محدد للموقف.'],
+  ['فن الاختلاف باحترام','يمكنك رفض الفكرة دون التقليل من صاحبها.','جرّبي قول: أفهم وجهة نظرك، وأرى الموضوع بطريقة مختلفة.'],
+  ['كوني مستمعة حاضرة','اتركي المقاطعة، وانظري للمتحدث، وامنحيه وقتًا ليكمل.','في محادثة اليوم، استمعي حتى النهاية قبل التعليق.'],
+  ['تحققي قبل نقل المعلومة','الثقافة ليست كثرة معلومات فقط؛ هي أيضًا التثبت من صحتها ومصدرها.','اختاري معلومة سمعتها مؤخرًا وابحثي عن مصدر موثوق لها.'],
+  ['احكي قصة قصيرة بوضوح','ترتيب الفكرة: بداية، موقف، ثم ما تعلمتِه؛ يجعل حديثك أسهل متابعة.','احكي موقفًا لطيفًا اليوم في ثلاث جمل مرتبة.'],
+  ['تقبلي أن تقولي لا أعرف','الاعتراف بعدم المعرفة علامة صدق وفضول، وليس نقصًا.','إذا لم تعرفي إجابة سؤال، قولي: لا أعرف، سأبحث عنها.'],
+  ['اجعلي لك موضوعًا تتعلمينه','اختيار مجال تحبينه يمنح ثقافتك عمقًا بدل التنقل العشوائي.','اختاري موضوعًا تودين معرفة المزيد عنه هذا الشهر.'],
+  ['لغة الجسد تبدأ بالراحة','الوقفة الطبيعية والكتفان المسترخيان والحركة الهادئة تعطي حضورًا مريحًا.','لاحظي وضعيتك أثناء الجلوس وعدليها بلطف دون تصنع.'],
+  ['نبرة صوتك جزء من رسالتك','الوضوح والسرعة المعتدلة يساعدان الآخرين على فهمك.','اقرئي فقرة بصوت هادئ وواضح مع وقفات طبيعية.'],
+  ['التواصل البصري الطبيعي','النظر المريح أثناء الحديث يظهر الاهتمام، مع أخذ استراحات طبيعية دون تحديق.','تدرّبي على التواصل البصري المريح في محادثة قصيرة.'],
+  ['لا تعتذري عن وجودك','لا تحتاجين لتصغير صوتك أو رأيك كي تكوني لطيفة. كوني محترمة وواضحة.','عبّري عن طلب بسيط دون مقدمات اعتذار غير لازمة.'],
+  ['اللباقة في التفاصيل','الشكر والاستئذان واحترام الوقت والخصوصية تصنع تعاملًا راقيًا.','اشكري شخصًا اليوم على مساعدة محددة قدمها.'],
+  ['احفظي خصوصيتك','ليس كل تفصيل شخصي مناسبًا لكل مجلس. اختاري ما تشاركينه ومع من.','فكري قبل مشاركة خبر شخصي: هل المكان والشخص مناسبان؟'],
+  ['الثقة ليست استعراضًا','الثقة الهادئة تسمح لك بالتعلم والاعتراف بالخطأ دون خوف من فقدان قيمتك.','افعلي شيئًا صغيرًا كنت تؤجلينه خوفًا من رأي الآخرين.'],
+  ['كوني حازمة بلطف','اللطف لا يعني الموافقة الدائمة، والحزم لا يحتاج إلى قسوة.','استخدمي جملة واضحة لطلب ما تحتاجينه باحترام.'],
+  ['اختاري حضورًا يشبهك','لا تقلدي شخصية أخرى بالكامل؛ خذي ما يلهمك واتركي ما لا يناسبك.','حددي صفة واحدة تريدين إظهارها أكثر في تعاملاتك.'],
+  ['اصنعي طقسًا صباحيًا بسيطًا','بداية هادئة لا تحتاج ساعة كاملة؛ دقائق منظمة قد تمنح يومك اتجاهًا.','اختاري ثلاث خطوات صباحية واقعية تكررينها.'],
+  ['امنحي نفسك وقتًا خاصًا','الوقت الشخصي لا يشترط أن يكون طويلًا أو مكلفًا حتى يكون مفيدًا.','احجزي عشر دقائق لنشاط تحبينه دون شعور بالذنب.'],
+  ['اكتشفي هواية تغذيك','الهواية مساحة للمتعة والتعلم وليست مهمة جديدة يجب إتقانها.','جرّبي نشاطًا جديدًا لمدة 15 دقيقة.'],
+  ['رتبي مساحة صغيرة','المساحة المرتبة تساعدك على الاستمتاع بها، ولا يلزم ترتيب المنزل كله.','اختاري رفًا أو طاولة ورتبيها لعشر دقائق فقط.'],
+  ['اصنعي قائمة رغباتك','معرفة ما تحبينه تساعدك على توجيه وقتك ومالك لما يهمك.','اكتبي خمس تجارب أو أنشطة تتمنين تجربتها.'],
+  ['تعلمي مهارة نافعة','مهارة جديدة تمنحك استقلالًا وثقة، حتى لو بدأتِ بخطوة صغيرة.','اختاري مهارة واحدة وابحثي عن درس مبتدئ موثوق.'],
+  ['رتبي وقتك بواقعية','ثلاث أولويات واضحة أفضل من قائمة طويلة لا تناسب طاقتك.','حددي أهم ثلاث أولويات للغد واتركي مساحة للراحة.'],
+  ['استمتعي بالتفاصيل الصغيرة','فنجان تحبينه أو نافذة مفتوحة أو موسيقى هادئة قد تجعل اليوم ألطف.','اصنعي لحظة جميلة متعمدة اليوم ولا تستعجليها.'],
+  ['اعتني بعلاقاتك المتبادلة','العلاقة الصحية فيها احترام واهتمام متبادل ومساحة لكل طرف.','بادري برسالة تقدير لشخص ترتاحين معه.'],
+  ['توازني بين العطاء ونفسك','العطاء أجمل حين لا يتحول إلى استنزاف دائم أو إلغاء لاحتياجاتك.','راجعي التزامًا واحدًا: هل يحتاج إعادة توزيع أو طلب مساعدة؟'],
+  ['راجعي رحلتك بفخر','التغيير ليس أن تصبحي مثالية؛ بل أن تفهمي نفسك وتختاري ما ينفعك بوعي.','اكتبي ثلاث تغييرات لاحظتِها، وخطوة واحدة تريدين الاستمرار عليها.']
+ ];
+ let state={day:1,done:[]};
+ const key='rahilati_femininity_60_v1';
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isInteger(saved.day))state={day:Math.min(61,Math.max(1,saved.day)),done:Array.isArray(saved.done)?saved.done:[]}}catch(e){}
+ const $=id=>document.getElementById(id);
+ function render(){
+  const count=state.done.length,day=Math.min(60,state.day),item=lessons[day-1];
+  $('femDayLabel').textContent=day>60?'اكتملت الرحلة':'اليوم '+day.toLocaleString('ar')+' من ٦٠';
+  $('femProgressLabel').textContent=Math.round(count/60*100).toLocaleString('ar')+'٪';
+  $('femProgressBar').style.width=(count/60*100)+'%';
+  $('femProgressHint').textContent=count===60?'أكملتِ رحلتك! احتفظي بالعادات التي تشبهك.':'أنجزتِ '+count.toLocaleString('ar')+' درسًا؛ خذي كل يوم على مهل.';
+  $('femLessonTitle').textContent=item?item[0]:'رحلتك اكتملت';
+  $('femLessonText').textContent=item?item[1]:'أصبحت لديكِ ٦٠ فكرة وتطبيقًا يمكنك العودة إليها متى شئتِ.';
+  $('femLessonTask').textContent=item?item[2]:'اختاري عادة واحدة من الرحلة وواصليها.';
+  const completed=state.done.includes(day);
+  $('femComplete').disabled=completed||day>60;
+  $('femComplete').textContent=completed?'أنجزتِ درس اليوم ✓':day>60?'اكتملت الرحلة':'أنهيت درس اليوم ←';
+  $('femCompleteNote').textContent=completed?'أحسنتِ. يمكنك العودة للدرس متى احتجتِ.':'لا يلزم الكمال؛ المهم أن تكون الخطوة مناسبة لك.';
+ }
+ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+ open.addEventListener('click',()=>{root.classList.remove('hidden');document.body.style.overflow='hidden';render()});
+ function closeModal(){root.classList.add('hidden');document.body.style.overflow=''}
+ close.addEventListener('click',closeModal);
+ root.addEventListener('click',e=>{if(e.target===root)closeModal()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.classList.contains('hidden'))closeModal()});
+ $('femComplete').addEventListener('click',()=>{const day=state.day;if(day>60||state.done.includes(day))return;state.done.push(day);state.day=Math.min(61,day+1);save();render()});
+ render();
+})();
+</script>
 </body></html>
