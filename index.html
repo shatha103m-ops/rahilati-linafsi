@@ -2185,6 +2185,8 @@ function estimateMealCalories(raw){
   if(afterUnit)return {value:parseNum(afterUnit[1]),unit:afterUnit[2],explicit:true};
   const afterWord=after.match(/^(ملعقتين صغيرتين|ملعقتين كبيرتين|ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق|بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان|كوبين|كاسين)/);
   if(afterWord){const w=afterWord[1],v=w==='ثلاث ملاعق'?3:w==='اربع ملاعق'?4:w==='خمس ملاعق'?5:2;return {value:v,unit:/ملعقه/.test(w)?'ملعقه':/كوب/.test(w)?'كوب':/كاس/.test(w)?'كاس':/بيض/.test(w)?'بيضات':/حبت/.test(w)?'حبات':/قطعت/.test(w)?'قطع':'شرائح',explicit:true};}
+  const afterBare=after.match(/^(\\d+(?:[.,]\\d+)?)(?=\\s|$)/);
+  if(afterBare)return {value:parseNum(afterBare[1]),unit:kind,explicit:true};
   const beforeFraction=before.match(/(\d+)\s*\/\s*(\d+)\s*(كوب|كاس|ملعقه|ملاعق)$/);
   if(beforeFraction)return {value:parseNum(beforeFraction[1])/Math.max(1,parseNum(beforeFraction[2])),unit:beforeFraction[3],explicit:true};
   const grams=before.match(/(\d+(?:[.,]\d+)?)\s*(?:جرام|غرام|جم|g)$/i);
