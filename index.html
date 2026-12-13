@@ -4448,4 +4448,20 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
 #selfLibrary [data-self-library-page="care"] #careDailyPrompt,
 #selfLibrary [data-self-library-page="care"] #careCountdown {display:none!important}
 </style>
+
+<style id="remove-care-routine-everywhere">
+/* Retire daily/weekly care routine displays across all views; preserve library content. */
+html body .care-hero,
+html body .care-day-rhythm,
+html body .care-nudge,
+html body .care-reminder-toast,
+html body .care-progress-card,
+html body .care-section,
+html body .care-compact-week,
+html body #careDailyPrompt,
+html body #careCountdown,
+html body #careDailyTasks,
+html body #careProgressNumber,
+html body #careProgressBar {display:none!important;visibility:hidden!important}
+</style>
 </body></html>
