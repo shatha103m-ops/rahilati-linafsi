@@ -4376,38 +4376,63 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  });
 })();
 </script>
-<script>
-/* Keep the meals window available if iOS reloads the page while the photo library is open. */
+<script id="meal-photo-return-fix">
+/* Preserve the open meals window while Android or iOS opens the photo picker. */
 (function(){
-  const flag='rahilati_restore_meals_after_photo_picker_v1';
+  const key='rahilati_meal_photo_return_v2';
+  const lifetime=90000;
+  function remember(){
+    const record={time:Date.now()};
+    try{localStorage.setItem(key,JSON.stringify(record));}catch(e){}
+    try{sessionStorage.setItem(key,JSON.stringify(record));}catch(e){}
+  }
+  function pending(){
+    let raw=null;
+    try{raw=localStorage.getItem(key)||sessionStorage.getItem(key);}catch(e){}
+    if(!raw)return false;
+    try{
+      const data=JSON.parse(raw);
+      if(!data.time||Date.now()-data.time>lifetime){clear();return false;}
+      return true;
+    }catch(e){clear();return false;}
+  }
+  function clear(){
+    try{localStorage.removeItem(key);}catch(e){}
+    try{sessionStorage.removeItem(key);}catch(e){}
+  }
   document.addEventListener('click',function(e){
-    const input=e.target.closest && e.target.closest('input[id^="mealPhoto-"]');
-    if(!input)return;
-    try{sessionStorage.setItem(flag,'1');}catch(err){}
+    const target=e.target;
+    if(!target||!target.closest)return;
+    const input=target.closest('input[type="file"][id^="mealPhoto-"]');
+    const label=target.closest('label[for^="mealPhoto-"]');
+    if(input||label)remember();
   },true);
   document.addEventListener('change',function(e){
-    if(e.target && e.target.matches && e.target.matches('input[id^="mealPhoto-"]')){
-      try{sessionStorage.removeItem(flag);}catch(err){}
+    if(e.target&&e.target.matches&&e.target.matches('input[type="file"][id^="mealPhoto-"]')){
+      // Keep the marker briefly in case Android recreates the page after selection.
+      setTimeout(function(){if(document.getElementById('wellbeingWindow')&&!document.getElementById('wellbeingWindow').classList.contains('hidden'))clear();},2500);
     }
   },true);
+  let attempts=0;
   function restore(){
-    let pending=false;
-    try{pending=sessionStorage.getItem(flag)==='1';}catch(err){}
-    if(!pending)return;
+    if(!pending())return;
     const gate=document.getElementById('authGate');
     const modal=document.getElementById('wellbeingWindow');
     if(!modal)return;
-    if(gate && !gate.classList.contains('hidden'))return;
+    if(gate&&!gate.classList.contains('hidden')){
+      if(attempts++<20)setTimeout(restore,400);
+      return;
+    }
     modal.classList.remove('hidden');
     document.body.style.overflow='hidden';
     const date=document.getElementById('wellbeingDate');
     if(date)date.textContent='سجل يوم '+new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     try{if(typeof renderSelf==='function')renderSelf();}catch(err){console.error('Meals restore failed:',err);}
-    modal.scrollIntoView({block:'start',behavior:'instant'});
+    clear();
   }
-  window.addEventListener('pageshow',function(){setTimeout(restore,180);});
-  if(document.readyState==='complete')setTimeout(restore,180);
-  else window.addEventListener('load',function(){setTimeout(restore,180);},{once:true});
+  window.addEventListener('pageshow',function(){attempts=0;setTimeout(restore,250);});
+  window.addEventListener('load',function(){setTimeout(restore,250);},{once:true});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(restore,250);});
 })();
 </script>
 </body></html>
