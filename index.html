@@ -2181,10 +2181,10 @@ function estimateMealCalories(raw){
   if(tail)return {value:parseNum(tail[1]),unit:/^(مل|ملل|ml)$/i.test(tail[2])?'ml':'g',explicit:true};
   const afterFraction=after.match(/^(نصف|نص|ربع|ثلث)\s*(كوب|كاس|ملعقه|ملاعق|حبه|قطعه|شريحه|طبق|صحن)?/);
   if(afterFraction){const v=afterFraction[1]==='ربع'?.25:afterFraction[1]==='ثلث'?1/3:.5;return {value:v,unit:afterFraction[2]||kind,explicit:true};}
-  const afterUnit=after.match(/^(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق|علبه|رغيف)/);
+  const afterUnit=after.match(/^(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق|علبه|رغيف|موزه|تفاحه|برتقاله)/);
   if(afterUnit)return {value:parseNum(afterUnit[1]),unit:afterUnit[2],explicit:true};
-  const afterWord=after.match(/^(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق|بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان|كوبين|كاسين)/);
-  if(afterWord){const w=afterWord[1],v=w==='ثلاث ملاعق'?3:w==='اربع ملاعق'||w==='خمس ملاعق'?4:2;return {value:v,unit:/ملعقه/.test(w)?'ملعقه':/كوب/.test(w)?'كوب':/كاس/.test(w)?'كاس':/بيض/.test(w)?'بيضات':/حبت/.test(w)?'حبات':/قطعت/.test(w)?'قطع':'شرائح',explicit:true};}
+  const afterWord=after.match(/^(ملعقتين صغيرتين|ملعقتين كبيرتين|ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق|بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان|كوبين|كاسين)/);
+  if(afterWord){const w=afterWord[1],v=w==='ثلاث ملاعق'?3:w==='اربع ملاعق'?4:w==='خمس ملاعق'?5:2;return {value:v,unit:/ملعقه/.test(w)?'ملعقه':/كوب/.test(w)?'كوب':/كاس/.test(w)?'كاس':/بيض/.test(w)?'بيضات':/حبت/.test(w)?'حبات':/قطعت/.test(w)?'قطع':'شرائح',explicit:true};}
   const beforeFraction=before.match(/(\d+)\s*\/\s*(\d+)\s*(كوب|كاس|ملعقه|ملاعق)$/);
   if(beforeFraction)return {value:parseNum(beforeFraction[1])/Math.max(1,parseNum(beforeFraction[2])),unit:beforeFraction[3],explicit:true};
   const grams=before.match(/(\d+(?:[.,]\d+)?)\s*(?:جرام|غرام|جم|g)$/i);
@@ -2196,7 +2196,7 @@ function estimateMealCalories(raw){
    const v=fraction[1]==='ربع'?.25:fraction[1]==='ثلث'?1/3:.5;
    return {value:v,unit:fraction[2]||kind,explicit:true};
   }
-  const unit=before.match(/(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق|صدر|صدور|رغيف|علبه|كيس|قبضه)$/);
+  const unit=before.match(/(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق|صدر|صدور|رغيف|علبه|كيس|قبضه|موزه|تفاحه|برتقاله)$/);
   if(unit)return {value:parseNum(unit[1]),unit:unit[2],explicit:true};
   const wordUnit=before.match(/(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق)(?:\s*(كبيره|صغيره))?$|(بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان|كوبين|كاسين)$/);
   if(wordUnit){
@@ -2214,7 +2214,7 @@ function estimateMealCalories(raw){
  const already=(m)=>usedRanges.some(r=>m.index<r[1]&&m.index+m[0].length>r[0]);
  const mark=(m)=>usedRanges.push([m.index,m.index+m[0].length]);
  const find=(re)=>{re.lastIndex=0;const m=re.exec(text);return m&&!already(m)?m:null;};
- const portion=(m,kind,defaultCount=1)=>/موزه|تفاحه|برتقاله/.test(m[0])?{value:1,unit:'حبه',explicit:true}:amountBefore(m.index,kind,defaultCount,m[0].length);
+ const portion=(m,kind,defaultCount=1)=>amountBefore(m.index,kind,defaultCount,m[0].length);
  const qtyCalories=(m,opts)=>{
   const q=portion(m,opts.unit||'حصة',opts.defaultCount||1);
   let kcal=opts.kcal;
