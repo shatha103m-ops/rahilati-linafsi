@@ -1303,7 +1303,7 @@ body:has(.room.active) #homeBackButton{display:flex}
   <h2>أهلًا بكِ في رحلتك</h2>
   <p>مساحتك الخاصة… وكل وحدة لها حسابها وخصوصيتها</p>
   <div id="authNameWrap" class="field hidden"><label for="authName">اسمك</label><input id="authName" type="text" autocomplete="name" placeholder="اكتبي اسمك"></div>
-  <div id="authMotherWrap" class="field hidden"><label for="authMother">أي وصف أقرب لحياتك حاليًا؟</label><select id="authMother"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">حياتي الخاصة (بدون أطفال)</option><option value="single">غير متزوجة</option></select><small class="hint">بنرتّب لكِ المساحة والمحتوى بما يناسب حياتك 🤍</small></div>
+  <div id="authMotherWrap" class="field hidden"><label for="authMother">أي وصف أقرب لحياتك حاليًا؟</label><select id="authMother"><option value="">اختاري مسارك</option><option value="married_mother">متزوجة ولدي أطفال</option><option value="married_no_kids">حياتي الخاصة (بدون أطفال)</option><option value="single">غير متزوجة</option><option value="miro">ميرو</option></select><small class="hint">بنرتّب لكِ المساحة والمحتوى بما يناسب حياتك 🤍</small></div>
   <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
   <div class="field"><label for="authPassword">كلمة المرور</label><div class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل"><button id="togglePassword" class="password-eye" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">👁</button></div></div>
   <button id="authSubmit" class="btn" type="button">دخول إلى مساحتي</button>
@@ -1946,7 +1946,7 @@ const customHome=savedHome.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&!
 family.home=standardHome.concat(customHome);
 // تم حذف كتلة تحديث مهام الأطفال المكررة؛ التحديث الآمن موجود أعلاه.
 
-function saveAll(){all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}}
+function saveAll(){if(window.activeMemberProfile==='miro'){all.miroProfile=all.miroProfile||{dailySelf:{}};all.miroProfile.self=JSON.parse(JSON.stringify(self));all.miroProfile.dailySelf=all.miroProfile.dailySelf||{};all.miroProfile.dailySelf[today]=JSON.parse(JSON.stringify(self));}else{all.self=self;all.dailySelf=all.dailySelf||{};all.dailySelf[today]=JSON.parse(JSON.stringify(self));}all.family=family;if(typeof renderChallenge==='function')renderChallenge();try{localStorage.setItem(storeKey,JSON.stringify(all));if(window.queueCloudSave)window.queueCloudSave()}catch(e){alert('مساحة التخزين ممتلئة. جربي حذف صورة الوجبة.')}}
 
 const singleGameCatalog={
  prayers:[['fajr','الفجر',10],['dhuhr','الظهر',10],['asr','العصر',10],['maghrib','المغرب',10],['isha','العشاء',10]],
@@ -2128,6 +2128,7 @@ $('prayers').innerHTML=prayerNames.map(n=>'<div class="prayer '+(self.prayers[n]
 $('prayers').onclick=e=>{let n=e.target.dataset.prayer;if(n){self.prayers[n]=!self.prayers[n];saveAll();renderSelf()}};
 $('pages').oninput=e=>{self.pages=+e.target.value||0;saveAll();$('qbar').style.width=Math.min(100,self.pages/2*100)+'%';$('score').textContent=selfScore()+'%'};
 self.meals=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.meals||{});$('breakfastFood').value=self.meals.breakfast;$('lunchFood').value=self.meals.lunch;$('dinnerFood').value=self.meals.dinner;$('snackFood').value=self.meals.snack;function mealComment(value){
+ if(window.activeMemberProfile==='miro')return 'أحسنتِ في تسجيل وجبتك! جسمك يحتاج طاقة وغذاء متنوعًا ليساعدك على التعلّم والحركة والنمو. لا توجد أطعمة ممنوعة، والتقدير تقريبي فقط.';
  const t=String(value||'').toLowerCase();
  const has=a=>a.some(w=>t.includes(w));
  const protein=has(['بيض','دجاج','تونة','سمك','سلمون','روبيان','لحم','زبادي','لبن','لبنة','جبن','فول','عدس','حمص','فاصوليا','حليب']);
@@ -2660,7 +2661,7 @@ prayerTimes();
  async function saveSelectedLifePath(selectId,msgId){
   const path=document.getElementById(selectId).value,msg=document.getElementById(msgId);
   if(!window.authUser){msg.textContent='سجّلي الدخول أولًا.';return}
-  if(!['married_mother','married_no_kids','single'].includes(path)){msg.textContent='اختاري المسار أولًا.';return}
+  if(!['married_mother','married_no_kids','single','miro'].includes(path)){msg.textContent='اختاري المسار أولًا.';return}
   const {data,error}=await client.auth.updateUser({data:{life_path:path,is_mother:path==='married_mother'}});
   if(error){msg.textContent='ما قدرنا نحفظ اختيارك الآن. '+error.message;return}
   window.authUser=data.user;applyMembership(data.user);
@@ -2671,16 +2672,40 @@ prayerTimes();
  document.getElementById('openOwnerAdmin').addEventListener('click',()=>{document.getElementById('ownerAdminPanel').classList.remove('hidden');loadOwnerMembers();document.getElementById('ownerAdminPanel').scrollIntoView({behavior:'smooth',block:'start'})});
  document.getElementById('refreshOwnerAdmin').addEventListener('click',loadOwnerMembers);
  document.getElementById('closeOwnerAdmin').addEventListener('click',()=>document.getElementById('ownerAdminPanel').classList.add('hidden'));
+ function switchMemberProfile(path){
+  const next=path==='miro'?'miro':'member';
+  if(window.activeMemberProfile===next)return;
+  if(window.activeMemberProfile==='miro'){
+   all.miroProfile=all.miroProfile||{dailySelf:{}};
+   all.miroProfile.self=JSON.parse(JSON.stringify(self));
+   all.miroProfile.dailySelf=all.miroProfile.dailySelf||{};
+   all.miroProfile.dailySelf[today]=JSON.parse(JSON.stringify(self));
+  }else{
+   all.self=JSON.parse(JSON.stringify(self));
+   all.dailySelf=all.dailySelf||{};
+   all.dailySelf[today]=JSON.parse(JSON.stringify(self));
+  }
+  if(next==='miro'){
+   const saved=all.miroProfile?.dailySelf?.[today]||all.miroProfile?.self||{};
+   self=Object.assign(defaultSelf(),JSON.parse(JSON.stringify(saved)));
+  }else{
+   const saved=all.dailySelf?.[today]||all.self||{};
+   self=Object.assign(defaultSelf(),JSON.parse(JSON.stringify(saved)));
+  }
+  window.activeMemberProfile=next;
+  if(typeof renderSelf==='function')try{renderSelf()}catch(e){console.error('Profile refresh failed',e)}
+ }
  function applyMembership(user){
   const meta=user?.user_metadata||{};
   // لا نفترض أن العضوة أم إذا كان حسابها قديمًا ولا يحتوي على مسار محفوظ.
   const rawPath=meta.life_path;
-  const path=['married_mother','married_no_kids','single'].includes(rawPath)
+  const path=['married_mother','married_no_kids','single','miro'].includes(rawPath)
    ? rawPath
    : (meta.is_mother===true?'married_mother':meta.is_mother===false?'single':'');
   const isMother=path==='married_mother';
   // غير المتزوجة تحصل على تجربة «نفسي» نفسها، دون باب البيت أو أقسام العائلة.
-  const isSingle=path==='single';
+  const isMiro=path==='miro';
+  const isSingle=path==='single'||isMiro;
   const isMarried=path==='married_no_kids'||isSingle;
   // جميع العضوات يستخدمن محتوى «نفسي» نفسه؛ مسار غير المتزوجة لا يفتح لعبة مستقلة.
   $('singleGamePanel').classList.add('hidden');
@@ -2690,6 +2715,8 @@ prayerTimes();
   $('self').classList.remove('single-game-member');
   $('self').classList.remove('single-locked');
   window.memberLifePath=path;
+  switchMemberProfile(path);
+  document.body.classList.toggle('miro-profile',isMiro);
   window.isMotherMember=isMother;
 
   const familyDoor=document.querySelector('[data-open="family"]');
@@ -3540,6 +3567,9 @@ html body .room.active .princess-game .pg-stage #pgAvatar[hidden]{display:none!i
 #wellbeingWindow .wellbeing-royal-cover{padding:17px 16px}
 #wellbeingWindow .wellbeing-royal-cover p{margin:5px 0;font-size:12px}
 
+/* Miro profile: same self-care room, with meal estimates but no adult calorie target */
+body.miro-profile #calorieCalculator{display:none!important}
+body.miro-profile .meal-day-total{display:none!important}
 /* Clear vertical accordion layout for the wellbeing room */
 #wellbeingWindow .wellbeing-window{display:flex;flex-direction:column;gap:12px}
 #wellbeingWindow .wellbeing-window>.royal-health-panel{display:block!important;width:100%;max-width:100%;margin:0!important;box-sizing:border-box}
