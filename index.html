@@ -2013,7 +2013,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 <div style="background:linear-gradient(135deg,#fff0f6,#fffafd);border:1px solid #f0d5e3;border-radius:13px;padding:13px;text-align:center;margin-top:12px"><div style="font-size:22px">🌷✨</div><b style="color:#a65f85">روتين عنايتي لمدة ٦٠ يومًا</b><p id="selfCareDay" style="font-size:12px;color:#9a7890;margin:4px 0">اليوم ١ من ٦٠</p><div id="selfCareDailyTasks" style="text-align:right;margin:10px 0"></div><p id="selfCareChallenge" style="font-size:13px;line-height:1.9;margin:6px 0;color:#765d70">اختاري لنفسك لحظة حلوة اليوم، حتى لو عشر دقائق.</p><p id="selfCareMotivation" style="font-size:13px;line-height:1.9;margin:8px 0 0;padding:10px;background:#fff;border-radius:10px;color:#9a6685">مو لازم تسوين شيء كبير عشان يكون يومك مهم. عشر دقائق لكِ تعتبر إنجازًا، وأنتِ تستحقين هذا الوقت كل يوم 🌷</p><p style="font-size:12px;color:#9a7890;margin:0">أنتِ مو آلة إنجاز… من حقك تفرحين وتستمتعين بالحياة 🤍</p></div>
 <button class="btn" id="saveSelfCare" type="button" style="width:100%;margin-top:13px">حفظ يومي الجميل 🤍</button><p class="hint" id="selfCareSaved" style="margin:7px 0 0"></p></section><button type="button" class="return-nav overlay-return" data-close-overlay="selfCareWindow">← رجوع إلى باب لنفسي</button></div></div>
 <div class="wellbeing-overlay hidden" id="wellbeingWindow" role="dialog" aria-modal="true" aria-labelledby="wellbeingTitle">
-<button type="button" class="section-return" data-close-overlay="wellbeingWindow">← رجوع إلى باب لنفسي</button><div class="wellbeing-window"><button type="button" class="worship-close" id="closeWellbeing" aria-label="إغلاق">×</button><div class="wellbeing-royal-cover"><div class="royal-crown">♛</div><span>جناح العافية الملكي</span><h2 id="wellbeingTitle">حديقة صحتي</h2><p>يا أميرة… صحتك تاجك، وكل عادة لطيفة تزيدك إشراقًا</p><div class="royal-cover-note">✧ مملكتك تبدأ من اهتمامك بنفسك ✧</div></div><div class="daily-date" id="wellbeingDate"></div><section class="panel royal-health-panel"><div class="royal-section-title"><span>♕</span><div><h3>تسجيل الوجبات والسعرات</h3><p>اكتبي المكونات والكميات أو أضيفي صورة لكل وجبة</p></div></div><div class="royal-meal-grid"><article class="royal-meal-card"><div class="royal-meal-head"><span>🍓</span><div><b>الفطور</b><small>المكونات والكمية</small></div></div><textarea id="breakfastFood" placeholder="مثال: بيضتان + شريحة توست + كوب شاي وملعقة سكر"></textarea><label class="royal-photo-pick" for="mealPhoto-breakfast">📷 أضيفي صورة من يومك</label><input class="royal-photo-input" id="mealPhoto-breakfast" type="file" accept="image/*"><img class="royal-meal-preview" id="mealPreview-breakfast" alt="صورة مائدة الصباح" style="display:none"><button class="btn meal-save-one" type="button" data-meal-key="breakfast" style="width:100%;margin-top:9px">احفظي الفطور واحسبي السعرات</button><div id="mealResult-breakfast" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article><article class="royal-meal-card"><div class="royal-meal-head"><span>🍽️</span><div><b>الغداء</b><small>المكونات والكمية</small></div></div><textarea id="lunchFood" placeholder="مثال: كوب إيدام خضار + نصف كوب رز + قطعة دجاج مشوي"></textarea><label class="royal-photo-pick" for="mealPhoto-lunch">📷 أضيفي صورة من يومك</label><input class="royal-photo-input" id="mealPhoto-lunch" type="file" accept="image/*"><img class="royal-meal-preview" id="mealPreview-lunch" alt="صورة وليمة الظهيرة" style="display:none"><button class="btn meal-save-one" type="button" data-meal-key="lunch" style="width:100%;margin-top:9px">احفظي الغداء واحسبي السعرات</button><div id="mealResult-lunch" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article><article class="royal-meal-card"><div class="royal-meal-head"><span>🌙</span><div><b>العشاء</b><small>المكونات والكمية</small></div></div><textarea id="dinnerFood" placeholder="مثال: علبة زبادي + خيار + نصف رغيف خبز"></textarea><label class="royal-photo-pick" for="mealPhoto-dinner">📷 أضيفي صورة من يومك</label><input class="royal-photo-input" id="mealPhoto-dinner" type="file" accept="image/*"><img class="royal-meal-preview" id="mealPreview-dinner" alt="صورة عشاء القصر" style="display:none"><button class="btn meal-save-one" type="button" data-meal-key="dinner" style="width:100%;margin-top:9px">احفظي العشاء واحسبي السعرات</button><div id="mealResult-dinner" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article><article class="royal-meal-card"><div class="royal-meal-head"><span>🫖</span><div><b>السناك والمشروبات</b><small>الصنف والحجم أو المقدار</small></div></div><textarea id="snackFood" placeholder="مثال: فلات وايت 180 مل + 3 تمرات"></textarea><label class="royal-photo-pick" for="mealPhoto-snack">📷 أضيفي صورة من يومك</label><input class="royal-photo-input" id="mealPhoto-snack" type="file" accept="image/*"><img class="royal-meal-preview" id="mealPreview-snack" alt="صورة ضيافة الأميرة" style="display:none"><button class="btn meal-save-one" type="button" data-meal-key="snack" style="width:100%;margin-top:9px">احفظي السناك واحسبي السعرات</button><div id="mealResult-snack" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article></div>
+<button type="button" class="section-return" data-close-overlay="wellbeingWindow">← رجوع إلى باب لنفسي</button><div class="wellbeing-window"><button type="button" class="worship-close" id="closeWellbeing" aria-label="إغلاق">×</button><div class="wellbeing-royal-cover"><div class="royal-crown">♛</div><span>جناح العافية الملكي</span><h2 id="wellbeingTitle">حديقة صحتي</h2><p>يا أميرة… صحتك تاجك، وكل عادة لطيفة تزيدك إشراقًا</p><div class="royal-cover-note">✧ مملكتك تبدأ من اهتمامك بنفسك ✧</div></div><div class="daily-date" id="wellbeingDate"></div><section class="panel royal-health-panel"><div class="royal-section-title"><span>♕</span><div><h3>تسجيل الوجبات والسعرات</h3><p>اكتبي مكونات الوجبة وكمياتها لحساب السعرات</p></div></div><div class="royal-meal-grid"><article class="royal-meal-card"><div class="royal-meal-head"><span>🍓</span><div><b>الفطور</b><small>المكونات والكمية</small></div></div><textarea id="breakfastFood" placeholder="مثال: بيضتان + شريحة توست + كوب شاي وملعقة سكر"></textarea><button class="btn meal-save-one" type="button" data-meal-key="breakfast" style="width:100%;margin-top:9px">احفظي الفطور واحسبي السعرات</button><div id="mealResult-breakfast" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article><article class="royal-meal-card"><div class="royal-meal-head"><span>🍽️</span><div><b>الغداء</b><small>المكونات والكمية</small></div></div><textarea id="lunchFood" placeholder="مثال: كوب إيدام خضار + نصف كوب رز + قطعة دجاج مشوي"></textarea><button class="btn meal-save-one" type="button" data-meal-key="lunch" style="width:100%;margin-top:9px">احفظي الغداء واحسبي السعرات</button><div id="mealResult-lunch" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article><article class="royal-meal-card"><div class="royal-meal-head"><span>🌙</span><div><b>العشاء</b><small>المكونات والكمية</small></div></div><textarea id="dinnerFood" placeholder="مثال: علبة زبادي + خيار + نصف رغيف خبز"></textarea><button class="btn meal-save-one" type="button" data-meal-key="dinner" style="width:100%;margin-top:9px">احفظي العشاء واحسبي السعرات</button><div id="mealResult-dinner" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article><article class="royal-meal-card"><div class="royal-meal-head"><span>🫖</span><div><b>السناك والمشروبات</b><small>الصنف والحجم أو المقدار</small></div></div><textarea id="snackFood" placeholder="مثال: فلات وايت 180 مل + 3 تمرات"></textarea><button class="btn meal-save-one" type="button" data-meal-key="snack" style="width:100%;margin-top:9px">احفظي السناك واحسبي السعرات</button><div id="mealResult-snack" class="meal-result" aria-live="polite" style="margin-top:9px"></div></article></div>
 <div id="calorieCalculator" style="margin-top:16px;padding:16px;border:1px solid #efd5e2;border-radius:17px;background:linear-gradient(145deg,#fff0f6,#fffafd)">
  <h4 style="margin:0 0 5px;color:#9b6485">حساب احتياجك من السعرات</h4>
  <p style="font-size:12px;color:#806b7b;margin:0 0 10px;line-height:1.8">أدخلي بياناتك الشخصية لتقدير احتياج جسمك وهدف السعرات المناسب للنزول. النتيجة تختلف من شخص لآخر وتُراجع حسب تغيّر الوزن.</p>
@@ -2582,6 +2582,8 @@ function estimateMealCalories(raw){
  // الخبز والنشويات الجانبية.
  const toast=find(/توست/);
  if(toast)qtyCalories(toast,{label:'توست',kcal:75,per100:265,unit:'شريحه',defaultGrams:28,units:{'شريحه':28,'شرائح':28},note:'شريحة متوسطة.'});
+ const shaboura=find(/شابوره|شابورة|شابوره/);
+ if(shaboura)qtyCalories(shaboura,{label:'شابورة',kcal:48,per100:400,unit:'قطعه',defaultGrams:12,units:{'قطعه':12,'قطع':12},note:'قطعة شابورة متوسطة بوزن افتراضي 12 غرامًا؛ الحجم والنوع يغيران السعرات.'});
  const bread=find(/خبز|صامولي/);
  if(bread)qtyCalories(bread,{label:'خبز/صامولي',kcal:150,per100:270,unit:'قطعه',defaultGrams:55,units:{'قطعه':55,'قطع':55,'رغيف':60,'نصف':30},note:'حصة خبز متوسطة؛ النوع والوزن يغيران القيمة.'});
  const potato=find(/بطاطس|بطاطا/);
@@ -2694,9 +2696,9 @@ function renderSavedMeals(){
 
 const mealLabels={breakfast:'الفطور',lunch:'الغداء',dinner:'العشاء',snack:'السناك'};
 function showMealResult(k,announce){
- const value=String(self.meals[k]||'').trim(),estimate=estimateMealCalories(value),result=$('mealResult-'+k),photo=self.mealPhotos&&self.mealPhotos[k];
- if(!value&&!photo){result.innerHTML='اكتبي مكونات الوجبة أو أضيفي صورة لها، ثم احفظيها.';return;}
- const photoNote=photo?'<p class="meal-photo-note">الصورة محفوظة. قراءة مكونات الطعام وكميته من الصورة غير مفعّلة بعد؛ اكتبي الوصف للحصول على تقدير.</p>':'';
+ const value=String(self.meals[k]||'').trim(),estimate=estimateMealCalories(value),result=$('mealResult-'+k);
+ if(!value&&!photo){result.innerHTML='اكتبي مكونات الوجبة وكمياتها، ثم احفظيها.';return;}
+ const photoNote='';
  const calories=estimate.total?'<div class="meal-kcal"><span>'+(estimate.uncertain?'السعرات المحسوبة مبدئيًا':'السعرات المقدّرة')+'</span><strong>'+estimate.total.toLocaleString('ar-SA')+' سعرة</strong></div>':'<div class="meal-kcal meal-kcal-empty">غير كافٍ للتقدير من الوصف الحالي</div>';
  const details=estimate.items.length?'<ul class="meal-breakdown">'+estimate.items.map(x=>'<li><span>'+esc(x.label)+(x.assumption?'<small style="display:block;font-size:10px;line-height:1.6;color:#988795">'+esc(x.assumption)+'</small>':'')+'</span><b>'+x.kcal.toLocaleString('ar-SA')+' سعرة</b></li>').join('')+'</ul>':'';
  const note=value?'<div class="meal-comment"><b>ملاحظة الوجبة</b><p>'+esc(mealComment(value,k))+'</p></div>':'';
@@ -2752,7 +2754,7 @@ $('miroCalculateCalories').onclick=()=>{
  renderMiroEnergyCalculator();
  $('miroCalorieResult').innerHTML+='<p style="font-size:12px;line-height:1.8;color:#806b7b;margin:9px 0 0">كل يوم تحتاجين طاقة تساعد جسمك يكبر ويقوى. لا تقللي وجباتك للوصول إلى الرقم؛ هو للتوعية فقط، واستشارة أخصائي تغذية أطفال مهمة إذا كان هناك قلق بشأن النمو أو الوزن.</p>';
 };
-self.mealPhotos=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.mealPhotos||{});['breakfast','lunch','dinner','snack'].forEach(k=>{const img=$('mealPreview-'+k),input=$('mealPhoto-'+k);if(img&&self.mealPhotos[k]){img.src=self.mealPhotos[k];img.style.display='block'}if(input)input.onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('اختاري صورة بصيغة صورة فقط.');return}if(f.size>3500000){alert('الصورة كبيرة؛ اختاري صورة أصغر من 3.5 ميجابايت.');input.value='';return}const reader=new FileReader();reader.onload=()=>{const source=reader.result;const image=new Image();image.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,1000/Math.max(image.width,image.height));canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);const compressed=canvas.toDataURL('image/jpeg',.68);if(compressed.length>420000){alert('تعذّر ضغط الصورة لحجم مناسب؛ اختاري صورة أصغر.');return}self.mealPhotos[k]=compressed;saveAll();img.src=compressed;img.style.display='block';$('foodSaved').textContent='انحفظت صورة '+({breakfast:'الفطور',lunch:'الغداء',dinner:'العشاء',snack:'السناك'}[k])+' في سجل يومك 🤍';renderSavedMeals()};image.src=source};reader.readAsDataURL(f)}});
+
 $('steps').value=self.steps||'';$('steps').oninput=e=>{self.steps=+e.target.value||0;saveAll();$('ss').textContent=Number(self.steps).toLocaleString('en-US');$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';$('score').textContent=selfScore()+'%'};
 $('qbar').style.width=Math.min(100,self.pages/2*100)+'%';$('sbar').style.width=Math.min(100,self.steps/8000*100)+'%';
 ['exercise','stretch'].forEach(k=>{$(k).checked=!!self[k];$(k).onchange=e=>{self[k]=e.target.checked;saveAll();$('score').textContent=selfScore()+'%'}});
@@ -4377,65 +4379,7 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  });
 })();
 </script>
-<script id="meal-photo-return-fix">
-/* Preserve the open meals window while Android or iOS opens the photo picker. */
-(function(){
-  const key='rahilati_meal_photo_return_v2';
-  const lifetime=90000;
-  function remember(){
-    const record={time:Date.now()};
-    try{localStorage.setItem(key,JSON.stringify(record));}catch(e){}
-    try{sessionStorage.setItem(key,JSON.stringify(record));}catch(e){}
-  }
-  function pending(){
-    let raw=null;
-    try{raw=localStorage.getItem(key)||sessionStorage.getItem(key);}catch(e){}
-    if(!raw)return false;
-    try{
-      const data=JSON.parse(raw);
-      if(!data.time||Date.now()-data.time>lifetime){clear();return false;}
-      return true;
-    }catch(e){clear();return false;}
-  }
-  function clear(){
-    try{localStorage.removeItem(key);}catch(e){}
-    try{sessionStorage.removeItem(key);}catch(e){}
-  }
-  document.addEventListener('click',function(e){
-    const target=e.target;
-    if(!target||!target.closest)return;
-    const input=target.closest('input[type="file"][id^="mealPhoto-"]');
-    const label=target.closest('label[for^="mealPhoto-"]');
-    if(input||label)remember();
-  },true);
-  document.addEventListener('change',function(e){
-    if(e.target&&e.target.matches&&e.target.matches('input[type="file"][id^="mealPhoto-"]')){
-      // Keep the marker briefly in case Android recreates the page after selection.
-      setTimeout(function(){if(document.getElementById('wellbeingWindow')&&!document.getElementById('wellbeingWindow').classList.contains('hidden'))clear();},2500);
-    }
-  },true);
-  let attempts=0;
-  function restore(){
-    if(!pending())return;
-    const gate=document.getElementById('authGate');
-    const modal=document.getElementById('wellbeingWindow');
-    if(!modal)return;
-    if(gate&&!gate.classList.contains('hidden')){
-      if(attempts++<20)setTimeout(restore,400);
-      return;
-    }
-    modal.classList.remove('hidden');
-    document.body.style.overflow='hidden';
-    const date=document.getElementById('wellbeingDate');
-    if(date)date.textContent='سجل يوم '+new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    try{if(typeof renderSelf==='function')renderSelf();}catch(err){console.error('Meals restore failed:',err);}
-    clear();
-  }
-  window.addEventListener('pageshow',function(){attempts=0;setTimeout(restore,250);});
-  window.addEventListener('load',function(){setTimeout(restore,250);},{once:true});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(restore,250);});
-})();
-</script>
+
 
 <style id="care-library-only-view">
 /* Keep the care wing focused on the library; remove the rotating daily routine. */
