@@ -2596,6 +2596,22 @@ $('score').textContent=selfScore()+'%';$('ss').textContent=Number(self.steps).to
 function drawChecks(id,arr,group){$(id).innerHTML=arr.map((v,i)=>'<label class="listitem"><input type="checkbox" data-group="'+group+'" data-index="'+i+'" '+(v[1]?'checked':'')+'><span>'+esc(v[0])+'</span><button type="button" class="back" data-del="'+group+'" data-index="'+i+'" aria-label="حذف">×</button></label>').join('')||'<div class="empty">ما فيه مهام مضافة حتى الآن.</div>'}
 function renderFamily(){drawChecks('homeTasks',family.home,'home');drawChecks('kidsTasks',family.kids,'kids');if($('familyRoutineDay'))$('familyRoutineDay').textContent='اليوم '+(routineDayIndex()+1)+' من ٦٠ · أربع مهام خفيفة لكل قسم · '+['ترتيب هادئ','المطبخ والوجبات','الغسيل والملابس','الأسطح والمساحات','الأرضيات والحمام','تجهيز بسيط للغد','راحة وتجديد'][routineDayIndex()%7];$('homeDone').textContent=family.home.filter(x=>x[1]).length+' / '+family.home.length;$('kidsDone').textContent=family.kids.filter(x=>x[1]).length+' / '+family.kids.length;
 ['bf','lunch','dinner','mealNotes','familyNotes'].forEach(k=>{if($(k)){$(k).value=family[k]||'';$(k).oninput=e=>{family[k]=e.target.value;saveAll()}}});
+const shortcuts=$('familyPathFeature');
+if(shortcuts&&window.isMotherMember){
+ shortcuts.innerHTML='<div class="mom-day-intro"><span class="mom-day-kicker">مساحتك التي لا تنساكِ</span><h3>يومك لكِ أيضًا 🤍</h3><p>مو لازم تسوين كل شيء مرة واحدة. اختاري خطوة لنفسك، وخطوة لبيتك، ووقتًا تحبينه مع أطفالك.</p></div><div class="mom-quick-grid"><button type="button" data-mom-shortcut="self"><span>✧</span><b>أروي روحي وأهتم بنفسي</b><small>عبادتي، عنايتي، صحتي ووقتي الخاص</small><i>ابدئي بي ←</i></button><button type="button" data-mom-shortcut="home"><span>⌂</span><b>بيتي المريح</b><small>أربع مهام خفيفة موزعة دون ضغط</small><i>شاهدي مهام البيت ←</i></button><button type="button" data-mom-shortcut="kids"><span>♡</span><b>وقتي مع أطفالي</b><small>تعلم ولعب واهتمام يناسب يومهم</small><i>شاهدي مهام الأطفال ←</i></button></div><p class="mom-day-foot">إذا فاتتك مهمة، لا تعوّضينها ولا تلومين نفسك. كمّلي يومك من حيث أنتِ.</p>';
+}
+if(shortcuts&&!shortcuts.dataset.shortcutsReady){
+ shortcuts.dataset.shortcutsReady='1';
+ shortcuts.addEventListener('click',event=>{
+  const button=event.target.closest('[data-mom-shortcut]');if(!button)return;
+  const kind=button.dataset.momShortcut;
+  if(kind==='self'){enter('self');return;}
+  const box=$('familyMoreSections'),toggle=$('toggleFamilySections');
+  if(box&&box.classList.contains('hidden')){box.classList.remove('hidden');toggle.setAttribute('aria-expanded','true');$('familyMoreArrow').textContent='إغلاق الأبواب ↑';}
+  const target=kind==='kids'?$('kidsPanel'):$('homeTasks');
+  if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+}
 }
 function addItem(input,group){let v=$(input).value.trim();if(!v)return;family[group].push([v,false]);$(input).value='';saveAll();renderFamily()}
 $('addHome').onclick=()=>addItem('newHome','home');$('addKid').onclick=()=>addItem('newKid','kids');
@@ -2929,8 +2945,8 @@ prayerTimes();
   $('familyDoorSubtitle').textContent=isMother?'زوجي، أطفالي، بيتي، ووقتي لنفسي':isMarried?'بيتي، روتيني، اهتماماتي، ووقتي لنفسي':'مساحتي، أهدافي، صداقاتي، واهتمامي بنفسي';
   $('familyRoomKicker').textContent=isMother?'حياة الأم والعائلة':isMarried?'حياتي ومساحتي':'حياتي الخاصة';
   $('familyRoomTitle').textContent=isMother?'🤍 بيتي وعائلتي':isMarried?'🤍 حياتي ومساحتي':'🤍 مساحتي وحياتي';
-  $('familyRoomIntro').textContent=isMother?'مساحة تجمع تفاصيل البيت والأطفال والزوج، وتترك لكِ مكانًا لنفسك أيضًا.':isMarried?'مساحة تخصك أنتِ: بيتك أو مساحتك، روتينك، اهتماماتك، أهدافك، ووقت تستمتعين فيه بحياتك.':'مساحة تخصك أنتِ: روتينك، أهدافك، تعلمك، صداقاتك، ووقت تستمتعين فيه بحياتك.';
-  $('familyPathFeature').innerHTML=isMother?'<div class="family-path-feature-head"><span>✦ يومكِ كما تحبين</span><h3>عائلتكِ… وأنتِ أيضًا</h3><p>نرتّب تفاصيل البيت والأطفال، ونترك مساحة للزوج ولراحتك الشخصية.</p></div><div class="family-path-feature-grid"><article><b>بيتنا</b><small>تنظيم خفيف ووجبات ومهام موزعة.</small></article><article><b>أطفالي</b><small>تعلم ولعب وذكريات صغيرة.</small></article><article><b>أنا وزوجي</b><small>تواصل ووقت مشترك وسط زحمة اليوم.</small></article><article><b>وقتي أنا</b><small>عناية وراحة وشيء أحبّه.</small></article></div>':isMarried?'<div class="family-path-feature-head"><span>✦ مساحتك الخاصة</span><h3>حياتك… على طريقتك</h3><p>مساحة مرنة تناسب ظروفك واختياراتك، دون افتراضات عن حالتك الاجتماعية.</p></div><div class="family-path-feature-grid"><article><b>مساحتي</b><small>ترتيب المكان واللمسات التي تحبينها.</small></article><article><b>روتيني</b><small>عادات يومية خفيفة تناسب وقتك.</small></article><article><b>أهدافي</b><small>تعلم وهوايات وخطوات نحو أحلامك.</small></article><article><b>وقتي أنا</b><small>راحة واهتمام بالنفس وأشياء تسعدك.</small></article></div>':'';
+  $('familyRoomIntro').textContent=isMother?'مساحة تجمع روحك واهتمامك بنفسك وبيتك وأطفالك، بخطوات سهلة لا تستنزفك.':isMarried?'مساحة تخصك أنتِ: بيتك أو مساحتك، روتينك، اهتماماتك، أهدافك، ووقت تستمتعين فيه بحياتك.':'مساحة تخصك أنتِ: روتينك، أهدافك، تعلمك، صداقاتك، ووقت تستمتعين فيه بحياتك.';
+  $('familyPathFeature').innerHTML=isMother?'<div class="mom-day-intro"><span class="mom-day-kicker">مساحتك التي لا تنساكِ</span><h3>يومك لكِ أيضًا 🤍</h3><p>مو لازم تسوين كل شيء مرة واحدة. اختاري خطوة لنفسك، وخطوة لبيتك، ووقتًا تحبينه مع أطفالك.</p></div><div class="mom-quick-grid"><button type="button" data-mom-shortcut="self"><span>✧</span><b>أروي روحي وأهتم بنفسي</b><small>عبادتي، عنايتي، صحتي ووقتي الخاص</small><i>ابدئي بي ←</i></button><button type="button" data-mom-shortcut="home"><span>⌂</span><b>بيتي المريح</b><small>أربع مهام خفيفة موزعة دون ضغط</small><i>شاهدي مهام البيت ←</i></button><button type="button" data-mom-shortcut="kids"><span>♡</span><b>وقتي مع أطفالي</b><small>تعلم ولعب واهتمام يناسب يومهم</small><i>شاهدي مهام الأطفال ←</i></button></div><p class="mom-day-foot">إذا فاتتك مهمة، لا تعوّضينها ولا تلومين نفسك. كمّلي يومك من حيث أنتِ.</p>':isMarried?'<div class="family-path-feature-head"><span>✦ مساحتك الخاصة</span><h3>حياتك… على طريقتك</h3><p>مساحة مرنة تناسب ظروفك واختياراتك، دون افتراضات عن حالتك الاجتماعية.</p></div><div class="family-path-feature-grid"><article><b>مساحتي</b><small>ترتيب المكان واللمسات التي تحبينها.</small></article><article><b>روتيني</b><small>عادات يومية خفيفة تناسب وقتك.</small></article><article><b>أهدافي</b><small>تعلم وهوايات وخطوات نحو أحلامك.</small></article><article><b>وقتي أنا</b><small>راحة واهتمام بالنفس وأشياء تسعدك.</small></article></div>':'';
   $('selfPathTitle').textContent='🌷 باب لنفسي';$('selfPathIntro').textContent='اهتمي بنفسك خطوة خطوة، بدون ضغط ولا مثالية.';
   $('kidsPanel').classList.toggle('hidden',!isMother);
   $('kidsStat').classList.toggle('hidden',!isMother);
@@ -3785,6 +3801,21 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
 #wellbeingWindow .health-fold>.royal-section-title p{line-height:1.6}
 #wellbeingWindow .health-fold-body[hidden]{display:none!important}
 #wellbeingWindow .health-fold.is-open>.royal-section-title{padding-bottom:10px;border-bottom:1px solid #f1dce7}
+
+/* Mother path: a calm, clear daily starting point */
+.mom-day-intro{padding:19px 20px 13px;text-align:center;border-radius:22px 22px 0 0;background:linear-gradient(135deg,#fff9fc,#fceaf2)}
+.mom-day-kicker{font-size:11px;color:#b27698;letter-spacing:.3px}
+.mom-day-intro h3{margin:5px 0;color:#895b78;font-size:22px}
+.mom-day-intro p{max-width:560px;margin:0 auto;color:#987e90;font-size:13px;line-height:1.9}
+.mom-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:#fffafd;border:1px solid #f2dce7;border-top:0;border-radius:0 0 22px 22px}
+.mom-quick-grid button{min-width:0;text-align:right;padding:13px 12px;border:1px solid #f2dce7;border-radius:16px;background:linear-gradient(155deg,#fff,#fff4f8);color:#79556d;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.mom-quick-grid button>span{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#f9e3ed;color:#b66e91;font-size:18px}
+.mom-quick-grid button b{font-size:13px;line-height:1.6}
+.mom-quick-grid button small{font-size:11px;color:#9c8494;line-height:1.65}
+.mom-quick-grid button i{font-style:normal;font-size:11px;color:#b36f91;margin-top:4px}
+.mom-quick-grid button:active{transform:scale(.98)}
+.mom-day-foot{text-align:center;margin:9px 0 2px;color:#a28698;font-size:11px;line-height:1.8}
+@media(max-width:650px){.mom-quick-grid{grid-template-columns:1fr;gap:8px}.mom-quick-grid button{display:grid;grid-template-columns:34px 1fr;column-gap:9px;align-items:center;padding:10px 12px}.mom-quick-grid button>span{grid-row:1/4}.mom-quick-grid button b,.mom-quick-grid button small,.mom-quick-grid button i{grid-column:2}.mom-quick-grid button small{margin-top:-3px}}
 </style>
 <script id="world-map-experience-script">
 (()=> {
