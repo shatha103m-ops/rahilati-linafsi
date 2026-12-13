@@ -1963,6 +1963,7 @@ const homeRoutinePool=['اجمعي الأغراض الظاهرة في الصال
 const kidsRoutinePool=['اقرئي معهم قصة أو خمس صفحات','اسألي كل طفل عن أجمل شيء في يومه','خلي كل طفل يعيد غرضين إلى مكانهما','راجعي واجبًا واحدًا أو قراءة قصيرة','خصصي عشر دقائق لعب مشترك','ذكّريهم بغسل اليدين وتنظيف الأسنان','علميهم معلومة جديدة واسأليهم عنها','جهزوا ملابس الغد معًا دون استعجال','رددي معهم آية قصيرة أو دعاءً','امنحي كل طفل دقائق استماع خاصة','رتبوا الألعاب خمس دقائق فقط','حضري سناكًا واجلسوا لتناوله معًا','تدربوا على حرف أو رقم أو كلمة جديدة','امدحي سلوكًا جميلًا لاحظتيه اليوم','اختاروا لعبة هادئة أو رسمة مشتركة','جهزوا حقائب أو أغراض الغد بمساعدتهم','اقرؤوا معلومة علمية أو شاهدوا تجربة آمنة','اتفقوا على مهمة صغيرة مناسبة لكل طفل','اسأليهم لغزًا أو سؤالًا ممتعًا','جهزوا روتين النوم بهدوء','رددي معهم كلمات الشكر والاستئذان','اتركي لهم اختيار نشاط عائلي بسيط','اخرجوا للهواء أو تحركوا داخل البيت قليلًا','خذي معهم استراحة بلا شاشات','اليوم خفيف: عناق وحديث لطيف فقط','اليوم خفيف: لعبة يحبونها لعشر دقائق','اليوم خفيف: قصة قصيرة قبل النوم','اليوم راحة من الأنشطة الإضافية؛ القرب والهدوء يكفيان'];
 function routineDayIndex(){const a=new Date(challengeStart+'T00:00:00'),b=new Date(today+'T00:00:00');return Math.max(0,Math.floor((b-a)/86400000))%60}
 function pickDailyTasks(pool,offset){const day=offset%7;return Array.from({length:4},(_,i)=>[pool[day*4+i],false])}
+window.familyRoutinePlan={home:homeRoutinePool,kids:kidsRoutinePool,pick:pickDailyTasks,dayIndex:routineDayIndex};
 window.defaultFamily=()=>({home:defaultHomeTasks.map(x=>[...x]),kids:defaultKidsTasks.map(x=>[...x]),shopping:[],events:[],bf:'',lunch:'',dinner:'',mealNotes:'',familyNotes:''});
 const defaultFamily=window.defaultFamily;
 let challengeStart=all.challengeStart||today;all.challengeStart=challengeStart;all.challengeDone=all.challengeDone||{};
@@ -2870,13 +2871,14 @@ prayerTimes();
  function migrateFamilyTasks(){
   // Keep the four planned tasks for today; refresh only when the date changes.
   if(family.routineDate!==today){
-   const day=routineDayIndex();
-   family.home=pickDailyTasks(homeRoutinePool,day);
-   family.kids=pickDailyTasks(kidsRoutinePool,day);
+   const plan=window.familyRoutinePlan;
+   const day=plan.dayIndex();
+   family.home=plan.pick(plan.home,day);
+   family.kids=plan.pick(plan.kids,day);
    family.routineDate=today;
   }else{
-   if(!Array.isArray(family.home)||family.home.length!==4)family.home=pickDailyTasks(homeRoutinePool,routineDayIndex());
-   if(!Array.isArray(family.kids)||family.kids.length!==4)family.kids=pickDailyTasks(kidsRoutinePool,routineDayIndex());
+   if(!Array.isArray(family.home)||family.home.length!==4)family.home=window.familyRoutinePlan.pick(window.familyRoutinePlan.home,window.familyRoutinePlan.dayIndex());
+   if(!Array.isArray(family.kids)||family.kids.length!==4)family.kids=window.familyRoutinePlan.pick(window.familyRoutinePlan.kids,window.familyRoutinePlan.dayIndex());
   }
   family.customHomeTasks=Array.isArray(family.customHomeTasks)?family.customHomeTasks:[];
   family.customKidsTasks=Array.isArray(family.customKidsTasks)?family.customKidsTasks:[];
