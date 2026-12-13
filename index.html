@@ -2171,10 +2171,11 @@ function estimateMealCalories(raw){
   }
   const unit=before.match(/(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق)$/);
   if(unit)return {value:parseNum(unit[1]),unit:unit[2],explicit:true};
-  const wordUnit=before.match(/(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق|بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان)$/);
+  const wordUnit=before.match(/(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق)(?:\\s*(كبيره|صغيره))?$|(بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان)$/);
   if(wordUnit){
-   const v=wordUnit[1].startsWith('ملعقتين')||wordUnit[1]==='ملعقتان'||wordUnit[1]==='بيضتين'||wordUnit[1]==='بيضتان'||wordUnit[1]==='حبتين'||wordUnit[1]==='حبتان'||wordUnit[1]==='قطعتين'||wordUnit[1]==='قطعتان'||wordUnit[1]==='شريحتين'||wordUnit[1]==='شريحتان'?2:wordUnit[1].startsWith('ثلاث')?3:4;
-   const u=/ملعقه/.test(wordUnit[1])?'ملعقه':/بيض/.test(wordUnit[1])?'بيضات':/حبت/.test(wordUnit[1])?'حبات':/قطعت/.test(wordUnit[1])?'قطع':'شرائح';
+   const phrase=wordUnit[1]||wordUnit[3]||'';
+   const v=phrase.startsWith('ملعقتين')||phrase==='ملعقتان'||phrase==='بيضتين'||phrase==='بيضتان'||phrase==='حبتين'||phrase==='حبتان'||phrase==='قطعتين'||phrase==='قطعتان'||phrase==='شريحتين'||phrase==='شريحتان'?2:phrase.startsWith('ثلاث')?3:4;
+   const u=/ملعقه/.test(phrase)?'ملعقه':/بيض/.test(phrase)?'بيضات':/حبت/.test(phrase)?'حبات':/قطعت/.test(phrase)?'قطع':'شرائح';
    return {value:v,unit:u,explicit:true};
   }
   const bare=before.match(/(\d+(?:[.,]\d+)?)$/);
@@ -2285,6 +2286,49 @@ function estimateMealCalories(raw){
  if(apple)qtyCalories(apple,{label:'تفاح',kcal:95,per100:52,unit:'حبه',defaultGrams:182,units:{'حبه':182,'حبات':182},note:'تفاحة متوسطة.'});
  const dates=find(/تمر|تمرات/);
  if(dates&&!/تمر هندي/.test(text)){const med=/مجدول/.test(text);qtyCalories(dates,{label:med?'تمر مجدول':'تمر صغير/متوسط',kcal:med?66:20,per100:med?277:282,unit:'حبه',defaultGrams:med?24:7,units:{'حبه':med?24:7,'حبات':med?24:7,'تمرات':med?24:7},note:'حجم ونوع التمر يغيران السعرات كثيرًا.'});}
+ // أصناف إضافية شائعة في الوجبات المنزلية.
+ const oats=find(/شوفان/);
+ if(oats)qtyCalories(oats,{label:'شوفان',kcal:150,per100:389,unit:'كوب',defaultGrams:40,units:{'كوب':80,'ملعقه':10,'ملاعق':10},note:'الشوفان الجاف؛ الحليب والعسل والإضافات تحسب منفصلة.'});
+ const cereal=find(/كورن\s*فليكس|كورن فليكس|حبوب\s*افطار/);
+ if(cereal)qtyCalories(cereal,{label:'حبوب إفطار',kcal:110,per100:357,unit:'كوب',defaultGrams:30,units:{'كوب':30},note:'حبوب جافة دون الحليب أو السكر المضاف.'});
+ const labneh=find(/لبنه|لبنة/);
+ if(labneh)qtyCalories(labneh,{label:'لبنة',kcal:220,per100:220,unit:'ملعقه',defaultGrams:30,units:{'ملعقه':15,'ملاعق':15,'كوب':240},note:'لبنة كاملة الدسم افتراضيًا؛ النوع يغير السعرات.'});
+ const avocado=find(/افوكادو|أفوكادو/);
+ if(avocado)qtyCalories(avocado,{label:'أفوكادو',kcal:120,per100:160,unit:'حبه',defaultGrams:75,units:{'حبه':75,'حبات':75},note:'نصف حبة متوسطة تقريبًا.'});
+ const orange=find(/برتقال/);
+ if(orange)qtyCalories(orange,{label:'برتقال',kcal:62,per100:47,unit:'حبه',defaultGrams:130,units:{'حبه':130,'حبات':130},note:'حبة متوسطة دون القشر.'});
+ const berries=find(/فراوله|فراولة/);
+ if(berries)qtyCalories(berries,{label:'فراولة',kcal:48,per100:32,unit:'كوب',defaultGrams:150,units:{'كوب':150,'حبه':12,'حبات':12},note:'فراولة طازجة دون إضافات.'});
+ const grapes=find(/عنب/);
+ if(grapes)qtyCalories(grapes,{label:'عنب',kcal:104,per100:69,unit:'كوب',defaultGrams:150,units:{'كوب':150,'حبه':5,'حبات':5},note:'كوب عنب متوسط.'});
+ const nuts=find(/مكسرات|لوز|جوز|كاجو|فستق/);
+ if(nuts)qtyCalories(nuts,{label:'مكسرات',kcal:180,per100:600,unit:'قبضه',defaultGrams:30,units:{'قبضه':30,'جرام':1},note:'حفنة صغيرة غير مملحة تقريبًا؛ النوع والوزن يغيران السعرات.'});
+ const honey=find(/عسل/);
+ if(honey)qtyCalories(honey,{label:'عسل',kcal:64,per100:304,unit:'ملعقه',defaultGrams:21,units:{'ملعقه':21,'ملاعق':21,'ملعقه صغيره':7,'ملعقه كبيره':21},note:'ملعقة كبيرة افتراضيًا؛ حددي صغيرة أو كبيرة.'});
+ const jam=find(/مربى/);
+ if(jam)qtyCalories(jam,{label:'مربى',kcal:50,per100:250,unit:'ملعقه',defaultGrams:20,units:{'ملعقه':20,'ملاعق':20},note:'ملعقة كبيرة تقريبًا.'});
+ const mayo=find(/مايونيز/);
+ if(mayo)qtyCalories(mayo,{label:'مايونيز',kcal:95,per100:680,unit:'ملعقه',defaultGrams:14,units:{'ملعقه':14,'ملاعق':14},note:'ملعقة كبيرة؛ الصوصات الخفيفة تختلف.'});
+ const ketchup=find(/كاتشب/);
+ if(ketchup)qtyCalories(ketchup,{label:'كاتشب',kcal:19,per100:112,unit:'ملعقه',defaultGrams:17,units:{'ملعقه':17,'ملاعق':17},note:'ملعقة كبيرة تقريبًا.'});
+ const hummus=find(/حمص/);
+ if(hummus)qtyCalories(hummus,{label:'حمص بطحينة',kcal:80,per100:166,unit:'ملعقه',defaultGrams:45,units:{'ملعقه':15,'ملاعق':15,'كوب':246},note:'حمص بالطحينة؛ كمية الطحينة والزيت تختلف.'});
+ const falafel=find(/فلافل|طعمية/);
+ if(falafel)qtyCalories(falafel,{label:'فلافل',kcal:55,per100:333,unit:'حبه',defaultGrams:17,units:{'حبه':17,'حبات':17},note:'حبة صغيرة مقلية.'});
+ const foul=find(/فول/);
+ if(foul)qtyCalories(foul,{label:'فول مطبوخ',kcal:187,per100:110,unit:'كوب',defaultGrams:170,units:{'كوب':170,'طبق':250},note:'فول دون زيت أو إضافات؛ الزيت والطحينة يحسبان منفصلين.'});
+ const lentils=find(/شوربه عدس|شوربة عدس|عدس/);
+ if(lentils)qtyCalories(lentils,{label:'شوربة/عدس مطبوخ',kcal:170,per100:70,unit:'كوب',defaultGrams:240,units:{'كوب':240,'طبق':300},note:'شوربة متوسطة دون كريمة؛ الوصفة تختلف.'});
+ const chips=find(/شيبس|شيبسي|رقائق بطاطس/);
+ if(chips)qtyCalories(chips,{label:'شيبس',kcal:160,per100:536,unit:'جرام',defaultGrams:30,units:{'جرام':1,'كيس':30},note:'حصة 30 غرامًا؛ حجم الكيس يختلف.'});
+ const biscuit=find(/بسكويت|بسكوت/);
+ if(biscuit)qtyCalories(biscuit,{label:'بسكويت',kcal:55,per100:450,unit:'قطعه',defaultGrams:12,units:{'قطعه':12,'قطع':12},note:'قطعة صغيرة؛ النوع والحجم يختلفان.'});
+ const croissant=find(/كرواسون/);
+ if(croissant)qtyCalories(croissant,{label:'كرواسون',kcal:245,per100:406,unit:'قطعه',defaultGrams:60,units:{'قطعه':60,'قطع':60},note:'قطعة متوسطة سادة؛ الحشوة ترفع السعرات.'});
+ const juice=find(/عصير/);
+ if(juice)qtyCalories(juice,{label:'عصير',kcal:108,per100:45,per100ml:45,unit:'كوب',defaultGrams:240,units:{'كوب':240,'كاس':240},note:'عصير غير محلى افتراضيًا؛ السكر المضاف يحسب منفصلًا.'});
+ const soda=find(/بيبسي|كولا|مشروب غازي|سفن اب|سفن اب/);
+ if(soda)qtyCalories(soda,{label:'مشروب غازي',kcal:139,per100:42,per100ml:42,unit:'علبه',defaultGrams:330,units:{'علبه':330,'كوب':240},note:'مشروب عادي محلى؛ الدايت يختلف كثيرًا.'});
  // المشروبات والقهوة.
  const flat=find(/فلات\s*وايت|flat\s*white/);
  if(flat)qtyCalories(flat,{label:'فلات وايت',kcal:120,per100:67,per100ml:67,unit:'مل',defaultGrams:180,units:{'مل':180},note:'حليب كامل الدسم دون سكر؛ حجم الكوب والوصفة يختلفان.'});
@@ -2318,7 +2362,7 @@ function estimateMealCalories(raw){
   add(/زيت/.test(oil[0])?'زيت':/سمن/.test(oil[0])?'سمن':'زبدة',per*n,small?'ملعقة صغيرة مفترضة.':'افترضت ملعقة كبيرة؛ إذا كانت الكمية في قدر كامل فاكتبي حصتك فقط.',q.explicit?'high':'estimate');
  }
  // أي كلمة غير مفهومة لا تُحسب بصمت؛ تُعرض كتنبيه ليُراجع الوصف.
- const known=new Set(('اكلت اكل فطور غداء عشاء سناك مع من في على و ال كوب اكواب كاس نصف نص ربع ثلث طبق اطباق صحن متوسط متوسطة صغير صغيرة كبير كبيرة قطعة قطعه قطع حبة حبه حبات ملعقة ملعقه ملعقتين ملعقتان ملاعق جرام غرام جم مل ملل رز ارز دجاج فراخ خضار ايدام يخنه مطبوخه باميه ملوخيه فاصوليا مرق كبسه كبسة مندي مظبي مضبي برياني مقلوبه مقلوبة سليق جريش قرصان مطازيز مرقوق مكرونه مكرونة معكرونه بشاميل شاورما برجر برغر بيتزا سمبوسه فطيره بان كيك لحم كباب سمك فيليه تونه تونة بيض بيضتين بيضتان بيضه بيضات توست خبز صامولي بطاطس بطاطا سلطه سلطة خيار طماطم خس موز تفاح زبادي روب لبن حليب فلات وايت سبانش سبانيش لاتيه اسبريسو اسبرسو شاي تمر تمرة تمرات مجدول بسبوسه شوكولاته كيك سكر زيت سمن زبدة زبده كامل الدسم قليل منزوع مشوي مشويه مقلي مقليه مسلوق مسلوقه مطبوخ مطبوخه محمص محمصه بدون صوص جبن جبنه كريمه كريمة مكثف محلى بارد حار دايت لايت خفيف خفيفه صدر صدور افخاذ فخذ جلد اضافه اضافات ملعقتين ملعقتان ثلاث اربع خمس واحد واحدة اثنين اثنتين ثنتين ثلاثة ثلاثه اربعه خمسه ست سته سبع سبعه ثمان ثمانيه تسع عشر جرام غرام').split(' '));
+ const known=new Set(('اكلت اكل فطور غداء عشاء سناك مع من في على و ال كوب اكواب كاس نصف نص ربع ثلث طبق اطباق صحن متوسط متوسطة صغير صغيرة كبير كبيرة قطعة قطعه قطع حبة حبه حبات ملعقة ملعقه ملعقتين ملعقتان ملاعق جرام غرام جم مل ملل رز ارز دجاج فراخ خضار ايدام يخنه مطبوخه باميه ملوخيه فاصوليا مرق كبسه كبسة مندي مظبي مضبي برياني مقلوبه مقلوبة سليق جريش قرصان مطازيز مرقوق مكرونه مكرونة معكرونه بشاميل شاورما برجر برغر بيتزا سمبوسه فطيره بان كيك لحم كباب سمك فيليه تونه تونة بيض بيضتين بيضتان بيضه بيضات توست خبز صامولي بطاطس بطاطا سلطه سلطة خيار طماطم خس موز تفاح زبادي روب لبن حليب فلات وايت سبانش سبانيش لاتيه اسبريسو اسبرسو شاي تمر تمرة تمرات مجدول بسبوسه شوكولاته كيك سكر زيت سمن زبدة زبده شوفان كورن فليكس حبوب افطار لبنه افوكادو برتقال فراوله عنب مكسرات لوز جوز كاجو فستق عسل مربى مايونيز كاتشب حمص فلافل طعميه فول شوربه عدس شوربة عدس عدس شيبس شيبسي رقائق بطاطس بسكويت بسكوت كرواسون عصير بيبسي كولا مشروب غازي سفن اب كامل الدسم قليل منزوع مشوي مشويه مقلي مقليه مسلوق مسلوقه مطبوخ مطبوخه محمص محمصه بدون صوص جبن جبنه كريمه كريمة مكثف محلى بارد حار دايت لايت خفيف خفيفه صدر صدور افخاذ فخذ جلد اضافه اضافات ملعقتين ملعقتان ثلاث اربع خمس واحد واحدة اثنين اثنتين ثنتين ثلاثة ثلاثه اربعه خمسه ست سته سبع سبعه ثمان ثمانيه تسع عشر جرام غرام').split(' '));
  const tokens=text.replace(/[0-9]/g,' ').split(/[\s،,؛+]+/).filter(Boolean);
  const unknown=tokens.filter(w=>{const z=w.startsWith('و')&&known.has(w.slice(1))?w.slice(1):w;return z.length>2&&!known.has(z)&&!numberWords[z];});
  const total=items.reduce((sum,x)=>sum+x.kcal,0);
