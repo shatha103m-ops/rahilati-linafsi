@@ -2241,7 +2241,7 @@ function estimateMealCalories(raw){
  const total=items.reduce((a,x)=>a+x.kcal,0);
  const words=text.replace(/[0-9]/g,' ').split(/[\s،,؛+]+/).filter(Boolean);
  const known=['بيض','بيضتين','بيضتان','بيضة','رز','الرز','ارز','الأرز','ملاعق','ملعقة','ملعقتين','دجاج','فراخ','صدر','صدور','كوب','من','لبن','شاي','سكر','محلى','توست','شريحة','شرائح','خبز','صامولي','موز','تفاح','زبادي','روب','تونة','لحم','سلطة','خيار','طماطم','خس','اكلت','اكل','فطور','غداء','عشاء','مع','و','ال'];
- const uncertain=items.length===0||words.some(w=>w.length>2&&!known.includes(w)&&!Object.keys(numWords).includes(w));
+ const uncertain=items.length===0||words.some(w=>{const clean=w.replace(/^و/,'');return clean.length>2&&!known.includes(clean)&&!Object.keys(numWords).includes(clean)});
  return {total,items,uncertain};
 }
 function renderSavedMeals(){
