@@ -2226,7 +2226,7 @@ function estimateMealCalories(raw){
   const n=quantity(m[1]);add(n+' ملاعق رز مطبوخ',Math.round(n*25),m[0]);
  }
  if(/صدر دجاج|صدور دجاج/.test(text)){add('صدر دجاج متوسط',250,'صدر دجاج');}
- else if(/دجاج|فراخ/.test(text)){add('حصة دجاج متوسطة (افتراض تقديري)',250,'دجاج');}
+ 
  if(/كوب\s*(?:من\s*)?لبن|كوب لبن/.test(text)){add('كوب لبن',120,'كوب لبن');}
  else if(/لبن/.test(text)){add('حصة لبن صغيرة (افتراض تقديري)',80,'لبن');}
  if(/كوب\s*(?:من\s*)?شاي|شاي/.test(text)){const sug=/سكر|محلى|محلى/.test(text);add('شاي '+(sug?'محلّى':'بدون سكر'),sug?35:2,'شاي');}
@@ -2241,7 +2241,7 @@ function estimateMealCalories(raw){
  const total=items.reduce((a,x)=>a+x.kcal,0);
  const words=text.replace(/[0-9]/g,' ').split(/[\s،,؛+]+/).filter(Boolean);
  const known=['بيض','بيضتين','بيضتان','بيضة','رز','الرز','ارز','الأرز','ملاعق','ملعقة','ملعقتين','دجاج','فراخ','صدر','صدور','كوب','من','لبن','شاي','سكر','محلى','توست','شريحة','شرائح','خبز','صامولي','موز','تفاح','زبادي','روب','تونة','لحم','سلطة','خيار','طماطم','خس','اكلت','اكل','فطور','غداء','عشاء','مع','و','ال'];
- const uncertain=items.length===0||words.some(w=>{const clean=w.replace(/^و/,'');return clean.length>2&&!known.includes(clean)&&!Object.keys(numWords).includes(clean)});
+ const uncertain=items.length===0||(/دجاج|فراخ/.test(text)&&! /صدر دجاج|صدور دجاج|\\d+\\s*(?:قطعة|قطع)/.test(text))||words.some(w=>{const clean=w.replace(/^و/,'');return clean.length>2&&!known.includes(clean)&&!Object.keys(numWords).includes(clean)});
  return {total,items,uncertain};
 }
 function renderSavedMeals(){
@@ -2249,7 +2249,7 @@ function renderSavedMeals(){
  $('savedMeals').innerHTML=meals.map(([label,key,emoji])=>{
   const value=self.meals[key]||'',fb=mealFeedback(value,key),estimate=estimateMealCalories(value);
   const photo=self.mealPhotos&&self.mealPhotos[key]?'<img src="'+self.mealPhotos[key]+'" alt="صورة '+label+'" style="width:100%;max-height:155px;object-fit:cover;border-radius:12px;margin:5px 0 9px">':'';
-  const calorieBox=value.trim()?'<div style="margin:9px 0;padding:10px;border-radius:12px;background:#fff0f6;border:1px solid #f1d8e5"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:13px;color:#9b6485">تقدير سعرات '+label+'</b><strong style="font-size:19px;color:#a65f85">'+(estimate.total?estimate.total.toLocaleString('ar-SA')+' سعرة':'غير كافٍ للتقدير')+'</strong></div>'+(estimate.items.length?'<p style="font-size:11px;line-height:1.8;margin:5px 0;color:#806b7b">'+estimate.items.map(x=>esc(x.label)+': '+x.kcal+'').join(' · ')+'</p>':'')+'<p style="font-size:10px;line-height:1.7;margin:4px 0 0;color:#9a8194">'+(estimate.uncertain?'بعض المكونات أو الكميات غير واضحة؛ أضيفي الكمية أو طريقة التحضير لتحسين التقدير.':'تقدير تقريبي حسب الحصص المعتادة، وقد يختلف حسب الحجم والزيت وطريقة الطبخ.')+'</p></div>':'';
+  const calorieBox=value.trim()?'<div style="margin:9px 0;padding:10px;border-radius:12px;background:#fff0f6;border:1px solid #f1d8e5"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:13px;color:#9b6485">تقدير سعرات '+label+'</b><strong style="font-size:19px;color:#a65f85">'+(estimate.total?estimate.total.toLocaleString('ar-SA')+' سعرة':'غير كافٍ للتقدير')+'</strong></div>'+(estimate.items.length?'<p style="font-size:11px;line-height:1.8;margin:5px 0;color:#806b7b">'+estimate.items.map(x=>esc(x.label)+': '+x.kcal+'').join(' · ')+'</p>':'')+'<p style="font-size:10px;line-height:1.7;margin:4px 0 0;color:#9a8194">'+(estimate.uncertain?((/دجاج|فراخ/.test(value)&&! /صدر دجاج|صدور دجاج|\\d+\\s*(?:قطعة|قطع)/.test(value)?'كم قطعة دجاج أكلتِ؟ أو هل كانت صدرًا كاملًا؟ ':'بعض المكونات أو الكميات غير واضحة؛ ' )+'اكتبي الكمية أو طريقة التحضير حتى لا نخمن السعرات.'):'تقدير تقريبي حسب الحصص المعتادة، وقد يختلف حسب الحجم والزيت وطريقة الطبخ.')+'</p></div>':'';
   const card='<div style="background:'+fb.bg+';border-radius:10px;padding:9px 11px;color:'+fb.color+'"><b style="font-size:13px">'+fb.icon+' '+fb.title+'</b><p style="font-size:12px;margin:4px 0 0;line-height:1.7">'+fb.note+'</p><p style="font-size:12px;margin:6px 0 0;line-height:1.7;font-weight:600">'+fb.coach+'</p></div>';
   return '<div style="background:#fff9fc;border:1px solid #ead9e3;border-radius:15px;padding:12px 13px;margin:9px 0;text-align:right"><b style="color:#8e6d86">'+emoji+' '+label+'</b>'+photo+'<p style="white-space:pre-wrap;margin:5px 0 8px;font-size:13px;color:#665466">'+(value?esc(value):'<span style="color:#aa9aaa">لم تُسجّل الوجبة بعد</span>')+'</p>'+calorieBox+card+'</div>';
  }).join('');
