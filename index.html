@@ -1913,7 +1913,7 @@ window.$=id=>document.getElementById(id);
 const $=id=>document.getElementById(id),storeKey='rahilati-two-doors-v2',today=new Date().toLocaleDateString('en-CA');
 $('date').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'short',day:'numeric',month:'short'});
 const encouragements=['أنتِ تستحقين بداية لطيفة، حتى لو كان يومك مزدحمًا.','لا يلزم أن يكون يومك كاملًا… خطوة صغيرة تكفي.','ازرعي لنفسك لحظة هدوء، وستكبر مع الأيام.','كوني حنونة على نفسك؛ أنتِ تبذلين ما تستطيعين.','كل عودة لنفسك بداية جميلة، مهما تأخرت.','أنتِ مو مطالبة تنجزين كل شيء اليوم؛ خذيها برفق.'];
-$('openPetals').addEventListener('click',()=>{$('home').classList.add('show-doors','home-bloomed');$('flowerPage').style.display='none';$('doorsPage').style.display='block';$('homeDoors').style.display='grid';$('homeDoors').style.opacity='1';$('homeDoors').style.transform='none';$('dailyMotivation').textContent=encouragements[Math.floor(Math.random()*encouragements.length)];window.scrollTo(0,0);});
+$('openPetals').addEventListener('click',()=>{$('home').classList.add('show-doors','home-bloomed');$('flowerPage').style.display='none';$('doorsPage').style.display='block';$('homeDoors').style.display='grid';$('homeDoors').style.opacity='1';$('homeDoors').style.transform='none';const miroEncouragements=['كل وجبة تعطيك طاقة تكملين فيها يومك؛ اهتمي بنفسك وافتخري بخطواتك.','أنتِ تتعلمين وتكبرين كل يوم، وخطواتك الصغيرة تصنع فرقًا جميلًا.','مو لازم يكون يومك مثالي؛ كفاية أنك تحاولين وتتعلمين شيئًا جديدًا.','جسمك يستحق الغذاء والراحة والحب، وأنتِ تستحقين كلامًا لطيفًا دائمًا.'];$('dailyMotivation').textContent=window.activeMemberProfile==='miro'?miroEncouragements[Math.floor(Math.random()*miroEncouragements.length)]:encouragements[Math.floor(Math.random()*encouragements.length)];window.scrollTo(0,0);});
 $('backToFlower').addEventListener('click',()=>{$('home').classList.remove('show-doors');$('flowerPage').style.display='block';$('doorsPage').style.display='none';$('homeDoors').style.display='none';window.scrollTo(0,0)});
 
 let all={};try{all=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
@@ -2128,7 +2128,7 @@ $('prayers').innerHTML=prayerNames.map(n=>'<div class="prayer '+(self.prayers[n]
 $('prayers').onclick=e=>{let n=e.target.dataset.prayer;if(n){self.prayers[n]=!self.prayers[n];saveAll();renderSelf()}};
 $('pages').oninput=e=>{self.pages=+e.target.value||0;saveAll();$('qbar').style.width=Math.min(100,self.pages/2*100)+'%';$('score').textContent=selfScore()+'%'};
 self.meals=Object.assign({breakfast:'',lunch:'',dinner:'',snack:''},self.meals||{});$('breakfastFood').value=self.meals.breakfast;$('lunchFood').value=self.meals.lunch;$('dinnerFood').value=self.meals.dinner;$('snackFood').value=self.meals.snack;function mealComment(value){
- if(window.activeMemberProfile==='miro')return 'أحسنتِ في تسجيل وجبتك! جسمك يحتاج طاقة وغذاء متنوعًا ليساعدك على التعلّم والحركة والنمو. لا توجد أطعمة ممنوعة، والتقدير تقريبي فقط.';
+ if(window.activeMemberProfile==='miro'){const cheers=['أحسنتِ في تسجيل وجبتك! جسمك يحتاج طاقة وغذاء متنوعًا ليساعدك على التعلّم والحركة والنمو.','اختيارك يستحق التقدير! اهتمي بالتنوع وبالوجبات المشبعة، ولا تضغطي على نفسك.','وجبتك جزء من يومك، وكل الأطعمة لها مكان. استمري في التعرف على احتياجات جسمك بلطف.','رائعة! الأكل يساعدك على التركيز واللعب والنمو؛ لا تحتاجين لمقارنة وجبتك بأحد.'];return cheers[Math.floor(Math.random()*cheers.length)]}
  const t=String(value||'').toLowerCase();
  const has=a=>a.some(w=>t.includes(w));
  const protein=has(['بيض','دجاج','تونة','سمك','سلمون','روبيان','لحم','زبادي','لبن','لبنة','جبن','فول','عدس','حمص','فاصوليا','حليب']);
@@ -2717,6 +2717,13 @@ prayerTimes();
   window.memberLifePath=path;
   switchMemberProfile(path);
   document.body.classList.toggle('miro-profile',isMiro);
+  const wellbeingCover=document.querySelector('#wellbeingWindow .wellbeing-royal-cover p');
+  const mealHeading=document.querySelector('#wellbeingWindow .royal-section-title h3');
+  const mealIntro=document.querySelector('#wellbeingWindow .royal-section-title p');
+  $('wellbeingTitle').textContent=isMiro?'صحتي':'حديقة صحتي';
+  if(wellbeingCover)wellbeingCover.textContent=isMiro?'اهتمي بنفسك، وغذاؤك يمنحك الطاقة للتعلّم والحركة والنمو.':'يا أميرة… صحتك تاجك، وكل عادة لطيفة تزيدك إشراقًا';
+  if(mealHeading)mealHeading.textContent=isMiro?'وجباتي وسعراتي':'تسجيل الوجبات والسعرات';
+  if(mealIntro)mealIntro.textContent=isMiro?'اكتبي مكونات وجبتك وكمياتها لتحصلي على تقدير تقريبي لسعراتها. كل الأطعمة لها مكان، ولا يوجد هدف يومي أو مقارنة.':'اكتبي المكونات والكميات أو أضيفي صورة لكل وجبة';
   window.isMotherMember=isMother;
 
   const familyDoor=document.querySelector('[data-open="family"]');
