@@ -3830,4 +3830,19 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  else compactWellbeing();
 })();
 </script>
+<script id="small-palace-girls-label-fix">
+(()=> {
+ const replaceVisibleLabel=()=>{
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{if(node.nodeValue&&/ميرو|Miro/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/ميرو|Miro/gi,'صغيرات القصر');});
+  document.querySelectorAll('option,[aria-label],[title],[placeholder]').forEach(el=>{
+   ['aria-label','title','placeholder'].forEach(attr=>{const value=el.getAttribute(attr);if(value&&/ميرو|Miro/i.test(value))el.setAttribute(attr,value.replace(/ميرو|Miro/gi,'صغيرات القصر'));});
+   if(el.tagName==='OPTION'&&/ميرو|Miro/i.test(el.textContent))el.textContent=el.textContent.replace(/ميرو|Miro/gi,'صغيرات القصر');
+  });
+ };
+ replaceVisibleLabel();
+ new MutationObserver(replaceVisibleLabel).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
+})();
+</script>
 </body></html>
