@@ -1777,7 +1777,7 @@ body:has(.room.active) #homeBackButton{display:flex}
   </section>
   <section class="care-section care-reminder">
    <div class="care-reminder-icon">💗</div><h3>تذكّري هذا</h3>
-   <p>لا تنتظرين رمضان عشان تبدئين تحبين نفسك. ابدئي الآن، ولو بخطوة صغيرة. جسمك مو مشروع عقاب، وصحتك مو سباق، وجمالك مو رقم على الميزان. أنتِ تستحقين العناية في الأيام العادية قبل الأيام المميزة.</p>
+   <p id="careReminderMessage">العناية بنفسك ما تحتاج يومًا مثاليًا؛ اختاري خطوة صغيرة اليوم، وهذا يكفي كبداية.</p>
   </section>
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
  </div>
@@ -2615,6 +2615,21 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
 // 60-day guided self-care journey: four daily missions, staged progression, fresh reset at midnight.
 (function initSelfCareJourney(){
  const root=document.querySelector('[data-self-library-page="care"]');if(!root)return;
+ const reminderMessages=[
+  'العناية بنفسك ما تحتاج يومًا مثاليًا؛ اختاري خطوة صغيرة اليوم، وهذا يكفي كبداية.',
+  'مو لازم تنجزين كل شيء حتى تستحقين الراحة. خذي وقتك واهتمي بنفسك بدون تأنيب.',
+  'جسمك يستحق اللطف، مو القسوة. اختاري عادات تساعدك وتحسّسك بالراحة.',
+  'إذا فاتك يوم، لا تعاقبين نفسك بتكديس المهام. ارجعي بهدوء من حيث أنتِ.',
+  'لا تقارنين رحلتك بأحد؛ اللي يهم هو التقدم اللي يناسب وقتك وظروفك.',
+  'خصصي لنفسك دقائق صادقة اليوم؛ اهتمامك بنفسك جزء من حياتك، مو مكافأة بعد التعب.',
+  'الجمال مو شرط يكون تغيير كبير؛ أحيانًا أبسط عادة ثابتة تصنع فرقًا تحبينه.',
+  'كوني فخورة بمحاولتك، حتى لو كانت خطوتك اليوم صغيرة أو مختلفة عن خطتك.'
+ ];
+ const reminderEl=root.querySelector('#careReminderMessage');
+ if(reminderEl){
+  const twoDayCycle=Math.floor(Date.now()/(2*24*60*60*1000));
+  reminderEl.textContent=reminderMessages[twoDayCycle%reminderMessages.length];
+ }
  const phases=[
   {name:'مرحلة التأسيس',focus:'نبني أساس العناية اللطيفة ونفهم احتياجك.'},
   {name:'مرحلة الانتظام',focus:'نثبت الروتين ونختار ما يناسبك فعلًا.'},
