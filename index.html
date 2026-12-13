@@ -254,6 +254,7 @@ input:focus,textarea:focus{border-color:#e69aba;box-shadow:0 0 0 3px #e69aba25}
 .self-library-card small{font-size:11px;line-height:1.7;color:#a1879a}
 .self-library-enter{margin-top:2px;font-size:11px;color:#c0789d;font-weight:700}
 .self-library-note{margin:0 16px 16px!important;text-align:center;line-height:1.9}
+.care-library-launch{display:flex;width:100%;flex-direction:column;gap:5px;margin:13px 0 17px;padding:17px;border:1px solid #e9c8d9;border-radius:19px;background:linear-gradient(120deg,#fff0f6,#fffafd);color:#8d5e79;text-align:right;cursor:pointer;box-shadow:0 7px 18px #c981a112}.care-library-launch span{font-size:11px;color:#bd83a0}.care-library-launch b{font-size:16px}.care-library-launch small{font-size:11px;line-height:1.8;color:#987f90}.care-library-launch i{font-size:11px;font-style:normal;color:#b87898;font-weight:700;margin-top:4px}.care-idea-intro{padding:12px 14px;margin:0 0 12px;border-radius:14px;background:#fff3f8;color:#8f6a7e;font-size:12px;line-height:1.9}
 .self-library-page{padding:16px}
 .self-library-page-title{display:flex;align-items:center;gap:12px;margin:5px 0 17px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff0f6,#fffafd)}
 .self-library-page-title>span{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#fff;font-size:25px}
@@ -1720,6 +1721,7 @@ body:has(.room.active) #homeBackButton{display:flex}
  <div class="self-library-cover"><div class="self-library-flower">🌷</div><span class="self-library-kicker">مساحتك… لكِ أنتِ</span><h3>مكتبتي لنفسي</h3><p>كلمات وأفكار صغيرة تساعدك تهتمين بروحك، وتستعيدين توازنك، وتمشين في رحلتك على مهل 🤍</p>
  <div class="self-library-count" style="margin-top:12px">🌷 محتوى المكتبة يتجدد كل أسبوع بأفكار ومواضيع جديدة</div><div class="self-library-count">٤ أبواب · 9 موضوعات لكِ</div></div>
  <div class="self-library-grid">
+ <button type="button" class="self-library-card" data-self-library-open="care-library"><span class="self-library-icon">🧴</span><b>مكتبة العناية والخلطات</b><small>ماسكات، سنفرات، كريمات وأفكار للبشرة والجسم والعناية الخارجية</small><span class="self-library-enter">افتحي أفكار العناية ←</span></button>
  <button type="button" class="self-library-card" data-self-library-open="start"><span class="self-library-icon">🌿</span><b>أرتّب حياتي وأهدافي</b><small>بدايات هادئة، تنظيم، وقرارات تقرّبك من أحلامك</small><span class="self-library-enter">افتحي الباب ←</span></button>
 <button type="button" class="self-library-card" data-self-library-open="care"><span class="self-library-icon">🪞</span><b>عنايتي بنفسي ومشاعري</b><small>ثقتك، راحتك، وحدودك… كلها تستحق اهتمامك</small><span class="self-library-enter">افتحي الباب ←</span></button>
 <button type="button" class="self-library-card" data-self-library-open="soul"><span class="self-library-icon">🕌</span><b>أروي روحي</b><small>عبادات صغيرة وثابتة تمنح يومك طمأنينة</small><span class="self-library-enter">افتحي الباب ←</span></button>
@@ -1737,7 +1739,9 @@ body:has(.room.active) #homeBackButton{display:flex}
  </div>
 <div class="self-library-page hidden" data-self-library-page="care">
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
-  <div class="self-library-page-title"><span>🌷</span><div><h3>رحلة عنايتي… أزهر لنفسي</h3><p>موعدك مع نفسك: جمال، صحة، راحة، وثقة تكبر كل يوم.</p></div></div>
+  <div class="self-library-page-title"><span>🌷</span><div><h3>رحلة عنايتي… أزهر لنفسي</h3><p>موعدك مع نفسك: جمال، صحة، راحة، وثقة تكبر كل يوم.</p></div>
+ <button type="button" class="care-library-launch" data-self-library-open="care-library"><span>✧ افتحي مكتبتك</span><b>قسم العناية والأفكار</b><small>اختاري ماسكًا أو كريمًا أو فكرة جديدة تناسب احتياجك اليوم.</small><i>تصفحي مكتبة العناية ←</i></button>
+ </div>
   <section class="care-hero">
    <div class="care-hero-flower">🌸</div><span class="care-eyebrow">روتين عناية عملي يتجدد كل أسبوع</span>
    <h2>٦٠ يومًا من العناية… لأدخل رمضان بنسخة أزهر 🤍</h2>
@@ -1777,6 +1781,55 @@ body:has(.room.active) #homeBackButton{display:flex}
   </section>
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
  </div>
+<div class="self-library-page hidden" data-self-library-page="care-library">
+ <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+ <div class="self-library-page-title"><span>🧴</span><div><h3>مكتبة العناية والخلطات</h3><p>أفكار تختارين منها حسب احتياجك، وليست مهامًا إلزامية.</p></div></div>
+ <div class="care-idea-intro">خذي فكرة واحدة تناسبك، جرّبي منتجًا واحدًا في كل مرة، وامنحي بشرتك فرصة لتتقبله. ليس كل ما هو طبيعي مناسبًا للجلد.</div>
+ <details open><summary>🌸 عناية البشرة — ماسكات وكريمات</summary>
+  <ul>
+   <li><b>ماسك ترطيب جاهز:</b> اختاري ماسكًا ورقيًا أو كريم ماسك يحتوي على الجلسرين أو الهيالورونيك أو السيراميدات، واتّبعي مدة الاستخدام المكتوبة.</li>
+   <li><b>للبشرة الجافة:</b> كريم مرطب غني بالسيراميدات أو الجلسرين، ويمكن إضافة طبقة خفيفة من مرهم بسيط على المناطق شديدة الجفاف.</li>
+   <li><b>للبشرة الدهنية:</b> مرطب خفيف غير مسبّب لانسداد المسام، ومكونات مثل النياسيناميد إذا كانت بشرتك تتحملها.</li>
+   <li><b>للبشرة الحساسة:</b> اختاري منتجات خالية من العطر وبأقل عدد ممكن من المكونات. أوقفي أي منتج يسبب حرقانًا أو احمرارًا.</li>
+   <li><b>روتين أساسي:</b> غسول لطيف، مرطب، وواقي شمس واسع الطيف SPF 30 أو أعلى صباحًا عند التعرض للشمس.</li>
+  </ul>
+ </details>
+ <details><summary>🫧 عناية الجسم — سنفرات وكريمات</summary>
+  <ul>
+   <li><b>سنفرة لطيفة:</b> اختاري مقشرًا جاهزًا ناعمًا أو لوشن جسم يحتوي على يوريا أو حمض اللاكتيك بتركيز مناسب، وابدئي مرة أسبوعيًا حسب تحمّل الجلد.</li>
+   <li><b>ترطيب يومي:</b> لوشن أو كريم يحتوي على الجلسرين أو السيراميدات أو زبدة الشيا، والأفضل وضعه بعد الاستحمام على جلد رطب قليلًا.</li>
+   <li><b>ملمس ناعم:</b> استخدمي منشفة ناعمة دون فرك قوي، وتجنبي التقشير بعد إزالة الشعر مباشرة أو على الجلد المتهيج.</li>
+   <li><b>فكرة عناية:</b> خصصي سلة صغيرة لكريم الجسم ومرطب اليدين والقدمين لتكون خطواتك سهلة وواضحة.</li>
+  </ul>
+ </details>
+ <details><summary>🌷 العناية بالمناطق الحساسة — لطف وأمان</summary>
+  <ul>
+   <li>العناية تكون بالجزء الخارجي فقط: ماء فاتر، وتجفيف بالتربيت بلطف، وملابس داخلية قطنية مريحة.</li>
+   <li>إذا احتجتِ منظفًا، اختاري منتجًا لطيفًا خاليًا من العطر للاستخدام الخارجي فقط؛ لا حاجة للغسول الداخلي أو الدش المهبلي.</li>
+   <li>تجنبي الخلطات والسنفرة والعطور ومزيلات الرائحة والليمون والخل وبيكربونات الصوديوم على المنطقة.</li>
+   <li>لا تضعي كريمات تفتيح أو أحماضًا أو زيوتًا عطرية على الأنسجة الحساسة. التصبغ الطبيعي شائع ولا يحتاج إلى تفتيح.</li>
+   <li>إذا ظهر حكة أو ألم أو رائحة غير معتادة أو إفرازات متغيرة، فالأفضل استشارة مختصة بدل تجربة الخلطات.</li>
+  </ul>
+ </details>
+ <details><summary>🍯 خلطات وأفكار منزلية آمنة نسبيًا</summary>
+  <ul>
+   <li><b>كمادة شوفان مهدئة:</b> استخدمي مستحضر شوفان غروي مخصصًا للبشرة حسب التعليمات، بدل فرك الوجه بالشوفان الخشن.</li>
+   <li><b>راحة وانتعاش:</b> كمادة باردة نظيفة على الوجه لبضع دقائق، دون وضع الثلج مباشرة على الجلد.</li>
+   <li><b>عناية الشفاه:</b> طبقة رقيقة من الفازلين أو مرطب شفاه بسيط خالٍ من العطر.</li>
+   <li><b>ابتعدي عن وصفات الإنترنت القاسية:</b> الليمون، معجون الأسنان، بيكربونات الصوديوم، السكر الخشن، والقرفة قد تسبب تهيجًا أو حروقًا.</li>
+  </ul>
+ </details>
+ <details><summary>🧴 كيف تختارين المنتج المناسب؟</summary>
+  <ul>
+   <li>حددي احتياجك أولًا: ترطيب، تهدئة، تنظيف أو حماية؛ لا تشتري عدة منتجات للغرض نفسه.</li>
+   <li>اختبري المنتج الجديد على مساحة صغيرة من الجلد لمدة 24–48 ساعة، ولا تستخدميه على جلد متشقق أو متهيج.</li>
+   <li>أدخلي منتجًا واحدًا جديدًا في كل مرة، واتبعي تعليمات العبوة وتاريخ الصلاحية.</li>
+   <li>الخلطات المنزلية ليست بديلًا لعلاج مشاكل البشرة، والنتيجة تختلف من شخص لآخر.</li>
+  </ul>
+ </details>
+ <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
+</div>
+
 <div class="self-library-page hidden" data-self-library-page="soul">
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
   <div class="self-library-page-title"><span>🕌</span><div><h3>أروي روحي</h3><p>عبادات صغيرة وثابتة تمنح يومك طمأنينة</p></div></div>
