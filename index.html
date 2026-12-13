@@ -4338,7 +4338,7 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
   const kidsItems=(Array.isArray(family?.kids)?family.kids:[]).map(x=>({label:x[0],done:!!x[1]}));
   root.innerHTML='<div class="daily-flow-heading"><span>YOUR GENTLE DAY</span><h3>صباحك جميل… يومك بين يديك</h3><p>ثلاث خطوات بسيطة: ابدئي بنفسك، ثم بيتك، ثم أطفالك. والباقي مو مستعجل.</p></div>'+
    renderGroup('نفسي أولًا','أربع لمسات صغيرة لكِ أنتِ',selfItems,'self','')+
-   renderGroup('بيتي بهدوء','مهام البيت المختارة لهذا اليوم فقط',homeItems,'home','لا توجد مهام منزلية لليوم.')+
+   (hasHome?renderGroup('بيتي بهدوء','مهام البيت المختارة لهذا اليوم فقط',homeItems,'home','لا توجد مهام منزلية لليوم.'):'')+
    (hasKids?renderGroup('عيالي ووقتهم','مهام اليوم واللحظات الجميلة معهم',kidsItems,'kids','لا توجد مهام للأطفال اليوم.'):'')+
    '<div class="daily-detail-links"><button type="button" data-dash-open="worship">أروي روحك</button><button type="button" data-dash-open="health">عافيتي</button><button type="button" data-dash-open="care">عنايتي</button></div>'+
    '<button type="button" class="daily-library-link" data-dash-open="library">مكتبتي · ثقافتي وشخصيتي ونصائح البيت والأطفال والوصفات والعناية</button>'+
