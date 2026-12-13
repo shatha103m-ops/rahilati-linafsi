@@ -2219,8 +2219,8 @@ function estimateMealCalories(raw){
  const add=(label,kcal,matched,assumption)=>{items.push({label,kcal:Math.round(kcal),assumption:assumption||''});if(matched)used.push(matched);};
  const numWords={'واحد':1,'واحدة':1,'اثنين':2,'اثنتين':2,'ثلاث':3,'ثلاثه':3,'ثلاثة':3,'اربع':4,'اربعه':4,'خمس':5,'خمسه':5,'ست':6,'سته':6,'سبع':7,'سبعه':7,'ثمان':8,'تسع':9,'عشر':10};
  const qval=v=>Number(v)||numWords[v]||1;
- const qtyBefore=(re)=>{const m=text.match(new RegExp('(?:^|\\\\s)(\\\\d+|واحده?|اثنين|اثنتين|ثلاث|ثلاثه|اربعه?|خمس|خمسه|ست|سته|سبع|سبعه|ثمان|تسع|عشر)?\\\\s*(?:'+re+')'));return m&&m[1]?qval(m[1]):1;};
- const portionFactor=()=>/نصف|نص\\s/.test(text)?.5:/ربع/.test(text)?.25:/ضعف|دبل/.test(text)?2:1;
+ const qtyBefore=(re)=>{const m=text.match(new RegExp('(?:^|\\s)(\\d+|واحده?|اثنين|اثنتين|ثلاث|ثلاثه|اربعه?|خمس|خمسه|ست|سته|سبع|سبعه|ثمان|تسع|عشر)?\\s*(?:'+re+')'));return m&&m[1]?qval(m[1]):1;};
+ const portionFactor=()=>/نصف|نص\s/.test(text)?.5:/ربع/.test(text)?.25:/ضعف|دبل/.test(text)?2:1;
  const has=(re)=>re.test(text);
  let consumedDish=false;
  // أطباق ووصفات كاملة: السعرات لحصة منزلية معتادة، لا لكل 100 غرام.
@@ -2253,7 +2253,7 @@ function estimateMealCalories(raw){
   if(stew){const cup= /كوب|كاس/.test(text)?1:/صحن|طبق/.test(text)?1.5:1;const k=veg?170:okra?180:mol?110:beans?165:140;add((veg?'إيدام خضار':okra?'إيدام بامية':mol?'ملوخية':beans?'فاصوليا مطبوخة':'مرق خضار')+' ('+(cup===1.5?'طبق متوسط':'كوب')+')',k*cup,'خضار مطبوخة','افتراض حصة متوسطة مع كمية زيت معتدلة.');}
  }
  // النشويات الجانبية لا تُدمج تلقائيًا في الإيدام.
- if(/رز|ارز/.test(text)&&!consumedDish){let n=qtyBefore('اكواب|كوب|كوبين');if(/نصف\\s*(?:كوب)?\\s*(?:من\\s*)?(?:الرز|رز|ارز)/.test(text))n=.5;const spoon=(text.match(/(\\d+)\\s*(?:ملاعق|ملعقه|ملعقتين)\\s*(?:كبيره\\s*)?(?:من\\s*)?(?:الرز|رز|ارز)/)||[])[1];if(spoon)n=Number(spoon)*.0625;add('رز مطبوخ ('+(spoon?spoon+' ملاعق':n+' كوب')+')',205*n,'رز','محسوب كرز مطبوخ؛ لا يشمل الزيت أو السمن المضاف.');}
+ if(/رز|ارز/.test(text)&&!consumedDish){let n=qtyBefore('اكواب|كوب|كوبين');if(/نصف\s*(?:كوب)?\s*(?:من\s*)?(?:الرز|رز|ارز)/.test(text))n=.5;const spoon=(text.match(/(\d+)\s*(?:ملاعق|ملعقه|ملعقتين)\s*(?:كبيره\s*)?(?:من\s*)?(?:الرز|رز|ارز)/)||[])[1];if(spoon)n=Number(spoon)*.0625;add('رز مطبوخ ('+(spoon?spoon+' ملاعق':n+' كوب')+')',205*n,'رز','محسوب كرز مطبوخ؛ لا يشمل الزيت أو السمن المضاف.');}
  // بروتينات مع حصص وأشكال طهي.
  if(/دجاج|فراخ/.test(text)&&!consumedDish){const fried=/مقلي|مقلية|ناجتس/.test(text),grill=/مشوي|مشويه/.test(text);let n=qtyBefore('قطع|قطعه|قطعتين|صدور|صدر');let k=fried?290:grill?245:250;let label=fried?'دجاج مقلي':grill?'دجاج مشوي':'دجاج مطبوخ';if(/صدر/.test(text)){n=1;k=250;label+=' (صدر متوسط)';}else label+=' (حصة متوسطة)';add(label,k*n,'دجاج','الحصة تفترض نحو 120–150 غرامًا؛ العظم والجلد يغيران القيمة.');}
  if(/لحم|لحم مفروم|كباب/.test(text)&&!consumedDish){const fried=/مقلي/.test(text);add(fried?'لحم مقلي (حصة)':'لحم مطبوخ (حصة)',fried?320:260,'لحم','حصة تقارب 120 غرامًا، وتختلف حسب نسبة الدهن.');}
@@ -2270,8 +2270,8 @@ function estimateMealCalories(raw){
  if(/زبادي|روب/.test(text))add('زبادي (علبة 170 غ تقريبًا)',110,'زبادي','زبادي عادي؛ المحلى أو اليوناني يختلف.');
  if(/لبن/.test(text))add('لبن (كوب 240 مل)',120,'لبن','لبن كامل الدسم افتراضيًا.');
  if(/حليب/.test(text))add('حليب (كوب 240 مل)',150,'حليب','كامل الدسم افتراضيًا؛ قليل الدسم أقل.');
- if(/فلات\\s*وايت|flat\\s*white/.test(text)){const size=/صغير|صغيره/.test(text)?140:/كبير|كبيره|large/.test(text)?220:180;add('فلات وايت ('+size+' مل)',size===140?95:size===220?145:120,'فلات وايت','حليب كامل الدسم دون سكر مضاف.');}
- if(/سبانش\\s*لاتيه|سبانيش\\s*لاتيه|spanish\\s*latte/.test(text)){const size=/صغير|صغيره/.test(text)?180:/كبير|كبيره/.test(text)?350:250;add('سبانش لاتيه ('+size+' مل)',size===180?190:size===350?360:270,'سبانش لاتيه','تقدير لمشروب محلى بالحليب المكثف؛ الوصفة تختلف بين المقاهي.');}
+ if(/فلات\s*وايت|flat\s*white/.test(text)){const size=/صغير|صغيره/.test(text)?140:/كبير|كبيره|large/.test(text)?220:180;add('فلات وايت ('+size+' مل)',size===140?95:size===220?145:120,'فلات وايت','حليب كامل الدسم دون سكر مضاف.');}
+ if(/سبانش\s*لاتيه|سبانيش\s*لاتيه|spanish\s*latte/.test(text)){const size=/صغير|صغيره/.test(text)?180:/كبير|كبيره/.test(text)?350:250;add('سبانش لاتيه ('+size+' مل)',size===180?190:size===350?360:270,'سبانش لاتيه','تقدير لمشروب محلى بالحليب المكثف؛ الوصفة تختلف بين المقاهي.');}
  if(/اسبريسو|اسبرسو|espresso/.test(text))add('إسبريسو (شوت)',3,'اسبريسو','دون إضافات.');
  if(/تمر|تمرات/.test(text)&&!/تمر هندي/.test(text)){const n=qtyBefore('تمرات|تمر|حبات تمر');const med=/مجدول/.test(text);add(n+' تمر '+(med?'مجدول':'صغير/متوسط'),n*(med?66:20),'تمر','النوع والحجم يغيران السعرات بشكل كبير.');}
  if(/بسبوسه/.test(text)){const n=qtyBefore('قطع|قطعه');const k=/صغيره/.test(text)?180:/كبيره/.test(text)?400:300;add(n+' قطعة بسبوسة',n*k,'بسبوسة','قطعة متوسطة مفترضة؛ الوزن والشيرة يغيران السعرات.');}
