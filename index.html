@@ -1808,9 +1808,9 @@ body:has(.room.active) #homeBackButton{display:flex}
   <button type="button" class="worship-close" id="closeSelfLibrary" aria-label="إغلاق">×</button>
   <div id="selfLibrary" class="advice-library self-library">
  <div class="self-library-cover"><div class="self-library-flower">🌷</div><span class="self-library-kicker">مساحتك… لكِ أنتِ</span><h3>مكتبتي لنفسي</h3><p>كلمات وأفكار صغيرة تساعدك تهتمين بروحك، وتستعيدين توازنك، وتمشين في رحلتك على مهل 🤍</p>
- <div class="self-library-count" style="margin-top:12px">🌷 محتوى المكتبة يتجدد كل أسبوع بأفكار ومواضيع جديدة</div><div class="self-library-count">٤ أبواب · 9 موضوعات لكِ</div></div>
+ <div class="self-library-count" style="margin-top:12px">🌷 محتوى المكتبة يتجدد كل أسبوع بأفكار ومواضيع جديدة</div><div class="self-library-count">مساحات متنوعة لروحكِ وحياتكِ</div></div>
  <div class="self-library-grid">
- <button type="button" class="self-library-card" data-self-library-open="care-library"><span class="self-library-icon">🧴</span><b>مكتبة العناية والخلطات</b><small>ماسكات، سنفرات، كريمات وأفكار للبشرة والجسم والعناية الخارجية</small><span class="self-library-enter">افتحي أفكار العناية ←</span></button>
+ 
  <button type="button" class="self-library-card" data-self-library-open="start"><span class="self-library-icon">🌿</span><b>أرتّب حياتي وأهدافي</b><small>بدايات هادئة، تنظيم، وقرارات تقرّبك من أحلامك</small><span class="self-library-enter">افتحي الباب ←</span></button>
 <button type="button" class="self-library-card" data-self-library-open="care"><span class="self-library-icon">🪞</span><b>عنايتي بنفسي ومشاعري</b><small>ثقتك، راحتك، وحدودك… كلها تستحق اهتمامك</small><span class="self-library-enter">افتحي الباب ←</span></button>
 <button type="button" class="self-library-card" data-self-library-open="soul"><span class="self-library-icon">🕌</span><b>أروي روحي</b><small>عبادات صغيرة وثابتة تمنح يومك طمأنينة</small><span class="self-library-enter">افتحي الباب ←</span></button>
@@ -1829,14 +1829,9 @@ body:has(.room.active) #homeBackButton{display:flex}
 <div class="self-library-page hidden" data-self-library-page="care">
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
   <div class="self-library-page-title"><span>🌷</span><div><h3>جناح عنايتي</h3><p>خطوات بسيطة… واهتمام يفرّحك كل يوم.</p></div></div>
-  <div class="care-compact-grid" aria-label="أقسام العناية">
-   <details class="care-compact-card"><summary><span class="care-compact-art care-skin">✧</span><b>بشرتي</b><small>تنظيف، ترطيب، وماسكات</small></summary><div><p>روتينك الأساسي: غسول لطيف ومرطب، وواقي شمس عند الخروج نهارًا. اختاري الماسك حسب احتياج بشرتك، بدون مبالغة.</p><button type="button" data-self-library-open="care-library">افتحي مكتبة العناية</button></div></details>
-   <details class="care-compact-card"><summary><span class="care-compact-art care-hair">⌁</span><b>شعري</b><small>غسل وترطيب واهتمام</small></summary><div><p>اختاري أيام غسل تناسب طبيعة شعرك، وأضيفي جلسات ترطيب خفيفة خلال الأسبوع. لا تحتاجين منتجات كثيرة.</p><button type="button" data-self-library-open="care-library">أفكار للعناية</button></div></details>
-   <details class="care-compact-card"><summary><span class="care-compact-art care-body">◇</span><b>جسمي</b><small>استحمام ونعومة وترطيب</small></summary><div><p>منظف لطيف، ترطيب بعد الاستحمام، وتقشير لطيف عند الحاجة فقط. ابتعدي عن الفرك القاسي.</p><button type="button" data-self-library-open="care-library">أفكار للعناية</button></div></details>
-   <details class="care-compact-card"><summary><span class="care-compact-art care-details">♡</span><b>أنوثتي وتفاصيلي</b><small>نظافة، عطر، وأناقة</small></summary><div><p>اهتمي بتفاصيلك بالطريقة اللي تحبينها: ملابس مرتبة، عطر لطيف، أظافر نظيفة، ووقت هادئ لك. العناية الخارجية الحساسة تكون بلطف وبدون عطور أو تنظيف داخلي.</p><button type="button" data-self-library-open="care-library">نصائح العناية الآمنة</button></div></details>
-  </div>
+  
   <div class="care-compact-week"><b>موعدك هذا الأسبوع</b><p>اختاري قسمًا واحدًا وابدئي بخطوة تناسب وقتك. ما فاتك ما يتراكم عليك.</p></div>
- <button type="button" class="care-library-launch" data-self-library-open="care-library"><span>✧ افتحي مكتبتك</span><b>قسم العناية والأفكار</b><small>اختاري ماسكًا أو كريمًا أو فكرة جديدة تناسب احتياجك اليوم.</small><i>تصفحي مكتبة العناية ←</i></button>
+ 
  </div>
   <section class="care-hero">
    <div class="care-hero-flower">🌸</div><span class="care-eyebrow">روتين عناية عملي يتجدد كل أسبوع</span>
@@ -1887,54 +1882,7 @@ body:has(.room.active) #homeBackButton{display:flex}
   </section>
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
  </div>
-<div class="self-library-page hidden" data-self-library-page="care-library">
- <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
- <div class="self-library-page-title"><span>🧴</span><div><h3>مكتبة العناية والخلطات</h3><p>أفكار تختارين منها حسب احتياجك، وليست مهامًا إلزامية.</p></div></div>
- <div class="care-idea-intro">خذي فكرة واحدة تناسبك، جرّبي منتجًا واحدًا في كل مرة، وامنحي بشرتك فرصة لتتقبله. ليس كل ما هو طبيعي مناسبًا للجلد.</div>
- <details open><summary>🌸 عناية البشرة — ماسكات وكريمات</summary>
-  <ul>
-   <li><b>ماسك ترطيب جاهز:</b> اختاري ماسكًا ورقيًا أو كريم ماسك يحتوي على الجلسرين أو الهيالورونيك أو السيراميدات، واتّبعي مدة الاستخدام المكتوبة.</li>
-   <li><b>للبشرة الجافة:</b> كريم مرطب غني بالسيراميدات أو الجلسرين، ويمكن إضافة طبقة خفيفة من مرهم بسيط على المناطق شديدة الجفاف.</li>
-   <li><b>للبشرة الدهنية:</b> مرطب خفيف غير مسبّب لانسداد المسام، ومكونات مثل النياسيناميد إذا كانت بشرتك تتحملها.</li>
-   <li><b>للبشرة الحساسة:</b> اختاري منتجات خالية من العطر وبأقل عدد ممكن من المكونات. أوقفي أي منتج يسبب حرقانًا أو احمرارًا.</li>
-   <li><b>روتين أساسي:</b> غسول لطيف، مرطب، وواقي شمس واسع الطيف SPF 30 أو أعلى صباحًا عند التعرض للشمس.</li>
-  </ul>
- </details>
- <details><summary>🫧 عناية الجسم — سنفرات وكريمات</summary>
-  <ul>
-   <li><b>سنفرة لطيفة:</b> اختاري مقشرًا جاهزًا ناعمًا أو لوشن جسم يحتوي على يوريا أو حمض اللاكتيك بتركيز مناسب، وابدئي مرة أسبوعيًا حسب تحمّل الجلد.</li>
-   <li><b>ترطيب يومي:</b> لوشن أو كريم يحتوي على الجلسرين أو السيراميدات أو زبدة الشيا، والأفضل وضعه بعد الاستحمام على جلد رطب قليلًا.</li>
-   <li><b>ملمس ناعم:</b> استخدمي منشفة ناعمة دون فرك قوي، وتجنبي التقشير بعد إزالة الشعر مباشرة أو على الجلد المتهيج.</li>
-   <li><b>فكرة عناية:</b> خصصي سلة صغيرة لكريم الجسم ومرطب اليدين والقدمين لتكون خطواتك سهلة وواضحة.</li>
-  </ul>
- </details>
- <details><summary>🌷 العناية بالمناطق الحساسة — لطف وأمان</summary>
-  <ul>
-   <li>العناية تكون بالجزء الخارجي فقط: ماء فاتر، وتجفيف بالتربيت بلطف، وملابس داخلية قطنية مريحة.</li>
-   <li>إذا احتجتِ منظفًا، اختاري منتجًا لطيفًا خاليًا من العطر للاستخدام الخارجي فقط؛ لا حاجة للغسول الداخلي أو الدش المهبلي.</li>
-   <li>تجنبي الخلطات والسنفرة والعطور ومزيلات الرائحة والليمون والخل وبيكربونات الصوديوم على المنطقة.</li>
-   <li>لا تضعي كريمات تفتيح أو أحماضًا أو زيوتًا عطرية على الأنسجة الحساسة. التصبغ الطبيعي شائع ولا يحتاج إلى تفتيح.</li>
-   <li>إذا ظهر حكة أو ألم أو رائحة غير معتادة أو إفرازات متغيرة، فالأفضل استشارة مختصة بدل تجربة الخلطات.</li>
-  </ul>
- </details>
- <details><summary>🍯 خلطات وأفكار منزلية آمنة نسبيًا</summary>
-  <ul>
-   <li><b>كمادة شوفان مهدئة:</b> استخدمي مستحضر شوفان غروي مخصصًا للبشرة حسب التعليمات، بدل فرك الوجه بالشوفان الخشن.</li>
-   <li><b>راحة وانتعاش:</b> كمادة باردة نظيفة على الوجه لبضع دقائق، دون وضع الثلج مباشرة على الجلد.</li>
-   <li><b>عناية الشفاه:</b> طبقة رقيقة من الفازلين أو مرطب شفاه بسيط خالٍ من العطر.</li>
-   <li><b>ابتعدي عن وصفات الإنترنت القاسية:</b> الليمون، معجون الأسنان، بيكربونات الصوديوم، السكر الخشن، والقرفة قد تسبب تهيجًا أو حروقًا.</li>
-  </ul>
- </details>
- <details><summary>🧴 كيف تختارين المنتج المناسب؟</summary>
-  <ul>
-   <li>حددي احتياجك أولًا: ترطيب، تهدئة، تنظيف أو حماية؛ لا تشتري عدة منتجات للغرض نفسه.</li>
-   <li>اختبري المنتج الجديد على مساحة صغيرة من الجلد لمدة 24–48 ساعة، ولا تستخدميه على جلد متشقق أو متهيج.</li>
-   <li>أدخلي منتجًا واحدًا جديدًا في كل مرة، واتبعي تعليمات العبوة وتاريخ الصلاحية.</li>
-   <li>الخلطات المنزلية ليست بديلًا لعلاج مشاكل البشرة، والنتيجة تختلف من شخص لآخر.</li>
-  </ul>
- </details>
- <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
-</div>
+
 
 <div class="self-library-page hidden" data-self-library-page="soul">
   <button type="button" class="back self-library-back" data-self-library-back>← رجوع إلى مكتبتي</button>
