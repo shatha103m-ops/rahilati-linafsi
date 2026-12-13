@@ -2951,14 +2951,14 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   $('completeCareTasks').disabled=n!==taskTotal||finished;
   $('completeCareTasks').textContent=s.completed?'تم اعتماد إنجاز اليوم ✓':'أنهيت مهام اليوم';
   $('careNudgeText').textContent=n===taskTotal?'رائع! أنجزتِ مهامك اليومية، اعتمدي إنجاز اليوم.':'لا تؤجلين نفسك؛ ابدئي بمهمة واحدة الآن، وكل ما أنجزتيه بيظهر هنا.';
-  $('careNudgeStatus').textContent=n===taskTotal?'إنجاز اليوم مكتمل':'أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal+';
+  $('careNudgeStatus').textContent=n===taskTotal?'إنجاز اليوم مكتمل':'أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal;
 
   $('careEncouragement').textContent=p===100?'أكملتِ مهامك اليومية اليوم؛ خطوة جميلة تستحقين تقديرها.':p>=50?'تقدمك واضح، كمّلي بالقدر الذي يناسب يومك.':n?'كل مهمة اخترتِها لنفسك تُحسب لك.':'هذا يوم جديد؛ اختاري مهمة واحدة وابدئي بهدوء.';
   $('careWhatDid').value=s.what||'';$('careNeed').value=s.need||'';$('careMood').value=s.mood||'';
   if(finished)$('careSaveMessage').textContent='اكتملت الأيام الستون. احتفظي بالعادات التي ناسبتك وواصليها بإيقاعك.';
   if(s.completed)dailyPrompt.textContent='أنجزتِ موعدك مع نفسك اليوم. خذي راحتك، ونلتقي بكرة بمهام جديدة.';
   else if(n===0)dailyPrompt.textContent='تذكير لطيف: عندك خطواتك المرتبة لليوم. ابدئي بالأبسط ولا تنتظرين المزاج المثالي.';
-  else if(n<4)dailyPrompt.textContent='قطعتي شوطًا جميلًا؛ باقي لكِ '+(taskTotal-n)+' مهام. كمّلي وقت ما يناسبك قبل نهاية اليوم.';
+  else if(n<taskTotal)dailyPrompt.textContent='قطعتي شوطًا جميلًا؛ باقي لكِ '+(taskTotal-n)+' مهام. كمّلي وقت ما يناسبك قبل نهاية اليوم.';
 
  }
  function save(){
