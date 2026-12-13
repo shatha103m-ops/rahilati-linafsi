@@ -4328,7 +4328,8 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
  }
  function render(){
   const life=window.memberLifePath||window.activeMemberProfile||'married_mother';
-  const hasKids=life==='married_mother'||(life!=='single'&&life!=='miro'&&window.isMotherMember===true);\n  const hasHome=life==='married_mother'||life==='married_no_kids'||(life!=='single'&&life!=='miro'&&window.isMotherMember===true);
+  const hasKids=life==='married_mother'||(life!=='single'&&life!=='miro'&&window.isMotherMember===true);
+  const hasHome=life==='married_mother'||life==='married_no_kids'||(life!=='single'&&life!=='miro'&&window.isMotherMember===true);
   const dash=window.__rahilatiDailyDashboard||(window.__rahilatiDailyDashboard={});
   const dateKey=typeof today==='string'?today:new Date().toLocaleDateString('en-CA');
   const saved=window.__rahilatiDailyDashboardDays||(window.__rahilatiDailyDashboardDays=Object.assign({},all.dailyDashboard||{}));
