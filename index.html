@@ -2171,7 +2171,7 @@ function estimateMealCalories(raw){
   }
   const unit=before.match(/(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق|صدر|صدور|رغيف|علبه|كيس|قبضه)$/);
   if(unit)return {value:parseNum(unit[1]),unit:unit[2],explicit:true};
-  const wordUnit=before.match(/(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق)(?:\s*(كبيره|صغيره))?$|(بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان)$/);
+  const wordUnit=before.match(/(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق)(?:\s*(كبيره|صغيره))?$|(بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان|كوبين|كاسين)$/);
   if(wordUnit){
    const phrase=wordUnit[1]||wordUnit[3]||'';
    const v=phrase.startsWith('ملعقتين')||phrase==='ملعقتان'||phrase==='بيضتين'||phrase==='بيضتان'||phrase==='حبتين'||phrase==='حبتان'||phrase==='قطعتين'||phrase==='قطعتان'||phrase==='شريحتين'||phrase==='شريحتان'||phrase==='كوبين'||phrase==='كاسين'?2:phrase.startsWith('ثلاث')?3:4;
@@ -2338,7 +2338,9 @@ function estimateMealCalories(raw){
  if(spanish)qtyCalories(spanish,{label:'سبانش لاتيه',kcal:270,per100:108,per100ml:108,unit:'مل',defaultGrams:250,units:{'مل':250},note:'تقدير لمشروب محلى بالحليب المكثف؛ وصفات المقاهي تختلف.'});
  const espresso=find(/اسبريسو|اسبرسو|espresso/);
  if(espresso)add('إسبريسو (شوت)',3,'دون سكر أو إضافات.');
- const coffee=find(/قهوه|قهوة|نسكافيه/);\n if(coffee)add('قهوة سوداء',2,'دون سكر أو حليب؛ أضيفي الإضافات منفصلة.');\n const tea=find(/شاي/);
+ const coffee=find(/قهوه|قهوة|نسكافيه/);
+ if(coffee)add('قهوة سوداء',2,'دون سكر أو حليب؛ أضيفي الإضافات منفصلة.');
+ const tea=find(/شاي/);
  if(tea)add('شاي',/سكر/.test(text)?2:1,'دون حليب؛ السكر يحسب منفصلًا إن كُتب.');
  // الحلويات.
  const basbousa=find(/بسبوسه/);
