@@ -2161,6 +2161,8 @@ function estimateMealCalories(raw){
  const amountBefore=(index,kind,defaultValue,matchLength=0)=>{
   const before=text.slice(Math.max(0,index-48),index).trim();
   const after=text.slice(index+matchLength,index+matchLength+42).trim();
+  const tailFraction=after.match(/^(?:مطبوخ|مطبوخه|مشوي|مشويه)?\s*(\d+)\s*\/\s*(\d+)\s*(كوب|كاس|ملعقه|ملاعق)/);
+  if(tailFraction)return {value:parseNum(tailFraction[1])/Math.max(1,parseNum(tailFraction[2])),unit:tailFraction[3],explicit:true};
   const tail=after.match(/^(?:(?:مطبوخ|مطبوخه|مشوي|مشويه|مقلي|مقليه|مسلوق|مسلوقه|طازج|طازجه)\s+)?(\d+(?:[.,]\d+)?)\s*(جرام|غرام|جم|g|مل|ملل|ml)/i);
   if(tail)return {value:parseNum(tail[1]),unit:/^(مل|ملل|ml)$/i.test(tail[2])?'ml':'g',explicit:true};
   const afterFraction=after.match(/^(نصف|نص|ربع|ثلث)\s*(كوب|كاس|ملعقه|ملاعق|حبه|قطعه|شريحه|طبق|صحن)?/);
@@ -2169,6 +2171,8 @@ function estimateMealCalories(raw){
   if(afterUnit)return {value:parseNum(afterUnit[1]),unit:afterUnit[2],explicit:true};
   const afterWord=after.match(/^(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق|بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان|كوبين|كاسين)/);
   if(afterWord){const w=afterWord[1],v=w==='ثلاث ملاعق'?3:w==='اربع ملاعق'||w==='خمس ملاعق'?4:2;return {value:v,unit:/ملعقه/.test(w)?'ملعقه':/كوب/.test(w)?'كوب':/كاس/.test(w)?'كاس':/بيض/.test(w)?'بيضات':/حبت/.test(w)?'حبات':/قطعت/.test(w)?'قطع':'شرائح',explicit:true};}
+  const beforeFraction=before.match(/(\d+)\s*\/\s*(\d+)\s*(كوب|كاس|ملعقه|ملاعق)$/);
+  if(beforeFraction)return {value:parseNum(beforeFraction[1])/Math.max(1,parseNum(beforeFraction[2])),unit:beforeFraction[3],explicit:true};
   const grams=before.match(/(\d+(?:[.,]\d+)?)\s*(?:جرام|غرام|جم|g)$/i);
   if(grams)return {value:parseNum(grams[1]),unit:'g',explicit:true};
   const ml=before.match(/(\d+(?:[.,]\d+)?)\s*(?:مل|ملل|ml)$/i);
@@ -2205,16 +2209,16 @@ function estimateMealCalories(raw){
   let confidence='high';
   if(q.unit==='g'){
    kcal=opts.per100*q.value/100;
-   assumption='محسوبة حسب الوزن المكتوب: '+q.value+' غرام.';
+   assumption='محسوبة حسب الوزن المكتوب: '+q.value+' غرام.'+(opts.note?' '+opts.note:'');
   }else if(q.unit==='ml'){
    kcal=(opts.per100ml||opts.per100)*q.value/100;
-   assumption='محسوبة حسب الحجم المكتوب: '+q.value+' مل.';
+   assumption='محسوبة حسب الحجم المكتوب: '+q.value+' مل.'+(opts.note?' '+opts.note:'');
   }else{
    const unitMap=opts.units||{};
    const factor=unitMap[q.unit]||unitMap[opts.unit]||opts.defaultGrams||null;
    if(factor&&opts.per100){
     kcal=opts.per100*factor*q.value/100;
-    assumption=q.explicit?'حُسبت الكمية حسب '+q.value+' '+q.unit+'.':'حصة افتراضية؛ حددي الكمية أو الوزن لتحسين الدقة.';
+    assumption=q.explicit?'حُسبت الكمية حسب '+q.value+' '+q.unit+'. '+(opts.note||''):'حصة افتراضية؛ حددي الكمية أو الوزن لتحسين الدقة. '+(opts.note||'');
    }else{
     kcal=(opts.kcal||0)*q.value;
     assumption=q.explicit?'حُسبت حسب '+q.value+' '+q.unit+'.':'حصة متوسطة مفترضة؛ الحجم الفعلي قد يغيّر السعرات.';
@@ -2270,7 +2274,7 @@ function estimateMealCalories(raw){
  const egg=find(/بيضتين|بيضتان|بيضات|بيضه|بيض/);
  if(egg){const n=/بيضتين|بيضتان/.test(egg[0])?2:portion(egg,'حبه',1).value;add(n+' بيض',72*n,'حبة كبيرة؛ دون زيت أو إضافات.');mark(egg);}
  const milk=find(/حليب/);
- if(milk)qtyCalories(milk,{label:'حليب',kcal:150,per100:61,per100ml:61,unit:'كوب',defaultGrams:240,units:{'كوب':240,'كاس':240},note:'حليب كامل الدسم افتراضيًا؛ النوع قليل الدسم يغيّر القيمة.'});
+ if(milk){const skim=/منزوع الدسم/.test(text),light=/قليل الدسم|لايت/.test(text),density=skim?34:light?45:61;qtyCalories(milk,{label:skim?'حليب منزوع الدسم':light?'حليب قليل الدسم':'حليب كامل الدسم',kcal:density*2.4,per100:density,per100ml:density,unit:'كوب',defaultGrams:240,units:{'كوب':240,'كاس':240},note:'القيمة تختلف حسب نوع الحليب والعلامة التجارية.'});}
  const laban=find(/لبن/);
  if(laban)qtyCalories(laban,{label:'لبن',kcal:120,per100:50,per100ml:50,unit:'كوب',defaultGrams:240,units:{'كوب':240,'كاس':240},note:'لبن كامل الدسم افتراضيًا.'});
  const yogurt=find(/زبادي|روب/);
