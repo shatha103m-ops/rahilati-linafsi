@@ -2612,7 +2612,15 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   ['self','اهتمامي بنفسي',self[phase][weekDay]]
  ];
  const phaseInfo=phases[phase];
- root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
+ const secondWeekNotes={
+  skin:['قارني إحساس بشرتك بعد الترطيب ببداية الرحلة.','خصصي دقيقة لملاحظة الجفاف أو اللمعان دون مبالغة في الفحص.','تأكدي أن منتجاتك الأساسية لا تسبب تهيجًا.','اهتمي بنظافة أداة واحدة تلامس وجهك.','لاحظي إن كان روتين المساء مريحًا وسهل الالتزام.','اختاري خطوة واحدة تريح بشرتك واتركي الإضافات.','اكتبي ما تريدين الاستمرار عليه في روتين بشرتك.'],
+  hair:['لاحظي هل فروتك مرتاحة بعد روتين هذا الأسبوع.','راجعي أطراف شعرك وحددي إن كانت تحتاج قصًا عند مختصة.','تأكدي أن طريقة تجفيفك لا تسبب شدًا أو تكسرًا.','جربي تسريحة جديدة بسيطة لا تشد الشعر.','راقبي كمية الحرارة التي استخدمتها هذا الأسبوع.','خصصي وقتًا لترتيب أدوات الشعر وتنظيفها.','اكتبي أكثر عادة جعلت العناية بشعرك أسهل.'],
+  body:['اختاري منطقة جافة وامنحيها ترطيبًا إضافيًا.','راجعي روتين الاستحمام واجعليه لطيفًا على الجلد.','اهتمي بوضعية جلوسك وخذي استراحة قصيرة.','جهزي ملابس مريحة لنشاط تحبينه.','تأكدي من تجفيف الجلد جيدًا بعد الاستحمام.','امنحي نفسك وقت راحة بدل إضافة مهمة جديدة.','راجعي احتياجات عنايتك الشخصية للأسبوع المقبل.'],
+  self:['اكتبي موقفًا عبّرتِ فيه عن نفسك بوضوح.','اختاري فكرة إيجابية واقعية تذكرين نفسك بها.','أنجزي خطوة صغيرة في هدف شخصي يهمك.','تواصلي مع شخص ترتاحين له أو اطلبي دعمًا تحتاجينه.','قولي مجاملة صادقة لنفسك دون التقليل منها.','اختاري نشاطًا يعيد لك شعورك بالاهتمام والحيوية.','اكتبي شيئًا واحدًا تفخرين به هذا الأسبوع.']
+ };
+ const weekInPhase=Math.min(1,Math.floor(((dayNo-1)%15)/7));
+ root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+(weekInPhase?' '+secondWeekNotes[id][weekDay]:'')+'</small></span></label>').join('');
+ if(finished){root.querySelector('#careDailyTasks').innerHTML='<p class="care-save-message">أكملتِ الأيام الستين. هذه ليست نهاية العناية بنفسك؛ احتفظي بالعادات التي ناسبتك وواصليها براحتك.</p>';root.querySelector('#saveCareDay').disabled=true;}
  $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
  $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':phaseInfo.name+' — '+phaseInfo.focus;
  function refresh(){
