@@ -2158,8 +2158,17 @@ function estimateMealCalories(raw){
   const value=Math.max(0,Math.round(kcal));
   items.push({label,kcal:value,assumption:assumption||'',confidence});
  };
- const amountBefore=(index,kind,defaultValue)=>{
+ const amountBefore=(index,kind,defaultValue,matchLength=0)=>{
   const before=text.slice(Math.max(0,index-48),index).trim();
+  const after=text.slice(index+matchLength,index+matchLength+42).trim();
+  const tail=after.match(/^(?:(?:مطبوخ|مطبوخه|مشوي|مشويه|مقلي|مقليه|مسلوق|مسلوقه|طازج|طازجه)\s+)?(\d+(?:[.,]\d+)?)\s*(جرام|غرام|جم|g|مل|ملل|ml)\b/i);
+  if(tail)return {value:parseNum(tail[1]),unit:/^(مل|ملل|ml)$/i.test(tail[2])?'ml':'g',explicit:true};
+  const afterFraction=after.match(/^(نصف|نص|ربع|ثلث)\s*(كوب|كاس|ملعقه|ملاعق|حبه|قطعه|شريحه|طبق|صحن)?/);
+  if(afterFraction){const v=afterFraction[1]==='ربع'?.25:afterFraction[1]==='ثلث'?1/3:.5;return {value:v,unit:afterFraction[2]||kind,explicit:true};}
+  const afterUnit=after.match(/^(\d+(?:[.,]\d+)?)\s*(كوب|اكواب|كاس|ملعقه كبيره|ملعقه صغيره|ملاعق كبيره|ملاعق صغيره|ملعقه|ملاعق|حبات|حبه|قطع|قطعه|شرائح|شريحه|بيضات|ساندويتشات|ساندويتش|طبق|اطباق|علبه|رغيف)/);
+  if(afterUnit)return {value:parseNum(afterUnit[1]),unit:afterUnit[2],explicit:true};
+  const afterWord=after.match(/^(ملعقتين|ملعقتان|ثلاث ملاعق|اربع ملاعق|خمس ملاعق|بيضتين|بيضتان|حبتين|حبتان|قطعتين|قطعتان|شريحتين|شريحتان|كوبين|كاسين)/);
+  if(afterWord){const w=afterWord[1],v=w==='ثلاث ملاعق'?3:w==='اربع ملاعق'||w==='خمس ملاعق'?4:2;return {value:v,unit:/ملعقه/.test(w)?'ملعقه':/كوب/.test(w)?'كوب':/كاس/.test(w)?'كاس':/بيض/.test(w)?'بيضات':/حبت/.test(w)?'حبات':/قطعت/.test(w)?'قطع':'شرائح',explicit:true};}
   const grams=before.match(/(\d+(?:[.,]\d+)?)\s*(?:جرام|غرام|جم|g)$/i);
   if(grams)return {value:parseNum(grams[1]),unit:'g',explicit:true};
   const ml=before.match(/(\d+(?:[.,]\d+)?)\s*(?:مل|ملل|ml)$/i);
@@ -2178,7 +2187,7 @@ function estimateMealCalories(raw){
    const u=/ملعقه/.test(phrase)?'ملعقه':/بيض/.test(phrase)?'بيضات':/حبت/.test(phrase)?'حبات':/قطعت/.test(phrase)?'قطع':/كوب/.test(phrase)?'كوب':/كاس/.test(phrase)?'كاس':'شرائح';
    return {value:v,unit:u,explicit:true};
   }
-  const bareUnit=before.match(/(كوب|كاس|طبق|صحن|حبه|قطعه|شريحه|ساندويتش|علبه|رغيف|صدر|صدور|ملعقه|ملاعق)$/);
+  const bareUnit=before.match(/(كوب|كاس|طبق|صحن|حبه|قطعه|شريحه|ساندويتش|علبه|رغيف|صدر|صدور|ملعقه|ملاعق|موزه|تفاحه|برتقاله)$/);
   if(bareUnit)return {value:1,unit:bareUnit[1],explicit:true};
   const bare=before.match(/(\d+(?:[.,]\d+)?)$/);
   if(bare)return {value:parseNum(bare[1]),unit:kind,explicit:true};
@@ -2187,7 +2196,7 @@ function estimateMealCalories(raw){
  const already=(m)=>usedRanges.some(r=>m.index<r[1]&&m.index+m[0].length>r[0]);
  const mark=(m)=>usedRanges.push([m.index,m.index+m[0].length]);
  const find=(re)=>{re.lastIndex=0;const m=re.exec(text);return m&&!already(m)?m:null;};
- const portion=(m,kind,defaultCount=1)=>amountBefore(m.index,kind,defaultCount);
+ const portion=(m,kind,defaultCount=1)=>amountBefore(m.index,kind,defaultCount,m[0].length);
  const qtyCalories=(m,opts)=>{
   const q=portion(m,opts.unit||'حصة',opts.defaultCount||1);
   let kcal=opts.kcal;
@@ -2352,7 +2361,7 @@ function estimateMealCalories(raw){
  // السكر والزيوت: نُظهر افتراض حجم الملعقة صراحة.
  const sugar=find(/سكر/);
  if(sugar){
-  const q=amountBefore(sugar.index,'ملعقه',1);
+  const q=amountBefore(sugar.index,'ملعقه',1,sugar[0].length);
   const spoons=q.value||1;
   const large=/كبيره|كبيرة/.test(text);
   const small=/صغيره|صغيرة/.test(text);
@@ -2366,7 +2375,7 @@ function estimateMealCalories(raw){
   add(/زيت/.test(oil[0])?'زيت':/سمن/.test(oil[0])?'سمن':'زبدة',per*n,small?'ملعقة صغيرة مفترضة.':'افترضت ملعقة كبيرة؛ إذا كانت الكمية في قدر كامل فاكتبي حصتك فقط.',q.explicit?'high':'estimate');
  }
  // أي كلمة غير مفهومة لا تُحسب بصمت؛ تُعرض كتنبيه ليُراجع الوصف.
- const known=new Set(('اكلت اكل فطور غداء عشاء سناك مع من في على و ال كوب اكواب كاس نصف نص ربع ثلث طبق اطباق صحن متوسط متوسطة صغير صغيرة كبير كبيرة قطعة قطعه قطع حبة حبه حبات ملعقة ملعقه ملعقتين ملعقتان ملاعق جرام غرام جم مل ملل رز ارز دجاج فراخ خضار ايدام يخنه مطبوخه باميه ملوخيه فاصوليا مرق كبسه كبسة مندي مظبي مضبي برياني مقلوبه مقلوبة سليق جريش قرصان مطازيز مرقوق مكرونه مكرونة معكرونه بشاميل شاورما برجر برغر بيتزا سمبوسه فطيره بان كيك لحم كباب سمك فيليه تونه تونة بيض بيضتين بيضتان بيضه بيضات توست خبز صامولي بطاطس بطاطا سلطه سلطة خيار طماطم خس موز تفاح زبادي روب لبن حليب فلات وايت سبانش سبانيش لاتيه اسبريسو اسبرسو شاي تمر تمرة تمرات مجدول بسبوسه شوكولاته كيك سكر زيت سمن زبدة زبده شريحه صغيره صغيره كبيره قهوه قهوة موزه موزة علبه رغيف كوبين كاسين ملعقه ملاعق شوفان كورن فليكس حبوب افطار لبنه افوكادو برتقال فراوله عنب مكسرات لوز جوز كاجو فستق عسل مربى مايونيز كاتشب حمص فلافل طعميه فول شوربه عدس شوربة عدس عدس شيبس شيبسي رقائق بطاطس بسكويت بسكوت كرواسون عصير بيبسي كولا مشروب غازي سفن اب كامل الدسم قليل منزوع مشوي مشويه مقلي مقليه مسلوق مسلوقه مطبوخ مطبوخه محمص محمصه بدون صوص جبن جبنه كريمه كريمة مكثف محلى بارد حار دايت لايت خفيف خفيفه صدر صدور افخاذ فخذ جلد اضافه اضافات ملعقتين ملعقتان ثلاث اربع خمس واحد واحدة اثنين اثنتين ثنتين ثلاثة ثلاثه اربعه خمسه ست سته سبع سبعه ثمان ثمانيه تسع عشر جرام غرام').split(' '));
+ const known=new Set(('اكلت اكل فطور غداء عشاء سناك مع من في على و ال كوب اكواب كاس نصف نص ربع ثلث طبق اطباق صحن متوسط متوسطة صغير صغيرة كبير كبيرة قطعة قطعه قطع حبة حبه حبات ملعقة ملعقه ملعقتين ملعقتان ملاعق جرام غرام جم مل ملل رز ارز دجاج فراخ خضار ايدام يخنه مطبوخه باميه ملوخيه فاصوليا مرق كبسه كبسة مندي مظبي مضبي برياني مقلوبه مقلوبة سليق جريش قرصان مطازيز مرقوق مكرونه مكرونة معكرونه بشاميل شاورما برجر برغر بيتزا سمبوسه فطيره بان كيك لحم كباب سمك فيليه تونه تونة بيض بيضتين بيضتان بيضه بيضات توست خبز صامولي بطاطس بطاطا سلطه سلطة خيار طماطم خس موز تفاح زبادي روب لبن حليب فلات وايت سبانش سبانيش لاتيه اسبريسو اسبرسو شاي تمر تمرة تمرات مجدول بسبوسه شوكولاته كيك سكر زيت سمن زبدة زبده شريحه صغيره كبيره قهوه موزه تفاحه برتقاله علبه رغيف كوبين كاسين ملعقه ملاعق شوفان كورن فليكس حبوب افطار لبنه افوكادو برتقال فراوله عنب مكسرات لوز جوز كاجو فستق عسل مربى مايونيز كاتشب حمص فلافل طعميه فول شوربه عدس شوربة عدس عدس شيبس شيبسي رقائق بطاطس بسكويت بسكوت كرواسون عصير بيبسي كولا مشروب غازي سفن اب كامل الدسم قليل منزوع مشوي مشويه مقلي مقليه مسلوق مسلوقه مطبوخ مطبوخه محمص محمصه بدون صوص جبن جبنه كريمه كريمة مكثف محلى بارد حار دايت لايت خفيف خفيفه صدر صدور افخاذ فخذ جلد اضافه اضافات ملعقتين ملعقتان ثلاث اربع خمس واحد واحدة اثنين اثنتين ثنتين ثلاثة ثلاثه اربعه خمسه ست سته سبع سبعه ثمان ثمانيه تسع عشر جرام غرام').split(' '));
  const tokens=text.replace(/[0-9]/g,' ').split(/[\s،,؛+]+/).filter(Boolean);
  const unknown=tokens.filter(w=>{const z=w.startsWith('و')&&known.has(w.slice(1))?w.slice(1):w;return z.length>2&&!known.has(z)&&!numberWords[z];});
  const total=items.reduce((sum,x)=>sum+x.kcal,0);
