@@ -2883,12 +2883,15 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  const weekdayIndex=(new Date().getDay()+6)%7;
  const plan=weeklyPlan[weekdayIndex];
  const dailyTasks=[
-  ['skin','البشرة',plan.skin+' واقي الشمس عند الخروج نهارًا يوميًا.'],
-  ['hair','الشعر',plan.hair],
-  ['body','الجسم',plan.body],
-  ['self','العناية الشخصية',plan.personal]
+  ['skin','ماسك ووجه','صباحًا: تنظيف لطيف وترطيب وواقي شمس عند الخروج. '+plan.skin],
+  ['hair','شعري','مشطي شعرك بلطف، ونفذي خطوة اليوم: '+plan.hair],
+  ['shower','شاور وانتعاش','خذي شاورًا بصابونية لطيفة، وجففي جسمك بالتربيت.'],
+  ['body','ترطيب جسمي','بعد الشاور ضعي لوشنًا أو كريمًا مرطبًا على جسمك. '+plan.body],
+  ['handsfeet','يديني ورجولي قبل النوم','قبل النوم: كريم لليدين وكريم للقدمين والكعبين، ويمكن جوارب قطنية إذا ناسبتك.'],
+  ['personal','تفاصيلي',''+plan.personal]
  ];
- $('careDayFocus').textContent='جدول أسبوعي متوازن: ٤ مهام واضحة بلا تكديس ولا ضغط.';
+ const taskTotal=dailyTasks.length;
+ $('careDayFocus').textContent='جدول اليوم: خطوات واضحة من الصباح إلى قبل النوم، وتتغير العناية الأساسية كل يوم.';
  root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
  if(finished){root.querySelector('#careDailyTasks').innerHTML='<p class="care-save-message">أكملتِ الأيام الستين. هذه ليست نهاية العناية بنفسك؛ احتفظي بالعادات التي ناسبتك وواصليها براحتك.</p>';root.querySelector('#saveCareDay').disabled=true;}
  $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
@@ -2918,7 +2921,7 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   if(!st.reminderEnabled||!('Notification'in window)||Notification.permission!=='granted')return;
   const now=new Date(),target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),20,0,0);
   if(target<=now)return;
-  setTimeout(()=>{if(todayKey()===today&&dayState().tasks.length<4)new Notification('موعدك مع نفسك 🤍',{body:'مهام عنايتك تنتظرك. خصصي دقائق لنفسك وأنجزي خطوة اليوم.',tag:'self-care-'+today})},target-now);
+  setTimeout(()=>{if(todayKey()===today&&dayState().tasks.length<taskTotal)new Notification('موعدك مع نفسك 🤍',{body:'مهام عنايتك تنتظرك. خصصي دقائق لنفسك وأنجزي خطوة اليوم.',tag:'self-care-'+today})},target-now);
  }
  reminderButton?.addEventListener('click',async()=>{
   if(!('Notification'in window)){dailyPrompt.textContent='التذكير يظهر لكِ عند فتح التطبيق؛ إشعارات الجهاز غير مدعومة في هذا المتصفح.';return}
@@ -2929,23 +2932,23 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  function refresh(){
   const s=dayState(),done=s.tasks||[];
   root.querySelectorAll('[data-care-task]').forEach(x=>x.checked=done.includes(x.dataset.careTask));
-  const n=done.length,p=Math.round(n/4*100);
+  const n=done.length,p=Math.round(n/taskTotal*100);
   $('careProgressNumber').textContent=p.toLocaleString('ar-SA')+'٪';
-  $('careProgressText').textContent='أنجزتِ '+n.toLocaleString('ar-SA')+' من ٤ مهام اليوم';
+  $('careProgressText').textContent='أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal+' مهام اليوم';
   $('careProgressBar').style.width=p+'%';
-  $('careTaskCount').textContent=n.toLocaleString('ar-SA')+' من ٤ مهام مكتملة';
-  $('careTaskHint').textContent=n===4?'كل المهام اكتملت، اعتمدي إنجازك اليوم.':('باقي '+(4-n).toLocaleString('ar-SA')+' مهام؛ خذيها واحدة واحدة.');
-  $('completeCareTasks').disabled=n!==4||finished;
-  $('completeCareTasks').textContent=s.completed?'تم اعتماد إنجاز اليوم ✓':'أنهيت مهام اليوم الأربع';
-  $('careNudgeText').textContent=n===4?'رائع! أنجزتِ مهامك الأربع، اعتمدي إنجاز اليوم.':'لا تؤجلين نفسك؛ ابدئي بمهمة واحدة الآن، وكل ما أنجزتيه بيظهر هنا.';
-  $('careNudgeStatus').textContent=n===4?'إنجاز اليوم مكتمل':'أنجزتِ '+n.toLocaleString('ar-SA')+' من ٤';
+  $('careTaskCount').textContent=n.toLocaleString('ar-SA')+' من '+taskTotal+' مهام مكتملة';
+  $('careTaskHint').textContent=n===taskTotal?'كل المهام اكتملت، اعتمدي إنجازك اليوم.':('باقي '+(taskTotal-n).toLocaleString('ar-SA')+' مهام؛ خذيها واحدة واحدة.');
+  $('completeCareTasks').disabled=n!==taskTotal||finished;
+  $('completeCareTasks').textContent=s.completed?'تم اعتماد إنجاز اليوم ✓':'أنهيت مهام اليوم';
+  $('careNudgeText').textContent=n===taskTotal?'رائع! أنجزتِ مهامك الأربع، اعتمدي إنجاز اليوم.':'لا تؤجلين نفسك؛ ابدئي بمهمة واحدة الآن، وكل ما أنجزتيه بيظهر هنا.';
+  $('careNudgeStatus').textContent=n===taskTotal?'إنجاز اليوم مكتمل':'أنجزتِ '+n.toLocaleString('ar-SA')+' من ٤';
 
   $('careEncouragement').textContent=p===100?'أكملتِ مهامك الأربع اليوم؛ خطوة جميلة تستحقين تقديرها.':p>=50?'تقدمك واضح، كمّلي بالقدر الذي يناسب يومك.':n?'كل مهمة اخترتِها لنفسك تُحسب لك.':'هذا يوم جديد؛ اختاري مهمة واحدة وابدئي بهدوء.';
   $('careWhatDid').value=s.what||'';$('careNeed').value=s.need||'';$('careMood').value=s.mood||'';
   if(finished)$('careSaveMessage').textContent='اكتملت الأيام الستون. احتفظي بالعادات التي ناسبتك وواصليها بإيقاعك.';
   if(s.completed)dailyPrompt.textContent='أنجزتِ موعدك مع نفسك اليوم. خذي راحتك، ونلتقي بكرة بمهام جديدة.';
-  else if(n===0)dailyPrompt.textContent='تذكير لطيف: عندك أربع خطوات مرتبة لليوم. ابدئي بالأبسط ولا تنتظرين المزاج المثالي.';
-  else if(n<4)dailyPrompt.textContent='قطعتي شوطًا جميلًا؛ باقي لكِ '+(4-n)+' مهام. كمّلي وقت ما يناسبك قبل نهاية اليوم.';
+  else if(n===0)dailyPrompt.textContent='تذكير لطيف: عندك خطواتك المرتبة لليوم. ابدئي بالأبسط ولا تنتظرين المزاج المثالي.';
+  else if(n<4)dailyPrompt.textContent='قطعتي شوطًا جميلًا؛ باقي لكِ '+(taskTotal-n)+' مهام. كمّلي وقت ما يناسبك قبل نهاية اليوم.';
 
  }
  function save(){
@@ -2958,10 +2961,10 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   const s=dayState();if((s.tasks||[]).length!==4)return;
   s.completed=true;st.days[today]=s;saveAll();refresh();
   $('careSaveMessage').textContent='أنجزتِ مهام اليوم واعتمدتِها. فخورة إنك خصصتِ وقتًا لنفسك 🤍';
-  $('careDailyPrompt').textContent='أحسنتِ! انتهى موعدك مع نفسك اليوم. بكرة تنتظرك أربع مهام جديدة.';
+  $('careDailyPrompt').textContent='أحسنتِ! انتهى موعدك مع نفسك اليوم. بكرة تنتظرك مهام جديدة.';
  });
 
- $('saveCareDay').addEventListener('click',()=>{save();const n=dayState().tasks.length;$('careSaveMessage').textContent=n===4?'انحفظت مهامك الأربع. فخورة باهتمامك بنفسك.':n?('انحفظت '+n+' من ٤ مهام. والباقي مو دين عليكِ؛ بكرة بداية جديدة.'):'انحفظ يومك كما هو. بكرة صفحة جديدة ومهام جديدة، بدون لوم.';});
+ $('saveCareDay').addEventListener('click',()=>{save();const n=dayState().tasks.length;$('careSaveMessage').textContent=n===taskTotal?'انحفظت مهامك الأربع. فخورة باهتمامك بنفسك.':n?('انحفظت '+n+' من ٤ مهام. والباقي مو دين عليكِ؛ بكرة بداية جديدة.'):'انحفظ يومك كما هو. بكرة صفحة جديدة ومهام جديدة، بدون لوم.';});
  // Refresh when the local calendar day changes, so unfinished missions never carry over.
  const msToMidnight=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime()-d.getTime()+300};
  setTimeout(()=>location.reload(),msToMidnight());
@@ -4408,5 +4411,20 @@ html body #careCountdown,
 html body #careDailyTasks,
 html body #careProgressNumber,
 html body #careProgressBar {display:none!important;visibility:hidden!important}
+</style>
+
+<style id="care-daily-schedule-visible">
+/* Show the clear daily care checklist while keeping the reference library separate. */
+#selfLibrary [data-self-library-page="care"] .care-progress-card,
+#selfLibrary [data-self-library-page="care"] .care-section:has(#careDailyTasks){display:block!important;visibility:visible!important}
+#selfLibrary [data-self-library-page="care"] .care-section:not(:has(#careDailyTasks)){display:none!important}
+#selfLibrary [data-self-library-page="care"] .care-hero{display:block!important;visibility:visible!important}
+#selfLibrary [data-self-library-page="care"] .care-day-rhythm,
+#selfLibrary [data-self-library-page="care"] .care-nudge,
+#selfLibrary [data-self-library-page="care"] .care-reminder-toast,
+#selfLibrary [data-self-library-page="care"] .care-compact-week,
+#selfLibrary [data-self-library-page="care"] #careDailyPrompt,
+#selfLibrary [data-self-library-page="care"] #careCountdown{display:none!important}
+@media(max-width:600px){#selfLibrary [data-self-library-page="care"] .care-check-grid{grid-template-columns:1fr}}
 </style>
 </body></html>
