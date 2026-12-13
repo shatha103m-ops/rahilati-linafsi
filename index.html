@@ -1898,7 +1898,7 @@ body:has(.room.active) #homeBackButton{display:flex}
 <button type="button" class="panel worship-door wellbeing-door" id="openWellbeing"><span class="worship-icon">🌷</span><span><b>دلّلي عافيتك</b><small>أكلك، وجباتك، وزنك، وخطواتك اليومية</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
 
 <button type="button" class="panel worship-door wellbeing-door" id="openSelfCare"><span class="worship-icon">🪞</span><span><b>اهتمامي بنفسي</b><small>رحلة ٦٠ يومًا لبشرتكِ وشعركِ وصحتكِ وثقتكِ</small></span><span class="worship-arrow">افتحي الباب ←</span></button>
-<button type="button" class="panel worship-door femininity-door" id="openFemininity"><span class="worship-icon">✧</span><span><b>أنوثتي</b><small>رحلة ٦٠ يومًا لحب الذات والهدوء والأناقة والثقافة والحضور</small></span><span class="worship-arrow">اكتشفي نفسك ←</span></button>
+<button type="button" class="panel worship-door femininity-door" id="openFemininity"><span class="worship-icon">✧</span><span><b>أنوثتي</b><small>مساحة يومية تعلّمكِ، تقوّيكِ، وتعيدكِ إلى نفسكِ</small></span><span class="worship-arrow">اكتشفي نفسك ←</span></button>
 <button type="button" class="panel worship-door self-library-door" id="openMenstrual"><span class="worship-icon">🌸</span><span><b>أيامي بلطف</b><small>متابعة دورتي ورفق بجسمي وطاقتي وعبادتي</small></span><span class="worship-arrow">افتحي مساحتي ←</span></button>
 </div><div>
 
@@ -2048,16 +2048,22 @@ body:has(.room.active) #homeBackButton{display:flex}
 <div class="fem-overlay hidden" id="femininityWindow" role="dialog" aria-modal="true" aria-labelledby="femTitle">
  <div class="fem-window fem-new">
   <button type="button" class="worship-close" id="closeFemininity" aria-label="إغلاق">×</button>
-  <div class="fem-cover"><span>مساحتكِ الخاصة</span><h2 id="femTitle">أنوثتي</h2><p>معرفة تنير عقلكِ، وكلمة تلامس قلبكِ، وخطوة تعيدكِ إلى نفسكِ.</p></div>
+  <div class="fem-cover">
+   <div class="fem-cover-art" aria-hidden="true"><span class="fem-orbit fem-orbit-one"></span><span class="fem-orbit fem-orbit-two"></span><span class="fem-art-flower">✿</span><span class="fem-art-star">✧</span><span class="fem-art-leaf">❧</span><span class="fem-art-pearl"></span></div>
+   <div class="fem-cover-copy"><span id="femGreeting">مساحتكِ التي تعودين فيها إلى نفسكِ</span><h2 id="femTitle">أنوثتي</h2><p>هنا تكبرين من الداخل… معرفة توسّع فكركِ، وكلمة تلامس قلبكِ، وتجربة تترك في يومكِ أثرًا.</p><div class="fem-cover-motto">كل يوم تكتشفين شيئًا جديدًا في نفسكِ</div></div>
+  </div>
   <div class="fem-progress"><div class="fem-progress-top"><b id="femDayLabel">درس ١ من ١٦</b><span id="femProgressLabel">٠٪</span></div><div class="fem-progress-track"><i id="femProgressBar"></i></div><small id="femProgressHint">خذي من كل يوم فكرة تنفعكِ في حياتك.</small></div>
-  <h3 class="fem-section-title">أربعة أجنحة… ومساحة واحدة لكِ</h3>
+  <div class="fem-daily-whisper"><span>رسالة صغيرة لكِ</span><p id="femWelcomeText">ليس عليكِ أن تصبحي شخصًا آخر؛ تعرّفي إلى نفسكِ أكثر، وامنحيها ما تستحق.</p></div>
+  <h3 class="fem-section-title">أي جناح تحتاجينه اليوم؟</h3>
   <div class="fem-wings fem-four">
-   <article><span>01</span><b>قيمتي واستحقاقي</b><small>أفهم نفسي، وأعرف قيمتي، وأتعلم الحدود الصحية.</small></article>
-   <article><span>02</span><b>أنوثتي ورقيّي</b><small>الهدوء، اللباقة، التعبير، والاتزان في المواقف.</small></article>
-   <article><span>03</span><b>حياتي واتزاني</b><small>تنظيم وقتي، ترتيب أولوياتي، والخروج من الاستنزاف.</small></article>
-   <article><span>04</span><b>هواياتي ومساحتي</b><small>قراءة، قصص، مشاهدة واعية، وتجارب تسعدني.</small></article>
+   <button type="button" class="fem-wing" data-wing="قيمتي واستحقاقي"><span class="fem-wing-no">01</span><span class="fem-wing-icon">♡</span><b>قيمتي واستحقاقي</b><small>أفهم نفسي، وأعرف قيمتي، وأتعلم الحدود الصحية.</small><i>اكتشفي هذا الجناح ←</i></button>
+   <button type="button" class="fem-wing" data-wing="أنوثتي ورقيّي"><span class="fem-wing-no">02</span><span class="fem-wing-icon">✧</span><b>أنوثتي ورقيّي</b><small>الهدوء، اللباقة، التعبير، والاتزان في المواقف.</small><i>اكتشفي هذا الجناح ←</i></button>
+   <button type="button" class="fem-wing" data-wing="حياتي واتزاني"><span class="fem-wing-no">03</span><span class="fem-wing-icon">❀</span><b>حياتي واتزاني</b><small>تنظيم وقتي، ترتيب أولوياتي، والخروج من الاستنزاف.</small><i>اكتشفي هذا الجناح ←</i></button>
+   <button type="button" class="fem-wing" data-wing="هواياتي ومساحتي"><span class="fem-wing-no">04</span><span class="fem-wing-icon">✿</span><b>هواياتي ومساحتي</b><small>قراءة، قصص، مشاهدة واعية، وتجارب تسعدني.</small><i>اكتشفي هذا الجناح ←</i></button>
   </div>
   <section class="fem-today">
+   <div class="fem-lesson-topline"><span>دفتر التعلّم الخاص بكِ</span><span class="fem-lesson-spark">✧</span></div>
+   <div class="fem-scene" id="femScene" aria-hidden="true"></div>
    <div class="fem-kicker" id="femCategory">قيمتي واستحقاقي</div>
    <h3 id="femLessonTitle">أين ضاعت نفسي؟</h3>
    <p id="femLessonText"></p>
@@ -2065,6 +2071,7 @@ body:has(.room.active) #homeBackButton{display:flex}
    <div class="fem-example"><b>من الحياة</b><p id="femLessonExample"></p></div>
    <div class="fem-practice"><b>خطوة صغيرة لكِ اليوم</b><p id="femLessonTask"></p></div>
    <div class="fem-writing"><label for="femDailyNote">مساحتي أكتب فيها</label><p>ما الذي لامسكِ في الدرس؟ وما الفكرة التي تريدين تذكرها؟ تحفظ ملاحظتك تلقائيًا على هذا الجهاز.</p><textarea id="femDailyNote" rows="4" placeholder="اليوم فهمت أن…"></textarea><small id="femNoteSaved" aria-live="polite">ملاحظتك خاصة ومحفوظة على هذا الجهاز.</small></div>
+   <div class="fem-lesson-nav"><button type="button" id="femPrev">الدرس السابق</button><button type="button" id="femNext">الدرس التالي ←</button></div>
    <button type="button" class="fem-complete" id="femComplete">أنهيت درس اليوم ←</button>
    <p class="fem-complete-note" id="femCompleteNote">لا يوجد سباق ولا اختبار. خذي وقتك.</p>
   </section>
@@ -4424,7 +4431,68 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
 .fem-wings article b{font-size:13px;color:#805a76}
 .fem-wings article small{font-size:11px;line-height:1.7;color:#9a8797}
 .fem-footer{text-align:center;color:#9b8194;font-size:12px;line-height:1.9;margin:20px 8px 0}
-@media(max-width:420px){.fem-wings{grid-template-columns:1fr}.fem-cover{padding:32px 14px 22px}.fem-today h3{font-size:20px}}
+
+/* A warmer, editorial identity for the femininity space */
+.fem-window{background:radial-gradient(ellipse at 8% 7%,#f8e6ef 0,transparent 29%),radial-gradient(ellipse at 94% 24%,#eee3f2 0,transparent 27%),linear-gradient(160deg,#fffafc,#fff4f8 52%,#fbf4f1);color:#604d5d}
+.fem-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:245px;padding:32px 22px;border-radius:28px;border:1px solid #efd8e6;background:linear-gradient(115deg,#f4dce9 0%,#fff9fb 48%,#e9dff0 100%);box-shadow:0 18px 45px #8c5b7818}
+.fem-cover:before,.fem-cover:after{content:"";position:absolute;border:1px solid #c99bb8;border-radius:50%;width:245px;height:245px;opacity:.28;z-index:-1}
+.fem-cover:before{right:-105px;top:-130px}.fem-cover:after{left:-135px;bottom:-170px;width:300px;height:300px}
+.fem-cover-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fem-orbit{position:absolute;border:1px solid #b98ba9;border-radius:50%;opacity:.42}
+.fem-orbit-one{width:165px;height:165px;right:8%;top:28px;transform:rotate(32deg) scaleX(.68)}
+.fem-orbit-two{width:205px;height:205px;left:8%;bottom:-90px;transform:rotate(-28deg) scaleX(.7)}
+.fem-art-flower{position:absolute;right:13%;top:47px;font-size:64px;color:#b77e9f;opacity:.62;transform:rotate(-15deg)}
+.fem-art-star{position:absolute;left:17%;top:42px;font-size:36px;color:#b48eaa;opacity:.8}
+.fem-art-leaf{position:absolute;left:12%;bottom:24px;font-size:57px;color:#9d8b9f;transform:rotate(-25deg);opacity:.5}
+.fem-art-pearl{position:absolute;right:20%;bottom:24px;width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #d4b0c7;box-shadow:0 0 0 7px #ffffff55}
+.fem-cover-copy{position:relative;z-index:1;max-width:520px;text-align:center}
+.fem-cover-copy>span{display:inline-block;padding:5px 13px;border-radius:30px;background:#ffffff9c;border:1px solid #fff;color:#9b6f8b;font-size:11px;letter-spacing:.4px}
+.fem-cover h2{font-size:clamp(37px,8vw,49px);letter-spacing:1px;color:#80516f;margin:9px 0 4px;text-shadow:0 2px #fff8}
+.fem-cover p{max-width:430px;margin:0 auto;color:#806b7c;font-size:13px;line-height:2}
+.fem-cover-motto{display:inline-block;margin-top:15px;padding:7px 15px;border-radius:30px;background:#fff9;color:#936a86;font-size:11px}
+.fem-progress{background:#fffdfdce;backdrop-filter:blur(8px);border-color:#f0dce8;box-shadow:0 10px 30px #8c5b7810}
+.fem-daily-whisper{position:relative;margin:17px 2px 21px;padding:15px 19px 15px 42px;border-radius:18px;background:linear-gradient(110deg,#f1e5f0,#fff4f7);border:1px solid #ead9e9;box-shadow:0 8px 22px #9a779015}
+.fem-daily-whisper:after{content:"“";position:absolute;left:14px;top:-4px;color:#b58aa9;font-family:Georgia,serif;font-size:48px;opacity:.7}
+.fem-daily-whisper span{font-size:10px;color:#a27c98;letter-spacing:.7px}
+.fem-daily-whisper p{margin:3px 0 0;color:#715c70;font-size:13px;line-height:1.9}
+.fem-section-title{font-size:17px;margin:22px 0 12px;color:#79516e}
+.fem-wings{gap:11px}
+.fem-wing{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;min-height:150px;padding:15px 15px 13px;border-radius:20px;border:1px solid #ead9e6;background:linear-gradient(145deg,#fff,#fff8fb);color:#76576e;box-shadow:0 7px 20px #936d8610;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}
+.fem-wing:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;left:-44px;top:-47px;background:#f3e6f0;opacity:.75}
+.fem-wing:active{transform:scale(.985)}
+.fem-wing.is-selected{border-color:#c99bb8;box-shadow:0 9px 25px #b987a522;background:linear-gradient(145deg,#fff,#f9edf5)}
+.fem-wing-no{position:absolute;left:13px;top:12px;font-size:10px;color:#b18ca7;letter-spacing:1px}
+.fem-wing-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#f4e6ef;color:#a46e91;font-size:20px}
+.fem-wing b{font-size:13px;color:#79516e}
+.fem-wing small{font-size:11px;line-height:1.75;color:#9a8496}
+.fem-wing i{font-size:10px;font-style:normal;color:#aa7c9b;margin-top:auto;padding-top:3px}
+.fem-today{border-radius:24px;padding:17px;background:#fffdfdf0;border-color:#eedfe9;box-shadow:0 14px 35px #906a8310}
+.fem-lesson-topline{display:flex;align-items:center;justify-content:space-between;color:#b18aa5;font-size:10px;letter-spacing:.8px;margin-bottom:10px}
+.fem-lesson-spark{font-size:20px;color:#c49ab4}
+.fem-scene{height:128px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:18px;margin-bottom:15px;background:linear-gradient(120deg,#f5e8ef,#f7f0f5 55%,#eee7f1);border:1px solid #f0e1eb}
+.fem-scene:before,.fem-scene:after{content:"";position:absolute;border:1px solid #d7bbce;border-radius:50%;width:140px;height:140px;opacity:.45}
+.fem-scene:before{right:-65px;top:-85px}.fem-scene:after{left:-50px;bottom:-100px}
+.fem-scene svg{width:104px;height:104px;position:relative;z-index:1;filter:drop-shadow(0 7px 7px #8b66801b)}
+.fem-kicker{font-size:10px;letter-spacing:.7px}
+.fem-today h3{font-size:23px;color:#76516d;margin:5px 0 10px}
+.fem-today>p{font-size:13px;line-height:2;color:#766878}
+.fem-insight,.fem-example,.fem-practice{border-radius:16px;padding:13px 14px;margin:11px 0;border:1px solid #eee0e9}
+.fem-insight{background:#f5eff7}.fem-example{background:#fbf3ee}.fem-practice{background:#fdf1f6}
+.fem-insight b,.fem-example b,.fem-practice b{font-size:12px;color:#946d8a}
+.fem-insight p,.fem-example p,.fem-practice p{font-size:12px;line-height:1.9;color:#786b79;margin:4px 0 0}
+.fem-writing{background:#fff9fc;border:1px solid #efdfeb;border-radius:17px;padding:14px;margin-top:14px}
+.fem-writing label{color:#835b78;font-size:13px}
+.fem-writing p{color:#9a8495;font-size:11px;line-height:1.8}
+.fem-writing textarea{background:#fff;border:1px solid #ead9e6;border-radius:13px;padding:12px;min-height:100px;color:#655568}
+.fem-lesson-nav{display:flex;gap:9px;margin-top:13px}
+.fem-lesson-nav button{flex:1;border:1px solid #ead8e6;border-radius:13px;padding:9px;background:#fff9fc;color:#906d86;font-size:11px}
+.fem-lesson-nav button:disabled{opacity:.35}
+.fem-complete{background:linear-gradient(115deg,#c88eae,#9e789f);box-shadow:0 8px 20px #a7779b30;padding:13px}
+.fem-footer{max-width:520px;margin:24px auto 0;padding:14px 18px;border-top:1px solid #ead9e5;color:#927b8d}
+@media(hover:hover){.fem-wing:hover{transform:translateY(-2px);box-shadow:0 12px 26px #936d8618}}
+@media(max-width:600px){.fem-window{padding-left:13px;padding-right:13px}.fem-cover{min-height:230px;padding:28px 15px}.fem-art-flower{right:4%;top:23px;font-size:48px}.fem-art-star{left:5%;top:24px}.fem-art-leaf{left:4%;bottom:10px;font-size:43px}.fem-cover-copy{max-width:340px}.fem-cover p{font-size:12px}.fem-wings{grid-template-columns:repeat(2,minmax(0,1fr))}.fem-wing{min-height:165px;padding:13px 11px}.fem-wing b{font-size:12px}.fem-wing small{font-size:10px}.fem-scene{height:112px}}
+@media(max-width:360px){.fem-wings{grid-template-columns:1fr}.fem-wing{min-height:130px}}
+
 </style>
 <script id="femininity-60-day-program">
 (()=> {
@@ -4460,6 +4528,17 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
   $('femProgressHint').textContent=count===lessons.length?'أنهيتِ الدفعة الأولى. سنضيف دروسًا جديدة متخصصة.':'أنجزتِ '+count.toLocaleString('ar')+' دروس؛ خذي كل فكرة على مهل.';
   $('femCategory').textContent=item?item.category:'أحسنتِ';
   $('femLessonTitle').textContent=item?item.title:'أكملتِ الدروس الأولى';
+  const dayStamp=Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(new Date().getFullYear(),0,0))/86400000);
+  const whispers=['لا تحتاجين أن تثبتي قيمتكِ لأحد؛ يكفي أن تتذكري أنكِ إنسانة لها احتياجات وأحلام.','قد تكون العودة إلى نفسكِ هادئة جدًا: كلمة تقولينها بصدق، أو راحة تسمحين بها، أو معرفة جديدة.','ليس مطلوبًا أن تتغير حياتكِ كلها اليوم. يكفي أن تري نفسكِ بوضوح أكبر من الأمس.','عاملي نفسكِ كإنسانة تستحق الفهم، لا كمشروع يحتاج إلى إصلاح دائم.','في هذه المساحة لا نقيسكِ بما أنجزتِ؛ نحتفي بما تتعلمينه عن نفسكِ.'];
+  $('femWelcomeText').textContent=whispers[dayStamp%whispers.length];
+  const scenes={
+   'قيمتي واستحقاقي':'<svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="39" fill="#E8D5E4"/><path d="M60 89C45 78 31 66 31 51c0-10 7-17 17-17 6 0 10 3 12 8 3-5 7-8 13-8 10 0 17 7 17 17 0 15-15 28-30 38Z" fill="#B77E9F"/><path d="M60 81C48 72 39 63 39 52c0-6 4-10 9-10 6 0 9 5 12 10 3-5 6-10 12-10 5 0 9 4 9 10 0 11-10 20-21 29Z" fill="#F8EAF2"/><path d="M21 93c13-8 25-8 39 0 14-8 27-8 40 0" stroke="#A88AA5" stroke-width="2" stroke-linecap="round"/></svg>',
+   'أنوثتي ورقيّي':'<svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="39" fill="#EADCEB"/><path d="M73 27c-17 0-29 12-29 29 0 7 3 14 8 19l-4 17 17-7c17 1 31-12 31-29 0-16-10-29-23-29Z" fill="#B58DAE"/><path d="M51 52c4-3 8-3 12 0M71 52c3-2 6-2 9 0M61 68c6 4 12 4 17 0" stroke="#FFF7FB" stroke-width="2.5" stroke-linecap="round"/><path d="M27 34l4-8 4 8 8 4-8 4-4 8-4-8-8-4 8-4Z" fill="#C49AB6"/></svg>',
+   'حياتي واتزاني':'<svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="39" fill="#E4E9DF"/><circle cx="60" cy="60" r="25" stroke="#8FA28C" stroke-width="3"/><path d="M60 42v19l14 9" stroke="#8FA28C" stroke-width="4" stroke-linecap="round"/><path d="M28 88c12-17 24-20 35-10 10 9 19 7 29-6" stroke="#B18B9E" stroke-width="3" stroke-linecap="round"/><path d="M83 25c-1 13-8 20-21 21 1-13 8-20 21-21Z" fill="#A7B9A1"/></svg>',
+   'هواياتي ومساحتي':'<svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="39" fill="#EEE4EF"/><path d="M29 39c13-5 23-2 31 5v43c-9-7-19-9-31-5V39Z" fill="#B99AB8"/><path d="M91 39c-13-5-23-2-31 5v43c9-7 19-9 31-5V39Z" fill="#D7BBD0"/><path d="M60 44v43" stroke="#FFF8FC" stroke-width="2"/><path d="m79 24 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#B48CAA"/></svg>'
+  };
+  $('femScene').innerHTML=item?scenes[item.category]:scenes['قيمتي واستحقاقي'];
+  document.querySelectorAll('.fem-wing').forEach(el=>el.classList.toggle('is-selected',!!item&&el.dataset.wing===item.category));
   $('femLessonText').textContent=item?item.body:'أصبحت لديكِ مجموعة أفكار تعودين إليها. سنواصل إضافة محتوى جديد لكل جناح.';
   $('femLessonInsight').textContent=item?item.insight:'';
   $('femLessonExample').textContent=item?item.example:'';
@@ -4469,6 +4548,8 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
   $('femComplete').disabled=completed||day>lessons.length;
   $('femComplete').textContent=completed?'أنجزتِ هذا الدرس ✓':day>lessons.length?'اكتملت الدروس':'أنهيت درس اليوم ←';
   $('femCompleteNote').textContent=completed?'أحسنتِ. يمكنك العودة إلى ملاحظتك متى احتجتِ.':'لا يلزم الكمال؛ المهم أن تكون الخطوة مناسبة لك.';
+  $('femPrev').disabled=day<=1;
+  $('femNext').disabled=day>=lessons.length;
  }
  function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
  open.addEventListener('click',()=>{root.classList.remove('hidden');document.body.style.overflow='hidden';render()});
@@ -4478,6 +4559,9 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.classList.contains('hidden'))closeModal()});
  $('femDailyNote').addEventListener('input',e=>{state.notes[state.day]=e.target.value;save();$('femNoteSaved').textContent='تم حفظ ملاحظتك تلقائيًا لهذا الدرس.'});
  $('femComplete').addEventListener('click',()=>{const day=state.day;if(day>lessons.length||state.done.includes(day))return;state.done.push(day);state.day=Math.min(lessons.length+1,day+1);save();render()});
+ $('femPrev').addEventListener('click',()=>{if(state.day>1){state.day--;save();render()}});
+ $('femNext').addEventListener('click',()=>{if(state.day<lessons.length){state.day++;save();render()}});
+ document.querySelectorAll('.fem-wing').forEach(el=>el.addEventListener('click',()=>{const first=lessons.findIndex(x=>x.category===el.dataset.wing);if(first>=0){state.day=first+1;save();render();$('femTodayTitleAnchor');$('femLessonTitle').scrollIntoView({behavior:'smooth',block:'center'})}}));
  render();
 })();
 </script>
