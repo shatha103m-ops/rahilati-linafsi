@@ -4585,7 +4585,9 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
   $('femLessonTask').textContent=item?item.task:'اختاري فكرة واحدة من الدروس وواصلي تطبيقها.';
   $('femDailyNote').value=state.notes[day]||'';
   const completed=state.done.includes(day);
-  $('femComplete').disabled=completed;
+  // يبقى الزر قابلًا للمس حتى بعد الإنجاز ليعطي تأكيدًا واضحًا.
+  $('femComplete').disabled=false;
+  $('femComplete').setAttribute('aria-pressed',String(completed));
   $('femComplete').textContent=completed?'أنجزتِ درس اليوم ✓':'أنهيت درس اليوم ←';
   $('femCompleteNote').textContent=completed?'أحسنتِ. يمكنك العودة إلى ملاحظتك متى احتجتِ.':'لا يلزم الكمال؛ المهم أن تكون الخطوة مناسبة لك.';
   $('femPrev').disabled=day<=1;
@@ -4598,7 +4600,7 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
  root.addEventListener('click',e=>{if(e.target===root)closeModal()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.classList.contains('hidden'))closeModal()});
  $('femDailyNote').addEventListener('input',e=>{state.notes[state.viewDay]=e.target.value;save();$('femNoteSaved').textContent='تم حفظ ملاحظتك تلقائيًا لهذا الدرس.'});
- $('femComplete').addEventListener('click',()=>{const day=state.viewDay;if(day>state.day||state.done.includes(day))return;state.done.push(day);save();render()});
+ $('femComplete').addEventListener('click',()=>{const day=state.viewDay;if(day>state.day)return;if(state.done.includes(day)){$('femCompleteNote').textContent='هذا الدرس مكتمل ومحفوظ لكِ بالفعل 🤍';return;}state.done.push(day);save();render();$('femCompleteNote').textContent='أحسنتِ! تم تسجيل إنجاز درس اليوم وحفظ تقدمكِ 🤍';});
  $('femPrev').addEventListener('click',()=>{if(state.viewDay>1){state.viewDay--;save();render()}});
  $('femNext').addEventListener('click',()=>{if(state.viewDay<state.day){state.viewDay++;save();render()}});
  document.querySelectorAll('.fem-wing').forEach(el=>el.addEventListener('click',()=>{const first=lessons.findIndex(x=>x.category===el.dataset.wing);if(first>=0){const available=lessons.slice(0,state.day).findIndex(x=>x.category===el.dataset.wing);if(available>=0){state.viewDay=available+1;save();render();$('femLessonTitle').scrollIntoView({behavior:'smooth',block:'center'})}}}));
