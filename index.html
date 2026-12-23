@@ -4607,4 +4607,19 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
  render();
 })();
 </script>
+
+<style id="remove-home-and-kids-sections">
+/* Permanent home experience change: remove the household and children areas. */
+#homeDoors > button[data-open="family"],
+#family,
+.daily-flow-home,
+.daily-flow-kids,
+[data-daily-open="family"],
+[data-daily-open="kids"],
+#familyLibraryWindow {
+  display: none !important;
+}
+#homeDoors { grid-template-columns: 1fr !important; max-width: 420px !important; }
+</style>
+
 </body></html>
