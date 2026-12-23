@@ -4663,9 +4663,9 @@ const days=[
 {name:'الجمعة',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين']},
 {name:'السبت',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين','الليزر حسب موعد جهازك أو المختصة']}];
 const quotes=['أنتِ تستحقين أن تكوني ضمن أولوياتك.','كل خطوة عناية هي وعد صغير لنفسك.','مو لازم الكمال؛ الاستمرار اللطيف يكفي.','خصصي لنفسك وقتًا يليق بكِ.','جمالك يبدأ من اهتمامك ورفقك بنفسك.','اليوم فرصة جديدة تدللين فيها نفسك.','أنتِ بطلة رحلتك، وكل إنجاز يستحق الاحتفاء.'];
-const key='rahilati_personal_care_week_v1',now=new Date(),day=now.getDay(),date=[now.getFullYear(),now.getMonth()+1,now.getDate()].join('-');
+const key='rahilati_personal_care_week_v1',now=new Date(),day=now.getDay(),weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()-day),weekKey=[weekStart.getFullYear(),weekStart.getMonth()+1,weekStart.getDate()].join('-');
 let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
-if(state.date!==date)state={date,done:{}};
+if(state.week!==weekKey)state={week:weekKey,done:{}};
 const fmt=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]),host=document.getElementById('pcWeekDays');
 days.forEach((d,i)=>{const card=document.createElement('section');card.className='care-week-day';const h=document.createElement('h3');h.textContent=d.name;const tag=document.createElement('span');tag.textContent=i===day?'موعد اليوم':i<day?'هذا الأسبوع':'قريبًا';h.appendChild(tag);card.appendChild(h);
 d.tasks.forEach((task,j)=>{const l=document.createElement('label');l.className='care-week-task';const c=document.createElement('input');c.type='checkbox';c.checked=!!state.done[i+'-'+j];const t=document.createElement('span');t.textContent=task;if(c.checked)l.classList.add('done');c.addEventListener('change',()=>{state.done[i+'-'+j]=c.checked;l.classList.toggle('done',c.checked);save();render()});l.append(c,t);card.appendChild(l)});host.appendChild(card)});
@@ -4674,4 +4674,14 @@ function render(){const total=days.reduce((n,d)=>n+d.tasks.length,0),done=Object
 document.getElementById('pcDailyQuote').textContent='«'+quotes[day]+'»';render();
 })();
 </script>
+<style id="care-only-library-cleanup">
+.self-library-card:not([data-self-library-open="care"]){display:none!important}
+.self-library-grid{grid-template-columns:1fr!important;max-width:520px;margin:auto}
+.self-library-cover h3{font-size:0!important}.self-library-cover h3:after{content:"مكتبة عنايتي";font-size:24px}
+.self-library-cover p{font-size:0!important}.self-library-cover p:after{content:"خطوات الجمال والعناية التي تخصك أنتِ";font-size:13px}
+.self-library-page:not([data-self-library-page="care"]){display:none!important}
+.self-library-note{display:none!important}
+#openSelfLibrary b{font-size:0!important}#openSelfLibrary b:after{content:"دفتر عنايتي";font-size:17px}
+#openSelfLibrary small{font-size:0!important}#openSelfLibrary small:after{content:"جدولك، إنجازاتك، وأفكار تدلّلك";font-size:12px}
+</style>
 </body></html>
