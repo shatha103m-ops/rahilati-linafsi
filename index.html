@@ -3069,15 +3069,12 @@ prayerTimes();
  function applyMembership(user){
   const meta=user?.user_metadata||{};
   // لا نفترض أن العضوة أم إذا كان حسابها قديمًا ولا يحتوي على مسار محفوظ.
-  const rawPath=meta.life_path;
-  const path=['married_mother','married_no_kids','single','miro'].includes(rawPath)
-   ? rawPath
-   : (meta.is_mother===true?'married_mother':meta.is_mother===false?'single':'');
-  const isMother=path==='married_mother';
-  // غير المتزوجة تحصل على تجربة «نفسي» نفسها، دون باب البيت أو أقسام العائلة.
-  const isMiro=path==='miro';
-  const isSingle=path==='single'||isMiro;
-  const isMarried=path==='married_no_kids'||isSingle;
+  // تجربة واحدة موحدة لكل العضوات، بلا تصنيفات للحالة الاجتماعية أو العائلية.
+  const path='personal';
+  const isMother=false;
+  const isMiro=false;
+  const isSingle=true;
+  const isMarried=false;
   // جميع العضوات يستخدمن محتوى «نفسي» نفسه؛ مسار غير المتزوجة لا يفتح لعبة مستقلة.
   $('singleGamePanel').classList.add('hidden');
   $('singleGamePanel').style.setProperty('display','none','important');
@@ -3233,15 +3230,14 @@ prayerTimes();
   const email=document.getElementById('authEmail').value.trim().toLowerCase();
   const password=document.getElementById('authPassword').value;
   const name=document.getElementById('authName').value.trim();
-  const lifePath=document.getElementById('authMother').value;
+  const lifePath='personal';
   if(!email||!password){setMsg('اكتبي البريد الإلكتروني وكلمة المرور أولًا.');return}
   if(authMode==='signup'&&password.length<8){setMsg('كلمة المرور لازم تكون ٨ أحرف على الأقل.');return}
-  if(authMode==='signup'&&!lifePath){setMsg('اختاري المسار الأقرب لحياتك قبل إنشاء الحساب.');return}
   const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='لحظة…';setMsg('');
   try{
    if(authMode==='signup'){
     localStorage.setItem('rahilati_pending_welcome_email',email);
-    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0],life_path:lifePath,is_mother:lifePath==='married_mother'},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
+    const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0],life_path:'personal',is_mother:false},emailRedirectTo:'https://shatha103m-ops.github.io/rahilati-linafsi/'}});
     if(error)throw error;
     if(data.session&&data.user){await activateUser(data.user)}
     else{setMsg('أنشأنا طلب حسابك. افتحي رسالة التأكيد في بريدك الإلكتروني، ثم ارجعي وسجّلي الدخول.')}
@@ -4683,5 +4679,12 @@ document.getElementById('pcDailyQuote').textContent='«'+quotes[day]+'»';render
 .self-library-note{display:none!important}
 #openSelfLibrary b{font-size:0!important}#openSelfLibrary b:after{content:"دفتر عنايتي";font-size:17px}
 #openSelfLibrary small{font-size:0!important}#openSelfLibrary small:after{content:"جدولك، إنجازاتك، وأفكار تدلّلك";font-size:12px}
+</style>
+<style id="one-personal-space-only">
+#homeLifePathPanel,#authMotherWrap,.member-life-path-panel,#memberLifePathWrap{display:none!important}
+#doorsPage>.welcome h2{font-size:0!important}
+#doorsPage>.welcome h2:after{content:"مساحتك الشخصية 🌷";font-size:26px}
+#doorsPage>.welcome p{font-size:0!important}
+#doorsPage>.welcome p:after{content:"كل الأقسام هنا لكِ، بدون تصنيفات أو مسارات مختلفة.";font-size:13px}
 </style>
 </body></html>
