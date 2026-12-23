@@ -1834,6 +1834,14 @@ body:has(.room.active) #homeBackButton{display:flex}
    <p>برنامج عناية عملي لمدة ٦٠ يومًا: جدول أسبوعي متوازن للبشرة والشعر والجسم والعناية الشخصية، يتجدد يوميًا دون تكديس.</p>
    <div class="care-pill-row"><span>✨ بشرتي وشعري</span><span>🥗 صحتي وغذائي</span><span>🩷 راحتي وثقتي</span></div>
   </section>
+  <section id="personalCareWeekly" class="care-weekly-ritual">
+   <div class="care-weekly-top"><span>YOUR BEAUTY RITUAL ✦</span><h2>طقوس عنايتي الأسبوعية</h2><p>كل يوم لمسة صغيرة… ومع الوقت تشوفين أثر اهتمامك بنفسك.</p></div>
+   <div class="care-weekly-stats"><div><b id="pcDoneCount">٠</b><small>مهام أنجزتيها</small></div><div><b id="pcDayName">اليوم</b><small>موعدك اليوم</small></div><div><b>٧</b><small>أيام من الدلال</small></div></div>
+   <div class="care-weekly-progress"><i id="pcWeekProgress"></i></div><p id="pcProgressLabel" class="care-weekly-progress-label">ابدئي أول خطوة لكِ اليوم 🌷</p>
+   <div id="pcWeekDays" class="care-weekly-days"></div>
+   <p class="care-weekly-note">🤍 الأساس اليومي: كريم البشرة، كريم القدمين، وترطيب اليدين. والمهام الإضافية تتغير حسب اليوم.</p>
+   <p id="pcDailyQuote" class="care-weekly-quote"></p>
+  </section>
   <section class="care-day-rhythm">
    <div class="care-rhythm-heading"><span>☀️</span><div><h3>يومك الحلو… من الصباح إلى الليل</h3><p>تفاصيل صغيرة تخلي يومك أهدأ وأجمل. خذي منها ما يناسبك، مو جدول لازم تكمّلينه كله.</p></div></div>
    <div class="care-rhythm-grid">
@@ -4622,4 +4630,48 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
 #homeDoors { grid-template-columns: 1fr !important; max-width: 420px !important; }
 </style>
 
+<style id="personal-care-only">
+#homeLifePathPanel,.daily-flow-panel,.daily-flow-home,.daily-flow-kids,#homeDoors>button[data-open="family"],#family,#familyLibraryWindow,#ownerAdminBar,#ownerAdminPanel{display:none!important}
+#homeDoors{grid-template-columns:1fr!important;max-width:460px!important}
+#flowerPage .welcome h2{font-size:0}#flowerPage .welcome h2:after{content:"أهلًا بكِ في عالم عنايتك";font-size:clamp(25px,6vw,36px)}
+#flowerPage .welcome p{font-size:0}#flowerPage .welcome p:after{content:"مساحتك الخاصة للجمال والعناية والدلال";font-size:14px}
+#homeDoors .door[data-open="self"] b{font-size:0}#homeDoors .door[data-open="self"] b:after{content:"جناح عنايتي";font-size:23px}
+#homeDoors .door[data-open="self"]>span{font-size:0}#homeDoors .door[data-open="self"]>span:after{content:"بشرتك • شعرك • جسمك • دلالك";font-size:13px}
+#selfPathTitle{font-size:0!important}#selfPathTitle:after{content:"🌷 عالم عنايتي";font-size:25px}
+#selfPathIntro{font-size:0!important}#selfPathIntro:after{content:"مساحتك الخاصة… كل تفصيلة فيها لكِ وحدك.";font-size:13px}
+#self .palace-door-grid{grid-template-columns:1fr!important}#self .palace-door:not(.palace-door-beauty){display:none!important}
+#self .palace-doors-heading h2{font-size:0}#self .palace-doors-heading h2:after{content:"جناح عنايتك";font-size:25px}
+#self .palace-doors-heading p{font-size:0}#self .palace-doors-heading p:after{content:"افتحي عالم الجمال والعناية الخاص بكِ";font-size:13px}
+.care-weekly-ritual{margin:20px 0 24px;padding:20px;border:1px solid #f0d1e1;border-radius:26px;background:radial-gradient(circle at 90% 0,#ffe5f0 0,transparent 38%),linear-gradient(145deg,#fffafd,#fff0f6);box-shadow:0 16px 35px #c77d9e18}
+.care-weekly-top{text-align:center}.care-weekly-top>span{font-size:10px;letter-spacing:2px;color:#bb7899;font-weight:700}.care-weekly-top h2{margin:6px 0;color:#885a78;font-size:23px}.care-weekly-top p{text-align:center;color:#a17e94;font-size:12px}
+.care-weekly-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.care-weekly-stats>div{padding:10px 5px;border:1px solid #f2dbe7;border-radius:15px;background:#fff;text-align:center}.care-weekly-stats b{display:block;color:#bd7296;font-size:19px}.care-weekly-stats small{font-size:10px;color:#9d8294}
+.care-weekly-progress{height:8px;margin:15px 0 5px;border-radius:20px;background:#f5dfe9;overflow:hidden}.care-weekly-progress i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#efb2cc,#b87d9e);transition:width .3s}
+.care-weekly-progress-label{text-align:center;font-size:11px;color:#a17e94;margin:0 0 13px}.care-weekly-days{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.care-week-day{border:1px solid #f1dce7;border-radius:17px;background:#fff;padding:12px;text-align:right}.care-week-day h3{margin:0 0 7px;color:#91617e;font-size:14px}.care-week-day h3 span{float:left;color:#c58ca8;font-size:11px}
+.care-week-task{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-top:1px solid #faedf3;font-size:12px;color:#75596c}.care-week-task input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#cb83a5}.care-week-task.done span{text-decoration:line-through;color:#b49cab}
+.care-weekly-note{margin:13px 0 0;padding:11px;border-radius:14px;background:#fff8fb;color:#9a748b;font-size:11px}.care-weekly-quote{text-align:center;margin-top:13px;color:#b27695;font-size:12px;font-style:italic}
+@media(max-width:480px){.care-weekly-ritual{padding:14px}.care-weekly-days{grid-template-columns:1fr}.care-weekly-top h2{font-size:21px}}
+</style>
+<script id="personal-care-weekly-engine">
+(()=>{const root=document.getElementById('personalCareWeekly');if(!root)return;
+const days=[
+{name:'الأحد',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين','زيت للشعر']},
+{name:'الاثنين',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين','تقشير الجسم']},
+{name:'الثلاثاء',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين']},
+{name:'الأربعاء',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين','تقشير الجسم']},
+{name:'الخميس',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين','زيت للشعر']},
+{name:'الجمعة',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين']},
+{name:'السبت',tasks:['كريم البشرة','كريم القدمين','ترطيب اليدين','الليزر حسب موعد جهازك أو المختصة']}];
+const quotes=['أنتِ تستحقين أن تكوني ضمن أولوياتك.','كل خطوة عناية هي وعد صغير لنفسك.','مو لازم الكمال؛ الاستمرار اللطيف يكفي.','خصصي لنفسك وقتًا يليق بكِ.','جمالك يبدأ من اهتمامك ورفقك بنفسك.','اليوم فرصة جديدة تدللين فيها نفسك.','أنتِ بطلة رحلتك، وكل إنجاز يستحق الاحتفاء.'];
+const key='rahilati_personal_care_week_v1',now=new Date(),day=now.getDay(),date=[now.getFullYear(),now.getMonth()+1,now.getDate()].join('-');
+let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+if(state.date!==date)state={date,done:{}};
+const fmt=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]),host=document.getElementById('pcWeekDays');
+days.forEach((d,i)=>{const card=document.createElement('section');card.className='care-week-day';const h=document.createElement('h3');h.textContent=d.name;const tag=document.createElement('span');tag.textContent=i===day?'موعد اليوم':i<day?'هذا الأسبوع':'قريبًا';h.appendChild(tag);card.appendChild(h);
+d.tasks.forEach((task,j)=>{const l=document.createElement('label');l.className='care-week-task';const c=document.createElement('input');c.type='checkbox';c.checked=!!state.done[i+'-'+j];const t=document.createElement('span');t.textContent=task;if(c.checked)l.classList.add('done');c.addEventListener('change',()=>{state.done[i+'-'+j]=c.checked;l.classList.toggle('done',c.checked);save();render()});l.append(c,t);card.appendChild(l)});host.appendChild(card)});
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+function render(){const total=days.reduce((n,d)=>n+d.tasks.length,0),done=Object.values(state.done).filter(Boolean).length;document.getElementById('pcDoneCount').textContent=fmt(done);document.getElementById('pcDayName').textContent=days[day].name;document.getElementById('pcWeekProgress').style.width=done/total*100+'%';document.getElementById('pcProgressLabel').textContent=done===total?'يا سلام! أكملتِ طقوس الأسبوع كلها 👑':done?'أنجزتِ '+fmt(done)+' من '+fmt(total)+' خطوة… كمّلي تألقكِ':'ابدئي أول خطوة لكِ اليوم 🌷'}
+document.getElementById('pcDailyQuote').textContent='«'+quotes[day]+'»';render();
+})();
+</script>
 </body></html>
