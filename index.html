@@ -1827,7 +1827,6 @@ body:has(.room.active) #homeBackButton{display:flex}
   
   <div class="care-compact-week"><b>موعدك هذا الأسبوع</b><p>اختاري قسمًا واحدًا وابدئي بخطوة تناسب وقتك. ما فاتك ما يتراكم عليك.</p></div>
  
- </div>
   <section class="care-section" id="customCareRoutine">
    <div class="care-section-heading"><span>🗓️</span><div><h3>رتّبي عنايتك بنفسك</h3><p>هذا القسم اختياري. اختاري الأيام التي تناسبك ثم ثبّتي جدولك؛ لن نختار الأيام عنك.</p></div></div>
    <label class="check" style="margin-bottom:12px"><input type="checkbox" id="careRoutineEnabled"><span><b>أرغب بتفعيل روتين العناية الأسبوعي</b><small>يمكنك إيقافه أو تعديل أيامك متى شئتِ.</small></span></label>
@@ -4690,3 +4689,10 @@ html body #careProgressBar {display:none!important;visibility:hidden!important}
  render();
 })();
 </script>
+
+<style id="care-routine-builder-visible">
+/* Keep the customer-chosen weekly routine visible inside the care library page. */
+#selfLibrary [data-self-library-page="care"] #customCareRoutine{display:block!important;visibility:visible!important}
+#selfLibrary [data-self-library-page="care"] #careRoutineChoices{display:grid!important;visibility:visible!important}
+#selfLibrary [data-self-library-page="care"] #saveCareRoutine{display:inline-flex!important;visibility:visible!important}
+</style>
