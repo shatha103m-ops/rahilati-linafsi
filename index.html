@@ -1828,10 +1828,23 @@ body:has(.room.active) #homeBackButton{display:flex}
   <div class="care-compact-week"><b>موعدك هذا الأسبوع</b><p>اختاري قسمًا واحدًا وابدئي بخطوة تناسب وقتك. ما فاتك ما يتراكم عليك.</p></div>
  
  </div>
+  <section class="care-section" id="customCareRoutine">
+   <div class="care-section-heading"><span>🗓️</span><div><h3>رتّبي عنايتك بنفسك</h3><p>هذا القسم اختياري. اختاري الأيام التي تناسبك ثم ثبّتي جدولك؛ لن نختار الأيام عنك.</p></div></div>
+   <label class="check" style="margin-bottom:12px"><input type="checkbox" id="careRoutineEnabled"><span><b>أرغب بتفعيل روتين العناية الأسبوعي</b><small>يمكنك إيقافه أو تعديل أيامك متى شئتِ.</small></span></label>
+   <div id="careRoutineChoices" class="care-prompts">
+    <label>زيت الشعر — يوم واحد بالأسبوع<select id="careHairDay"><option value="">اختاري اليوم</option></select></label>
+    <label>تقشير الجسم — اليوم الأول<select id="careExfoliateOne"><option value="">اختاري اليوم</option></select></label>
+    <label>تقشير الجسم — اليوم الثاني<select id="careExfoliateTwo"><option value="">اختاري اليوم</option></select></label>
+    <label>الليزر — يوم واحد بالأسبوع<select id="careLaserDay"><option value="">اختاري اليوم</option></select></label>
+   </div>
+   <p class="hint" id="careRoutineHint">كريم الوجه وترطيب اليدين والرجلين يظهران يوميًا عند تفعيل الروتين.</p>
+   <button type="button" class="btn care-save" id="saveCareRoutine">تثبيت روتيني 🤍</button>
+   <p class="care-save-message" id="careRoutineMessage" role="status">اختاري أيامك أولًا، ثم ثبّتيها لتظهر لك مهام كل يوم.</p>
+  </section>
   <section class="care-hero">
    <div class="care-hero-flower">🌸</div><span class="care-eyebrow">روتين عناية عملي يتجدد كل أسبوع</span>
-   <h2>٦٠ يومًا من العناية… لأدخل رمضان بنسخة أزهر 🤍</h2>
-   <p>برنامج عناية عملي لمدة ٦٠ يومًا: جدول أسبوعي متوازن للبشرة والشعر والجسم والعناية الشخصية، يتجدد يوميًا دون تكديس.</p>
+   <h2>عنايتي… على الأيام اللي أختارها 🤍</h2>
+   <p>روتين أسبوعي مرن تختارين أيامه بنفسك، وتقدرين تعدلينه متى ما حبيتي.</p>
    <div class="care-pill-row"><span>✨ بشرتي وشعري</span><span>🥗 صحتي وغذائي</span><span>🩷 راحتي وثقتي</span></div>
   </section>
   <section class="care-day-rhythm">
@@ -2859,17 +2872,53 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   ['غسل الشعر','اغسلي فروة الرأس إذا احتاجت، واستخدمي البلسم على الأطراف ثم جففي دون فرك. إذا كان يوم الزيت هذا الأسبوع فاغسليه جيدًا.'],
   ['ليلة اليدين والقدمين','رتبي أظافرك بلطف، ثم ضعي كريمًا غنيًا على اليدين والقدمين والكعبين قبل النوم.']
  ];
- const dailyTasks=[
-  ['morning','روتين الوجه الصباحي','غسول لطيف أو ماء حسب بشرتك، مرطب، وواقي شمس SPF 30+ عند التعرض للشمس.'],
-  ['focus','مهمة العناية الخاصة: '+specialCare[dayInWeek][0],specialCare[dayInWeek][1]],
-  ['shower','شاور وانتعاش','خذي شاورًا حسب حاجتك بصابونية لطيفة، وجففي جسمك بالتربيت دون فرك.'],
-  ['moisture','ترطيب الجسم اليومي','بعد الشاور وعلى بشرة رطبة قليلًا، وزعي كريمًا أو لوشنًا على الجسم، خصوصًا المناطق الجافة.'],
-  ['night','روتين ما قبل النوم','نظفي وجهك بلطف وأعيدي المرطب، ثم رطبي يديك وقدميك. لا تنامي والزيت أو الماسك على الوجه إلا حسب تعليمات المنتج.']
- ];
- const taskTotal=dailyTasks.length;
+ const weekDays=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ const savedRoutine=st.customRoutine||{enabled:false,hairDay:'',exfoliateOne:'',exfoliateTwo:'',laserDay:''};
+ const daySelectIds=['careHairDay','careExfoliateOne','careExfoliateTwo','careLaserDay'];
+ daySelectIds.forEach(id=>{const el=$(id);weekDays.forEach((name,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=name;el.appendChild(option)});});
+ $('careRoutineEnabled').checked=!!savedRoutine.enabled;
+ $('careHairDay').value=savedRoutine.hairDay??'';
+ $('careExfoliateOne').value=savedRoutine.exfoliateOne??'';
+ $('careExfoliateTwo').value=savedRoutine.exfoliateTwo??'';
+ $('careLaserDay').value=savedRoutine.laserDay??'';
+ function buildDailyTasks(){
+  const routine=st.customRoutine||{enabled:false};
+  if(!routine.enabled)return [];
+  const todayIndex=new Date().getDay();
+  const tasks=[
+   ['faceCream','كريم الوجه','ضعي كريم الوجه المناسب لبشرتك. صباحًا، استخدمي واقي الشمس عند التعرض للشمس.'],
+   ['handsFeet','ترطيب اليدين والرجلين','رطّبي يديك وقدميك بالكريم الذي يناسبك.']
+  ];
+  if(String(routine.hairDay)===String(todayIndex))tasks.push(['hairOil','زيت الشعر','ضعي زيت الشعر بالطريقة التي تناسب شعرك، واغسليه حسب تعليمات المنتج.']);
+  if([routine.exfoliateOne,routine.exfoliateTwo].some(day=>String(day)===String(todayIndex)))tasks.push(['bodyExfoliation','تقشير الجسم','قشّري الجسم بلطف على جلد سليم، وتجنبي التقشير إذا كان الجلد متهيجًا أو بعد الليزر.']);
+  if(String(routine.laserDay)===String(todayIndex))tasks.push(['laser','موعد الليزر','اتبعي تعليمات مختصة الليزر بشأن التحضير والعناية بعد الجلسة، ولا تستخدمي المقشرات حول موعدها إلا إذا سمحت المختصة.']);
+  return tasks;
+ }
+ let dailyTasks=buildDailyTasks();
+ let taskTotal=dailyTasks.length;
+ function renderRoutineTasks(){
+  dailyTasks=buildDailyTasks();taskTotal=dailyTasks.length;
+  const list=root.querySelector('#careDailyTasks');
+  if(!taskTotal){list.innerHTML='<p class="empty">روتين العناية متوقف حاليًا. إذا رغبتِ، فعّليه واختاري أيامك ثم ثبّتي الجدول.</p>';}
+  else list.innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
+  $('careDayNumber').textContent='روتينك الأسبوعي';
+  $('careDayFocus').textContent=taskTotal?'هذه مهام اليوم حسب الأيام التي اخترتِها.':'لا توجد مهام عناية مجدولة اليوم.';
+ }
+ daySelectIds.forEach(id=>$(id).value=savedRoutine[id.replace('care','').replace('Day','Day').replace('ExfoliateOne','ExfoliateOne').replace('ExfoliateTwo','ExfoliateTwo').replace('LaserDay','LaserDay')]??'');
+ $('careRoutineChoices').style.opacity=savedRoutine.enabled?'1':'.55';
+ $('careRoutineEnabled').addEventListener('change',e=>{$('careRoutineChoices').style.opacity=e.target.checked?'1':'.55';});
+ $('saveCareRoutine').addEventListener('click',()=>{
+  const next={enabled:$('careRoutineEnabled').checked,hairDay:$('careHairDay').value,exfoliateOne:$('careExfoliateOne').value,exfoliateTwo:$('careExfoliateTwo').value,laserDay:$('careLaserDay').value};
+  if(next.enabled&&(!next.hairDay||!next.exfoliateOne||!next.exfoliateTwo||!next.laserDay)){ $('careRoutineMessage').textContent='اختاري يوم زيت الشعر، ويومي التقشير، ويوم الليزر قبل التثبيت.';return; }
+  if(next.enabled&&next.exfoliateOne===next.exfoliateTwo){$('careRoutineMessage').textContent='اختاري يومين مختلفين للتقشير.';return;}
+  st.customRoutine=next;
+  if(st.days[today])st.days[today].tasks=[];
+  saveAll();renderRoutineTasks();refresh();
+  $('careRoutineMessage').textContent=next.enabled?'تم تثبيت جدولك الأسبوعي 🤍 الأيام الآن حسب اختيارك أنتِ.':'تم إيقاف روتين العناية الاختياري.';
+ });
 
- $('careDayFocus').textContent='جدول اليوم: خطوات واضحة من الصباح إلى قبل النوم، وتتغير العناية الأساسية كل يوم.';
- root.querySelector('#careDailyTasks').innerHTML=dailyTasks.map(([id,label,desc])=>'<label><input type="checkbox" data-care-task="'+id+'"><span><b>'+label+'</b><small>'+desc+'</small></span></label>').join('');
+
+ renderRoutineTasks();
  if(finished){root.querySelector('#careDailyTasks').innerHTML='<p class="care-save-message">أكملتِ الأيام الستين. هذه ليست نهاية العناية بنفسك؛ احتفظي بالعادات التي ناسبتك وواصليها براحتك.</p>';root.querySelector('#saveCareDay').disabled=true;}
  $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
  $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':'مهام اليوم مرتبة لكِ من الصباح إلى قبل النوم.';
@@ -2909,21 +2958,22 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  function refresh(){
   const s=dayState(),done=s.tasks||[];
   root.querySelectorAll('[data-care-task]').forEach(x=>x.checked=done.includes(x.dataset.careTask));
-  const n=done.length,p=Math.round(n/taskTotal*100);
+  const n=done.length,p=taskTotal?Math.round(n/taskTotal*100):0;
   $('careProgressNumber').textContent=p.toLocaleString('ar-SA')+'٪';
   $('careProgressText').textContent='أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal+' مهام اليوم';
   $('careProgressBar').style.width=p+'%';
   $('careTaskCount').textContent=n.toLocaleString('ar-SA')+' من '+taskTotal+' مهام مكتملة';
   $('careTaskHint').textContent=n===taskTotal?'كل المهام اكتملت، اعتمدي إنجازك اليوم.':('باقي '+(taskTotal-n).toLocaleString('ar-SA')+' مهام؛ خذيها واحدة واحدة.');
-  $('completeCareTasks').disabled=n!==taskTotal||finished;
+  $('completeCareTasks').disabled=!taskTotal||n!==taskTotal||finished;
   $('completeCareTasks').textContent=s.completed?'تم اعتماد إنجاز اليوم ✓':'أنهيت مهام اليوم';
-  $('careNudgeText').textContent=n===taskTotal?'رائع! أنجزتِ مهامك اليومية، اعتمدي إنجاز اليوم.':'لا تؤجلين نفسك؛ ابدئي بمهمة واحدة الآن، وكل ما أنجزتيه بيظهر هنا.';
-  $('careNudgeStatus').textContent=n===taskTotal?'إنجاز اليوم مكتمل':'أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal;
+  $('careNudgeText').textContent=!taskTotal?'روتين العناية اختياري؛ فعّليه فقط إذا رغبتِ.':n===taskTotal?'رائع! أنجزتِ مهامك اليومية، اعتمدي إنجاز اليوم.':'ابدئي بمهمة واحدة من جدولك الذي اخترتِ أيامه بنفسك.';
+  $('careNudgeStatus').textContent=!taskTotal?'العناية متوقفة باختيارك':n===taskTotal?'إنجاز اليوم مكتمل':'أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal;
 
-  $('careEncouragement').textContent=p===100?'أكملتِ مهامك اليومية اليوم؛ خطوة جميلة تستحقين تقديرها.':p>=50?'تقدمك واضح، كمّلي بالقدر الذي يناسب يومك.':n?'كل مهمة اخترتِها لنفسك تُحسب لك.':'هذا يوم جديد؛ اختاري مهمة واحدة وابدئي بهدوء.';
+  $('careEncouragement').textContent=!taskTotal?'أيامك على اختيارك؛ لا يوجد أي التزام إذا لم تفعّلي الروتين.':p===100?'أكملتِ مهامك اليومية اليوم؛ خطوة جميلة تستحقين تقديرها.':p>=50?'تقدمك واضح، كمّلي بالقدر الذي يناسب يومك.':n?'كل مهمة اخترتِها لنفسك تُحسب لك.':'هذا يوم جديد؛ اختاري مهمة واحدة وابدئي بهدوء.';
   $('careWhatDid').value=s.what||'';$('careNeed').value=s.need||'';$('careMood').value=s.mood||'';
   if(finished)$('careSaveMessage').textContent='اكتملت الأيام الستون. احتفظي بالعادات التي ناسبتك وواصليها بإيقاعك.';
   if(s.completed)dailyPrompt.textContent='أنجزتِ موعدك مع نفسك اليوم. خذي راحتك، ونلتقي بكرة بمهام جديدة.';
+  else if(!taskTotal)dailyPrompt.textContent='قسم العناية اختياري. فعّليه ورتّبي أيامك إذا حبيتي.';
   else if(n===0)dailyPrompt.textContent='تذكير لطيف: عندك خطواتك المرتبة لليوم. ابدئي بالأبسط ولا تنتظرين المزاج المثالي.';
   else if(n<taskTotal)dailyPrompt.textContent='قطعتي شوطًا جميلًا؛ باقي لكِ '+(taskTotal-n)+' مهام. كمّلي وقت ما يناسبك قبل نهاية اليوم.';
 
@@ -2935,13 +2985,13 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
  }
  root.addEventListener('change',e=>{if(e.target.matches('[data-care-task]'))save();});
  $('completeCareTasks').addEventListener('click',()=>{
-  const s=dayState();if((s.tasks||[]).length!==taskTotal)return;
+  const s=dayState();if(!taskTotal||(s.tasks||[]).length!==taskTotal)return;
   s.completed=true;st.days[today]=s;saveAll();refresh();
   $('careSaveMessage').textContent='أنجزتِ مهام اليوم واعتمدتِها. فخورة إنك خصصتِ وقتًا لنفسك 🤍';
   $('careDailyPrompt').textContent='أحسنتِ! انتهى موعدك مع نفسك اليوم. بكرة تنتظرك مهام جديدة.';
  });
 
- $('saveCareDay').addEventListener('click',()=>{save();const n=dayState().tasks.length;$('careSaveMessage').textContent=n===taskTotal?'انحفظت مهامك اليومية. فخورة باهتمامك بنفسك.':n?('انحفظت '+n+' من ٤ مهام. والباقي مو دين عليكِ؛ بكرة بداية جديدة.'):'انحفظ يومك كما هو. بكرة صفحة جديدة ومهام جديدة، بدون لوم.';});
+ $('saveCareDay').addEventListener('click',()=>{save();const n=dayState().tasks.length;$('careSaveMessage').textContent=!taskTotal?'روتين العناية متوقف؛ تقدرين تفعّلينه متى ما حبيتي.':n===taskTotal?'انحفظت مهامك اليومية. فخورة باهتمامك بنفسك.':n?('انحفظت '+n+' من '+taskTotal+' مهام. والباقي مو دين عليكِ؛ بكرة بداية جديدة.'):'انحفظ يومك كما هو. بكرة صفحة جديدة ومهام جديدة، بدون لوم.';});
  // Refresh when the local calendar day changes, so unfinished missions never carry over.
  const msToMidnight=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime()-d.getTime()+300};
  setTimeout(()=>location.reload(),msToMidnight());
