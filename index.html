@@ -2918,9 +2918,6 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
 
 
  renderRoutineTasks();
- if(finished){root.querySelector('#careDailyTasks').innerHTML='<p class="care-save-message">أكملتِ الأيام الستين. هذه ليست نهاية العناية بنفسك؛ احتفظي بالعادات التي ناسبتك وواصليها براحتك.</p>';root.querySelector('#saveCareDay').disabled=true;}
- $('careDayNumber').textContent=finished?'أكملتِ رحلة الـ٦٠ يومًا':('اليوم '+dayNo.toLocaleString('ar-SA')+' من ٦٠');
- $('careDayFocus').textContent=finished?'احتفظي بالعادات التي أصبحت جزءًا منك.':'مهام اليوم مرتبة لكِ من الصباح إلى قبل النوم.';
  const countdownEl=root.querySelector('#careCountdown'),nudgeText=root.querySelector('#careNudgeText'),nudgeStatus=root.querySelector('#careNudgeStatus'),dailyPrompt=root.querySelector('#careDailyPrompt');
  let countdownInterval=null,lastCountdownDate=todayKey();
  function updateCountdown(){
@@ -2962,15 +2959,14 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   $('careProgressText').textContent='أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal+' مهام اليوم';
   $('careProgressBar').style.width=p+'%';
   $('careTaskCount').textContent=n.toLocaleString('ar-SA')+' من '+taskTotal+' مهام مكتملة';
-  $('careTaskHint').textContent=n===taskTotal?'كل المهام اكتملت، اعتمدي إنجازك اليوم.':('باقي '+(taskTotal-n).toLocaleString('ar-SA')+' مهام؛ خذيها واحدة واحدة.');
-  $('completeCareTasks').disabled=!taskTotal||n!==taskTotal||finished;
+  $('careTaskHint').textContent=!taskTotal?'فعّلي الروتين إذا رغبتِ.':n===taskTotal?'كل المهام اكتملت، اعتمدي إنجازك اليوم.':('باقي '+(taskTotal-n).toLocaleString('ar-SA')+' مهام؛ خذيها واحدة واحدة.');
+  $('completeCareTasks').disabled=!taskTotal||n!==taskTotal;
   $('completeCareTasks').textContent=s.completed?'تم اعتماد إنجاز اليوم ✓':'أنهيت مهام اليوم';
   $('careNudgeText').textContent=!taskTotal?'روتين العناية اختياري؛ فعّليه فقط إذا رغبتِ.':n===taskTotal?'رائع! أنجزتِ مهامك اليومية، اعتمدي إنجاز اليوم.':'ابدئي بمهمة واحدة من جدولك الذي اخترتِ أيامه بنفسك.';
   $('careNudgeStatus').textContent=!taskTotal?'العناية متوقفة باختيارك':n===taskTotal?'إنجاز اليوم مكتمل':'أنجزتِ '+n.toLocaleString('ar-SA')+' من '+taskTotal;
 
   $('careEncouragement').textContent=!taskTotal?'أيامك على اختيارك؛ لا يوجد أي التزام إذا لم تفعّلي الروتين.':p===100?'أكملتِ مهامك اليومية اليوم؛ خطوة جميلة تستحقين تقديرها.':p>=50?'تقدمك واضح، كمّلي بالقدر الذي يناسب يومك.':n?'كل مهمة اخترتِها لنفسك تُحسب لك.':'هذا يوم جديد؛ اختاري مهمة واحدة وابدئي بهدوء.';
   $('careWhatDid').value=s.what||'';$('careNeed').value=s.need||'';$('careMood').value=s.mood||'';
-  if(finished)$('careSaveMessage').textContent='اكتملت الأيام الستون. احتفظي بالعادات التي ناسبتك وواصليها بإيقاعك.';
   if(s.completed)dailyPrompt.textContent='أنجزتِ موعدك مع نفسك اليوم. خذي راحتك، ونلتقي بكرة بمهام جديدة.';
   else if(!taskTotal)dailyPrompt.textContent='قسم العناية اختياري. فعّليه ورتّبي أيامك إذا حبيتي.';
   else if(n===0)dailyPrompt.textContent='تذكير لطيف: عندك خطواتك المرتبة لليوم. ابدئي بالأبسط ولا تنتظرين المزاج المثالي.';
