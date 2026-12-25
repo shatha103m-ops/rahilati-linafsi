@@ -4448,47 +4448,27 @@ body.miro-profile #miroCalorieCalculator{display:block!important}
 
 
 <style id="care-library-only-view">
-/* Keep the care wing focused on the library; remove the rotating daily routine. */
-#selfLibrary [data-self-library-page="care"] .care-hero,
-#selfLibrary [data-self-library-page="care"] .care-day-rhythm,
-#selfLibrary [data-self-library-page="care"] .care-nudge,
-#selfLibrary [data-self-library-page="care"] .care-reminder-toast,
-#selfLibrary [data-self-library-page="care"] .care-progress-card,
-#selfLibrary [data-self-library-page="care"] .care-section,
-#selfLibrary [data-self-library-page="care"] .care-compact-week,
-#selfLibrary [data-self-library-page="care"] #careDailyPrompt,
-#selfLibrary [data-self-library-page="care"] #careCountdown {display:none!important}
-</style>
-
-<style id="remove-care-routine-everywhere">
-/* Retire daily/weekly care routine displays across all views; preserve library content. */
-html body .care-hero,
-html body .care-day-rhythm,
-html body .care-nudge,
-html body .care-reminder-toast,
-html body .care-progress-card,
-html body .care-section,
-html body .care-compact-week,
-html body #careDailyPrompt,
-html body #careCountdown,
-html body #careDailyTasks,
-html body #careProgressNumber,
+/* The care library is a customer-configured weekly planner. Keep its setup visible. */
+html body .care-hero, html body .care-day-rhythm, html body .care-nudge,
+html body .care-reminder-toast, html body .care-progress-card,
+html body .care-section, html body .care-compact-week,
+html body #careDailyPrompt, html body #careCountdown,
+html body #careDailyTasks, html body #careProgressNumber,
 html body #careProgressBar {display:none!important;visibility:hidden!important}
-</style>
-
-<style id="care-daily-schedule-visible">
-/* Show the clear daily care checklist while keeping the reference library separate. */
-#selfLibrary [data-self-library-page="care"] .care-progress-card,
-#selfLibrary [data-self-library-page="care"] .care-section:has(#careDailyTasks){display:block!important;visibility:visible!important}
-#selfLibrary [data-self-library-page="care"] .care-section:not(:has(#careDailyTasks)){display:none!important}
-#selfLibrary [data-self-library-page="care"] .care-hero{display:block!important;visibility:visible!important}
-#selfLibrary [data-self-library-page="care"] .care-day-rhythm,
-#selfLibrary [data-self-library-page="care"] .care-nudge,
-#selfLibrary [data-self-library-page="care"] .care-reminder-toast,
-#selfLibrary [data-self-library-page="care"] .care-compact-week,
-#selfLibrary [data-self-library-page="care"] #careDailyPrompt,
-#selfLibrary [data-self-library-page="care"] #careCountdown{display:none!important}
-@media(max-width:600px){#selfLibrary [data-self-library-page="care"] .care-check-grid{grid-template-columns:1fr}}
+#selfLibrary [data-self-library-page="care"] #customCareRoutine{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;
+}
+#selfLibrary [data-self-library-page="care"] #customCareRoutine *{
+ visibility:visible!important;
+}
+#selfLibrary [data-self-library-page="care"] #customCareRoutine #careRoutineChoices{
+ display:grid!important;grid-template-columns:1fr!important;
+}
+#selfLibrary [data-self-library-page="care"] #customCareRoutine #saveCareRoutine{
+ display:inline-flex!important;visibility:visible!important;
+}
 </style>
 
 <style id="femininity-door-style">
