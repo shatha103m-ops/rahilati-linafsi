@@ -2904,7 +2904,6 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   $('careDayNumber').textContent='روتينك الأسبوعي';
   $('careDayFocus').textContent=taskTotal?'هذه مهام اليوم حسب الأيام التي اخترتِها.':'لا توجد مهام عناية مجدولة اليوم.';
  }
- daySelectIds.forEach(id=>$(id).value=savedRoutine[id.replace('care','').replace('Day','Day').replace('ExfoliateOne','ExfoliateOne').replace('ExfoliateTwo','ExfoliateTwo').replace('LaserDay','LaserDay')]??'');
  $('careRoutineChoices').style.opacity=savedRoutine.enabled?'1':'.55';
  $('careRoutineEnabled').addEventListener('change',e=>{$('careRoutineChoices').style.opacity=e.target.checked?'1':'.55';});
  $('saveCareRoutine').addEventListener('click',()=>{
