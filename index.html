@@ -2911,7 +2911,7 @@ $('familyLibrary').addEventListener('click',e=>{const open=e.target.closest('[da
   if(next.enabled&&(!next.hairDay||!next.exfoliateOne||!next.exfoliateTwo||!next.laserDay)){ $('careRoutineMessage').textContent='اختاري يوم زيت الشعر، ويومي التقشير، ويوم الليزر قبل التثبيت.';return; }
   if(next.enabled&&next.exfoliateOne===next.exfoliateTwo){$('careRoutineMessage').textContent='اختاري يومين مختلفين للتقشير.';return;}
   st.customRoutine=next;
-  if(st.days[today])st.days[today].tasks=[];
+  if(st.days[today]){st.days[today].tasks=[];st.days[today].completed=false;}
   saveAll();renderRoutineTasks();refresh();
   $('careRoutineMessage').textContent=next.enabled?'تم تثبيت جدولك الأسبوعي 🤍 الأيام الآن حسب اختيارك أنتِ.':'تم إيقاف روتين العناية الاختياري.';
  });
